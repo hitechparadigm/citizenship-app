@@ -25,6 +25,16 @@ for (const f of readdirSync(frDir).filter((f) => f.endsWith(".mjs")).sort()) {
   const m = await import(join(frDir, f));
   Object.assign(FR, m.fr ?? {}); Object.assign(LESSONS_FR, m.lessonsFr ?? {}); Object.assign(GLOSSARY_FR, m.glossaryFr ?? {});
 }
+// Bilingual batches: content/source/bi/*.mjs export `items` = [{ ch, en: [prompt, [correct, …wrong], expl], fr: [same, same order] }]
+// English and French are written together from the two guides, so neither is a translation of the other.
+const biDir = join(here, "source", "bi");
+for (const f of readdirSync(biDir).filter((f) => f.endsWith(".mjs")).sort()) {
+  for (const it of (await import(join(biDir, f))).items) {
+    if (it.en[1].length !== it.fr[1].length) throw new Error(`${f}: option count differs EN/FR for "${it.en[0]}"`);
+    raw.push([it.ch, ...it.en]);
+    FR[it.en[0]] = it.fr;
+  }
+}
 const missingFr = [];
 const FREE_SETS = 3, PER_SET = 20;
 

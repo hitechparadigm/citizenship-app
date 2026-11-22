@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T20:09:48.610Z",
+  "version": "2026-11-22T20:14:40.762Z",
   "chapters": [
     {
       "id": "rights",
@@ -1758,7 +1758,7 @@
         "en": "There is no compulsory military service in Canada; serving is voluntary and honourable.",
         "fr": "Il n'y a pas de service militaire obligatoire au Canada; servir dans les Forces canadiennes est un choix noble et une excellente carrière."
       },
-      "freeSet": 3,
+      "freeSet": null,
       "status": "published"
     },
     {
@@ -3540,7 +3540,7 @@
         "en": "In the territories, the Commissioner represents the federal government and plays a ceremonial role.",
         "fr": "Dans les trois territoires, le commissaire représente le gouvernement fédéral et joue un rôle cérémonial."
       },
-      "freeSet": 3,
+      "freeSet": 1,
       "status": "published"
     },
     {
@@ -4068,7 +4068,7 @@
         "en": "The voter information card tells you when and where to vote.",
         "fr": "La carte d'information de l'électeur indique quand et où voter."
       },
-      "freeSet": 1,
+      "freeSet": 2,
       "status": "published"
     },
     {
@@ -4299,7 +4299,7 @@
         "en": "Small claims courts handle civil disputes involving limited sums of money.",
         "fr": "Les tribunaux des petites créances règlent les causes civiles portant sur de petites sommes d'argent."
       },
-      "freeSet": 2,
+      "freeSet": 3,
       "status": "published"
     },
     {
@@ -4497,7 +4497,7 @@
         "en": "Governor General Lord Stanley donated the Stanley Cup in 1892.",
         "fr": "La Coupe Stanley a été donnée en 1892 par lord Stanley, gouverneur général du Canada."
       },
-      "freeSet": 3,
+      "freeSet": 1,
       "status": "published"
     },
     {
@@ -4926,7 +4926,7 @@
         "en": "Ontario has the largest population of any province.",
         "fr": "Avec plus de 12 millions d'habitants, l'Ontario regroupe plus du tiers des Canadiens."
       },
-      "freeSet": 2,
+      "freeSet": 3,
       "status": "published"
     },
     {
@@ -11361,7 +11361,7 @@
         "en": "Service industries include transportation, education, health care, banking, retail, tourism and government.",
         "fr": "Le secteur des services comprennent le transport, l'éducation, la santé, la construction, les banques, les communications, le commerce de détail, le tourisme et le gouvernement."
       },
-      "freeSet": 1,
+      "freeSet": 2,
       "status": "published"
     },
     {
@@ -13046,6 +13046,2580 @@
       },
       "freeSet": null,
       "status": "published"
+    },
+    {
+      "id": "q_29403a95cc",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Which of these is a source of Canadian law?",
+        "fr": "Laquelle de ces sources fait partie du droit canadien?"
+      },
+      "options": [
+        {
+          "en": "The Napoleonic Code only",
+          "fr": "Le Code Napoléon seulement"
+        },
+        {
+          "en": "Decisions of the United Nations",
+          "fr": "Les décisions des Nations Unies"
+        },
+        {
+          "en": "English common law and the civil code of France",
+          "fr": "La common law anglaise et le code civil de la France"
+        },
+        {
+          "en": "The laws of the United States",
+          "fr": "Les lois des États-Unis"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Canadian law comes from laws passed by Parliament and the provincial legislatures, English common law, the civil code of France and the unwritten constitution inherited from Great Britain.",
+        "fr": "Les règles juridiques du Canada proviennent des lois adoptées par le Parlement et les assemblées législatives provinciales, de la common law, du code civil de la France et de la tradition constitutionnelle héritée de la Grande-Bretagne."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_04c8b93fff",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Which words begin the Canadian Charter of Rights and Freedoms?",
+        "fr": "Par quels mots commence la Charte canadienne des droits et libertés?"
+      },
+      "options": [
+        {
+          "en": "“From sea to sea”",
+          "fr": "« D’un océan à l’autre »"
+        },
+        {
+          "en": "“Peace, Order and Good Government”",
+          "fr": "« La paix, l’ordre et le bon gouvernement »"
+        },
+        {
+          "en": "“We the people of Canada”",
+          "fr": "« Nous, le peuple du Canada »"
+        },
+        {
+          "en": "“Whereas Canada is founded upon principles that recognize the supremacy of God and the rule of law”",
+          "fr": "« Attendu que le Canada est fondé sur des principes qui reconnaissent la suprématie de Dieu et la primauté du droit »"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The Charter begins by recognizing the supremacy of God and the rule of law, underlining the importance of religious traditions and the dignity of the human person.",
+        "fr": "La Charte commence en reconnaissant la suprématie de Dieu et la primauté du droit, ce qui souligne l’importance des traditions religieuses et la dignité de l’être humain."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_8c10011ab1",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Who proclaimed the amended Constitution, with the Charter, in Ottawa in 1982?",
+        "fr": "Qui a proclamé la Constitution modifiée, avec la Charte, à Ottawa en 1982?"
+      },
+      "options": [
+        {
+          "en": "The Chief Justice",
+          "fr": "Le juge en chef"
+        },
+        {
+          "en": "The Governor General",
+          "fr": "Le gouverneur général"
+        },
+        {
+          "en": "Queen Elizabeth II",
+          "fr": "La reine Elizabeth II"
+        },
+        {
+          "en": "Pierre Trudeau",
+          "fr": "Pierre Trudeau"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Queen Elizabeth II proclaimed the amended Constitution in Ottawa in 1982.",
+        "fr": "La reine Elizabeth II a donné sa sanction royale à la Constitution modifiée, à Ottawa, en 1982."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_28bf2c0c0b",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Under the Charter, what status do English and French have in Parliament and the federal government?",
+        "fr": "Selon la Charte, quel statut le français et l’anglais ont-ils au Parlement et au gouvernement fédéral?"
+      },
+      "options": [
+        {
+          "en": "English comes first",
+          "fr": "L’anglais a priorité"
+        },
+        {
+          "en": "French comes first only in Quebec",
+          "fr": "Le français a priorité seulement au Québec"
+        },
+        {
+          "en": "Equal status",
+          "fr": "Un statut égal"
+        },
+        {
+          "en": "Neither has official status",
+          "fr": "Aucune des deux n’a de statut officiel"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Official Language Rights: French and English have equal status in Parliament and throughout the government.",
+        "fr": "Droits relatifs aux langues officielles : le français et l’anglais ont un statut égal au Parlement et dans l’ensemble du gouvernement."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_a4bdf5525e",
+      "chapter": "rights",
+      "prompt": {
+        "en": "What does the Charter say about Aboriginal peoples’ rights?",
+        "fr": "Que dit la Charte au sujet des droits des peuples autochtones?"
+      },
+      "options": [
+        {
+          "en": "Aboriginal rights replace all Charter rights",
+          "fr": "Les droits autochtones remplacent tous les droits de la Charte"
+        },
+        {
+          "en": "Charter rights will not adversely affect treaty or other rights of Aboriginal peoples",
+          "fr": "Les droits garantis par la Charte ne portent pas atteinte aux droits, issus de traités ou autres, des peuples autochtones"
+        },
+        {
+          "en": "Aboriginal peoples are not covered by the Charter",
+          "fr": "Les peuples autochtones ne sont pas visés par la Charte"
+        },
+        {
+          "en": "Treaty rights ended in 1982",
+          "fr": "Les droits issus de traités ont pris fin en 1982"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The rights guaranteed in the Charter will not adversely affect any treaty or other rights or freedoms of Aboriginal peoples.",
+        "fr": "Les droits garantis dans la Charte ne portent atteinte en aucun cas aux droits et libertés (acquis par traité ou autres) des peuples autochtones."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c1934635ac",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Which of these is NOT a fundamental freedom listed in the Charter?",
+        "fr": "Laquelle de ces libertés n’est PAS une liberté fondamentale de la Charte?"
+      },
+      "options": [
+        {
+          "en": "Freedom from paying taxes",
+          "fr": "Le droit de ne pas payer d’impôts"
+        },
+        {
+          "en": "Freedom of association",
+          "fr": "La liberté d’association"
+        },
+        {
+          "en": "Freedom of conscience and religion",
+          "fr": "La liberté de conscience et de religion"
+        },
+        {
+          "en": "Freedom of peaceful assembly",
+          "fr": "La liberté de réunion pacifique"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The fundamental freedoms are conscience and religion; thought, belief, opinion and expression; peaceful assembly; and association.",
+        "fr": "Les libertés fondamentales sont la liberté de conscience et de religion; de pensée, de croyance, d’opinion et d’expression; de réunion pacifique; et d’association."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_3f647ac447",
+      "chapter": "rights",
+      "prompt": {
+        "en": "What does “the rule of law” mean?",
+        "fr": "Que signifie « la primauté du droit »?"
+      },
+      "options": [
+        {
+          "en": "The Prime Minister is above the law",
+          "fr": "Le premier ministre est au-dessus des lois"
+        },
+        {
+          "en": "The police can make any rule they want",
+          "fr": "La police peut établir les règles qu’elle veut"
+        },
+        {
+          "en": "Only citizens must obey the law",
+          "fr": "Seuls les citoyens doivent respecter la loi"
+        },
+        {
+          "en": "Individuals and governments are regulated by laws, not arbitrary actions, and no one is above the law",
+          "fr": "Les individus et les gouvernements sont régis par des lois et non par des mesures arbitraires, et personne n’est au-dessus des lois"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "One of Canada’s founding principles is the rule of law: no person or group is above the law.",
+        "fr": "L’un des principes fondateurs du Canada est la primauté du droit : aucune personne ni aucun groupe n’est au-dessus des lois."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_ded5d56318",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Are citizens required to serve on a jury when called?",
+        "fr": "Les citoyens sont-ils obligés de faire partie d’un jury lorsqu’on le leur demande?"
+      },
+      "options": [
+        {
+          "en": "Only if they are lawyers",
+          "fr": "Seulement s’ils sont avocats"
+        },
+        {
+          "en": "Yes, it is a legal requirement",
+          "fr": "Oui, la loi les y oblige"
+        },
+        {
+          "en": "No, it is always voluntary",
+          "fr": "Non, c’est toujours volontaire"
+        },
+        {
+          "en": "Only in Quebec",
+          "fr": "Seulement au Québec"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "When called to do so, you are legally required to serve on a jury. It is a privilege that makes the justice system work.",
+        "fr": "Lorsqu’on vous le demande, la loi vous oblige à faire partie d’un jury. C’est un privilège essentiel au bon fonctionnement du système judiciaire."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_b693e7b10d",
+      "chapter": "rights",
+      "prompt": {
+        "en": "In which elections do citizens have a responsibility to vote?",
+        "fr": "À quelles élections les citoyens ont-ils la responsabilité de voter?"
+      },
+      "options": [
+        {
+          "en": "Only elections held in their first year as citizens",
+          "fr": "Seulement pendant leur première année comme citoyens"
+        },
+        {
+          "en": "Local elections only",
+          "fr": "Aux élections locales seulement"
+        },
+        {
+          "en": "Federal elections only",
+          "fr": "Aux élections fédérales seulement"
+        },
+        {
+          "en": "Federal, provincial or territorial, and local elections",
+          "fr": "Aux élections fédérales, provinciales ou territoriales, et locales"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The right to vote comes with a responsibility to vote in federal, provincial or territorial and local elections.",
+        "fr": "Voter est un droit, mais aussi une responsabilité que vous exercez aux élections fédérales, provinciales ou territoriales, et locales."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_cf1b03a589",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Which of these is a citizenship responsibility described in the guide?",
+        "fr": "Laquelle de ces responsabilités liées à la citoyenneté figure dans le guide?"
+      },
+      "options": [
+        {
+          "en": "Speaking both official languages",
+          "fr": "Parler les deux langues officielles"
+        },
+        {
+          "en": "Joining a political party",
+          "fr": "Adhérer à un parti politique"
+        },
+        {
+          "en": "Taking responsibility for oneself and one’s family",
+          "fr": "Répondre à ses propres besoins et à ceux de sa famille"
+        },
+        {
+          "en": "Owning a home",
+          "fr": "Être propriétaire d’une maison"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Getting a job, taking care of one’s family and working hard are important Canadian values that contribute to personal dignity and Canada’s prosperity.",
+        "fr": "Avoir un emploi, prendre soin de sa famille et travailler fort sont des valeurs canadiennes importantes qui contribuent à la dignité personnelle et à la prospérité du Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_dc173eccb9",
+      "chapter": "rights",
+      "prompt": {
+        "en": "What responsibility do citizens have toward Canada’s heritage and environment?",
+        "fr": "Quelle responsabilité les citoyens ont-ils envers le patrimoine et l’environnement?"
+      },
+      "options": [
+        {
+          "en": "To visit every national park",
+          "fr": "Visiter tous les parcs nationaux"
+        },
+        {
+          "en": "Avoid waste and pollution and protect natural, cultural and architectural heritage",
+          "fr": "Éviter le gaspillage et la pollution et protéger le patrimoine naturel, culturel et architectural"
+        },
+        {
+          "en": "Only to pay environmental taxes",
+          "fr": "Seulement payer des taxes environnementales"
+        },
+        {
+          "en": "None; it is only the government’s job",
+          "fr": "Aucune; c’est seulement le rôle du gouvernement"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Every citizen has a role in avoiding waste and pollution while protecting Canada’s heritage for future generations.",
+        "fr": "Tous les citoyens ont la responsabilité d’éviter le gaspillage et la pollution et de protéger le patrimoine du pays pour les générations à venir."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_45082f266c",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Which of these is a way to help others in the community?",
+        "fr": "Laquelle de ces actions permet d’aider les membres de la communauté?"
+      },
+      "options": [
+        {
+          "en": "Ignoring newcomers",
+          "fr": "Ignorer les nouveaux arrivants"
+        },
+        {
+          "en": "Paying someone else to vote for you",
+          "fr": "Payer quelqu’un pour voter à sa place"
+        },
+        {
+          "en": "Avoiding your neighbours",
+          "fr": "Éviter ses voisins"
+        },
+        {
+          "en": "Volunteering, for example at a food bank or your child’s school",
+          "fr": "Faire du bénévolat, par exemple dans une banque d’alimentation ou à l’école de son enfant"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Millions of volunteers donate their time without pay. Volunteering is also a good way to gain skills, friends and contacts.",
+        "fr": "Des millions de bénévoles donnent de leur temps sans être payés. Le bénévolat permet aussi d’acquérir des compétences et de se faire des amis."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e45bdbae81",
+      "chapter": "rights",
+      "prompt": {
+        "en": "How can young people learn discipline, responsibility and skills, according to the guide?",
+        "fr": "Selon le guide, comment les jeunes peuvent-ils acquérir une discipline, le sens des responsabilités et des compétences?"
+      },
+      "options": [
+        {
+          "en": "By serving on a jury",
+          "fr": "En faisant partie d’un jury"
+        },
+        {
+          "en": "By working for the Senate",
+          "fr": "En travaillant au Sénat"
+        },
+        {
+          "en": "By joining the cadets",
+          "fr": "En s’engageant dans les Cadets"
+        },
+        {
+          "en": "By joining a political party",
+          "fr": "En adhérant à un parti politique"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Young people can learn discipline, responsibility and skills by getting involved in the cadets.",
+        "fr": "Les jeunes peuvent acquérir une discipline, le sens des responsabilités et des compétences en s’engageant dans les Cadets."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_318e36e83d",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Besides the Canadian Forces, where else can citizens serve to protect their community?",
+        "fr": "En dehors des Forces canadiennes, où les citoyens peuvent-ils servir pour protéger leur communauté?"
+      },
+      "options": [
+        {
+          "en": "The Senate",
+          "fr": "Au Sénat"
+        },
+        {
+          "en": "Elections Canada",
+          "fr": "À Élections Canada"
+        },
+        {
+          "en": "The Coast Guard, police or fire department",
+          "fr": "Dans la Garde côtière, la police ou les pompiers"
+        },
+        {
+          "en": "The Bank of Canada",
+          "fr": "À la Banque du Canada"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "You may also serve in the Coast Guard or emergency services such as a police force or fire department.",
+        "fr": "Vous pouvez aussi faire partie de la Garde côtière ou des services d’urgence de votre communauté, comme la police ou les pompiers."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_2ae2d5a2c0",
+      "chapter": "rights",
+      "prompt": {
+        "en": "How are practices such as forced marriage or so-called “honour killings” treated in Canada?",
+        "fr": "Comment les pratiques comme le mariage forcé ou les « meurtres d’honneur » sont-elles traitées au Canada?"
+      },
+      "options": [
+        {
+          "en": "They are crimes, severely punished under Canada’s criminal laws",
+          "fr": "Ce sont des crimes sévèrement punis en vertu des lois pénales du Canada"
+        },
+        {
+          "en": "They are only illegal in some provinces",
+          "fr": "Elles sont illégales dans certaines provinces seulement"
+        },
+        {
+          "en": "They are allowed if they are cultural traditions",
+          "fr": "Elles sont permises si elles font partie d’une tradition culturelle"
+        },
+        {
+          "en": "They are matters for families to decide",
+          "fr": "Ce sont des affaires familiales"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Canada’s openness does not extend to barbaric cultural practices. Those guilty of such crimes are severely punished under Canada’s criminal laws.",
+        "fr": "L’ouverture du Canada exclut les pratiques culturelles barbares. Les personnes coupables de tels crimes sont sévèrement punies en vertu des lois pénales du Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_4ca61fd6de",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Which right lets Canadians enter and leave the country freely and apply for a passport?",
+        "fr": "Quel droit permet aux Canadiens d’entrer au pays et d’en sortir librement et de demander un passeport?"
+      },
+      "options": [
+        {
+          "en": "Minority language rights",
+          "fr": "Les droits à l’instruction dans la langue de la minorité"
+        },
+        {
+          "en": "Mobility rights",
+          "fr": "La liberté de circulation et d’établissement"
+        },
+        {
+          "en": "Freedom of association",
+          "fr": "La liberté d’association"
+        },
+        {
+          "en": "Habeas corpus",
+          "fr": "L’habeas corpus"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Mobility rights: Canadians can live and work anywhere in Canada, enter and leave the country freely, and apply for a passport.",
+        "fr": "Liberté de circulation et d’établissement : les Canadiens peuvent vivre et travailler n’importe où au Canada, entrer au pays et en sortir librement, et demander un passeport."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_12ee82d2f4",
+      "chapter": "rights",
+      "prompt": {
+        "en": "How old is the tradition of ordered liberty that Canadian law secures, according to the guide?",
+        "fr": "Selon le guide, de quand date la tradition de liberté ordonnée que préserve le droit canadien?"
+      },
+      "options": [
+        {
+          "en": "About 150 years, dating back to 1867",
+          "fr": "D’environ 150 ans, depuis 1867"
+        },
+        {
+          "en": "About 400 years, dating back to 1608",
+          "fr": "D’environ 400 ans, depuis 1608"
+        },
+        {
+          "en": "About 800 years, dating back to Magna Carta in 1215",
+          "fr": "D’environ 800 ans, depuis la Magna Carta en 1215"
+        },
+        {
+          "en": "About 40 years, dating back to 1982",
+          "fr": "D’environ 40 ans, depuis 1982"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Together, Canada’s sources of law secure an 800-year-old tradition of ordered liberty dating back to Magna Carta (1215).",
+        "fr": "Ensemble, ces règles préservent une tradition de liberté ordonnée vieille de 800 ans, qui remonte à la Magna Carta (1215)."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_19550cc6bd",
+      "chapter": "who",
+      "prompt": {
+        "en": "Canada is the only constitutional monarchy in which part of the world?",
+        "fr": "Le Canada est la seule monarchie constitutionnelle de quelle partie du monde?"
+      },
+      "options": [
+        {
+          "en": "North America",
+          "fr": "L’Amérique du Nord"
+        },
+        {
+          "en": "The Commonwealth",
+          "fr": "Le Commonwealth"
+        },
+        {
+          "en": "Europe",
+          "fr": "L’Europe"
+        },
+        {
+          "en": "The Americas and Europe",
+          "fr": "Les Amériques et l’Europe"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Canadians have inherited the oldest continuous constitutional tradition in the world and are the only constitutional monarchy in North America.",
+        "fr": "Nous avons hérité de la plus ancienne tradition constitutionnelle continue du monde et sommes la seule monarchie constitutionnelle d’Amérique du Nord."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_be1e52d7a2",
+      "chapter": "who",
+      "prompt": {
+        "en": "What have poets and songwriters called Canada?",
+        "fr": "Comment les poètes et les chansonniers ont-ils salué le Canada?"
+      },
+      "options": [
+        {
+          "en": "The “Land of Hope”",
+          "fr": "Comme la « terre d’espoir »"
+        },
+        {
+          "en": "The “New World”",
+          "fr": "Comme le « Nouveau Monde »"
+        },
+        {
+          "en": "The “True North”",
+          "fr": "Comme le « vrai Nord »"
+        },
+        {
+          "en": "The “Great Dominion”",
+          "fr": "Comme le « Great Dominion », le « grand dominion »"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Canadians built a prosperous society from the Atlantic to the Pacific and the Arctic, so much so that poets and songwriters hailed Canada as the “Great Dominion.”",
+        "fr": "Les Canadiens ont bâti une société prospère de l’Atlantique au Pacifique et jusqu’à l’Arctique, si bien que poètes et chansonniers ont salué le Canada comme le « Great Dominion »."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_257757080b",
+      "chapter": "who",
+      "prompt": {
+        "en": "Where are the ancestors of Aboriginal peoples believed to have come from?",
+        "fr": "D’où seraient venus les ancêtres des peuples autochtones?"
+      },
+      "options": [
+        {
+          "en": "Europe, in the 1500s",
+          "fr": "D’Europe, dans les années 1500"
+        },
+        {
+          "en": "Africa, in the 1700s",
+          "fr": "D’Afrique, dans les années 1700"
+        },
+        {
+          "en": "Asia, many thousands of years ago",
+          "fr": "D’Asie, il y a plusieurs milliers d’années"
+        },
+        {
+          "en": "South America, in the 1800s",
+          "fr": "D’Amérique du Sud, dans les années 1800"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The ancestors of Aboriginal peoples are believed to have migrated from Asia many thousands of years ago, long before European explorers arrived.",
+        "fr": "On croit que les ancêtres des peuples autochtones sont venus d’Asie il y a plusieurs milliers d’années, bien avant l’arrivée des explorateurs européens."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d6d0c2666b",
+      "chapter": "who",
+      "prompt": {
+        "en": "Which document first guaranteed Aboriginal territorial rights?",
+        "fr": "Quel document a garanti pour la première fois les droits territoriaux des Autochtones?"
+      },
+      "options": [
+        {
+          "en": "The Royal Proclamation of 1763",
+          "fr": "La Proclamation royale de 1763"
+        },
+        {
+          "en": "The Quebec Act of 1774",
+          "fr": "L’Acte de Québec de 1774"
+        },
+        {
+          "en": "The Constitutional Act of 1791",
+          "fr": "L’Acte constitutionnel de 1791"
+        },
+        {
+          "en": "The British North America Act of 1867",
+          "fr": "L’Acte de l’Amérique du Nord britannique de 1867"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Territorial rights were first guaranteed through the Royal Proclamation of 1763 by King George III, which set the basis for negotiating treaties.",
+        "fr": "Les droits territoriaux ont été garantis pour la première fois par la Proclamation royale de 1763, du roi George III, qui établissait les bases de la négociation des traités."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_1c8c7d892c",
+      "chapter": "who",
+      "prompt": {
+        "en": "About what share of Aboriginal people are First Nations?",
+        "fr": "Environ quelle proportion des Autochtones sont des Premières Nations?"
+      },
+      "options": [
+        {
+          "en": "About 90%",
+          "fr": "Environ 90 pour 100"
+        },
+        {
+          "en": "About 4%",
+          "fr": "Environ 4 pour 100"
+        },
+        {
+          "en": "About 30%",
+          "fr": "Environ 30 pour 100"
+        },
+        {
+          "en": "About 65%",
+          "fr": "Environ 65 pour 100"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "About 65% of Aboriginal people are First Nations, 30% are Métis and 4% are Inuit.",
+        "fr": "Environ 65 pour 100 des peuples autochtones sont des Premières Nations, 30 pour 100 des Métis et 4 pour 100 des Inuits."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d4a21b9fea",
+      "chapter": "who",
+      "prompt": {
+        "en": "Where do most Métis live?",
+        "fr": "Où vit la majorité des Métis?"
+      },
+      "options": [
+        {
+          "en": "In British Columbia",
+          "fr": "En Colombie-Britannique"
+        },
+        {
+          "en": "In the Prairie provinces",
+          "fr": "Dans les provinces des Prairies"
+        },
+        {
+          "en": "In the Atlantic provinces",
+          "fr": "Dans les provinces de l’Atlantique"
+        },
+        {
+          "en": "In the Arctic",
+          "fr": "Dans l’Arctique"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The Métis are a distinct people of mixed Aboriginal and European ancestry; the majority live in the Prairie provinces.",
+        "fr": "Les Métis sont un peuple distinct né de l’union d’Autochtones et d’Européens; la plupart vivent dans les provinces des Prairies."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_856da168ca",
+      "chapter": "who",
+      "prompt": {
+        "en": "About how many First Nations communities on reserve land are there?",
+        "fr": "Environ combien de communautés des Premières Nations vivent dans des réserves?"
+      },
+      "options": [
+        {
+          "en": "About 6,000",
+          "fr": "Environ 6 000"
+        },
+        {
+          "en": "About 600",
+          "fr": "Environ 600"
+        },
+        {
+          "en": "About 60",
+          "fr": "Environ 60"
+        },
+        {
+          "en": "About 13",
+          "fr": "Environ 13"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "About half of First Nations people live on reserve land in about 600 communities; the other half live off-reserve, mainly in cities.",
+        "fr": "Près de la moitié des membres des Premières Nations vivent dans environ 600 communautés au sein de réserves; l’autre moitié habite surtout en ville."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_22666de9b0",
+      "chapter": "who",
+      "prompt": {
+        "en": "When did the term “First Nations” begin to be used?",
+        "fr": "Depuis quand utilise-t-on le terme « Premières Nations »?"
+      },
+      "options": [
+        {
+          "en": "In 1763",
+          "fr": "Depuis 1763"
+        },
+        {
+          "en": "In 2008",
+          "fr": "Depuis 2008"
+        },
+        {
+          "en": "In the 1970s",
+          "fr": "Depuis les années 1970"
+        },
+        {
+          "en": "In 1867",
+          "fr": "Depuis 1867"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "“Indian” refers to all Aboriginal people who are not Inuit or Métis; in the 1970s the term First Nations began to be used.",
+        "fr": "Le mot « Indien » désigne les Autochtones autres que les Inuits et les Métis; depuis les années 1970, on parle aussi des Premières Nations."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_69eea4bfda",
+      "chapter": "who",
+      "prompt": {
+        "en": "About how many Anglophones and Francophones does Canada have, according to the guide?",
+        "fr": "Selon le guide, environ combien d’anglophones et de francophones le Canada compte-t-il?"
+      },
+      "options": [
+        {
+          "en": "30 million Anglophones and 1 million Francophones",
+          "fr": "30 millions d’anglophones et 1 million de francophones"
+        },
+        {
+          "en": "25 million of each",
+          "fr": "25 millions de chaque"
+        },
+        {
+          "en": "18 million Anglophones and 7 million Francophones",
+          "fr": "18 millions d’anglophones et 7 millions de francophones"
+        },
+        {
+          "en": "7 million Anglophones and 18 million Francophones",
+          "fr": "7 millions d’anglophones et 18 millions de francophones"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Today there are 18 million Anglophones (English as a first language) and seven million Francophones (French as a first language).",
+        "fr": "Le Canada compte 18 millions d’anglophones (langue maternelle anglaise) et 7 millions de francophones (langue maternelle française)."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_a576de9ebd",
+      "chapter": "who",
+      "prompt": {
+        "en": "Besides Quebec, where do about one million Francophones live?",
+        "fr": "En dehors du Québec, où vit environ un million de francophones?"
+      },
+      "options": [
+        {
+          "en": "Ontario, New Brunswick and Manitoba",
+          "fr": "En Ontario, au Nouveau-Brunswick et au Manitoba"
+        },
+        {
+          "en": "The three territories",
+          "fr": "Dans les trois territoires"
+        },
+        {
+          "en": "Nova Scotia and Prince Edward Island only",
+          "fr": "En Nouvelle-Écosse et à l’Île-du-Prince-Édouard seulement"
+        },
+        {
+          "en": "British Columbia and Alberta",
+          "fr": "En Colombie-Britannique et en Alberta"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "While most Francophones live in Quebec, one million live in Ontario, New Brunswick and Manitoba, with a smaller presence in other provinces.",
+        "fr": "Bien que la plupart des francophones vivent au Québec, un million vivent en Ontario, au Nouveau-Brunswick et au Manitoba."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e808f3bff7",
+      "chapter": "who",
+      "prompt": {
+        "en": "Most Quebecers are descendants of how many French settlers from the 1600s and 1700s?",
+        "fr": "La plupart des Québécois descendent d’environ combien d’immigrants français des XVIIe et XVIIIe siècles?"
+      },
+      "options": [
+        {
+          "en": "About 8,500",
+          "fr": "Environ 8 500"
+        },
+        {
+          "en": "About 85,000",
+          "fr": "Environ 85 000"
+        },
+        {
+          "en": "About 1 million",
+          "fr": "Environ 1 million"
+        },
+        {
+          "en": "About 850",
+          "fr": "Environ 850"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Most Quebecers are descendants of 8,500 French settlers from the 1600s and 1700s and keep a unique identity, culture and language.",
+        "fr": "La plupart des Québécois descendent de 8 500 immigrants français arrivés aux XVIIe et XVIIIe siècles et conservent une identité, une culture et une langue uniques."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_b794730c28",
+      "chapter": "who",
+      "prompt": {
+        "en": "How long is the heritage of Quebec’s one million Anglo-Quebecers?",
+        "fr": "Depuis combien de temps les Anglo-Québécois sont-ils présents au Québec?"
+      },
+      "options": [
+        {
+          "en": "About 1,000 years",
+          "fr": "Environ 1 000 ans"
+        },
+        {
+          "en": "About 100 years",
+          "fr": "Environ 100 ans"
+        },
+        {
+          "en": "About 250 years",
+          "fr": "Environ 250 ans"
+        },
+        {
+          "en": "About 50 years",
+          "fr": "Environ 50 ans"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "One million Anglo-Quebecers have a heritage of 250 years and form a vibrant part of the Quebec fabric.",
+        "fr": "Un million d’Anglo-Québécois ont des origines remontant à 250 ans et forment un élément dynamique du tissu social québécois."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_01e0fd72e0",
+      "chapter": "who",
+      "prompt": {
+        "en": "Why are Anglophones generally called English Canadians?",
+        "fr": "Pourquoi appelle-t-on généralement les anglophones des Canadiens anglais?"
+      },
+      "options": [
+        {
+          "en": "Because the way of life in English-speaking areas was set by English, Welsh, Scottish and Irish settlers",
+          "fr": "Parce que le mode de vie des régions anglophones a été défini par des colons anglais, gallois, écossais et irlandais"
+        },
+        {
+          "en": "Because of a law passed in 1982",
+          "fr": "En raison d’une loi adoptée en 1982"
+        },
+        {
+          "en": "Because they were all born in England",
+          "fr": "Parce qu’ils sont tous nés en Angleterre"
+        },
+        {
+          "en": "Because English is the only official language",
+          "fr": "Parce que l’anglais est la seule langue officielle"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The way of life in English-speaking areas was established by hundreds of thousands of English, Welsh, Scottish and Irish settlers, soldiers and migrants.",
+        "fr": "Le mode de vie des régions anglophones a été largement défini par des centaines de milliers de colons, de soldats et d’immigrants anglais, gallois, écossais et irlandais."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_0c01de2d3f",
+      "chapter": "who",
+      "prompt": {
+        "en": "Since when have the majority of Canadians been born in Canada?",
+        "fr": "Depuis quand la majorité des Canadiens sont-ils nés au Canada?"
+      },
+      "options": [
+        {
+          "en": "Since 1945",
+          "fr": "Depuis 1945"
+        },
+        {
+          "en": "Since the 1800s",
+          "fr": "Depuis les années 1800"
+        },
+        {
+          "en": "Since 1982",
+          "fr": "Depuis 1982"
+        },
+        {
+          "en": "They have not; most were born abroad",
+          "fr": "Ce n’est pas le cas; la plupart sont nés à l’étranger"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The majority of Canadians were born in this country, and this has been true since the 1800s. Canada is still called a land of immigrants.",
+        "fr": "Depuis les années 1800, la majorité des Canadiens sont nés au Canada. Le pays est tout de même appelé une terre d’immigration."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e22bd4e41d",
+      "chapter": "who",
+      "prompt": {
+        "en": "Since the 1970s, where have most immigrants to Canada come from?",
+        "fr": "Depuis les années 1970, d’où viennent la plupart des immigrants au Canada?"
+      },
+      "options": [
+        {
+          "en": "Africa",
+          "fr": "D’Afrique"
+        },
+        {
+          "en": "The United States",
+          "fr": "Des États-Unis"
+        },
+        {
+          "en": "Asian countries",
+          "fr": "Des pays asiatiques"
+        },
+        {
+          "en": "Europe",
+          "fr": "D’Europe"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Since the 1970s, most immigrants have come from Asian countries.",
+        "fr": "Depuis les années 1970, la plupart des immigrants viennent des pays asiatiques."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_284d49a99b",
+      "chapter": "who",
+      "prompt": {
+        "en": "After English, which languages are the second most spoken at home in two of Canada’s biggest cities?",
+        "fr": "Après l’anglais, quelles langues sont les plus parlées à la maison dans deux des plus grandes villes du Canada?"
+      },
+      "options": [
+        {
+          "en": "Italian",
+          "fr": "L’italien"
+        },
+        {
+          "en": "French",
+          "fr": "Le français"
+        },
+        {
+          "en": "Chinese languages",
+          "fr": "Les langues chinoises"
+        },
+        {
+          "en": "Punjabi",
+          "fr": "Le pendjabi"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Chinese languages are the second most spoken at home, after English, in two of Canada’s biggest cities: 13% in Vancouver and 7% in Toronto.",
+        "fr": "Les langues chinoises sont au deuxième rang à la maison, après l’anglais, dans deux des plus grandes villes : 13 pour 100 à Vancouver et 7 pour 100 à Toronto."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_36199ec946",
+      "chapter": "who",
+      "prompt": {
+        "en": "What is the largest religious affiliation in Canada?",
+        "fr": "Quel groupe religieux compte le plus de fidèles au Canada?"
+      },
+      "options": [
+        {
+          "en": "Protestant",
+          "fr": "Les protestants"
+        },
+        {
+          "en": "Catholic",
+          "fr": "Les catholiques"
+        },
+        {
+          "en": "No religion",
+          "fr": "Les personnes sans religion"
+        },
+        {
+          "en": "Muslim",
+          "fr": "Les musulmans"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The great majority of Canadians identify as Christians; the largest affiliation is Catholic, followed by various Protestant churches.",
+        "fr": "La grande majorité des Canadiens se disent chrétiens; les catholiques forment le groupe le plus important, suivis des Églises protestantes."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_3087167f31",
+      "chapter": "who",
+      "prompt": {
+        "en": "What legal protection do gay and lesbian Canadians have?",
+        "fr": "De quelle protection juridique les Canadiens gais et lesbiennes bénéficient-ils?"
+      },
+      "options": [
+        {
+          "en": "Protection only at work",
+          "fr": "D’une protection au travail seulement"
+        },
+        {
+          "en": "Full protection and equal treatment under the law, including access to civil marriage",
+          "fr": "De l’entière protection de la loi et de l’égalité de traitement, y compris l’accès au mariage civil"
+        },
+        {
+          "en": "Protection only in some provinces",
+          "fr": "D’une protection dans certaines provinces seulement"
+        },
+        {
+          "en": "No specific protection",
+          "fr": "D’aucune protection particulière"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Gay and lesbian Canadians enjoy the full protection of and equal treatment under the law, including access to civil marriage.",
+        "fr": "Les Canadiens gais et lesbiennes bénéficient de l’entière protection de la loi et de l’égalité de traitement, y compris de l’accès au mariage civil."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_b32e25073a",
+      "chapter": "who",
+      "prompt": {
+        "en": "What are newcomers expected to embrace when they become Canadian?",
+        "fr": "Qu’attend-on des nouveaux arrivants lorsqu’ils deviennent Canadiens?"
+      },
+      "options": [
+        {
+          "en": "Membership in a political party",
+          "fr": "Qu’ils adhèrent à un parti politique"
+        },
+        {
+          "en": "The religion of the majority",
+          "fr": "Qu’ils adoptent la religion de la majorité"
+        },
+        {
+          "en": "Democratic principles such as the rule of law",
+          "fr": "Qu’ils adoptent les principes démocratiques, comme la primauté du droit"
+        },
+        {
+          "en": "A new first language",
+          "fr": "Qu’ils changent de langue maternelle"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Experiences of conflict elsewhere do not justify bringing violent, extreme or hateful prejudices to Canada. Newcomers are expected to embrace democratic principles such as the rule of law.",
+        "fr": "Les conflits vécus ailleurs ne justifient pas de transposer au Canada des préjugés violents, extrêmes ou haineux. On s’attend à ce que les nouveaux arrivants adoptent les principes démocratiques, notamment la primauté du droit."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_ffeb5bca84",
+      "chapter": "who",
+      "prompt": {
+        "en": "Which Governor General said immigrant groups “should retain their individuality and each make its contribution to the national character”?",
+        "fr": "Quel gouverneur général a déclaré que les communautés immigrantes devraient conserver leur individualité et contribuer à l’essence de la nation?"
+      },
+      "options": [
+        {
+          "en": "Lord Grey",
+          "fr": "Lord Grey"
+        },
+        {
+          "en": "John Buchan, Lord Tweedsmuir",
+          "fr": "John Buchan, lord Tweedsmuir"
+        },
+        {
+          "en": "Lord Durham",
+          "fr": "Lord Durham"
+        },
+        {
+          "en": "Roland Michener",
+          "fr": "Roland Michener"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "John Buchan, 1st Baron Tweedsmuir, Governor General from 1935 to 1940, spoke of unity in diversity in Halifax in 1937.",
+        "fr": "John Buchan, premier baron Tweedsmuir, gouverneur général de 1935 à 1940, a parlé d’unité dans la diversité à Halifax en 1937."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_3fa85cc50e",
+      "chapter": "who",
+      "prompt": {
+        "en": "Who were the Black Loyalists?",
+        "fr": "Qui étaient les loyalistes noirs?"
+      },
+      "options": [
+        {
+          "en": "Settlers who arrived from the Caribbean in the 1970s",
+          "fr": "Des colons venus des Antilles dans les années 1970"
+        },
+        {
+          "en": "Soldiers who fought for the United States in 1812",
+          "fr": "Des soldats qui ont combattu pour les États-Unis en 1812"
+        },
+        {
+          "en": "Members of the first Parliament",
+          "fr": "Des membres du premier Parlement"
+        },
+        {
+          "en": "People of African origin, escaped slaves and freed men and women who came to Canada from America in the 1780s",
+          "fr": "Des esclaves fugitifs ou affranchis d’origine africaine arrivés au Canada dans les années 1780 après avoir fui les États-Unis"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Descendants of Black Loyalists include Olympian Marjorie Turner-Bailey of Nova Scotia. They fled America, where slavery remained legal until 1863.",
+        "fr": "L’athlète olympique Marjorie Turner-Bailey, de la Nouvelle-Écosse, descend de loyalistes noirs, qui ont fui les États-Unis, où l’esclavage ne fut aboli qu’en 1863."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_109d1cd6f7",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Which discovery in 1947 began Canada’s modern energy industry?",
+        "fr": "Quelle découverte, en 1947, a lancé l’industrie énergétique moderne du Canada?"
+      },
+      "options": [
+        {
+          "en": "Uranium in Saskatchewan",
+          "fr": "De l’uranium en Saskatchewan"
+        },
+        {
+          "en": "Gold in the Yukon",
+          "fr": "De l’or au Yukon"
+        },
+        {
+          "en": "Oil in Alberta",
+          "fr": "Des gisements de pétrole en Alberta"
+        },
+        {
+          "en": "Natural gas in Nova Scotia",
+          "fr": "Du gaz naturel en Nouvelle-Écosse"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The discovery of oil in Alberta in 1947 began Canada’s modern energy industry.",
+        "fr": "La découverte de gisements de pétrole en Alberta en 1947 a lancé l’industrie énergétique moderne du Canada."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q_dfd36eaa00",
+      "chapter": "modern",
+      "prompt": {
+        "en": "What happened for the first time in 1951?",
+        "fr": "Que s’est-il passé pour la première fois en 1951?"
+      },
+      "options": [
+        {
+          "en": "Canada joined the United Nations",
+          "fr": "Le Canada est devenu membre des Nations Unies"
+        },
+        {
+          "en": "Women won the right to vote",
+          "fr": "Les femmes ont obtenu le droit de vote"
+        },
+        {
+          "en": "Television arrived in every home",
+          "fr": "La télévision est arrivée dans tous les foyers"
+        },
+        {
+          "en": "A majority of Canadians could afford adequate food, shelter and clothing",
+          "fr": "Une majorité de Canadiens pouvaient se nourrir, se loger et se vêtir de manière adéquate"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "In 1951, for the first time, a majority of Canadians were able to afford adequate food, shelter and clothing.",
+        "fr": "En 1951, pour la première fois, une majorité de Canadiens pouvaient se nourrir, se loger et se vêtir de manière adéquate."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c40a7f5645",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Which agreement, now the World Trade Organization, opened up restrictive trade after the Depression?",
+        "fr": "Quel accord, aujourd’hui l’Organisation mondiale du commerce, a assoupli les politiques commerciales restrictives après la Dépression?"
+      },
+      "options": [
+        {
+          "en": "The Statute of Westminster",
+          "fr": "Le Statut de Westminster"
+        },
+        {
+          "en": "NAFTA",
+          "fr": "L’ALENA"
+        },
+        {
+          "en": "The General Agreement on Tariffs and Trade (GATT)",
+          "fr": "L’Accord général sur les tarifs douaniers et le commerce (GATT)"
+        },
+        {
+          "en": "The Quebec Act",
+          "fr": "L’Acte de Québec"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Treaties such as GATT, now the WTO, opened up the world’s restrictive Depression-era trading policies.",
+        "fr": "Des traités comme le GATT, aujourd’hui l’OMC, ont assoupli les politiques commerciales restrictives de l’époque de la Grande Dépression."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_928596d42a",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Between 1945 and 1970, how did Canada’s economy compare with other industrialized nations?",
+        "fr": "De 1945 à 1970, comment l’économie canadienne se comparait-elle à celle des autres pays industrialisés?"
+      },
+      "options": [
+        {
+          "en": "It was one of the weakest",
+          "fr": "Elle était l’une des plus faibles"
+        },
+        {
+          "en": "It was in a long depression",
+          "fr": "Elle traversait une longue dépression"
+        },
+        {
+          "en": "It was one of the strongest",
+          "fr": "Elle était l’une des plus florissantes"
+        },
+        {
+          "en": "It depended entirely on fishing",
+          "fr": "Elle reposait entièrement sur la pêche"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Between 1945 and 1970, as Canada drew closer to the U.S. and other trading partners, it enjoyed one of the strongest economies among industrialized nations.",
+        "fr": "Entre 1945 et 1970, le Canada se rapproche des États-Unis et d’autres partenaires, et son économie devient l’une des plus florissantes parmi les nations industrialisées."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_9bf346ecf9",
+      "chapter": "modern",
+      "prompt": {
+        "en": "When was Old Age Security first devised?",
+        "fr": "De quand date le Programme de la sécurité de la vieillesse?"
+      },
+      "options": [
+        {
+          "en": "In 1965",
+          "fr": "De 1965"
+        },
+        {
+          "en": "In 1940",
+          "fr": "De 1940"
+        },
+        {
+          "en": "In 1982",
+          "fr": "De 1982"
+        },
+        {
+          "en": "As early as 1927",
+          "fr": "De 1927"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Old Age Security was devised as early as 1927; the Canada and Quebec Pension Plans came in 1965.",
+        "fr": "Le Programme de la sécurité de la vieillesse remonte à 1927; le Régime de pensions du Canada et le Régime de rentes du Québec existent depuis 1965."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_0ab8851b23",
+      "chapter": "modern",
+      "prompt": {
+        "en": "In what year were the Canada and Quebec Pension Plans created?",
+        "fr": "En quelle année le Régime de pensions du Canada et le Régime de rentes du Québec ont-ils été créés?"
+      },
+      "options": [
+        {
+          "en": "1965",
+          "fr": "1965"
+        },
+        {
+          "en": "1940",
+          "fr": "1940"
+        },
+        {
+          "en": "1951",
+          "fr": "1951"
+        },
+        {
+          "en": "1927",
+          "fr": "1927"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The Canada and Quebec Pension Plans date from 1965.",
+        "fr": "Le Régime de pensions du Canada et le Régime de rentes du Québec existent depuis 1965."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d1d5897379",
+      "chapter": "modern",
+      "prompt": {
+        "en": "What does the Canada Health Act ensure?",
+        "fr": "Que garantit la Loi canadienne sur la santé?"
+      },
+      "options": [
+        {
+          "en": "Free dental care for everyone",
+          "fr": "Des soins dentaires gratuits pour tous"
+        },
+        {
+          "en": "That doctors work for the federal government",
+          "fr": "Que les médecins travaillent pour le gouvernement fédéral"
+        },
+        {
+          "en": "Common elements and a basic standard of health care coverage",
+          "fr": "Des éléments communs et une norme de protection de base"
+        },
+        {
+          "en": "Private insurance for all workers",
+          "fr": "Une assurance privée pour tous les travailleurs"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The Canada Health Act ensures common elements and a basic standard of coverage.",
+        "fr": "La Loi canadienne sur la santé garantit des éléments communs et une norme de protection de base."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c46e641228",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Who provides publicly funded education in Canada?",
+        "fr": "Qui offre l’éducation subventionnée par l’État au Canada?"
+      },
+      "options": [
+        {
+          "en": "The provinces and territories",
+          "fr": "Les provinces et les territoires"
+        },
+        {
+          "en": "The federal government",
+          "fr": "Le gouvernement fédéral"
+        },
+        {
+          "en": "Municipalities only",
+          "fr": "Les municipalités seulement"
+        },
+        {
+          "en": "Religious groups only",
+          "fr": "Les groupes religieux seulement"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Publicly funded education is provided by the provinces and territories.",
+        "fr": "Les provinces et les territoires offrent une éducation subventionnée par l’État."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_cb9f76348f",
+      "chapter": "modern",
+      "prompt": {
+        "en": "In 1948, which group became the last Canadians of Asian descent to gain the vote?",
+        "fr": "En 1948, quel groupe a été le dernier groupe de Canadiens d’origine asiatique à obtenir le droit de vote?"
+      },
+      "options": [
+        {
+          "en": "South Asian Canadians",
+          "fr": "Les Canadiens d’origine sud-asiatique"
+        },
+        {
+          "en": "Chinese Canadians",
+          "fr": "Les Canadiens d’origine chinoise"
+        },
+        {
+          "en": "Japanese Canadians",
+          "fr": "Les Canadiens d’origine japonaise"
+        },
+        {
+          "en": "Korean Canadians",
+          "fr": "Les Canadiens d’origine coréenne"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Most Canadians of Asian descent had been denied the vote; in 1948 the last of these, the Japanese Canadians, gained it.",
+        "fr": "La plupart des Canadiens d’origine asiatique s’étaient vu refuser le droit de vote; les derniers, les Canadiens d’origine japonaise, l’ont obtenu en 1948."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_3d1a7ea5ab",
+      "chapter": "modern",
+      "prompt": {
+        "en": "In what year were Aboriginal people granted the vote?",
+        "fr": "En quelle année les Autochtones ont-ils obtenu le droit de vote?"
+      },
+      "options": [
+        {
+          "en": "1982",
+          "fr": "1982"
+        },
+        {
+          "en": "1960",
+          "fr": "1960"
+        },
+        {
+          "en": "1867",
+          "fr": "1867"
+        },
+        {
+          "en": "1918",
+          "fr": "1918"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Aboriginal people were granted the vote in 1960. Today every citizen over 18 may vote.",
+        "fr": "Les Autochtones ont acquis le droit de vote en 1960. Aujourd’hui, tous les citoyens âgés d’au moins 18 ans peuvent voter."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_bfa48880ed",
+      "chapter": "modern",
+      "prompt": {
+        "en": "About how many refugees came to Canada after escaping Soviet tyranny in Hungary in 1956?",
+        "fr": "Environ combien de réfugiés ayant échappé à la tyrannie soviétique en Hongrie en 1956 le Canada a-t-il accueillis?"
+      },
+      "options": [
+        {
+          "en": "About 370,000",
+          "fr": "Environ 370 000"
+        },
+        {
+          "en": "About 37,000",
+          "fr": "Environ 37 000"
+        },
+        {
+          "en": "About 50,000",
+          "fr": "Environ 50 000"
+        },
+        {
+          "en": "About 3,700",
+          "fr": "Environ 3 700"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Canada welcomed thousands of refugees from Communist oppression, including about 37,000 from Hungary in 1956.",
+        "fr": "Le Canada a accueilli des milliers de réfugiés fuyant l’oppression communiste, dont environ 37 000 Hongrois en 1956."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_b3d12623ed",
+      "chapter": "modern",
+      "prompt": {
+        "en": "After the Communist victory in the Vietnam War in 1975, how many Vietnamese sought refuge in Canada?",
+        "fr": "Après la victoire communiste de 1975 au Vietnam, combien de Vietnamiens ont cherché asile au Canada?"
+      },
+      "options": [
+        {
+          "en": "About 5,000",
+          "fr": "Environ 5 000"
+        },
+        {
+          "en": "Over 50,000",
+          "fr": "Plus de 50 000"
+        },
+        {
+          "en": "Over 500,000",
+          "fr": "Plus de 500 000"
+        },
+        {
+          "en": "About 500",
+          "fr": "Environ 500"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Many Vietnamese fled after 1975, including over 50,000 who sought refuge in Canada.",
+        "fr": "Beaucoup de Vietnamiens ont fui après 1975, dont plus de 50 000 qui ont cherché asile au Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_86f0f1babc",
+      "chapter": "modern",
+      "prompt": {
+        "en": "By the 1960s, what share of Canadians had origins that were neither British nor French?",
+        "fr": "Dans les années 1960, quelle proportion des Canadiens avaient une origine autre que britannique ou française?"
+      },
+      "options": [
+        {
+          "en": "Three-quarters",
+          "fr": "Les trois quarts"
+        },
+        {
+          "en": "One-third",
+          "fr": "Le tiers"
+        },
+        {
+          "en": "Half",
+          "fr": "La moitié"
+        },
+        {
+          "en": "One-tenth",
+          "fr": "Le dixième"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "By the 1960s, one-third of Canadians had origins that were neither British nor French, giving new impetus to multiculturalism.",
+        "fr": "Dès les années 1960, le tiers des Canadiens avaient une origine autre que britannique ou française, ce qui a donné un nouvel élan au multiculturalisme."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_44d3f50945",
+      "chapter": "modern",
+      "prompt": {
+        "en": "What did the Royal Commission on Bilingualism and Biculturalism, set up in 1963, lead to?",
+        "fr": "À quoi a abouti la Commission royale d’enquête sur le bilinguisme et le biculturalisme, créée en 1963?"
+      },
+      "options": [
+        {
+          "en": "Free trade in 1988",
+          "fr": "Au libre-échange en 1988"
+        },
+        {
+          "en": "The Quebec referendum of 1980",
+          "fr": "Au référendum québécois de 1980"
+        },
+        {
+          "en": "The Official Languages Act of 1969",
+          "fr": "À la Loi sur les langues officielles de 1969"
+        },
+        {
+          "en": "The Charter of 1982",
+          "fr": "À la Charte de 1982"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "In 1963 Parliament set up the Royal Commission on Bilingualism and Biculturalism, which led to the Official Languages Act (1969).",
+        "fr": "En 1963, le Parlement a établi la Commission royale d’enquête sur le bilinguisme et le biculturalisme, qui a abouti à la Loi sur les langues officielles (1969)."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_47a7c7d6e4",
+      "chapter": "modern",
+      "prompt": {
+        "en": "In which years did Quebec hold referendums in which sovereignty was defeated?",
+        "fr": "En quelles années le Québec a-t-il tenu des référendums où la souveraineté a été défaite?"
+      },
+      "options": [
+        {
+          "en": "1970 and 1982",
+          "fr": "En 1970 et en 1982"
+        },
+        {
+          "en": "1867 and 1982",
+          "fr": "En 1867 et en 1982"
+        },
+        {
+          "en": "1980 and 1995",
+          "fr": "En 1980 et en 1995"
+        },
+        {
+          "en": "1995 and 2006",
+          "fr": "En 1995 et en 2006"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The sovereignty movement was defeated in Quebec referendums in 1980 and again in 1995.",
+        "fr": "Le mouvement souverainiste a été défait lors de référendums au Québec en 1980, puis de nouveau en 1995."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_11d127ef56",
+      "chapter": "modern",
+      "prompt": {
+        "en": "How was the Constitution amended in 1982 with respect to Quebec?",
+        "fr": "Comment la Constitution a-t-elle été modifiée en 1982 en ce qui concerne le Québec?"
+      },
+      "options": [
+        {
+          "en": "At Quebec’s request",
+          "fr": "À la demande du Québec"
+        },
+        {
+          "en": "With the unanimous agreement of all provinces",
+          "fr": "Avec l’accord unanime de toutes les provinces"
+        },
+        {
+          "en": "Without the agreement of Quebec",
+          "fr": "Sans l’accord du Québec"
+        },
+        {
+          "en": "Only after a Quebec referendum",
+          "fr": "Seulement après un référendum au Québec"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "After much negotiation, in 1982 the Constitution was amended without the agreement of Quebec.",
+        "fr": "Après beaucoup de négociations, en 1982, la Constitution a été modifiée sans l’accord du Québec."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_1bcb59974f",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Which painter is known for the forests and Aboriginal artifacts of the West Coast?",
+        "fr": "Quelle peintre est connue pour les forêts et les vestiges autochtones de la côte Ouest?"
+      },
+      "options": [
+        {
+          "en": "Tom Thomson",
+          "fr": "Tom Thomson"
+        },
+        {
+          "en": "Emily Carr",
+          "fr": "Emily Carr"
+        },
+        {
+          "en": "Kenojuak Ashevak",
+          "fr": "Kenojuak Ashevak"
+        },
+        {
+          "en": "Jean-Paul Riopelle",
+          "fr": "Jean-Paul Riopelle"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Emily Carr painted the forests and Aboriginal artifacts of the West Coast.",
+        "fr": "Emily Carr a peint les forêts et les vestiges autochtones de la côte Ouest."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_72193e3ff3",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Which Quebec group, including Jean-Paul Riopelle, pioneered modern abstract art in the 1950s?",
+        "fr": "Quel groupe québécois, dont Jean-Paul Riopelle, a été pionnier de l’art abstrait moderne dans les années 1950?"
+      },
+      "options": [
+        {
+          "en": "The Famous Five",
+          "fr": "Les Célèbres cinq"
+        },
+        {
+          "en": "Les Automatistes",
+          "fr": "Les Automatistes"
+        },
+        {
+          "en": "The Fathers of Confederation",
+          "fr": "Les Pères de la Confédération"
+        },
+        {
+          "en": "The Group of Seven",
+          "fr": "Le Groupe des sept"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Les Automatistes of Quebec were pioneers of modern abstract art in the 1950s, most notably Jean-Paul Riopelle.",
+        "fr": "Les Automatistes du Québec, notamment Jean-Paul Riopelle, ont été des pionniers de l’art moderne abstrait dans les années 1950."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_dea8082067",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Who pioneered modern Inuit art with etchings, prints and soapstone sculptures?",
+        "fr": "Qui a jeté les fondations de l’art inuit moderne par ses gravures, ses estampes et ses sculptures en pierre de savon?"
+      },
+      "options": [
+        {
+          "en": "Kenojuak Ashevak",
+          "fr": "Kenojuak Ashevak"
+        },
+        {
+          "en": "Bill Reid",
+          "fr": "Bill Reid"
+        },
+        {
+          "en": "Louis-Philippe Hébert",
+          "fr": "Louis-Philippe Hébert"
+        },
+        {
+          "en": "Emily Carr",
+          "fr": "Emily Carr"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Kenojuak Ashevak pioneered modern Inuit art with etchings, prints and soapstone sculptures.",
+        "fr": "Kenojuak Ashevak a jeté les fondations de l’art inuit moderne par ses gravures, ses estampes et ses sculptures en pierre de savon."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d35dd2eac8",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Louis-Philippe Hébert of Quebec was famous as what?",
+        "fr": "Pour quoi Louis-Philippe Hébert, du Québec, est-il célèbre?"
+      },
+      "options": [
+        {
+          "en": "A hockey player",
+          "fr": "Comme joueur de hockey"
+        },
+        {
+          "en": "An inventor",
+          "fr": "Comme inventeur"
+        },
+        {
+          "en": "A Prime Minister",
+          "fr": "Comme premier ministre"
+        },
+        {
+          "en": "A sculptor of historical figures",
+          "fr": "Comme sculpteur de grands personnages historiques"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Quebec’s Louis-Philippe Hébert was a celebrated sculptor of historical figures.",
+        "fr": "Louis-Philippe Hébert, du Québec, est un célèbre sculpteur de grands personnages historiques."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_32f45ae0c3",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Which filmmaker’s films have been popular in Quebec and across Canada and have won international awards?",
+        "fr": "Quel cinéaste a connu du succès au Québec et au Canada et a remporté des prix internationaux?"
+      },
+      "options": [
+        {
+          "en": "Denys Arcand",
+          "fr": "Denys Arcand"
+        },
+        {
+          "en": "Healey Willan",
+          "fr": "Healey Willan"
+        },
+        {
+          "en": "Stephen Leacock",
+          "fr": "Stephen Leacock"
+        },
+        {
+          "en": "Marshall McLuhan",
+          "fr": "Marshall McLuhan"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The films of Denys Arcand have won international awards. Other noted filmmakers include Norman Jewison and Atom Egoyan.",
+        "fr": "Les films de Denys Arcand ont remporté des prix internationaux. Norman Jewison et Atom Egoyan sont d’autres grands noms du cinéma canadien."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_5b3cd56036",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Which of these writers has diversified Canada’s literary experience, according to the guide?",
+        "fr": "Selon le guide, lequel de ces écrivains a diversifié le paysage littéraire canadien?"
+      },
+      "options": [
+        {
+          "en": "Wayne Gretzky",
+          "fr": "Wayne Gretzky"
+        },
+        {
+          "en": "Donovan Bailey",
+          "fr": "Donovan Bailey"
+        },
+        {
+          "en": "Sandford Fleming",
+          "fr": "Sandford Fleming"
+        },
+        {
+          "en": "Michael Ondaatje",
+          "fr": "Michael Ondaatje"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Writers such as Joy Kogawa, Michael Ondaatje and Rohinton Mistry have diversified Canada’s literary experience.",
+        "fr": "Des écrivains comme Joy Kogawa, Michael Ondaatje et Rohinton Mistry diversifient le paysage littéraire canadien."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_6efa86d687",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Since what year have the Canadian Space Agency and Canadian astronauts taken part in space exploration?",
+        "fr": "Depuis quelle année l’Agence spatiale canadienne et les astronautes canadiens participent-ils à l’exploration spatiale?"
+      },
+      "options": [
+        {
+          "en": "2001",
+          "fr": "2001"
+        },
+        {
+          "en": "1957",
+          "fr": "1957"
+        },
+        {
+          "en": "1989",
+          "fr": "1989"
+        },
+        {
+          "en": "1969",
+          "fr": "1969"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Since 1989, the Canadian Space Agency and Canadian astronauts have taken part in space exploration, often using the Canadian-built Canadarm.",
+        "fr": "Depuis 1989, l’Agence spatiale canadienne et les astronautes canadiens participent à l’exploration spatiale, utilisant souvent le bras robotique conçu par des Canadiens."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_65c65f96d9",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Who invented the first cardiac pacemaker?",
+        "fr": "Qui a inventé le premier stimulateur cardiaque?"
+      },
+      "options": [
+        {
+          "en": "Sir Frederick Banting",
+          "fr": "Sir Frederick Banting"
+        },
+        {
+          "en": "Reginald Fessenden",
+          "fr": "Reginald Fessenden"
+        },
+        {
+          "en": "Dr. Wilder Penfield",
+          "fr": "Le Dr Wilder Penfield"
+        },
+        {
+          "en": "Dr. John A. Hopps",
+          "fr": "Le Dr John A. Hopps"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Dr. John A. Hopps invented the first cardiac pacemaker, used today to save the lives of people with heart disorders.",
+        "fr": "Le Dr John A. Hopps a inventé le premier stimulateur cardiaque, qui sauve aujourd’hui la vie de personnes atteintes de problèmes cardiaques."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_18cebf4b74",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Who invented the Canadarm, the robotic arm used in outer space?",
+        "fr": "Qui a inventé le Canadarm, le bras robotique utilisé dans l’espace?"
+      },
+      "options": [
+        {
+          "en": "SPAR Aerospace and the National Research Council",
+          "fr": "SPAR Aérospatiale et le Conseil national de recherches"
+        },
+        {
+          "en": "Bombardier",
+          "fr": "Bombardier"
+        },
+        {
+          "en": "Research In Motion",
+          "fr": "Research In Motion"
+        },
+        {
+          "en": "The Hudson’s Bay Company",
+          "fr": "La Compagnie de la Baie d’Hudson"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "SPAR Aerospace and the National Research Council invented the Canadarm.",
+        "fr": "SPAR Aérospatiale et le Conseil national de recherches ont inventé le Canadarm."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_6f804c1a5e",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Which invention is Research In Motion (RIM) best known for?",
+        "fr": "Pour quelle invention Research In Motion (RIM) est-elle surtout connue?"
+      },
+      "options": [
+        {
+          "en": "The telephone",
+          "fr": "Le téléphone"
+        },
+        {
+          "en": "The snowmobile",
+          "fr": "La motoneige"
+        },
+        {
+          "en": "Standard time zones",
+          "fr": "Les fuseaux horaires"
+        },
+        {
+          "en": "The BlackBerry",
+          "fr": "Le BlackBerry"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Mike Lazaridis and Jim Balsillie of Research In Motion, a wireless communications company, are known for the BlackBerry.",
+        "fr": "Mike Lazaridis et Jim Balsillie, de Research In Motion, une société de communication sans fil, sont connus pour l’appareil BlackBerry."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_6a7306044b",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Who together invented the first electric light bulb and sold the patent to Thomas Edison?",
+        "fr": "Qui a inventé ensemble la première ampoule électrique et vendu le brevet à Thomas Edison?"
+      },
+      "options": [
+        {
+          "en": "Bell and Fessenden",
+          "fr": "Bell et Fessenden"
+        },
+        {
+          "en": "Matthew Evans and Henry Woodward",
+          "fr": "Mathew Evans et Henry Woodward"
+        },
+        {
+          "en": "Lazaridis and Balsillie",
+          "fr": "Lazaridis et Balsillie"
+        },
+        {
+          "en": "Banting and Best",
+          "fr": "Banting et Best"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Matthew Evans and Henry Woodward invented the first electric light bulb and sold the patent to Thomas Edison, who commercialized it.",
+        "fr": "Mathew Evans et Henry Woodward ont inventé la première ampoule électrique et vendu le brevet à Thomas Edison, qui l’a commercialisée."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c054a8068d",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Which of these Canadians won a Nobel Prize, according to the guide?",
+        "fr": "Selon le guide, lequel de ces Canadiens a remporté un prix Nobel?"
+      },
+      "options": [
+        {
+          "en": "Gerhard Herzberg",
+          "fr": "Gerhard Herzberg"
+        },
+        {
+          "en": "Wayne Gretzky",
+          "fr": "Wayne Gretzky"
+        },
+        {
+          "en": "Terry Fox",
+          "fr": "Terry Fox"
+        },
+        {
+          "en": "Emily Carr",
+          "fr": "Emily Carr"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Gerhard Herzberg (a refugee from Nazi Germany), John Polanyi, Sidney Altman, Richard E. Taylor, Michael Smith and Bertram Brockhouse were Nobel Prize-winning scientists.",
+        "fr": "Gerhard Herzberg (un réfugié de l’Allemagne nazie), John Polanyi, Sidney Altman, Richard E. Taylor, Michael Smith et Bertram Brockhouse ont remporté le prix Nobel."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_1921fcddc1",
+      "chapter": "modern",
+      "prompt": {
+        "en": "In 1985, who circled the globe in a wheelchair to raise funds for spinal cord research?",
+        "fr": "En 1985, qui a fait le tour du monde en fauteuil roulant pour amasser des fonds pour la recherche sur la moelle épinière?"
+      },
+      "options": [
+        {
+          "en": "Terry Fox",
+          "fr": "Terry Fox"
+        },
+        {
+          "en": "Mark Tewksbury",
+          "fr": "Mark Tewksbury"
+        },
+        {
+          "en": "Rick Hansen",
+          "fr": "Rick Hansen"
+        },
+        {
+          "en": "Chantal Petitclerc",
+          "fr": "Chantal Petitclerc"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "In 1985, fellow British Columbian Rick Hansen circled the globe in a wheelchair to raise funds for spinal cord research.",
+        "fr": "En 1985, Rick Hansen, lui aussi de la Colombie-Britannique, a fait le tour du monde en fauteuil roulant pour la recherche sur la moelle épinière."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_eec532afb5",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Who scored the winning goal for Canada in the 1972 Canada-Soviet Summit Series?",
+        "fr": "Qui a marqué le but gagnant pour le Canada lors de la Série du siècle Canada-URSS de 1972?"
+      },
+      "options": [
+        {
+          "en": "Maurice Richard",
+          "fr": "Maurice Richard"
+        },
+        {
+          "en": "Wayne Gretzky",
+          "fr": "Wayne Gretzky"
+        },
+        {
+          "en": "Donovan Bailey",
+          "fr": "Donovan Bailey"
+        },
+        {
+          "en": "Paul Henderson",
+          "fr": "Paul Henderson"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "In 1972, Paul Henderson scored the winning goal in the Summit Series, often called “the goal heard around the world.”",
+        "fr": "En 1972, Paul Henderson a marqué le but gagnant de la Série du siècle, qu’on surnomme « le but du siècle »."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_291ab2387c",
+      "chapter": "economy",
+      "prompt": {
+        "en": "What does the guide call the engine of Canada’s economic growth?",
+        "fr": "Selon le guide, quel est le moteur de la croissance économique du Canada?"
+      },
+      "options": [
+        {
+          "en": "Commerce (trade)",
+          "fr": "Le commerce"
+        },
+        {
+          "en": "Agriculture",
+          "fr": "L’agriculture"
+        },
+        {
+          "en": "Government spending",
+          "fr": "Les dépenses publiques"
+        },
+        {
+          "en": "Tourism",
+          "fr": "Le tourisme"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Canada has always been a trading nation and commerce remains the engine of economic growth.",
+        "fr": "Le Canada est depuis toujours une nation commerçante et le commerce reste le moteur de sa croissance économique."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d8e94f3594",
+      "chapter": "economy",
+      "prompt": {
+        "en": "In what year did Canada enact free trade with the United States?",
+        "fr": "En quelle année le Canada a-t-il conclu le libre-échange avec les États-Unis?"
+      },
+      "options": [
+        {
+          "en": "1994",
+          "fr": "1994"
+        },
+        {
+          "en": "1965",
+          "fr": "1965"
+        },
+        {
+          "en": "1867",
+          "fr": "1867"
+        },
+        {
+          "en": "1988",
+          "fr": "1988"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "In 1988 Canada enacted free trade with the United States; Mexico became a partner in 1994 under NAFTA.",
+        "fr": "En 1988, le Canada a négocié un accord de libre-échange avec les États-Unis; le Mexique s’y est joint en 1994 dans le cadre de l’ALENA."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_67df3730ba",
+      "chapter": "economy",
+      "prompt": {
+        "en": "Which group of leading industrialized countries is Canada part of, according to the guide?",
+        "fr": "Selon le guide, de quel groupe de grands pays industrialisés le Canada fait-il partie?"
+      },
+      "options": [
+        {
+          "en": "The European Union",
+          "fr": "L’Union européenne"
+        },
+        {
+          "en": "The Warsaw Pact",
+          "fr": "Le pacte de Varsovie"
+        },
+        {
+          "en": "OPEC",
+          "fr": "L’OPEP"
+        },
+        {
+          "en": "The G8",
+          "fr": "Le G8"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Canada is part of the G8 with the United States, Germany, the United Kingdom, Italy, France, Japan and Russia.",
+        "fr": "Le Canada fait partie du G8 avec les États-Unis, l’Allemagne, le Royaume-Uni, l’Italie, la France, le Japon et la Russie."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_f9557ca38b",
+      "chapter": "economy",
+      "prompt": {
+        "en": "What share of working Canadians have jobs in service industries?",
+        "fr": "Quelle proportion des travailleurs canadiens occupe un emploi dans le secteur des services?"
+      },
+      "options": [
+        {
+          "en": "About 25%",
+          "fr": "Environ 25 pour 100"
+        },
+        {
+          "en": "About 50%",
+          "fr": "Environ 50 pour 100"
+        },
+        {
+          "en": "Less than 10%",
+          "fr": "Moins de 10 pour 100"
+        },
+        {
+          "en": "More than 75%",
+          "fr": "Plus de 75 pour 100"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "More than 75% of working Canadians now have jobs in service industries.",
+        "fr": "Plus de 75 pour 100 des travailleurs canadiens occupent maintenant un emploi dans le secteur des services."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_f13aec46fe",
+      "chapter": "economy",
+      "prompt": {
+        "en": "How is the Canada–U.S. trading relationship described in the guide?",
+        "fr": "Comment le guide décrit-il la relation commerciale entre le Canada et les États-Unis?"
+      },
+      "options": [
+        {
+          "en": "A small part of Canada’s trade",
+          "fr": "Comme une petite partie du commerce canadien"
+        },
+        {
+          "en": "The biggest bilateral trading relationship in the world",
+          "fr": "Comme la plus importante relation commerciale bilatérale du monde"
+        },
+        {
+          "en": "Ended by free trade",
+          "fr": "Comme terminée par le libre-échange"
+        },
+        {
+          "en": "Limited to energy products",
+          "fr": "Comme limitée aux produits énergétiques"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Each country is the other’s largest trading partner, and together they have the biggest bilateral trading relationship in the world.",
+        "fr": "Chacun des deux pays est le plus important partenaire commercial de l’autre, et ils entretiennent la plus importante relation commerciale bilatérale du monde."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_1a40923758",
+      "chapter": "economy",
+      "prompt": {
+        "en": "What is the Canada–U.S. border traditionally known as?",
+        "fr": "Comment appelle-t-on couramment la frontière entre le Canada et les États-Unis?"
+      },
+      "options": [
+        {
+          "en": "The Iron Curtain",
+          "fr": "Le rideau de fer"
+        },
+        {
+          "en": "The Great Wall of the North",
+          "fr": "La grande muraille du Nord"
+        },
+        {
+          "en": "The world’s longest undefended border",
+          "fr": "La plus longue frontière non défendue du monde"
+        },
+        {
+          "en": "The 49th Line of Defence",
+          "fr": "La ligne de défense du 49e parallèle"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Millions of Canadians and Americans cross every year, in safety, what is traditionally known as “the world’s longest undefended border.”",
+        "fr": "Des millions de Canadiens et d’Américains traversent chaque année en toute sécurité ce qu’on appelle « la plus longue frontière non défendue du monde »."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_cbe218dbc7",
+      "chapter": "economy",
+      "prompt": {
+        "en": "Which monument at Blaine, Washington, symbolizes the close ties between Canada and the U.S.?",
+        "fr": "Quel monument, à Blaine (État de Washington), symbolise les liens étroits entre le Canada et les États-Unis?"
+      },
+      "options": [
+        {
+          "en": "The Vimy Memorial",
+          "fr": "Le Monument de Vimy"
+        },
+        {
+          "en": "The National War Memorial",
+          "fr": "Le Monument commémoratif de guerre du Canada"
+        },
+        {
+          "en": "The Peace Arch",
+          "fr": "L’Arche de la paix"
+        },
+        {
+          "en": "The Peace Tower",
+          "fr": "La tour de la Paix"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The Peace Arch at Blaine, inscribed “children of a common mother” and “brethren dwelling together in unity,” symbolizes our close ties.",
+        "fr": "L’Arche de la paix, à Blaine, porte les inscriptions « children of a common mother » et « brethren dwelling together in unity » et symbolise nos liens étroits."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_772b12867f",
+      "chapter": "economy",
+      "prompt": {
+        "en": "Which of these does the guide list among Canada’s manufactured products?",
+        "fr": "Lesquels de ces produits le guide range-t-il parmi les produits manufacturés du Canada?"
+      },
+      "options": [
+        {
+          "en": "Rice and cotton",
+          "fr": "Le riz et le coton"
+        },
+        {
+          "en": "Tea and silk",
+          "fr": "Le thé et la soie"
+        },
+        {
+          "en": "Aerospace technology and automobiles",
+          "fr": "La technologie aérospatiale et les automobiles"
+        },
+        {
+          "en": "Coffee and bananas",
+          "fr": "Le café et les bananes"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Manufactured products include paper, high technology equipment, aerospace technology, automobiles, machinery, food and clothing.",
+        "fr": "Le secteur manufacturier produit notamment le papier, le matériel de haute technologie, la technologie aérospatiale, les automobiles, l’équipement, les aliments et les vêtements."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_ab3b8e617b",
+      "chapter": "economy",
+      "prompt": {
+        "en": "How much merchandise trade did NAFTA represent in 2008?",
+        "fr": "Quelle valeur de commerce de marchandises l’ALENA a-t-il représentée en 2008?"
+      },
+      "options": [
+        {
+          "en": "Over $1 trillion",
+          "fr": "Plus de un billion de dollars"
+        },
+        {
+          "en": "About $100 billion",
+          "fr": "Environ cent milliards de dollars"
+        },
+        {
+          "en": "About $1 billion",
+          "fr": "Environ un milliard de dollars"
+        },
+        {
+          "en": "About $1 million",
+          "fr": "Environ un million de dollars"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "NAFTA covered over 444 million people and over $1 trillion in merchandise trade in 2008.",
+        "fr": "L’ALENA englobait 444 millions de personnes et a représenté en 2008 plus de un billion de dollars en commerce de marchandises."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_ed6601d42a",
+      "chapter": "economy",
+      "prompt": {
+        "en": "Why does Canada trade with other nations, according to the guide?",
+        "fr": "Selon le guide, pourquoi le Canada commerce-t-il avec les autres pays?"
+      },
+      "options": [
+        {
+          "en": "To avoid paying taxes",
+          "fr": "Pour éviter de payer des impôts"
+        },
+        {
+          "en": "We could not maintain our standard of living without trade",
+          "fr": "Nous ne pourrions maintenir notre niveau de vie sans commercer"
+        },
+        {
+          "en": "Only to sell oil",
+          "fr": "Seulement pour vendre du pétrole"
+        },
+        {
+          "en": "Because the Constitution requires it",
+          "fr": "Parce que la Constitution l’exige"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "As Canadians, we could not maintain our standard of living without engaging in trade with other nations.",
+        "fr": "Comme Canadiens, nous ne pourrions maintenir notre niveau de vie sans commercer avec les autres pays."
+      },
+      "freeSet": null,
+      "status": "published"
     }
   ],
   "freeTests": [
@@ -13074,8 +15648,8 @@
         "q_732ac5846c",
         "q_e15b003d53",
         "q_bdf43ce0e0",
-        "q_9d21fc2d14",
-        "q_c4d400323b"
+        "q_3ede025ff7",
+        "q_f9855f8f3c"
       ]
     },
     {
@@ -13103,8 +15677,8 @@
         "q_87aef670da",
         "q_376fb6597e",
         "q_dcbb1bdc12",
-        "q_0d6ae2d3ec",
-        "q_0b5fd7ec76"
+        "q_9d21fc2d14",
+        "q_c4d400323b"
       ]
     },
     {
@@ -13131,9 +15705,9 @@
         "q_82b7ff729f",
         "q_278976c4c0",
         "q_9fd54d0bac",
-        "q_3ede025ff7",
-        "q_f9855f8f3c",
-        "q_5f214dddb5"
+        "q_109d1cd6f7",
+        "q_0d6ae2d3ec",
+        "q_0b5fd7ec76"
       ]
     }
   ]

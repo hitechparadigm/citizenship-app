@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T20:09:48.610Z",
+  "version": "2026-11-22T20:14:40.762Z",
   "chapters": [
     {
       "id": "rights",
@@ -530,39 +530,6 @@
       "explanation": {
         "en": "Citizen responsibilities include obeying the law, serving on a jury, voting, helping others, and protecting heritage and the environment.",
         "fr": "Responsabilités : respecter les lois, répondre à ses propres besoins et à ceux de sa famille, faire partie d'un jury, voter aux élections, offrir de l'aide aux membres de la communauté, protéger notre patrimoine et notre environnement."
-      },
-      "freeSet": 3,
-      "status": "published"
-    },
-    {
-      "id": "q_5f214dddb5",
-      "chapter": "rights",
-      "prompt": {
-        "en": "Is military service compulsory in Canada?",
-        "fr": "Le service militaire est-il obligatoire au Canada?"
-      },
-      "options": [
-        {
-          "en": "Only during elections",
-          "fr": "Seulement pendant les élections"
-        },
-        {
-          "en": "Yes, for all men aged 18 to 25",
-          "fr": "Oui, pour tous les hommes de 18 à 25 ans"
-        },
-        {
-          "en": "No, but serving in the Canadian Forces is a noble way to contribute",
-          "fr": "Non, mais servir dans les Forces canadiennes est une noble façon de contribuer"
-        },
-        {
-          "en": "Yes, for all citizens for one year",
-          "fr": "Oui, pour tous les citoyens pendant un an"
-        }
-      ],
-      "correct": 2,
-      "explanation": {
-        "en": "There is no compulsory military service in Canada; serving is voluntary and honourable.",
-        "fr": "Il n'y a pas de service militaire obligatoire au Canada; servir dans les Forces canadiennes est un choix noble et une excellente carrière."
       },
       "freeSet": 3,
       "status": "published"
@@ -1323,7 +1290,7 @@
         "en": "In the territories, the Commissioner represents the federal government and plays a ceremonial role.",
         "fr": "Dans les trois territoires, le commissaire représente le gouvernement fédéral et joue un rôle cérémonial."
       },
-      "freeSet": 3,
+      "freeSet": 1,
       "status": "published"
     },
     {
@@ -1521,7 +1488,7 @@
         "en": "The voter information card tells you when and where to vote.",
         "fr": "La carte d'information de l'électeur indique quand et où voter."
       },
-      "freeSet": 1,
+      "freeSet": 2,
       "status": "published"
     },
     {
@@ -1719,7 +1686,7 @@
         "en": "Small claims courts handle civil disputes involving limited sums of money.",
         "fr": "Les tribunaux des petites créances règlent les causes civiles portant sur de petites sommes d'argent."
       },
-      "freeSet": 2,
+      "freeSet": 3,
       "status": "published"
     },
     {
@@ -1917,7 +1884,7 @@
         "en": "Governor General Lord Stanley donated the Stanley Cup in 1892.",
         "fr": "La Coupe Stanley a été donnée en 1892 par lord Stanley, gouverneur général du Canada."
       },
-      "freeSet": 3,
+      "freeSet": 1,
       "status": "published"
     },
     {
@@ -2214,7 +2181,7 @@
         "en": "Ontario has the largest population of any province.",
         "fr": "Avec plus de 12 millions d'habitants, l'Ontario regroupe plus du tiers des Canadiens."
       },
-      "freeSet": 2,
+      "freeSet": 3,
       "status": "published"
     },
     {
@@ -2313,7 +2280,40 @@
         "en": "Service industries include transportation, education, health care, banking, retail, tourism and government.",
         "fr": "Le secteur des services comprennent le transport, l'éducation, la santé, la construction, les banques, les communications, le commerce de détail, le tourisme et le gouvernement."
       },
-      "freeSet": 1,
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q_109d1cd6f7",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Which discovery in 1947 began Canada’s modern energy industry?",
+        "fr": "Quelle découverte, en 1947, a lancé l’industrie énergétique moderne du Canada?"
+      },
+      "options": [
+        {
+          "en": "Uranium in Saskatchewan",
+          "fr": "De l’uranium en Saskatchewan"
+        },
+        {
+          "en": "Gold in the Yukon",
+          "fr": "De l’or au Yukon"
+        },
+        {
+          "en": "Oil in Alberta",
+          "fr": "Des gisements de pétrole en Alberta"
+        },
+        {
+          "en": "Natural gas in Nova Scotia",
+          "fr": "Du gaz naturel en Nouvelle-Écosse"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The discovery of oil in Alberta in 1947 began Canada’s modern energy industry.",
+        "fr": "La découverte de gisements de pétrole en Alberta en 1947 a lancé l’industrie énergétique moderne du Canada."
+      },
+      "freeSet": 3,
       "status": "published"
     }
   ],
@@ -2343,8 +2343,8 @@
         "q_732ac5846c",
         "q_e15b003d53",
         "q_bdf43ce0e0",
-        "q_9d21fc2d14",
-        "q_c4d400323b"
+        "q_3ede025ff7",
+        "q_f9855f8f3c"
       ]
     },
     {
@@ -2372,8 +2372,8 @@
         "q_87aef670da",
         "q_376fb6597e",
         "q_dcbb1bdc12",
-        "q_0d6ae2d3ec",
-        "q_0b5fd7ec76"
+        "q_9d21fc2d14",
+        "q_c4d400323b"
       ]
     },
     {
@@ -2400,14 +2400,14 @@
         "q_82b7ff729f",
         "q_278976c4c0",
         "q_9fd54d0bac",
-        "q_3ede025ff7",
-        "q_f9855f8f3c",
-        "q_5f214dddb5"
+        "q_109d1cd6f7",
+        "q_0d6ae2d3ec",
+        "q_0b5fd7ec76"
       ]
     }
   ],
   "counts": {
-    "questions": 349,
+    "questions": 427,
     "lessons": 16,
     "glossary": 102
   }
