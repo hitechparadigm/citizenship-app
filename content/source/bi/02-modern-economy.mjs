@@ -51,9 +51,6 @@ export const items = [
     en: ["How was the Constitution amended in 1982 with respect to Quebec?", ["Without the agreement of Quebec", "Only after a Quebec referendum", "At Quebec’s request", "With the unanimous agreement of all provinces"], "After much negotiation, in 1982 the Constitution was amended without the agreement of Quebec."],
     fr: ["Comment la Constitution a-t-elle été modifiée en 1982 en ce qui concerne le Québec?", ["Sans l’accord du Québec", "Seulement après un référendum au Québec", "À la demande du Québec", "Avec l’accord unanime de toutes les provinces"], "Après beaucoup de négociations, en 1982, la Constitution a été modifiée sans l’accord du Québec."] },
   { ch: "modern",
-    en: ["Which painter is known for the forests and Aboriginal artifacts of the West Coast?", ["Emily Carr", "Tom Thomson", "Jean-Paul Riopelle", "Kenojuak Ashevak"], "Emily Carr painted the forests and Aboriginal artifacts of the West Coast."],
-    fr: ["Quelle peintre est connue pour les forêts et les vestiges autochtones de la côte Ouest?", ["Emily Carr", "Tom Thomson", "Jean-Paul Riopelle", "Kenojuak Ashevak"], "Emily Carr a peint les forêts et les vestiges autochtones de la côte Ouest."] },
-  { ch: "modern",
     en: ["Which Quebec group, including Jean-Paul Riopelle, pioneered modern abstract art in the 1950s?", ["Les Automatistes", "The Group of Seven", "The Fathers of Confederation", "The Famous Five"], "Les Automatistes of Quebec were pioneers of modern abstract art in the 1950s, most notably Jean-Paul Riopelle."],
     fr: ["Quel groupe québécois, dont Jean-Paul Riopelle, a été pionnier de l’art abstrait moderne dans les années 1950?", ["Les Automatistes", "Le Groupe des sept", "Les Pères de la Confédération", "Les Célèbres cinq"], "Les Automatistes du Québec, notamment Jean-Paul Riopelle, ont été des pionniers de l’art moderne abstrait dans les années 1950."] },
   { ch: "modern",
@@ -86,13 +83,6 @@ export const items = [
   { ch: "modern",
     en: ["Which of these Canadians won a Nobel Prize, according to the guide?", ["Gerhard Herzberg", "Wayne Gretzky", "Emily Carr", "Terry Fox"], "Gerhard Herzberg (a refugee from Nazi Germany), John Polanyi, Sidney Altman, Richard E. Taylor, Michael Smith and Bertram Brockhouse were Nobel Prize-winning scientists."],
     fr: ["Selon le guide, lequel de ces Canadiens a remporté un prix Nobel?", ["Gerhard Herzberg", "Wayne Gretzky", "Emily Carr", "Terry Fox"], "Gerhard Herzberg (un réfugié de l’Allemagne nazie), John Polanyi, Sidney Altman, Richard E. Taylor, Michael Smith et Bertram Brockhouse ont remporté le prix Nobel."] },
-  { ch: "modern",
-    en: ["In 1985, who circled the globe in a wheelchair to raise funds for spinal cord research?", ["Rick Hansen", "Terry Fox", "Chantal Petitclerc", "Mark Tewksbury"], "In 1985, fellow British Columbian Rick Hansen circled the globe in a wheelchair to raise funds for spinal cord research."],
-    fr: ["En 1985, qui a fait le tour du monde en fauteuil roulant pour amasser des fonds pour la recherche sur la moelle épinière?", ["Rick Hansen", "Terry Fox", "Chantal Petitclerc", "Mark Tewksbury"], "En 1985, Rick Hansen, lui aussi de la Colombie-Britannique, a fait le tour du monde en fauteuil roulant pour la recherche sur la moelle épinière."] },
-  { ch: "modern",
-    en: ["Who scored the winning goal for Canada in the 1972 Canada-Soviet Summit Series?", ["Paul Henderson", "Wayne Gretzky", "Maurice Richard", "Donovan Bailey"], "In 1972, Paul Henderson scored the winning goal in the Summit Series, often called “the goal heard around the world.”"],
-    fr: ["Qui a marqué le but gagnant pour le Canada lors de la Série du siècle Canada-URSS de 1972?", ["Paul Henderson", "Wayne Gretzky", "Maurice Richard", "Donovan Bailey"], "En 1972, Paul Henderson a marqué le but gagnant de la Série du siècle, qu’on surnomme « le but du siècle »."] },
-
   // ── Economy ──
   { ch: "economy",
     en: ["What does the guide call the engine of Canada’s economic growth?", ["Commerce (trade)", "Tourism", "Government spending", "Agriculture"], "Canada has always been a trading nation and commerce remains the engine of economic growth."],

@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T20:29:39.216Z",
+  "version": "2026-11-22T21:04:12.205Z",
   "chapters": [
     {
       "id": "rights",
@@ -15130,39 +15130,6 @@
       "status": "published"
     },
     {
-      "id": "q_1bcb59974f",
-      "chapter": "modern",
-      "prompt": {
-        "en": "Which painter is known for the forests and Aboriginal artifacts of the West Coast?",
-        "fr": "Quelle peintre est connue pour les forêts et les vestiges autochtones de la côte Ouest?"
-      },
-      "options": [
-        {
-          "en": "Tom Thomson",
-          "fr": "Tom Thomson"
-        },
-        {
-          "en": "Emily Carr",
-          "fr": "Emily Carr"
-        },
-        {
-          "en": "Kenojuak Ashevak",
-          "fr": "Kenojuak Ashevak"
-        },
-        {
-          "en": "Jean-Paul Riopelle",
-          "fr": "Jean-Paul Riopelle"
-        }
-      ],
-      "correct": 1,
-      "explanation": {
-        "en": "Emily Carr painted the forests and Aboriginal artifacts of the West Coast.",
-        "fr": "Emily Carr a peint les forêts et les vestiges autochtones de la côte Ouest."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
       "id": "q_72193e3ff3",
       "chapter": "modern",
       "prompt": {
@@ -15521,72 +15488,6 @@
       "explanation": {
         "en": "Gerhard Herzberg (a refugee from Nazi Germany), John Polanyi, Sidney Altman, Richard E. Taylor, Michael Smith and Bertram Brockhouse were Nobel Prize-winning scientists.",
         "fr": "Gerhard Herzberg (un réfugié de l’Allemagne nazie), John Polanyi, Sidney Altman, Richard E. Taylor, Michael Smith et Bertram Brockhouse ont remporté le prix Nobel."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
-      "id": "q_1921fcddc1",
-      "chapter": "modern",
-      "prompt": {
-        "en": "In 1985, who circled the globe in a wheelchair to raise funds for spinal cord research?",
-        "fr": "En 1985, qui a fait le tour du monde en fauteuil roulant pour amasser des fonds pour la recherche sur la moelle épinière?"
-      },
-      "options": [
-        {
-          "en": "Terry Fox",
-          "fr": "Terry Fox"
-        },
-        {
-          "en": "Mark Tewksbury",
-          "fr": "Mark Tewksbury"
-        },
-        {
-          "en": "Rick Hansen",
-          "fr": "Rick Hansen"
-        },
-        {
-          "en": "Chantal Petitclerc",
-          "fr": "Chantal Petitclerc"
-        }
-      ],
-      "correct": 2,
-      "explanation": {
-        "en": "In 1985, fellow British Columbian Rick Hansen circled the globe in a wheelchair to raise funds for spinal cord research.",
-        "fr": "En 1985, Rick Hansen, lui aussi de la Colombie-Britannique, a fait le tour du monde en fauteuil roulant pour la recherche sur la moelle épinière."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
-      "id": "q_eec532afb5",
-      "chapter": "modern",
-      "prompt": {
-        "en": "Who scored the winning goal for Canada in the 1972 Canada-Soviet Summit Series?",
-        "fr": "Qui a marqué le but gagnant pour le Canada lors de la Série du siècle Canada-URSS de 1972?"
-      },
-      "options": [
-        {
-          "en": "Maurice Richard",
-          "fr": "Maurice Richard"
-        },
-        {
-          "en": "Wayne Gretzky",
-          "fr": "Wayne Gretzky"
-        },
-        {
-          "en": "Donovan Bailey",
-          "fr": "Donovan Bailey"
-        },
-        {
-          "en": "Paul Henderson",
-          "fr": "Paul Henderson"
-        }
-      ],
-      "correct": 3,
-      "explanation": {
-        "en": "In 1972, Paul Henderson scored the winning goal in the Summit Series, often called “the goal heard around the world.”",
-        "fr": "En 1972, Paul Henderson a marqué le but gagnant de la Série du siècle, qu’on surnomme « le but du siècle »."
       },
       "freeSet": null,
       "status": "published"
@@ -17240,6 +17141,699 @@
       },
       "freeSet": null,
       "status": "published"
+    },
+    {
+      "id": "q_9c145ba2e3",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "Which flag served as Canada’s flag for about 100 years before the maple leaf flag?",
+        "fr": "Quel drapeau a servi de drapeau canadien pendant environ 100 ans, avant le drapeau à la feuille d’érable?"
+      },
+      "options": [
+        {
+          "en": "The Royal Military College flag",
+          "fr": "Le drapeau du Collège militaire royal"
+        },
+        {
+          "en": "The Union Jack",
+          "fr": "L’Union Jack"
+        },
+        {
+          "en": "The Canadian Red Ensign",
+          "fr": "Le Red Ensign canadien"
+        },
+        {
+          "en": "The fleur-de-lys flag",
+          "fr": "Le drapeau fleurdelisé"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The Canadian Red Ensign served as the Canadian flag for about 100 years; veterans have carried it officially since 2005.",
+        "fr": "Le Red Ensign canadien a été le drapeau canadien pendant environ 100 ans; les anciens combattants le portent officiellement depuis 2005."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e1fc3bf3de",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "Since when had red and white been the colours of France and England?",
+        "fr": "Depuis quand le rouge et le blanc sont-ils les couleurs de la France et de l’Angleterre?"
+      },
+      "options": [
+        {
+          "en": "Since the War of 1812",
+          "fr": "Depuis la guerre de 1812"
+        },
+        {
+          "en": "Since Confederation in 1867",
+          "fr": "Depuis la Confédération en 1867"
+        },
+        {
+          "en": "Since 1921",
+          "fr": "Depuis 1921"
+        },
+        {
+          "en": "Since the Middle Ages",
+          "fr": "Depuis le Moyen Âge"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Red and white had been colours of France and England since the Middle Ages, and the national colours of Canada since 1921.",
+        "fr": "Le rouge et le blanc étaient les couleurs de la France et de l’Angleterre depuis le Moyen Âge, et sont les couleurs nationales du Canada depuis 1921."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_a8c67a22b8",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "Where are maple leaves carved as a symbol of Canada?",
+        "fr": "Où les feuilles d’érable sont-elles gravées comme symbole du Canada?"
+      },
+      "options": [
+        {
+          "en": "On the Stanley Cup",
+          "fr": "Sur la coupe Stanley"
+        },
+        {
+          "en": "On every provincial flag",
+          "fr": "Sur tous les drapeaux provinciaux"
+        },
+        {
+          "en": "On the headstones of fallen Canadian soldiers",
+          "fr": "Sur les pierres tombales des soldats canadiens morts au combat"
+        },
+        {
+          "en": "On Parliament’s front door only",
+          "fr": "Seulement sur la porte du Parlement"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Maple leaves have appeared on Canadian uniforms and insignia since the 1850s and are carved into the headstones of fallen soldiers buried overseas and in Canada.",
+        "fr": "Les feuilles d’érable figurent sur les uniformes et insignes canadiens depuis les années 1850 et sont gravées sur les pierres tombales de nos soldats morts au combat, à l’étranger et au Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c8f15e445f",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "When did Canada adopt its official coat of arms and national motto?",
+        "fr": "Quand le Canada a-t-il adopté ses armoiries officielles et sa devise nationale?"
+      },
+      "options": [
+        {
+          "en": "At Confederation in 1867",
+          "fr": "À la Confédération en 1867"
+        },
+        {
+          "en": "After the First World War, as an expression of national pride",
+          "fr": "Après la Première Guerre mondiale, par fierté nationale"
+        },
+        {
+          "en": "In 1982 with the Charter",
+          "fr": "En 1982 avec la Charte"
+        },
+        {
+          "en": "In 1965 with the new flag",
+          "fr": "En 1965 avec le nouveau drapeau"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "As an expression of national pride after the First World War, Canada adopted an official coat of arms and the motto A mari usque ad mare.",
+        "fr": "Par fierté nationale après la Première Guerre mondiale, le Canada a adopté des armoiries officielles et la devise A mari usque ad mare."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c31ba81675",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "Which countries’ symbols appear on Canada’s coat of arms, along with red maple leaves?",
+        "fr": "Les symboles de quels pays figurent sur les armoiries du Canada, avec des feuilles d’érable rouges?"
+      },
+      "options": [
+        {
+          "en": "England, France, Scotland and Ireland",
+          "fr": "L’Angleterre, la France, l’Écosse et l’Irlande"
+        },
+        {
+          "en": "The United States and Mexico",
+          "fr": "Les États-Unis et le Mexique"
+        },
+        {
+          "en": "Spain and Portugal",
+          "fr": "L’Espagne et le Portugal"
+        },
+        {
+          "en": "Germany and Italy",
+          "fr": "L’Allemagne et l’Italie"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The arms contain symbols of England, France, Scotland and Ireland as well as red maple leaves. They appear on dollar bills, government documents and public buildings.",
+        "fr": "Les armoiries contiennent les symboles de l’Angleterre, de la France, de l’Écosse et de l’Irlande ainsi que des feuilles d’érable rouges. On les voit sur les billets de banque, les documents gouvernementaux et les édifices publics."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_25e60fad28",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "Which traditions do the Parliament Buildings embody?",
+        "fr": "Quelles traditions les édifices du Parlement incarnent-ils?"
+      },
+      "options": [
+        {
+          "en": "American colonial traditions",
+          "fr": "Les traditions coloniales américaines"
+        },
+        {
+          "en": "Chinese and Japanese traditions",
+          "fr": "Les traditions chinoise et japonaise"
+        },
+        {
+          "en": "Roman and Greek traditions only",
+          "fr": "Seulement les traditions romaine et grecque"
+        },
+        {
+          "en": "French, English and Aboriginal traditions, in the Gothic Revival style",
+          "fr": "Les traditions française, anglaise et autochtone, dans le style néogothique"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The towers, arches, sculptures and stained glass of the Parliament Buildings embody French, English and Aboriginal traditions and the Gothic Revival architecture of Queen Victoria’s time.",
+        "fr": "Les tours, les arches, les sculptures et les vitraux des édifices du Parlement incarnent les traditions française, anglaise et autochtone ainsi que l’architecture néogothique de l’époque de la reine Victoria."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_93c2856233",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "Which part of the original Parliament building survived the fire of 1916?",
+        "fr": "Quelle partie de l’édifice original du Parlement a survécu à l’incendie de 1916?"
+      },
+      "options": [
+        {
+          "en": "The House of Commons chamber",
+          "fr": "La salle de la Chambre des communes"
+        },
+        {
+          "en": "The Senate chamber",
+          "fr": "La salle du Sénat"
+        },
+        {
+          "en": "The Peace Tower",
+          "fr": "La tour de la Paix"
+        },
+        {
+          "en": "The Library",
+          "fr": "La Bibliothèque"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The Centre Block was destroyed by an accidental fire in 1916 and rebuilt in 1922. The Library is the only part of the original building remaining.",
+        "fr": "L’édifice du Centre a été détruit par un incendie accidentel en 1916 et reconstruit en 1922. La Bibliothèque est l’unique partie épargnée par les flammes."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_f343c93bf7",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "What is written in the Books of Remembrance in the Peace Tower’s Memorial Chamber?",
+        "fr": "Qu’est-ce qui est inscrit dans les Livres du Souvenir de la Chapelle du Souvenir, dans la tour de la Paix?"
+      },
+      "options": [
+        {
+          "en": "The names of new citizens",
+          "fr": "Les noms des nouveaux citoyens"
+        },
+        {
+          "en": "The names of all Prime Ministers",
+          "fr": "Les noms de tous les premiers ministres"
+        },
+        {
+          "en": "Canada’s laws",
+          "fr": "Les lois du Canada"
+        },
+        {
+          "en": "The names of those who died serving Canada in wars or while on duty",
+          "fr": "Les noms des personnes mortes au service du Canada, en temps de guerre ou en service"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The Memorial Chamber contains the Books of Remembrance, with the names of soldiers, sailors and airmen who died serving Canada in wars or while on duty.",
+        "fr": "La Chapelle du Souvenir renferme les Livres du Souvenir, où sont inscrits les noms des soldats, marins et aviateurs morts au service du Canada, en temps de guerre ou en service."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d1ed814dd9",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "In which architectural style is the Quebec National Assembly built?",
+        "fr": "Dans quel style architectural l’Assemblée nationale du Québec est-elle construite?"
+      },
+      "options": [
+        {
+          "en": "Ancient Egyptian",
+          "fr": "Le style égyptien ancien"
+        },
+        {
+          "en": "French Second Empire",
+          "fr": "Le style Second Empire français"
+        },
+        {
+          "en": "Gothic Revival",
+          "fr": "Le style néogothique"
+        },
+        {
+          "en": "Modern glass and steel",
+          "fr": "Le style moderne en verre et acier"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The Quebec National Assembly is built in the French Second Empire style; other provincial legislatures are Baroque, Romanesque and neoclassical.",
+        "fr": "L’Assemblée nationale du Québec est construite dans le style Second Empire français; les assemblées des autres provinces sont de style baroque, roman et néoclassique."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_91fd847537",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "What is the Clarkson Cup awarded for?",
+        "fr": "Pour quel sport la coupe Clarkson est-elle décernée?"
+      },
+      "options": [
+        {
+          "en": "Curling",
+          "fr": "Le curling"
+        },
+        {
+          "en": "Women’s hockey",
+          "fr": "Le hockey féminin"
+        },
+        {
+          "en": "Lacrosse",
+          "fr": "La crosse"
+        },
+        {
+          "en": "Canadian football",
+          "fr": "Le football canadien"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The Clarkson Cup, established in 2005 by Adrienne Clarkson, the 26th Governor General (and the first of Asian origin), is awarded for women’s hockey.",
+        "fr": "La coupe Clarkson, créée en 2005 par Adrienne Clarkson, 26e gouverneure générale (et la première d’origine asiatique), est décernée au hockey féminin."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_6bc40e25b7",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "What is Canada’s second most popular sport, according to the guide?",
+        "fr": "Selon le guide, quel est le deuxième sport le plus populaire au Canada?"
+      },
+      "options": [
+        {
+          "en": "Soccer",
+          "fr": "Le soccer"
+        },
+        {
+          "en": "Baseball",
+          "fr": "Le baseball"
+        },
+        {
+          "en": "Canadian football",
+          "fr": "Le football canadien"
+        },
+        {
+          "en": "Basketball",
+          "fr": "Le basketball"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Hockey is the most popular spectator sport; Canadian football is the second most popular sport.",
+        "fr": "Le hockey est le sport-spectacle le plus populaire; le football canadien est le deuxième sport le plus populaire."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c815d591ba",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "Which of these is one of the three main objectives of the Official Languages Act (1969)?",
+        "fr": "Lequel de ces objectifs est l’un des trois objectifs principaux de la Loi sur les langues officielles (1969)?"
+      },
+      "options": [
+        {
+          "en": "Require all Canadians to speak both languages",
+          "fr": "Obliger tous les Canadiens à parler les deux langues"
+        },
+        {
+          "en": "Maintain and develop official language minority communities",
+          "fr": "Maintenir et développer les communautés de langue officielle en situation minoritaire"
+        },
+        {
+          "en": "Ban other languages at home",
+          "fr": "Interdire les autres langues à la maison"
+        },
+        {
+          "en": "Make English the only language of business",
+          "fr": "Faire de l’anglais la seule langue des affaires"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The Act aims to establish equality between French and English in Parliament and the Government of Canada, maintain and develop official language minority communities, and promote equality of French and English in Canadian society.",
+        "fr": "La Loi vise l’égalité du français et de l’anglais au Parlement et au gouvernement du Canada, le maintien et le développement des communautés de langue officielle en situation minoritaire, et la promotion de l’égalité des deux langues dans la société."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_4831ed62da",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "For how long have English and French speakers lived together in partnership and creative tension, according to the guide?",
+        "fr": "Selon le guide, depuis combien de temps anglophones et francophones vivent-ils ensemble, en partenariat et en tension créatrice?"
+      },
+      "options": [
+        {
+          "en": "About 1,000 years",
+          "fr": "Depuis environ 1 000 ans"
+        },
+        {
+          "en": "Since 1982",
+          "fr": "Depuis 1982"
+        },
+        {
+          "en": "About 50 years",
+          "fr": "Depuis environ 50 ans"
+        },
+        {
+          "en": "More than 300 years",
+          "fr": "Depuis plus de 300 ans"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Anglophones and Francophones have lived together in partnership and creative tension for more than 300 years.",
+        "fr": "Les anglophones et les francophones vivent ensemble en partenariat et en tension créatrice depuis plus de 300 ans."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_8f9d62a98c",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "According to legend, in what year did a French king adopt the fleur-de-lys?",
+        "fr": "Selon la tradition, en quelle année un roi de France a-t-il adopté la fleur de lys?"
+      },
+      "options": [
+        {
+          "en": "1534",
+          "fr": "1534"
+        },
+        {
+          "en": "1867",
+          "fr": "1867"
+        },
+        {
+          "en": "496",
+          "fr": "496"
+        },
+        {
+          "en": "1608",
+          "fr": "1608"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "It is said that the lily flower was adopted by the French king in 496. It was the symbol of French royalty for more than 1,000 years, including the colony of New France.",
+        "fr": "On prétend que la fleur de lys a été adoptée par le roi de France en 496. Elle a été le symbole de la royauté française pendant plus de 1 000 ans, y compris en Nouvelle-France."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_66f86b2303",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "On which coin does the beaver appear?",
+        "fr": "Sur quelle pièce de monnaie le castor figure-t-il?"
+      },
+      "options": [
+        {
+          "en": "The quarter",
+          "fr": "La pièce de vingt-cinq cents"
+        },
+        {
+          "en": "The five-cent coin",
+          "fr": "La pièce de cinq cents"
+        },
+        {
+          "en": "The one-dollar coin",
+          "fr": "La pièce de un dollar"
+        },
+        {
+          "en": "The two-dollar coin",
+          "fr": "La pièce de deux dollars"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The industrious beaver appears on the five-cent coin and on the coats of arms of Saskatchewan, Alberta, Montreal and Toronto.",
+        "fr": "Le diligent castor figure sur la pièce de cinq cents ainsi que sur les armoiries de la Saskatchewan, de l’Alberta, de Montréal et de Toronto."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d90adc20c1",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "Which French-Canadian patriotic association adopted the beaver as an emblem in 1834?",
+        "fr": "Quelle association patriotique canadienne-française a adopté le castor comme emblème en 1834?"
+      },
+      "options": [
+        {
+          "en": "The North West Mounted Police",
+          "fr": "La Police à cheval du Nord-Ouest"
+        },
+        {
+          "en": "The Hudson’s Bay Company",
+          "fr": "La Compagnie de la Baie d’Hudson"
+        },
+        {
+          "en": "The Royal Canadian Legion",
+          "fr": "La Légion royale canadienne"
+        },
+        {
+          "en": "The St. Jean Baptiste Society",
+          "fr": "La Société Saint-Jean-Baptiste"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The beaver became an emblem of the St. Jean Baptiste Society, a French-Canadian patriotic association, in 1834.",
+        "fr": "Le castor est devenu en 1834 l’emblème de la Société Saint-Jean-Baptiste, association patriotique canadienne-française."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_56e8d024cb",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "Since when has Canada been a constitutional monarchy in its own right?",
+        "fr": "Depuis quand le Canada est-il une monarchie constitutionnelle à part entière?"
+      },
+      "options": [
+        {
+          "en": "Since 1931",
+          "fr": "Depuis 1931"
+        },
+        {
+          "en": "Since 1763",
+          "fr": "Depuis 1763"
+        },
+        {
+          "en": "Since 1982",
+          "fr": "Depuis 1982"
+        },
+        {
+          "en": "Since Confederation in 1867, during Queen Victoria’s reign",
+          "fr": "Depuis la Confédération en 1867, sous le règne de la reine Victoria"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The Crown has been a symbol of the state in Canada for 400 years, and Canada has been a constitutional monarchy in its own right since Confederation in 1867.",
+        "fr": "La Couronne est un symbole de l’État au Canada depuis 400 ans, et le Canada est une monarchie constitutionnelle à part entière depuis la Confédération en 1867."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_516ec56b70",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "Which flying ace of the First World War, born in Owen Sound, Ontario, won the Victoria Cross?",
+        "fr": "Quel as de l’aviation de la Première Guerre mondiale, né à Owen Sound (Ontario), a reçu la Croix de Victoria?"
+      },
+      "options": [
+        {
+          "en": "Filip Konowal",
+          "fr": "Filip Konowal"
+        },
+        {
+          "en": "Paul Triquet",
+          "fr": "Paul Triquet"
+        },
+        {
+          "en": "Billy Bishop",
+          "fr": "Billy Bishop"
+        },
+        {
+          "en": "Robert Hampton Gray",
+          "fr": "Robert Hampton Gray"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Captain Billy Bishop earned the Victoria Cross in the Royal Flying Corps during the First World War, and was later an honorary Air Marshal.",
+        "fr": "Le capitaine Billy Bishop a reçu la Croix de Victoria dans le Royal Flying Corps pendant la Première Guerre mondiale; il est ensuite devenu maréchal de l’Air honoraire."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_ed8a10a4a6",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "Which Quebecer earned the Victoria Cross leading his men in the attack on Casa Berardi in Italy in 1943?",
+        "fr": "Quel Québécois a reçu la Croix de Victoria en menant ses hommes à l’attaque de Casa Berardi, en Italie, en 1943?"
+      },
+      "options": [
+        {
+          "en": "Alexander Roberts Dunn",
+          "fr": "Alexander Roberts Dunn"
+        },
+        {
+          "en": "William Hall",
+          "fr": "William Hall"
+        },
+        {
+          "en": "Captain Paul Triquet",
+          "fr": "Le capitaine Paul Triquet"
+        },
+        {
+          "en": "Billy Bishop",
+          "fr": "Billy Bishop"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Captain Paul Triquet of Cabano, Quebec, earned the V.C. leading his men and a handful of tanks at Casa Berardi in 1943, and was later a Brigadier.",
+        "fr": "Le capitaine Paul Triquet, de Cabano (Québec), a reçu la Croix de Victoria en menant ses hommes et quelques chars à Casa Berardi en 1943; il est ensuite devenu brigadier."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_70106a1e33",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "What is remembered on Vimy Day, April 9?",
+        "fr": "Que commémore-t-on le 9 avril, jour de la bataille de Vimy?"
+      },
+      "options": [
+        {
+          "en": "The founding of Quebec City",
+          "fr": "La fondation de Québec"
+        },
+        {
+          "en": "The end of the Second World War",
+          "fr": "La fin de la Seconde Guerre mondiale"
+        },
+        {
+          "en": "The Canadian victory at Vimy Ridge in 1917",
+          "fr": "La victoire canadienne à la crête de Vimy en 1917"
+        },
+        {
+          "en": "The first Canada Day",
+          "fr": "La première fête du Canada"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Vimy Day, April 9, recalls the Battle of Vimy Ridge (April 1917), won by the Canadian Corps.",
+        "fr": "Le 9 avril rappelle la bataille de la crête de Vimy (avril 1917), remportée par le Corps canadien."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_682914e455",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "Who can nominate a fellow citizen for the Order of Canada or other honours?",
+        "fr": "Qui peut proposer la candidature d’un concitoyen à l’Ordre du Canada ou à d’autres distinctions?"
+      },
+      "options": [
+        {
+          "en": "Anyone who thinks a citizen deserves recognition",
+          "fr": "Toute personne qui pense qu’un citoyen mérite d’être reconnu"
+        },
+        {
+          "en": "Only the Prime Minister",
+          "fr": "Seulement le premier ministre"
+        },
+        {
+          "en": "Only the Supreme Court",
+          "fr": "Seulement la Cour suprême"
+        },
+        {
+          "en": "Only members of Parliament",
+          "fr": "Seulement les députés"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "If you know fellow citizens who you think are worthy of recognition, you are welcome to nominate them.",
+        "fr": "Si vous connaissez des concitoyens qui méritent d’être reconnus, vous pouvez proposer leur candidature."
+      },
+      "freeSet": null,
+      "status": "published"
     }
   ],
   "freeTests": [
@@ -17457,18 +18051,18 @@
     }
   },
   "counts": {
-    "questions": 467,
+    "questions": 485,
     "lessons": 16,
     "glossary": 102,
     "byChapter": {
       "rights": 27,
       "who": 31,
       "history": 117,
-      "modern": 35,
+      "modern": 32,
       "government": 63,
       "elections": 33,
       "justice": 27,
-      "symbols": 47,
+      "symbols": 68,
       "economy": 21,
       "regions": 66
     }
