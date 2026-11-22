@@ -88,7 +88,7 @@ export class CitizenshipStack extends cdk.Stack {
     });
     new cognito.CfnUserPoolGroup(this, "AdminGroup", { userPoolId: userPool.userPoolId, groupName: "admin" });
     const domain = userPool.addDomain("Domain", {
-      cognitoDomain: { domainPrefix: `citizenship-${cdk.Aws.ACCOUNT_ID}`.toLowerCase() },
+      cognitoDomain: { domainPrefix: `citizenship-${this.account}` },
       managedLoginVersion: cognito.ManagedLoginVersion.NEWER_MANAGED_LOGIN,
     });
 
