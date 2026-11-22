@@ -142,3 +142,7 @@ Lambda, API Gateway, DynamoDB on-demand, S3 and CloudFront together cost about *
 * Stripe: 2.9% + $0.30
 * PayPal: about 2.9% + fixed fee
 * Apple and Google: 15% under their small-business programs
+
+## Landing page
+
+`landing/build.mjs` generates a static bilingual landing page into `app/public/landing/` (English at `/`, French at `/fr/`), plus `robots.txt` and `sitemap.xml`. `deploy-frontends.mjs` runs it automatically with the live URLs. The CloudFront function in `infra/lib/stack.ts` shows the landing page at `/` to new visitors and search engines; anyone who has opened the app (cookie `app=1`, set by the app) goes straight to the app. The price and any sale banner come live from `/pricing` (Admin → Pricing). Social images: `python3 landing/og.py`.

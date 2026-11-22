@@ -75,7 +75,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   // Boot: settings → cached content → session → premium content + progress
   useEffect(() => {
     (async () => {
-      const s = await load<Settings>("settings", { lang: "auto", theme: "system" });
+      let s = await load<Settings>("settings", { lang: "auto", theme: "system" });
+      if (Platform.OS === "web" && typeof window !== "undefined") {
+        // Arriving from the landing page (/?app=1&lang=fr): adopt its language once, if the user hasn't chosen one.
+        const q = new URLSearchParams(window.location.search).get("lang");
+        if (s.lang === "auto" && (q === "en" || q === "fr")) { s = { ...s, lang: q }; save("settings", s); }
+        // Returning visitors go straight to the app instead of the landing page (see CloudFront function).
+        document.cookie = "app=1; path=/; max-age=31536000; samesite=lax; secure";
+      }
       setSettingsState(s);
       const local = await load<Progress | null>("progress", null);
       setContent(await cachedContent(false));

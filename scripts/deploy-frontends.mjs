@@ -29,6 +29,7 @@ writeFileSync(join(root, "admin", "config.js"),
 
 if (!args.includes("--skip-app")) {
   if (!existsSync(join(root, "app", "node_modules"))) run("npm install", join(root, "app"));
+  run(`node landing/build.mjs ${out.AppUrl} ${out.ApiUrl}`); // landing page at / and /fr/ (copied from app/public by expo export)
   run("npx expo export --platform web", join(root, "app"));
   run(`aws s3 sync dist s3://${out.WebBucketName} --delete${awsArgs}`, join(root, "app"));
   run(`aws cloudfront create-invalidation --distribution-id ${out.WebDistributionId} --paths "/*"${awsArgs}`);

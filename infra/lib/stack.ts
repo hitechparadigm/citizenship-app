@@ -54,7 +54,15 @@ export class CitizenshipStack extends cdk.Stack {
     const adminBucket = new s3.Bucket(this, "AdminBucket", { blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL, enforceSSL: true });
 
     const spaRewrite = new cloudfront.Function(this, "SpaRewrite", {
-      code: cloudfront.FunctionCode.fromInline(`function handler(e){var r=e.request;if(r.uri.indexOf('.')===-1){r.uri='/index.html';}return r;}`),
+      // "/" shows the landing page to new visitors (and search engines); people who have opened the app
+      // (cookie app=1, or ?app=1 from a landing-page button) get the app. "/fr" is the French landing page.
+      // Every other extensionless path is an app route.
+      code: cloudfront.FunctionCode.fromInline(
+        `function handler(e){var r=e.request,u=r.uri,c=r.cookies||{},q=r.querystring||{};` +
+        `if(u==='/'||u==='/index.html'){r.uri=(c.app||q.app)?'/index.html':'/landing/index.html';return r;}` +
+        `if(u==='/fr'||u==='/fr/'){r.uri='/landing/fr/index.html';return r;}` +
+        `if(u==='/en'||u==='/en/'){r.uri='/landing/index.html';return r;}` +
+        `if(u.indexOf('.')===-1){r.uri='/index.html';}return r;}`),
     });
     const webDist = new cloudfront.Distribution(this, "WebDist", {
       defaultRootObject: "index.html",
