@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { Linking, Text, View } from "react-native";
-import { Badge, Bar, Card, H1, P, Row, Screen } from "../../src/components/ui";
+import { Badge, Bar, Card, H1, LangToggle, P, Row, Screen } from "../../src/components/ui";
 import { L } from "../../src/i18n";
 import { useApp } from "../../src/store";
 import { useColors, space } from "../../src/theme";
@@ -12,7 +12,7 @@ export default function Learn() {
 
   return (
     <Screen>
-      <H1>{t("learn")}</H1>
+      <Row style={{ justifyContent: "space-between" }}><H1>{t("learn")}</H1><LangToggle /></Row>
       {chapters.map((ch) => {
         const lessons = content.lessons.filter((l) => l.chapter === ch.id).sort((a, b) => a.order - b.order);
         const done = lessons.filter((l) => progress.lessonsDone.includes(l.id)).length;

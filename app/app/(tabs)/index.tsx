@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { Text, View } from "react-native";
-import { Badge, Button, Card, H1, H2, P, Row, Screen } from "../../src/components/ui";
+import { Badge, Button, Card, H1, H2, LangToggle, P, Row, Screen } from "../../src/components/ui";
 import { L } from "../../src/i18n";
 import { readiness } from "../../src/lib/quiz";
 import { useApp } from "../../src/store";
@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <Screen>
       <View style={{ backgroundColor: c.brand, borderRadius: 24, padding: space(5), gap: space(2) }}>
-        <Text style={{ color: c.onBrand, fontSize: 30 }}>🍁</Text>
+        <Row style={{ justifyContent: "space-between" }}><Text style={{ color: c.onBrand, fontSize: 30 }}>🍁</Text><LangToggle onDark /></Row>
         <Text style={{ color: c.onBrand, fontSize: 24, fontWeight: "800" }}>{t("hello")}</Text>
         {days !== null && days >= 0 ? (
           <Text style={{ color: c.onBrand, fontSize: 16, opacity: 0.95 }}><Text style={{ fontWeight: "800", fontSize: 20 }}>{days}</Text> {t("daysLeft")}</Text>

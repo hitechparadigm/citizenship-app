@@ -2,6 +2,8 @@ import React from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextStyle, View, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useColors, radius, space } from "../theme";
+import { useApp } from "../store";
+import { languages } from "../i18n";
 
 export function Screen({ children, scroll = true, padded = true }: { children: React.ReactNode; scroll?: boolean; padded?: boolean }) {
   const c = useColors();
@@ -104,6 +106,28 @@ export function Markdown({ text }: { text: string }) {
           ))}</View>;
         }
         return inline(block.replace(/\n/g, " "), bi);
+      })}
+    </View>
+  );
+}
+
+/** One-tap EN | FR switch. Choosing a language overrides "Automatic"; Settings can switch back. */
+export function LangToggle({ onDark }: { onDark?: boolean }) {
+  const { lang, setSettings } = useApp();
+  const c = useColors();
+  const fg = onDark ? "#fff" : c.text;
+  return (
+    <View accessibilityRole="radiogroup" accessibilityLabel="Language / Langue"
+      style={{ flexDirection: "row", borderRadius: 999, borderWidth: 1, borderColor: onDark ? "rgba(255,255,255,0.6)" : c.border, overflow: "hidden" }}>
+      {languages.map((l) => {
+        const on = l.code === lang;
+        return (
+          <Pressable key={l.code} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={l.label}
+            onPress={() => setSettings({ lang: l.code })}
+            style={{ paddingHorizontal: 12, paddingVertical: 6, backgroundColor: on ? (onDark ? "#fff" : c.brand) : "transparent" }}>
+            <Text style={{ fontWeight: "800", fontSize: 13, color: on ? (onDark ? c.brand : c.onBrand) : fg }}>{l.code.toUpperCase()}</Text>
+          </Pressable>
+        );
       })}
     </View>
   );
