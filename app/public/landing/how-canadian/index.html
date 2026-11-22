@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Canadian are you? Free 10-question quiz</title>
+<meta name="description" content="10 quick questions: half from the official citizenship study guide, half just for fun. It takes about 2 minutes.">
+<link rel="canonical" href="https://d31t6jtzgsj844.cloudfront.net/how-canadian/">
+<link rel="alternate" hreflang="en-CA" href="https://d31t6jtzgsj844.cloudfront.net/how-canadian/">
+<link rel="alternate" hreflang="fr-CA" href="https://d31t6jtzgsj844.cloudfront.net/fr/quiz-canadien/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Canadian are you? Free 10-question quiz">
+<meta property="og:description" content="Take the free 10-question quiz and share your score.">
+<meta property="og:url" content="https://d31t6jtzgsj844.cloudfront.net/how-canadian/">
+<meta property="og:image" content="https://d31t6jtzgsj844.cloudfront.net/landing/og-quiz-en-x.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>:root{
+  --snow:#F3F5F6; --paper:#FFFFFF; --ink:#18212F; --slate:#566070; --frost:#DCE1E6;
+  --maple:#C8102E; --maple-deep:#A10C24; --maple-soft:#FBE7EA; --pass:#1E7F52; --pass-soft:#E3F2EA;
+  --f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--snow);color:var(--ink);font:400 17px/1.6 var(--f);font-kerning:normal}
+a{color:inherit}
+img,svg{display:block}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--maple);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:6px;z-index:9}
+.skip:focus{left:8px}
+
+/* sale strip (shown only when a sale is live in Admin → Pricing) */
+.sale{display:none;background:var(--maple);color:#fff;font-weight:500;font-size:15px}
+.sale.on{display:block}
+.sale .wrap{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 0;text-align:center}
+.sale b{font-weight:800}
+.sale s{opacity:.75}
+
+header{padding:18px 0}
+header .wrap{display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+.brand svg{width:26px;height:26px;color:var(--maple)}
+header nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.lang{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--slate)}
+.lang:hover{color:var(--ink);background:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:0;
+  background:var(--maple);color:#fff;font:700 17px/1 var(--f);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--maple-deep)}
+.btn.small{min-height:40px;padding:0 16px;font-size:15px;border-radius:10px}
+.btn.quiet{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--frost)}
+.btn.quiet:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* hero */
+.hero{padding:40px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+h1{font-weight:900;font-size:clamp(40px,6.4vw,76px);line-height:.98;letter-spacing:-.035em;margin:0 0 24px;text-wrap:balance}
+.lede{font-size:20px;line-height:1.5;color:var(--slate);max-width:34em;margin:0 0 32px}
+.note{margin:12px 0 0;font-size:15px;color:var(--slate)}
+
+/* the exam slip: a live question from the free bank */
+.slip{background:var(--paper);border-radius:20px;box-shadow:0 1px 0 var(--frost),0 24px 48px -28px rgba(24,33,47,.35);overflow:hidden}
+.slip-top{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--frost);font-size:15px;color:var(--slate)}
+.slip-top strong{color:var(--ink);font-weight:700}
+.slip-top .ch{margin-left:auto;text-align:right}
+.slip-body{padding:22px}
+.q{font-weight:700;font-size:22px;line-height:1.3;letter-spacing:-.01em;margin:0 0 18px;min-height:2.6em}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--frost);
+  background:var(--paper);color:var(--ink);font:500 17px/1.35 var(--f);cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt .k{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--snow);font-weight:700;font-size:14px}
+.opt.right{border-color:var(--pass);background:var(--pass-soft)}
+.opt.right .k{background:var(--pass);color:#fff}
+.opt.wrong{border-color:var(--maple);background:var(--maple-soft)}
+.opt.wrong .k{background:var(--maple);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin:16px 0 0;font-size:16px;line-height:1.5}
+.fb:empty{display:none}
+.fb strong{display:block}
+.fb .story{display:block;margin-top:12px;padding:12px 14px;border-left:3px solid #B7791F;background:#FBF6EC;border-radius:8px;font-size:15px}
+.fb .story b{display:block;color:#8A5A12;margin-bottom:2px}
+.next{margin-top:16px}
+.next[hidden]{display:none}
+
+/* sections */
+section{padding:88px 0}
+section.band{background:var(--paper)}
+h2{font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spacing:-.025em;margin:0 0 16px;max-width:20em;text-wrap:balance}
+.sub{font-size:19px;color:var(--slate);max-width:36em;margin:0 0 48px}
+
+/* the test, in numbers: a 20-cell grid makes 15/20 visible */
+.test{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;margin:0}
+.facts div{border-top:2px solid var(--ink);padding-top:12px}
+.facts dt{font-weight:900;font-size:44px;line-height:1;letter-spacing:-.03em}
+.facts dd{margin:8px 0 0;color:var(--slate)}
+.grid20{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:440px}
+.grid20 i{aspect-ratio:1;border-radius:6px;background:var(--maple)}
+.grid20 i.x{background:transparent;box-shadow:inset 0 0 0 2px var(--frost)}
+.gridcap{margin:14px 0 0;font-weight:700}
+.src{display:inline-block;margin-top:28px;font-size:15px;color:var(--slate)}
+
+/* how to prepare: a real sequence, so it's numbered */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:40px 0 0;padding:0;list-style:none;counter-reset:st}
+.steps li{position:relative;padding-top:64px}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;background:var(--maple);color:#fff;font-weight:800;font-size:20px}
+.steps li:not(:last-child):after{content:"";position:absolute;top:22px;left:56px;right:-20px;height:2px;background:var(--frost)}
+.steps h3{margin:0 0 8px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.steps p{margin:0;color:var(--slate)}
+
+/* plans */
+.plans{width:100%;border-collapse:collapse;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--frost)}
+.plans th,.plans td{padding:18px 22px;text-align:left;vertical-align:top;border-bottom:1px solid var(--frost)}
+.plans thead th{vertical-align:bottom;border-bottom:2px solid var(--ink)}
+.plans thead td{width:24%;border-bottom:2px solid var(--ink)}
+.plans thead th:nth-child(2){width:30%}
+.plans tbody th{font-weight:700}
+.plans tbody tr:last-child>*{border-bottom:0}
+.plans .col-p{background:#FDF5F6}
+.band .plans{box-shadow:inset 0 0 0 1px var(--frost)}
+.plan-name{font-weight:800;font-size:20px}
+.plan-price{display:block;margin-top:4px;font-weight:900;font-size:32px;letter-spacing:-.02em;line-height:1.1}
+.plan-price s{font-size:18px;font-weight:500;color:var(--slate);margin-left:6px}
+.plan-price small{display:block;font-size:14px;font-weight:500;color:var(--slate);letter-spacing:0}
+.yes{color:var(--pass);font-weight:800}
+.no{color:var(--slate)}
+.plans-cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* chapters */
+.chapters{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin:0;padding:0;list-style:none;counter-reset:ch}
+.chapters li{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--frost);font-size:19px;font-weight:500}
+.chapters li:before{counter-increment:ch;content:counter(ch);flex:none;width:2ch;font-weight:800;color:var(--maple);font-variant-numeric:tabular-nums}
+.chapters .ic{margin-left:auto;font-size:22px}
+
+/* faq */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--frost)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:19px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:4px;top:16px;font-size:26px;font-weight:500;color:var(--maple)}
+.faq details[open] summary:after{content:"–"}
+.faq p{margin:0 0 22px;color:var(--slate);max-width:40em}
+
+.final{background:var(--ink);color:#fff;text-align:center}
+.final h2{margin-inline:auto}
+.final p{color:#C5CCD6;font-size:19px;margin:0 0 32px}
+
+footer{padding:40px 0 56px;font-size:15px;color:var(--slate)}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:baseline}
+footer p{margin:0;max-width:52em}
+footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero{padding:20px 0 64px}
+  .hero .wrap,.test{grid-template-columns:1fr;gap:40px}
+  section{padding:64px 0}
+  .chapters{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .steps li{padding:0 0 0 64px}
+  .steps li:after{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .lede{font-size:18px}
+  header .open,header .qa{display:none}
+  .q{font-size:20px}
+  .facts dt{font-size:36px}
+  /* the comparison table becomes stacked rows */
+  .plans thead td{display:none}
+  .plans thead th{width:auto!important;padding:16px}
+  .plans,.plans thead,.plans tbody{display:block}
+  .plans thead tr,.plans tbody tr{display:grid;grid-template-columns:1fr 1fr}
+  .plans tbody th{grid-column:1/-1;border-bottom:0;padding:16px 16px 4px}
+  .plans tbody td{padding:4px 16px 16px;font-size:15px}
+  footer nav{margin-left:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .slip{animation:rise .6s cubic-bezier(.2,.7,.2,1) .1s both}
+  @keyframes rise{from{opacity:0;transform:translateY(16px) rotate(-.6deg)}to{opacity:1;transform:none}}
+}
+
+.qz{max-width:640px;margin:0 auto;padding:24px 0 72px}
+.qz h1{font-size:clamp(38px,6vw,64px);margin-bottom:16px}
+.qz .lede{margin-bottom:28px}
+.friend{background:var(--paper);border-left:4px solid var(--maple);border-radius:10px;padding:14px 16px;margin:0 0 24px;font-weight:700}
+.bar{height:6px;background:var(--frost);border-radius:6px;overflow:hidden;margin:0 0 18px}
+.bar i{display:block;height:100%;background:var(--maple);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--slate);margin:0 0 10px}
+.tag{font-weight:700;color:var(--ink)}
+.tag.fun{color:#8A5A12}
+.fb{min-height:0}
+.fact{display:block;margin-top:6px;color:var(--slate)}
+.actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.score{font-weight:900;font-size:clamp(84px,16vw,144px);line-height:.9;letter-spacing:-.04em;color:var(--maple);margin:6px 0 8px}
+.score small{font-size:.35em;color:var(--slate);letter-spacing:0}
+.tier{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-.02em;margin:0 0 6px}
+.cta{margin-top:40px;padding:26px;background:var(--paper);border-radius:20px;box-shadow:0 1px 0 var(--frost)}
+.cta h2{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
+.cta p{margin:0 0 18px;color:var(--slate)}
+.small-note{font-size:14px;color:var(--slate);margin-top:20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon fill="currentColor" points="32,2 35,10 40,8 38,21 46,13 48,17 57,15 53,26 60,29 46,39 48,44 34,41.5 33.3,58 30.700000000000003,58 30,41.5 16,44 18,39 4,29 11,26 7,15 16,17 18,13 26,21 24,8 29,10"/></svg><span>Citizenship Test Prep</span></a>
+  <nav><a class="lang" href="/fr/quiz-canadien/" hreflang="fr" lang="fr">Français</a><a class="btn small" href="/?app=1&lang=en">Open the app</a></nav>
+</div></header>
+<main id="main"><div class="wrap"><div class="qz">
+  <section id="intro">
+    
+    <h1>How Canadian are you?</h1>
+    <p class="lede">10 quick questions: half from the official citizenship study guide, half just for fun. It takes about 2 minutes.</p>
+    <button class="btn" id="start" type="button">Start the quiz</button>
+    <p class="small-note">The “just for fun” questions are not on the citizenship test.</p>
+  </section>
+
+  <section id="play" hidden aria-live="polite">
+    <div class="bar"><i id="bar" style="width:0"></i></div>
+    <p class="meta"><span id="count"></span><span class="tag" id="tag"></span></p>
+    <div class="slip"><div class="slip-body">
+      <p class="q" id="q"></p>
+      <ol class="opts" id="opts"></ol>
+      <p class="fb" id="fb"></p>
+      <div class="actions"><button class="btn" id="next" type="button" hidden></button></div>
+    </div></div>
+  </section>
+
+  <section id="done" hidden>
+    <p class="meta">You scored</p>
+    <p class="score" id="score"></p>
+    <p class="tier" id="tier"></p>
+    <p class="lede" id="blurb" style="margin-bottom:20px"></p>
+    <div class="actions">
+      <a class="btn" id="fbShare" target="_blank" rel="noopener">Share on Facebook</a>
+      <button class="btn quiet" id="nativeShare" type="button" hidden>Share</button>
+      <button class="btn quiet" id="copy" type="button">Copy link</button>
+      <button class="btn quiet" id="again" type="button">Try again</button>
+    </div>
+    <div class="cta"><h2>Applying for citizenship?</h2><p>The real test has 20 questions from Discover Canada, and you need 15 right to pass. Practise for free, with explanations.</p><a class="btn" href="/?app=1&lang=en">Take a free practice test</a></div>
+    <p class="small-note">The “just for fun” questions are not on the citizenship test.</p>
+  </section>
+</div></div></main>
+<footer><div class="wrap"><p>© 2026 Citizenship Test Prep. Independent study app. Not affiliated with the Government of Canada. Study notes and questions are original works based on Discover Canada (IRCC).</p>
+  <nav><a href="/">Home</a><a href="/practice-questions/">Practice questions</a><a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada.html" rel="noopener">Read Discover Canada</a></nav></div></footer>
+<script>
+(function(){
+  var D={"fun":[{"p":"Poutine is french fries, gravy and…","a":["cheese curds","pulled pork","maple syrup","sour cream"],"f":"Poutine was born in rural Quebec in the 1950s."},{"p":"At Tim Hortons, what is a “double-double”?","a":["Coffee with two creams and two sugars","Two shots of espresso","Two doughnuts","A large coffee with a free refill"],"f":"The term is so common that it is in the Canadian Oxford Dictionary."},{"p":"Tim Hortons is named after…","a":["a hockey player","a baker","a prime minister","a coffee farmer"],"f":"Tim Horton played defence for the Toronto Maple Leafs. He opened his first shop in Hamilton, Ontario, in 1964."},{"p":"The pineapple-topped “Hawaiian” pizza was invented in…","a":["Chatham, Ontario","Honolulu, Hawaii","Naples, Italy","Vancouver, British Columbia"],"f":"Sam Panopoulos, a Greek-Canadian restaurant owner, first put pineapple on a pizza in 1962."},{"p":"Nanaimo bars, the no-bake layered treat, are named after a city in…","a":["British Columbia","Nova Scotia","Manitoba","Quebec"],"f":"Nanaimo is on Vancouver Island."},{"p":"The Caesar cocktail, made with tomato and clam juice, was invented in…","a":["Calgary","Toronto","Halifax","Montreal"],"f":"Walter Chell, a restaurant manager, created it in 1969."},{"p":"Which province makes most of the world’s maple syrup?","a":["Quebec","Ontario","New Brunswick","Nova Scotia"],"f":"Quebec produces more than two-thirds of the world’s maple syrup."},{"p":"Which potato chip flavour is a Canadian classic that is hard to find in most other countries?","a":["Ketchup","Salt and vinegar","Barbecue","Sour cream and onion"],"f":"“All dressed” is another flavour that Canadians love and few other countries sell."},{"p":"BeaverTails are…","a":["a fried pastry","a hockey move","a kind of canoe paddle","snowshoes"],"f":"The flat, stretched dough is shaped like a beaver’s tail and topped with sugar and cinnamon or other toppings."},{"p":"At a Canadian grocery store, what is “KD”?","a":["Kraft Dinner, boxed macaroni and cheese","A brand of ketchup","Kosher dill pickles","A kind of doughnut"],"f":"Canadians call it KD, and the brand itself now uses the nickname."},{"p":"In Canada, what is a toque (or tuque)?","a":["A knitted winter hat","A hockey glove","A wool sweater","A snow shovel"],"f":"English Canadians spell it “toque”; in French it is “tuque”."},{"p":"Ontario’s Apology Act (2009) says that saying “sorry”…","a":["is not an admission of fault","is required after a car accident","must be said in both official languages","can get you a fine if you overdo it"],"f":"Several other provinces have similar laws, so Canadians can keep apologizing."},{"p":"Which bird is on the back of the $1 coin, the “loonie”?","a":["The common loon","The Canada goose","The snowy owl","The bald eagle"],"f":"The coin came out in 1987 and took its nickname from the bird."},{"p":"Which animal is on the $2 coin, the “toonie”?","a":["A polar bear","A walrus","A caribou","A moose"],"f":"The $2 coin was introduced in 1996."},{"p":"The schooner Bluenose appears on which coin?","a":["The dime (10 cents)","The quarter (25 cents)","The nickel (5 cents)","The loonie ($1)"],"f":"The Bluenose was a famous racing schooner from Lunenburg, Nova Scotia."},{"p":"Viola Desmond, a civil rights pioneer, appears on which bank note?","a":["$10","$5","$20","$50"],"f":"In 1946 she refused to leave the whites-only section of a movie theatre in New Glasgow, Nova Scotia."},{"p":"Basketball was invented by a Canadian. Who?","a":["James Naismith","Wayne Gretzky","Alexander Graham Bell","Frederick Banting"],"f":"Born near Almonte, Ontario, Naismith invented the game in 1891 while teaching in Massachusetts."},{"p":"Insulin was discovered in 1921 at which university?","a":["University of Toronto","McGill University","Harvard University","University of Oxford"],"f":"The discovery by Frederick Banting and Charles Best has saved millions of lives."},{"p":"Who invented the snowmobile that became the Ski-Doo?","a":["Joseph-Armand Bombardier","Samuel de Champlain","Guglielmo Marconi","Alexander Graham Bell"],"f":"His company launched the Ski-Doo in 1959 in Valcourt, Quebec."},{"p":"The board game Trivial Pursuit was created in 1979 in which city?","a":["Montreal","Toronto","Boston","London"],"f":"Two journalists, Chris Haney and Scott Abbott, came up with it while playing Scrabble."},{"p":"The green plastic garbage bag was invented in which Canadian city?","a":["Winnipeg","Ottawa","Regina","Saint John"],"f":"Harry Wasylyk of Winnipeg developed it in the 1950s."},{"p":"What was the Canadarm?","a":["A robotic arm used on the Space Shuttle","A Canadian satellite","A snow-clearing machine","A brand of hockey stick"],"f":"It was built in Canada and first flew in space in 1981."},{"p":"Who was the first Canadian to command the International Space Station?","a":["Chris Hadfield","Marc Garneau","Julie Payette","David Saint-Jacques"],"f":"He took command of the station in 2013."},{"p":"Who was the first Canadian woman in space?","a":["Roberta Bondar","Julie Payette","Jenni Gibbons","Karen Kain"],"f":"She flew aboard the Space Shuttle Discovery in 1992."},{"p":"What are Canada’s two official national sports?","a":["Hockey (winter) and lacrosse (summer)","Hockey and curling","Hockey and baseball","Lacrosse and Canadian football"],"f":"Both became official national sports in 1994."},{"p":"Who donated the Stanley Cup?","a":["A Governor General","A prime minister","A team owner","A king"],"f":"Lord Stanley of Preston, Governor General of Canada, donated it in 1892."},{"p":"Which number did the NHL retire for every team in honour of Wayne Gretzky?","a":["99","66","9","87"],"f":"The league retired number 99 in 2000."},{"p":"Which team won baseball’s World Series in 1992 and 1993?","a":["Toronto Blue Jays","Montreal Expos","New York Yankees","Atlanta Braves"],"f":"They were the first team from outside the United States to win it."},{"p":"In which year did the Toronto Raptors win the NBA championship?","a":["2019","2016","2009","2001"],"f":"The Raptors joined the NBA in 1995."},{"p":"The Grey Cup is the championship of which sport?","a":["Canadian football","Hockey","Curling","Lacrosse"],"f":"Canadian football has three downs; American football has four."},{"p":"In curling, when the skip shouts “Hurry hard!”, the teammates should…","a":["sweep harder","stop sweeping","throw the next stone","leave the ice"],"f":"Sweeping warms the ice a little, so the stone slides farther and straighter."},{"p":"Who scored the “golden goal” for Canada in men’s hockey at the Vancouver 2010 Olympics?","a":["Sidney Crosby","Connor McDavid","Wayne Gretzky","Mario Lemieux"],"f":"Canada won 14 gold medals at those Games, a Winter Olympics record at the time."},{"p":"What was Terry Fox’s Marathon of Hope?","a":["A run across Canada to raise money for cancer research","A 42 km race in Montreal","A canoe trip down the St. Lawrence","A dog-sled race in Yukon"],"f":"In 1980, after losing a leg to cancer, he ran 5,373 km before the disease forced him to stop."},{"p":"What is the Calgary Stampede best known for?","a":["A rodeo and summer fair","A marathon","A film festival","Ice sculptures"],"f":"It calls itself “The Greatest Outdoor Show on Earth” and was first held in 1912."},{"p":"How many time zones does Canada have?","a":["Six","Four","Five","Seven"],"f":"Newfoundland’s time zone is only half an hour ahead of Atlantic time."},{"p":"Which country has the longest coastline in the world?","a":["Canada","Russia","Australia","Indonesia"],"f":"Counting all its islands, Canada’s coastline is more than 240,000 km long."},{"p":"What is the highest mountain in Canada?","a":["Mount Logan","Mount Robson","Mount Columbia","Mount Assiniboine"],"f":"Mount Logan, in Yukon, is 5,959 m high."},{"p":"Which town is called the “polar bear capital of the world”?","a":["Churchill, Manitoba","Iqaluit, Nunavut","Yellowknife, Northwest Territories","Inuvik, Northwest Territories"],"f":"Every fall, hundreds of polar bears gather near Churchill, waiting for Hudson Bay to freeze."},{"p":"Where are the highest tides in the world?","a":["The Bay of Fundy","Hudson Bay","The Gulf of St. Lawrence","The Strait of Georgia"],"f":"Between New Brunswick and Nova Scotia, the water can rise and fall by up to about 16 metres."},{"p":"What is Canada’s largest island?","a":["Baffin Island","Vancouver Island","Newfoundland","Victoria Island"],"f":"Baffin Island, in Nunavut, is the fifth-largest island in the world."},{"p":"What is the northernmost permanently inhabited place in the world?","a":["Alert, Nunavut","Iqaluit, Nunavut","Yellowknife, Northwest Territories","Whitehorse, Yukon"],"f":"Alert is about 817 km from the North Pole."},{"p":"Niagara Falls sits on the border between Ontario and which U.S. state?","a":["New York","Michigan","Ohio","Vermont"],"f":"The biggest of the falls, the Horseshoe Falls, is mostly on the Canadian side."},{"p":"In which city can you skate on a canal that becomes one of the world’s largest skating rinks?","a":["Ottawa","Montreal","Winnipeg","Quebec City"],"f":"When it freezes, about 7.8 km of the Rideau Canal becomes the Skateway."},{"p":"In which city is the CN Tower?","a":["Toronto","Vancouver","Calgary","Montreal"],"f":"Finished in 1976, it was the world’s tallest free-standing structure for more than 30 years."},{"p":"Winnie-the-Pooh was named after a real bear from which city?","a":["Winnipeg","Whitehorse","Windsor","Waterloo"],"f":"A Canadian soldier, Harry Colebourn, took a black bear cub named Winnie to England. She later lived at the London Zoo."},{"p":"Anne of Green Gables is set in which province?","a":["Prince Edward Island","Nova Scotia","New Brunswick","Ontario"],"f":"Lucy Maud Montgomery published the novel in 1908."},{"p":"The Klondike Gold Rush of the late 1890s took place in…","a":["Yukon","British Columbia","Alaska","Northwest Territories"],"f":"About 100,000 people set out for the Klondike hoping to strike it rich."},{"p":"What is an inuksuk?","a":["A stone landmark built by the Inuit","A sealskin boat","A snow house","A drum dance"],"f":"An inuksuk was the emblem of the Vancouver 2010 Olympic Winter Games."},{"p":"What is the RCMP’s famous red dress uniform called?","a":["The Red Serge","The Maple Coat","The Scarlet Cape","The Royal Red"],"f":"Mounties wear it for ceremonies; their everyday uniform is different."},{"p":"When is Thanksgiving in Canada?","a":["The second Monday of October","The fourth Thursday of November","The first Monday of September","The last Monday of May"],"f":"It has been held on this day since 1957. The fourth Thursday of November is American Thanksgiving."}],"guide":[{"p":"In what year was the Canadian Charter of Rights and Freedoms added to the Constitution?","a":["1982","1931","1960","1867"],"f":"The Charter was entrenched in the Constitution of Canada in 1982."},{"p":"Which document, signed in England in 1215, is the foundation of many Canadian freedoms?","a":["Magna Carta","The Quebec Act","The Statute of Westminster","The Royal Proclamation"],"f":"Canadian law has roots in Magna Carta (the Great Charter of Freedoms), signed in 1215."},{"p":"What does 'habeas corpus' protect?","a":["The right to challenge unlawful detention by the state","The right to a free education","The right to own property","The right to vote in secret"],"f":"Habeas corpus is the right of a detained person to challenge their detention before a court."},{"p":"Which of these is a fundamental freedom protected by the Charter?","a":["Freedom of peaceful assembly","Freedom from jury duty","Freedom from paying taxes","Freedom to drive without a licence"],"f":"Fundamental freedoms include conscience and religion; thought, belief, opinion and expression; peaceful assembly; and association."},{"p":"What do 'mobility rights' allow Canadians to do?","a":["Live and work anywhere in Canada, and enter and leave the country freely","Move to any country without a passport","Drive in any country","Change provinces only with permission"],"f":"Mobility rights let Canadians live and work anywhere in Canada, enter and leave Canada freely, and apply for a passport."},{"p":"Which of the following is a responsibility of Canadian citizens?","a":["Serving on a jury when called","Owning a home","Joining the military","Belonging to a political party"],"f":"Citizen responsibilities include obeying the law, serving on a jury, voting, helping others, and protecting heritage and the environment."},{"p":"What are the three main groups of Aboriginal (Indigenous) peoples in Canada?","a":["First Nations, Inuit and Métis","Inuit, Acadians and Métis","Cree, Mohawk and Haida","First Nations, Acadians and Loyalists"],"f":"The Constitution recognizes three groups: First Nations (formerly 'Indians'), Inuit and Métis."},{"p":"What does the word 'Inuit' mean in Inuktitut?","a":["The people","Village","Northern lights","Our land"],"f":"Inuit means 'the people' in the Inuktitut language."},{"p":"Who are the Métis?","a":["A distinct people of mixed Indigenous and European ancestry","Inuit living in Nunavut","Loyalists who came from the United States","French settlers in the Maritimes"],"f":"The Métis are a distinct people of mixed Aboriginal and European ancestry; most live in the Prairie provinces and speak Michif."},{"p":"What are Canada's two official languages?","a":["English and French","English and Inuktitut","English and Spanish","French and Cree"],"f":"English and French are Canada's official languages, with equal status in Parliament and federal government."},{"p":"Who are the Acadians?","a":["Descendants of French colonists who began settling in the Maritimes in 1604","Loyalists who settled in New Brunswick","Descendants of Scottish settlers in Nova Scotia","Inuit of northern Quebec"],"f":"Acadians descend from French colonists who settled in what is now the Maritime provinces from 1604."},{"p":"What was the 'Great Upheaval'?","a":["The deportation of Acadians from their homeland between 1755 and 1763","The Klondike Gold Rush","The 1837 rebellions","The construction of the railway"],"f":"During the Great Upheaval, more than two-thirds of Acadians were deported by the British."},{"p":"Who were the first Europeans to reach Canada, about 1,000 years ago?","a":["The Vikings","The French","The Portuguese","The British"],"f":"Norse Vikings from Iceland and Greenland reached Labrador and Newfoundland; their settlement at L'Anse aux Meadows is a World Heritage Site."},{"p":"Who was the first explorer to map Canada's Atlantic shore, in 1497?","a":["John Cabot","Samuel de Champlain","Henry Hudson","Jacques Cartier"],"f":"John Cabot, an Italian sailing for England, mapped the Atlantic shore in 1497."},{"p":"Where does the name 'Canada' come from?","a":["The Iroquoian word 'kanata', meaning village","A Cree word for 'land of lakes'","The name of a British king","A French word for 'north'"],"f":"Jacques Cartier heard the Iroquoian word 'kanata' (village); by the 1550s 'Canada' appeared on maps."},{"p":"Who explored the St. Lawrence River and claimed land for the King of France between 1534 and 1542?","a":["Jacques Cartier","John Cabot","Pierre Radisson","La Salle"],"f":"Jacques Cartier made three voyages and was the first European to explore the St. Lawrence River."},{"p":"Who founded Quebec City in 1608?","a":["Samuel de Champlain","Comte de Frontenac","Jacques Cartier","Louis Riel"],"f":"Samuel de Champlain founded the fortress of Quebec in 1608."},{"p":"Which company was granted exclusive trading rights in the Hudson Bay region in 1670?","a":["The Hudson's Bay Company","The Canadian Pacific Railway","The East India Company","The North West Company"],"f":"King Charles II granted the Hudson's Bay Company exclusive trading rights over the Hudson Bay watershed in 1670."},{"p":"Which military alliance did Canada form with other democratic countries of the West during the Cold War?","a":["NATO (the North Atlantic Treaty Organization)","The Warsaw Pact","La Francophonie","The Commonwealth"],"f":"Canada joined with other Western democracies to form NATO, and with the U.S. in NORAD."},{"p":"Which international organization did Canada join, taking part in many peacekeeping missions?","a":["The United Nations","The European Union","The Warsaw Pact","OPEC"],"f":"Canada joined the UN and has taken part in peacekeeping missions in places such as Egypt, Cyprus and Haiti."},{"p":"What was the 'Quiet Revolution'?","a":["A period of rapid change in Quebec in the 1960s","The patriation of the Constitution","The peaceful end of World War II","The creation of Nunavut"],"f":"Quebec experienced rapid social, political and economic change in the 1960s."},{"p":"Who ran across Canada in 1980 to raise money for cancer research?","a":["Terry Fox","Marshall McLuhan","Wayne Gretzky","Rick Hansen"],"f":"Terry Fox, who lost a leg to cancer, began his Marathon of Hope in 1980."},{"p":"In which UN operation (1950–53) did about 500 Canadians die defending South Korea?","a":["The Korean War","The Boer War","The Vietnam War","The Second World War"],"f":"Canada took part in the UN operation defending South Korea in the Korean War (1950–53), with 500 dead and 1,000 wounded."},{"p":"What are the three branches of government in Canada?","a":["Executive, legislative and judicial","Senate, House of Commons and Cabinet","Federal, provincial and municipal","Police, courts and prisons"],"f":"Power is divided among the executive, legislative and judicial branches."},{"p":"What are the three parts of Parliament?","a":["The Sovereign, the Senate and the House of Commons","The Governor General, Premiers and Mayors","The House of Commons, the courts and the police","The Prime Minister, Cabinet and Senate"],"f":"Parliament consists of the Sovereign (King), the Senate and the House of Commons."},{"p":"Who is Canada's Head of State?","a":["The Sovereign (the King)","The Chief Justice","The Prime Minister","The Speaker of the House"],"f":"The Sovereign is Head of State; the Prime Minister is Head of Government."},{"p":"Who represents the Sovereign in Canada?","a":["The Governor General","The Speaker of the Senate","The Premier","The Prime Minister"],"f":"The Governor General represents the Sovereign federally; Lieutenant Governors do so in each province."},{"p":"Who represents the Sovereign in each province?","a":["The Lieutenant Governor","The Premier","The Commissioner","The Mayor"],"f":"Each province has a Lieutenant Governor appointed by the Governor General on the Prime Minister's advice."},{"p":"Who represents the federal government in each of the three territories?","a":["A Commissioner","A Lieutenant Governor","A Senator","A Premier"],"f":"In the territories, the Commissioner represents the federal government and plays a ceremonial role."},{"p":"Who has the right to vote in federal elections?","a":["Canadian citizens who are at least 18 years old on voting day and on the voters' list","All residents of Canada over 16","Permanent residents who have lived in Canada for 3 years","Only property owners"],"f":"You must be a Canadian citizen, at least 18 on election day, and on the voters' list."},{"p":"What is an 'electoral district' commonly called?","a":["A riding","A county","A ward","A township"],"f":"Canada is divided into electoral districts, also called ridings or constituencies."},{"p":"How is the winner in a riding decided?","a":["The candidate with the most votes wins","The party leader chooses the winner","The candidate with over 50% of votes wins","The Governor General decides"],"f":"Canada uses a 'first-past-the-post' system: the candidate with the most votes wins."},{"p":"When are federal elections normally held, according to the fixed-date law?","a":["On the third Monday in October, every four years after the last general election","Every two years in spring","Every five years on July 1","Whenever the Senate decides"],"f":"The law sets general elections on the third Monday in October every four years, though an election can be called earlier."},{"p":"What is the 'secret ballot'?","a":["No one can watch you vote or look at how you voted","Voting is done by mail only","Only the government knows your vote","Ballots are destroyed before counting"],"f":"Canadian law protects the right to vote in secret."},{"p":"What document does Elections Canada mail to people on the voters' list?","a":["A voter information card","A citizenship certificate","A census form","A passport application"],"f":"The voter information card tells you when and where to vote."},{"p":"What is the highest court in Canada?","a":["The Supreme Court of Canada","The Court of Appeal of Ontario","The Federal Court","The Tax Court"],"f":"The Supreme Court of Canada is the country's final court of appeal."},{"p":"What does 'presumption of innocence' mean?","a":["Everyone is considered innocent until proven guilty","The police decide who is innocent","Only citizens are innocent","Judges must believe the accused"],"f":"The accused is presumed innocent until proven guilty in a court of law."},{"p":"What is the 'rule of law'?","a":["Everyone, including government and police, is subject to the law","Laws apply only to citizens","The Prime Minister makes all laws","Courts can ignore the Constitution"],"f":"No one is above the law in Canada; government and individuals must follow the law."},{"p":"Which police force enforces federal laws throughout Canada?","a":["The Royal Canadian Mounted Police (RCMP)","The Sûreté du Québec","The Ontario Provincial Police","The Canadian Armed Forces"],"f":"The RCMP enforces federal laws and serves as provincial police in all provinces except Ontario and Quebec."},{"p":"Which two provinces have their own provincial police forces?","a":["Ontario and Quebec","Alberta and British Columbia","Nova Scotia and New Brunswick","Manitoba and Saskatchewan"],"f":"Ontario (OPP) and Quebec (Sûreté du Québec) have provincial police forces."},{"p":"Where can people settle disputes involving small amounts of money?","a":["Small claims court","The House of Commons","Federal Court","The Supreme Court of Canada"],"f":"Small claims courts handle civil disputes involving limited sums of money."},{"p":"In what year was the current Canadian flag first raised?","a":["1965","1867","1945","1982"],"f":"The red-and-white maple leaf flag was first raised in 1965."},{"p":"What is Canada's national anthem?","a":["O Canada","The Maple Leaf Forever","Land of Hope and Glory","God Save the King"],"f":"'O Canada' was proclaimed the national anthem in 1980; 'God Save the King' is the royal anthem."},{"p":"What is Canada's national motto, meaning 'From sea to sea'?","a":["A Mari Usque ad Mare","Splendor sine occasu","Je me souviens","Fortis et Liber"],"f":"'A mari usque ad mare' comes from Psalm 72 and appears on the Coat of Arms."},{"p":"What is Canada's official national winter sport?","a":["Ice hockey","Curling","Lacrosse","Skiing"],"f":"Hockey is the national winter sport; lacrosse is the national summer sport."},{"p":"What is Canada's national summer sport?","a":["Lacrosse","Soccer","Canoeing","Baseball"],"f":"Lacrosse, an ancient sport first played by Indigenous peoples, is the official summer sport."},{"p":"Who donated the Stanley Cup in 1892?","a":["Lord Stanley, the Governor General","Queen Victoria","Sir John A. Macdonald","The Hudson's Bay Company"],"f":"Governor General Lord Stanley donated the Stanley Cup in 1892."},{"p":"What are the three main types of industries in Canada?","a":["Service, manufacturing and natural resources","Oil, forestry and hockey","Fishing, farming and mining","Banking, retail and tourism"],"f":"Canada's economy is built on service, manufacturing and natural resource industries."},{"p":"Which type of industry employs most Canadians?","a":["Service industries","Agriculture","Manufacturing","Natural resources"],"f":"More than 75% of working Canadians work in service industries."},{"p":"Which country is Canada's largest trading partner?","a":["The United States","Mexico","The United Kingdom","China"],"f":"Canada and the United States have one of the largest bilateral trading relationships in the world."},{"p":"What are the five regions of Canada?","a":["Atlantic, Central, Prairie, West Coast and North","East, West, North, South and Central","Maritimes, Quebec, Ontario, West and Arctic","Atlantic, Pacific, Arctic, Prairie and Shield"],"f":"Canada is often described as having five regions."},{"p":"What is the capital of Canada?","a":["Ottawa","Toronto","Quebec City","Montreal"],"f":"Queen Victoria chose Ottawa as the capital in 1857."},{"p":"Which is the only officially bilingual province?","a":["New Brunswick","Quebec","Ontario","Manitoba"],"f":"New Brunswick is Canada's only officially bilingual province."},{"p":"Which is the smallest province?","a":["Prince Edward Island","New Brunswick","Newfoundland and Labrador","Nova Scotia"],"f":"PEI is the smallest province, known for its beaches, red soil and agriculture."},{"p":"Which bridge links Prince Edward Island to mainland New Brunswick?","a":["The Confederation Bridge","The Lions Gate Bridge","The Ambassador Bridge","The Jacques Cartier Bridge"],"f":"The 13-km Confederation Bridge links PEI with New Brunswick."},{"p":"Which province is home to more than one-third of Canadians?","a":["Ontario","Quebec","Alberta","British Columbia"],"f":"Ontario has the largest population of any province."},{"p":"In what year did Mexico join Canada and the U.S. in the North American Free Trade Agreement (NAFTA)?","a":["1994","1988","1867","2008"],"f":"Canada enacted free trade with the U.S. in 1988; Mexico joined in the broader NAFTA in 1994."},{"p":"What share of Canada's exports go to the United States?","a":["More than three-quarters","About one-tenth","About one-quarter","About half"],"f":"The U.S. buys well over three-quarters of Canada's exports."},{"p":"Which of these is a service industry?","a":["Banking","Logging","Fishing","Mining"],"f":"Service industries include transportation, education, health care, banking, retail, tourism and government."},{"p":"Which discovery in 1947 began Canada’s modern energy industry?","a":["Oil in Alberta","Uranium in Saskatchewan","Gold in the Yukon","Natural gas in Nova Scotia"],"f":"The discovery of oil in Alberta in 1947 began Canada’s modern energy industry."}]}, T={"path":"/how-canadian/","nav":"How Canadian are you?","title":"How Canadian are you? Free 10-question quiz","h1":"How Canadian are you?","intro":"10 quick questions: half from the official citizenship study guide, half just for fun. It takes about 2 minutes.","start":"Start the quiz","next":"Next question","see":"See my result","of":"of","tagGuide":"From the study guide","tagFun":"Just for fun","correct":"Correct!","wrong":"Not quite. The answer is","youScored":"You scored","again":"Try again","fb":"Share on Facebook","share":"Share","copy":"Copy link","copied":"Link copied","friend":"Someone shared a score of __N__/10. Can you beat it?","ctaH":"Applying for citizenship?","ctaP":"The real test has 20 questions from Discover Canada, and you need 15 right to pass. Practise for free, with explanations.","ctaBtn":"Take a free practice test","note":"The “just for fun” questions are not on the citizenship test.","ogDesc":"Take the free 10-question quiz and share your score.","tiers":[[10,"True North Legend","A perfect score. You could teach this."],[8,"Maple Leaf All-Star","You know your Canada, eh."],[6,"Honorary Canuck","Solid. Grab a double-double, you’ve earned it."],[4,"Double-Double in Training","Halfway there. One more try?"],[0,"Rookie Season","Every Canadian starts somewhere."]],"base":"https://d31t6jtzgsj844.cloudfront.net/how-canadian/"}, SHARE={"0":"I scored 0/10 on “How Canadian are you?” — Rookie Season 🍁","1":"I scored 1/10 on “How Canadian are you?” — Rookie Season 🍁","2":"I scored 2/10 on “How Canadian are you?” — Rookie Season 🍁","3":"I scored 3/10 on “How Canadian are you?” — Rookie Season 🍁","4":"I scored 4/10 on “How Canadian are you?” — Double-Double in Training 🍁","5":"I scored 5/10 on “How Canadian are you?” — Double-Double in Training 🍁","6":"I scored 6/10 on “How Canadian are you?” — Honorary Canuck 🍁","7":"I scored 7/10 on “How Canadian are you?” — Honorary Canuck 🍁","8":"I scored 8/10 on “How Canadian are you?” — Maple Leaf All-Star 🍁","9":"I scored 9/10 on “How Canadian are you?” — Maple Leaf All-Star 🍁","10":"I scored 10/10 on “How Canadian are you?” — True North Legend 🍁"};
+  var L="ABCD", $=function(id){return document.getElementById(id)};
+  var esc=function(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML};
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+  var qs=[], k=0, right=0, cur=null, order=[];
+  function begin(){
+    var g=shuffle(D.guide).slice(0,5), f=shuffle(D.fun).slice(0,5);
+    qs=[];for(var i=0;i<5;i++){qs.push({q:g[i],fun:false});qs.push({q:f[i],fun:true})}
+    k=0;right=0;$("intro").hidden=true;$("done").hidden=true;$("play").hidden=false;show();
+  }
+  function show(){
+    cur=qs[k];order=shuffle([0,1,2,3]);
+    $("bar").style.width=(k*10)+"%";
+    $("count").textContent=(k+1)+" "+T.of+" 10";
+    $("tag").textContent=cur.fun?T.tagFun:T.tagGuide;$("tag").className="tag"+(cur.fun?" fun":"");
+    $("q").textContent=cur.q.p;$("fb").innerHTML="";$("next").hidden=true;
+    $("opts").innerHTML=order.map(function(o,i){return '<li><button class="opt" type="button" data-o="'+o+'"><span class="k">'+L[i]+'</span><span>'+esc(cur.q.a[o])+'</span></button></li>'}).join("");
+    [].forEach.call($("opts").querySelectorAll(".opt"),function(b){b.onclick=function(){answer(+b.dataset.o)}});
+    var b=$("opts").querySelector(".opt");if(b&&k>0)b.focus();
+  }
+  function answer(o){
+    var ok=o===0;if(ok)right++;
+    [].forEach.call($("opts").querySelectorAll(".opt"),function(b){b.disabled=true;var x=+b.dataset.o;if(x===0)b.classList.add("right");else if(x===o)b.classList.add("wrong")});
+    $("fb").innerHTML="<strong>"+(ok?esc(T.correct):esc(T.wrong)+" "+esc(cur.q.a[0])+".")+"</strong>"+(cur.q.f?'<span class="fact">'+esc(cur.q.f)+"</span>":"");
+    $("bar").style.width=((k+1)*10)+"%";
+    $("next").textContent=k===9?T.see:T.next;$("next").hidden=false;$("next").focus();
+  }
+  function finish(){
+    var n=right, tier=T.tiers.filter(function(t){return n>=t[0]})[0], url=T.base+n+"/";
+    $("play").hidden=true;$("done").hidden=false;
+    $("score").innerHTML=n+"<small>/10</small>";$("tier").textContent=tier[1];$("blurb").textContent=tier[2];
+    $("fbShare").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url);
+    if(navigator.share){$("nativeShare").hidden=false;$("nativeShare").onclick=function(){navigator.share({title:T.h1,text:SHARE[n],url:url}).catch(function(){})}}
+    $("copy").onclick=function(){var s=SHARE[n]+" "+url;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){$("copy").textContent=T.copied}).catch(function(){prompt("",s)})};
+    $("copy").textContent=T.copy;
+    window.scrollTo(0,0);
+  }
+  $("start").onclick=begin;$("again").onclick=begin;
+  $("next").onclick=function(){if(k===9)finish();else{k++;show()}};
+})();
+</script>
+</body>
+</html>
