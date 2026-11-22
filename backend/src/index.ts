@@ -34,6 +34,8 @@ const routes: [string, RegExp, Handler, boolean?][] = [
   ["GET", /^\/admin\/pricing$/, async () => j(200, await getPricing(true)), true],
   ["PUT", /^\/admin\/pricing$/, async (ev) => { try { return j(200, await savePricing(body(ev))); } catch (e: any) { return j(400, { error: e.message }); } }, true],
   ["POST", /^\/admin\/ai\/write$/, ai.write, true],
+  ["GET", /^\/admin\/officials$/, admin.getOfficials, true],
+  ["PUT", /^\/admin\/officials$/, admin.saveOfficials, true],
   ["GET", /^\/admin\/c\/([a-z]+)$/, admin.list, true],
   ["PUT", /^\/admin\/c\/([a-z]+)$/, admin.upsert, true],
   ["DELETE", /^\/admin\/c\/([a-z]+)\/([^/]+)$/, admin.remove, true],

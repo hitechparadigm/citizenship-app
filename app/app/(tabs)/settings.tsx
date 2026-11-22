@@ -82,6 +82,7 @@ export default function SettingsScreen() {
         )}
       </Card>
 
+      <Card onPress={() => router.push("/whoswho")}><Row><Text style={{ flex: 1, fontSize: 17, color: c.text }}>{t("yourProvince")}{settings.province ? ` · ${settings.province}` : ""}</Text><Text style={{ color: c.brand }}>›</Text></Row></Card>
       <Card onPress={() => router.push("/glossary")}><Row><Text style={{ flex: 1, fontSize: 17, color: c.text }}>{t("glossary")}</Text><Text style={{ color: c.brand }}>›</Text></Row></Card>
       <View style={{ gap: space(1) }}>
         <P sub style={{ fontSize: 12, textAlign: "center" }}>{t("disclaimer")}</P>

@@ -6,11 +6,13 @@ export interface Offer {
   source: "sale" | "code" | null; code: string | null; codeStatus: "valid" | "invalid" | null;
   sale: { title?: Localized; message?: Localized; endsAt: string | null; percentOff: number } | null;
   description: Localized | null;
+  /** Story cards a free user can open per free test (-1 = all). Set in Admin → Pricing. */
+  freeStories?: number;
 }
 
 const fallback = (): Offer => {
   const base = Number((config.priceLabel.match(/[\d.]+/) ?? ["14.99"])[0]);
-  return { currency: "CAD", basePrice: base, price: base, percentOff: 0, source: null, code: null, codeStatus: null, sale: null, description: null };
+  return { currency: "CAD", basePrice: base, price: base, percentOff: 0, source: null, code: null, codeStatus: null, sale: null, description: null, freeStories: 4 };
 };
 
 /** Current price and live sale; pass a code to validate it. Public endpoint, no sign-in needed. */

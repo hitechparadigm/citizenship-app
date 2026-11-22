@@ -66,7 +66,23 @@ export async function importBundle(ev: Event) {
     await batchPut(items.map((it) => ({ ...it, pk, sk: String(it.id ?? (typeof it.term === "string" ? it.term : it.term?.en)) })));
     n += items.length;
   }
+  // Who's who: import the seed only if there is none yet (or when replacing), so admin edits survive re-imports.
+  if (b.officials && (replace || !(await get("CONFIG", "officials")))) await put({ pk: "CONFIG", sk: "officials", ...b.officials });
   return json(200, { imported: n, removed });
+}
+
+/** Who's who (office-holders), edited in Admin → Who's who and published inside the content bundles. */
+export async function getOfficials() {
+  const item = await get<any>("CONFIG", "officials");
+  return json(200, item ? clean(item) : { asOf: null, federal: [], provinces: {} });
+}
+export async function saveOfficials(ev: Event) {
+  const o = body<any>(ev);
+  if (!Array.isArray(o.federal) || typeof o.provinces !== "object") throw new HttpError(400, "federal[] and provinces{} required");
+  for (const f of o.federal) if (!f?.role?.en || !f?.name) throw new HttpError(400, "Each federal row needs role.en and name");
+  const value = { asOf: o.asOf || new Date().toISOString().slice(0, 10), federal: o.federal, provinces: o.provinces };
+  await put({ pk: "CONFIG", sk: "officials", ...value });
+  return json(200, value);
 }
 
 export async function users() {

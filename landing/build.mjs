@@ -216,6 +216,8 @@ h1{font-weight:900;font-size:clamp(40px,6.4vw,76px);line-height:.98;letter-spaci
 .fb{margin:16px 0 0;font-size:16px;line-height:1.5}
 .fb:empty{display:none}
 .fb strong{display:block}
+.fb .story{display:block;margin-top:12px;padding:12px 14px;border-left:3px solid #B7791F;background:#FBF6EC;border-radius:8px;font-size:15px}
+.fb .story b{display:block;color:#8A5A12;margin-bottom:2px}
 .next{margin-top:16px}
 .next[hidden]{display:none}
 
@@ -461,14 +463,14 @@ ${CSS}</style>
 
 <script>
 (function(){
-  var LANG=${JSON.stringify(lang)}, API=${JSON.stringify(apiUrl)}, T=${JSON.stringify({ correct: t.correct, wrong: t.wrong, saleEnds: t.saleEnds, once: t.once })};
+  var LANG=${JSON.stringify(lang)}, API=${JSON.stringify(apiUrl)}, T=${JSON.stringify({ correct: t.correct, wrong: t.wrong, saleEnds: t.saleEnds, once: t.once, story: lang === "fr" ? "📜 L’histoire" : "📜 The story" })};
   var L="ABCD", $=function(id){return document.getElementById(id)};
   var money=function(n,c){return new Intl.NumberFormat(LANG+"-CA",{style:"currency",currency:c||"CAD"}).format(n)};
   var tx=function(o){return o&&(o[LANG]||o.en)||""};
   var esc=function(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML};
 
   // Sample questions: answer in place, then draw another from the free bank.
-  var pool=[], chapters={}, cur={correct:${sample.correct},explanation:${JSON.stringify(sample.explanation)}};
+  var pool=[], chapters={}, cur={correct:${sample.correct},explanation:${JSON.stringify(sample.explanation)},story:${JSON.stringify(sample.story ?? null)}};
   function bind(){
     [].forEach.call($("opts").querySelectorAll(".opt"),function(b){b.onclick=function(){answer(+b.dataset.i)}});
   }
@@ -476,7 +478,7 @@ ${CSS}</style>
     var bs=$("opts").querySelectorAll(".opt");
     [].forEach.call(bs,function(b,j){b.disabled=true;if(j===cur.correct)b.classList.add("right");else if(j===i)b.classList.add("wrong")});
     var ok=i===cur.correct, right=bs[cur.correct].textContent.slice(1).trim();
-    $("fb").innerHTML="<strong>"+(ok?T.correct:T.wrong+" "+esc(right)+".")+"</strong>"+esc(tx(cur.explanation));
+    $("fb").innerHTML="<strong>"+(ok?T.correct:T.wrong+" "+esc(right)+".")+"</strong>"+esc(tx(cur.explanation))+(cur.story&&tx(cur.story)?'<span class="story"><b>'+esc(T.story)+'</b>'+esc(tx(cur.story))+'</span>':"");
     if(pool.length)$("next").hidden=false;
   }
   function show(q){

@@ -26,18 +26,21 @@ export interface Pricing {
   description?: L10n;          // text on the Premium screen
   sale?: Sale;
   coupons: Coupon[];
+  /** Story cards a free user can open per free test (-1 = all). */
+  freeStories?: number;
   updatedAt?: string;
 }
 
 const KEY = { pk: "CONFIG", sk: "pricing" };
+export const DEFAULT_FREE_STORIES = 4;
 let cache: { at: number; value: Pricing } | undefined;
 
 export async function getPricing(fresh = false): Promise<Pricing> {
   if (!fresh && cache && Date.now() - cache.at < 30_000) return cache.value;
   const item = await get<Pricing & { pk: string; sk: string }>(KEY.pk, KEY.sk);
   const value: Pricing = item
-    ? { currency: item.currency, basePrice: Number(item.basePrice), description: item.description, sale: item.sale, coupons: item.coupons ?? [], updatedAt: item.updatedAt }
-    : { currency: process.env.PRICE_CURRENCY || "CAD", basePrice: Number(process.env.PRICE_AMOUNT || "14.99"), coupons: [] };
+    ? { currency: item.currency, basePrice: Number(item.basePrice), description: item.description, sale: item.sale, coupons: item.coupons ?? [], freeStories: item.freeStories ?? DEFAULT_FREE_STORIES, updatedAt: item.updatedAt }
+    : { currency: process.env.PRICE_CURRENCY || "CAD", basePrice: Number(process.env.PRICE_AMOUNT || "14.99"), coupons: [], freeStories: DEFAULT_FREE_STORIES };
   cache = { at: Date.now(), value };
   return value;
 }
@@ -45,6 +48,7 @@ export async function getPricing(fresh = false): Promise<Pricing> {
 export async function savePricing(p: Pricing) {
   if (!(p.basePrice > 0 && p.basePrice < 1000)) throw new Error("basePrice must be between 0 and 1000");
   if (p.sale && !(p.sale.percentOff >= 0 && p.sale.percentOff < 100)) throw new Error("sale.percentOff must be 0–99");
+  if (p.freeStories !== undefined && !(Number.isInteger(p.freeStories) && p.freeStories >= -1 && p.freeStories <= 20)) throw new Error("freeStories must be -1 (all) or 0–20");
   for (const c of p.coupons ?? []) {
     if (!/^[A-Z0-9_-]{3,30}$/.test(c.code)) throw new Error(`Invalid code "${c.code}" (3–30 letters/digits)`);
     if (!(c.percentOff > 0 && c.percentOff <= 100)) throw new Error(`Code ${c.code}: percentOff must be 1–100`);
@@ -90,6 +94,7 @@ export function computeOffer(p: Pricing, code?: string) {
     codeStatus: !code ? null : couponOk ? "valid" : "invalid",
     sale: sale ? { title: sale.title, message: sale.message, endsAt: sale.endsAt ?? null, percentOff: salePct } : null,
     description: p.description ?? null,
+    freeStories: p.freeStories ?? DEFAULT_FREE_STORIES,
   };
 }
 

@@ -5,8 +5,10 @@ export interface Lesson { id: string; chapter: string; order: number; free?: boo
 export interface Question {
   id: string; chapter: string; prompt: Localized; options: Localized[]; correct: number;
   explanation?: Localized; province?: string | null; freeSet?: number | null;
+  /** Short history behind the answer, shown after answering (always on a wrong answer). */
+  story?: Localized; lesson?: string;
 }
-export interface GlossaryItem { id?: string; term: Localized | string; def: Localized | string }
+export interface GlossaryItem { id?: string; tag?: string | null; term: Localized | string; def: Localized | string }
 export interface FreeTest { id: string; title: Localized; questionIds: string[] }
 
 export interface Content {
@@ -16,20 +18,30 @@ export interface Content {
   glossary: GlossaryItem[];
   questions: Question[];
   freeTests: FreeTest[];
-  counts?: { questions: number; lessons: number; glossary: number };
+  counts?: { questions: number; lessons: number; glossary: number; byChapter?: Record<string, number> };
+  officials?: Officials;
+}
+
+/** Who's who — office-holders the test can ask about (edited in Admin → Who's who). */
+export interface Officials {
+  asOf: string | null;
+  federal: { role: Localized; name: string; nameFr?: string }[];
+  provinces: Record<string, { premier?: string; crown?: string }>;
 }
 
 export interface Attempt {
   id: string; mode: QuizMode; at: string; score: number; total: number; seconds: number;
   answers: { q: string; a: number; ok: boolean }[];
 }
-export type QuizMode = "free" | "mock" | "chapter" | "mistakes" | "marathon";
+export type QuizMode = "free" | "mock" | "chapter" | "mistakes" | "marathon" | "smart";
 
 /** Saved only for Premium users (locally + synced to the server). */
 export interface Progress {
   attempts: Attempt[];
   stats: Record<string, { seen: number; right: number; lastWrongAt?: string; lastRightAt?: string }>;
   lessonsDone: string[];
+  /** Flashcards (Leitner boxes): card id → box (0–5) and next due date. Card ids: "g:<term>" or "q:<question id>". */
+  cards?: Record<string, { box: number; due: string }>;
   updatedAt: string;
 }
 
@@ -38,6 +50,11 @@ export interface Settings {
   theme: "system" | "light" | "dark";
   testDate?: string;      // ISO date
   reminderHour?: number;  // 0-23, undefined = off
+  onboarded?: boolean;    // first-run setup finished or skipped
+  province?: string;      // two-letter code, e.g. "ON"
+  /** Question of the day (kept on the device for everyone, free users included). */
+  daily?: { date: string; qid: string; answer?: number };
+  streak?: { count: number; last: string };  // consecutive days with the daily question answered
 }
 
 export interface Me { sub: string; email?: string; premium: boolean; admin?: boolean }

@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { questions as base } from "./source/questions.mjs";
 import { chapters, lessons, glossary } from "./source/lessons.mjs";
 import { stories } from "./source/stories.mjs";
+import { officials } from "./source/officials.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 // Extra question batches: content/source/questions/*.mjs, each exporting `questions` in the same format.
@@ -130,7 +131,8 @@ const unusedFr = Object.keys(FR).filter((p) => !seenPrompts.has(p));
 
 const freeTests = sets.map((ids, i) => ({ id: `free-${i + 1}`, title: { en: `Free practice test ${i + 1}`, fr: `Test gratuit ${i + 1}` }, questionIds: ids }));
 const version = new Date().toISOString();
-const full = { version, chapters, lessons, glossary: glossaryOut, questions, freeTests };
+const countByChapter = Object.fromEntries(chapters.map((c) => [c.id, questions.filter((q) => q.chapter === c.id).length]));
+const full = { version, chapters, lessons, glossary: glossaryOut, questions, freeTests, officials, counts: { questions: questions.length, lessons: lessons.length, glossary: glossaryOut.length, byChapter: countByChapter } };
 
 const free = {
   version,
@@ -140,7 +142,8 @@ const free = {
   glossary: glossaryOut.slice(0, 5),
   questions: questions.filter((q) => q.freeSet),
   freeTests,
-  counts: { questions: questions.length, lessons: lessons.length, glossary: glossaryOut.length },
+  officials,
+  counts: { questions: questions.length, lessons: lessons.length, glossary: glossaryOut.length, byChapter: countByChapter },
 };
 
 function out(rel, data) {

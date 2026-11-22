@@ -13,6 +13,7 @@ function Nav() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="quiz" options={{ gestureEnabled: false }} />
         <Stack.Screen name="premium" options={{ presentation: "modal" }} />
+        <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
       </Stack>
     </>
   );

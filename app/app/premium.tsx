@@ -36,11 +36,14 @@ export default function Premium() {
   useEffect(() => { if (Platform.OS !== "web" && me) storePrice().then((p) => p && setPrice(p)); }, [me]);
 
   const features = [
-    ["📚", `${content.counts?.questions ?? content.questions.length}+ ${t("fQuestions")}`],
+    ["📚", `${content.counts?.questions ?? content.questions.length} ${t("fQuestions")}`],
     ["⏱️", t("fExam")],
     ["📖", `${content.counts?.lessons ?? content.lessons.length} ${t("fLessons")}`],
     ["📈", t("fProgress")],
     ["🎯", t("fMistakes")],
+    ["🧠", `${t("smartTest")} — ${t("smartDesc")}`],
+    ["📜", t("fStories")],
+    ["🃏", `${t("flashcards")} — ${t("flashDesc")}`],
     ["📴", t("fOffline")],
     ["🔄", t("fDevices")],
   ];

@@ -40,7 +40,10 @@ export function buildQuiz(c: Content, mode: QuizMode, arg: string | undefined, p
       return t.questionIds.map((id) => byId.get(id)!).filter(Boolean);
     }
     case "chapter":
+      // Free users only have the free questions of each chapter in their bundle, so this is their short chapter quiz.
       return weightedPick(c.questions.filter((q) => q.chapter === arg), 15, p);
+    case "smart":
+      return smartTest(c, p);
     case "mistakes": {
       const wrong = c.questions.filter((q) => { const s = p?.stats[q.id]; return s && s.lastWrongAt && (!s.lastRightAt || s.lastWrongAt > s.lastRightAt); });
       return shuffle(wrong).slice(0, 20);
@@ -51,6 +54,51 @@ export function buildQuiz(c: Content, mode: QuizMode, arg: string | undefined, p
     default:
       return mockTest(c, p);
   }
+}
+
+/** Total answers recorded (smart test needs some history to find weak spots). */
+export const answeredCount = (p?: Progress) => Object.values(p?.stats ?? {}).reduce((n, s) => n + s.seen, 0);
+export const SMART_MIN_ANSWERS = 10;
+
+/** Chapters ordered weakest first (accuracy on seen questions; unseen chapters count as weak). */
+export function weakChapters(c: Content, p?: Progress): string[] {
+  const score = (ch: string) => {
+    const qs = c.questions.filter((q) => q.chapter === ch);
+    let seen = 0, right = 0;
+    for (const q of qs) { const s = p?.stats[q.id]; if (s) { seen += s.seen; right += s.right; } }
+    return seen ? right / seen : 0.4; // never practised ≈ weak, but below chapters you keep missing
+  };
+  return [...c.chapters].sort((a, b) => score(a.id) - score(b.id) || a.order - b.order).map((x) => x.id);
+}
+
+/** Smart test: 70% from the three weakest chapters, 30% review from the rest. */
+function smartTest(c: Content, p?: Progress): Question[] {
+  const weak = new Set(weakChapters(c, p).slice(0, 3));
+  const nWeak = Math.round(TEST.questions * 0.7);
+  const fromWeak = weightedPick(c.questions.filter((q) => weak.has(q.chapter)), nWeak, p);
+  const ids = new Set(fromWeak.map((q) => q.id));
+  const review = weightedPick(c.questions.filter((q) => !ids.has(q.id)), TEST.questions - fromWeak.length, p);
+  return shuffle([...fromWeak, ...review]);
+}
+
+/** Local calendar date, e.g. "2026-11-22". */
+export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+/** Question of the day: the same question all day, a different one each day, from what this user can access. */
+export function dailyQuestion(c: Content, date = today()): Question | undefined {
+  if (!c.questions.length) return undefined;
+  let h = 0; for (const ch of date) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const pool = [...c.questions].sort((a, b) => a.id.localeCompare(b.id));
+  return pool[h % pool.length];
+}
+
+/** Flashcards — Leitner boxes. Knowing a card moves it up a box (seen again later); missing it sends it back to box 0. */
+const BOX_DAYS = [0, 1, 3, 7, 14, 30];
+export function nextCard(box: number, knew: boolean, now = new Date()) {
+  const nb = knew ? Math.min(box + 1, BOX_DAYS.length - 1) : 0;
+  const due = new Date(now.getTime() + BOX_DAYS[nb] * 86_400_000);
+  if (!knew) due.setMinutes(due.getMinutes() + 10); // missed cards return later in the same session
+  return { box: nb, due: due.toISOString() };
 }
 
 /** Shuffle answer order per attempt (so people learn facts, not positions). Returns display order → original index. */

@@ -10,6 +10,7 @@ import { api } from "./lib/api";
 import { initPurchases, logOutPurchases, storeHasPremium } from "./lib/purchases";
 import { demoMode } from "./config";
 import { fetchOffer, type Offer } from "./lib/pricing";
+import { nextCard, today } from "./lib/quiz";
 
 const emptyProgress = (): Progress => ({ attempts: [], stats: {}, lessonsDone: [], updatedAt: new Date(0).toISOString() });
 
@@ -32,6 +33,10 @@ interface AppState {
   recordAttempt: (a: Attempt) => void;
   toggleLesson: (id: string) => void;
   deleteAccount: () => Promise<void>;
+  /** Question of the day: saves the answer and updates the daily streak (on the device, for everyone). */
+  answerDaily: (qid: string, answer: number) => void;
+  /** Flashcards (Premium): move a card between Leitner boxes. */
+  recordCard: (id: string, knew: boolean) => void;
 }
 
 const Ctx = createContext<AppState | null>(null);
@@ -142,6 +147,29 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
   }, [premium, persistProgress]);
 
+  const answerDaily = useCallback((qid: string, answer: number) => {
+    setSettingsState((prev) => {
+      const d = today();
+      if (prev.daily?.date === d && prev.daily.answer !== undefined) return prev;
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      const s = prev.streak;
+      const streak = s?.last === d ? s : { count: s?.last === today(y) ? s.count + 1 : 1, last: d };
+      const next = { ...prev, daily: { date: d, qid, answer }, streak };
+      save("settings", next);
+      return next;
+    });
+  }, []);
+
+  const recordCard = useCallback((id: string, knew: boolean) => {
+    if (!premium) return;
+    setProgress((prev) => {
+      const cur = prev.cards?.[id]?.box ?? 0;
+      const next: Progress = { ...prev, cards: { ...(prev.cards ?? {}), [id]: nextCard(cur, knew) }, updatedAt: new Date().toISOString() };
+      persistProgress(next);
+      return next;
+    });
+  }, [premium, persistProgress]);
+
   const signIn = useCallback(async () => {
     const tokens = await auth.signIn(lang);
     if (!tokens) return false;
@@ -165,8 +193,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo<AppState>(() => ({
     ready, content, settings, lang, me, premium, progress, offer, t,
-    setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount,
-  }), [ready, content, settings, lang, me, premium, progress, offer, t, setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount]);
+    setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount, answerDaily, recordCard,
+  }), [ready, content, settings, lang, me, premium, progress, offer, t, setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount, answerDaily, recordCard]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

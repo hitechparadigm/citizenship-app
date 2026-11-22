@@ -1,6 +1,6 @@
 import { S3Client, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { queryAll, clean } from "../lib/db";
+import { get, queryAll, clean } from "../lib/db";
 import { isPremium } from "../lib/entitlements";
 import { Event, HttpError, json, userId } from "../lib/http";
 
@@ -23,9 +23,10 @@ export async function getFull(ev: Event) {
 
 /** Admin: read DynamoDB content and write free.json + full.json to S3. */
 export async function publish() {
-  const [chapters, lessons, questions, glossary, freeTests] = await Promise.all([
-    queryAll("CHAPTER"), queryAll("LESSON"), queryAll("Q"), queryAll("GLOSSARY"), queryAll("FREETEST"),
+  const [chapters, lessons, questions, glossary, freeTests, officialsItem] = await Promise.all([
+    queryAll("CHAPTER"), queryAll("LESSON"), queryAll("Q"), queryAll("GLOSSARY"), queryAll("FREETEST"), get<any>("CONFIG", "officials"),
   ]);
+  const officials = officialsItem ? clean(officialsItem) : undefined;
   const pub = questions.filter((q: any) => q.status === "published").map(clean);
   const ch = chapters.map(clean).sort((a: any, b: any) => a.order - b.order);
   const ls = lessons.filter((l: any) => l.status !== "draft").map(clean).sort((a: any, b: any) => a.order - b.order);
@@ -33,14 +34,17 @@ export async function publish() {
   const version = new Date().toISOString();
   const freeIds = new Set(ft.flatMap((t: any) => t.questionIds));
 
-  const full = { version, chapters: ch, lessons: ls, glossary: glossary.map(clean), questions: pub, freeTests: ft };
+  const byChapter = Object.fromEntries(ch.map((c: any) => [c.id, pub.filter((q: any) => q.chapter === c.id).length]));
+  const counts = { questions: pub.length, lessons: ls.length, glossary: glossary.length, byChapter };
+  const full = { version, chapters: ch, lessons: ls, glossary: glossary.map(clean), questions: pub, freeTests: ft, officials, counts };
   const free = {
     version, chapters: ch,
     lessons: ls.map((l: any) => (l.free ? l : { id: l.id, chapter: l.chapter, order: l.order, title: l.title, free: false, locked: true })),
     glossary: glossary.slice(0, 5).map(clean),
     questions: pub.filter((q: any) => freeIds.has(q.id)),
     freeTests: ft,
-    counts: { questions: pub.length, lessons: ls.length, glossary: glossary.length },
+    officials,
+    counts,
   };
   const putJson = (Key: string, data: unknown, cache: string) =>
     s3.send(new PutObjectCommand({ Bucket: BUCKET, Key, Body: JSON.stringify(data), ContentType: "application/json", CacheControl: cache }));

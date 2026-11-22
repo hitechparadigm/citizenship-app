@@ -41,7 +41,7 @@ export default function LessonScreen() {
       <Markdown text={body} />
       {premium && <Button kind={done ? "secondary" : "primary"} title={done ? `✓ ${t("done")}` : t("markDone")} onPress={() => toggleLesson(lesson.id)} />}
       <Button kind="secondary" title={t("practiceChapter")}
-        onPress={() => router.push(premium ? { pathname: "/quiz", params: { mode: "chapter", chapter: lesson.chapter } } : "/premium")} />
+        onPress={() => router.push({ pathname: "/quiz", params: { mode: "chapter", chapter: lesson.chapter } })} />
     </Screen>
   );
 }

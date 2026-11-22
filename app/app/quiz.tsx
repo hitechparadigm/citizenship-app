@@ -2,22 +2,26 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Alert, Platform, Pressable, Text, View } from "react-native";
 import { Badge, Bar, Button, Card, H1, H2, P, Ring, Row, Screen } from "../src/components/ui";
+import { StoryCard, StoryLocked } from "../src/components/story";
 import { TEST } from "../src/config";
 import { L } from "../src/i18n";
-import { buildQuiz, optionOrder } from "../src/lib/quiz";
+import { SMART_MIN_ANSWERS, answeredCount, buildQuiz, optionOrder } from "../src/lib/quiz";
 import { useApp } from "../src/store";
 import { useColors, radius, space } from "../src/theme";
 import type { QuizMode } from "../src/types";
 
+// Modes free users can open: the 3 free tests and the short chapter quizzes (built from the free questions they have).
+const FREE_MODES: QuizMode[] = ["free", "chapter"];
+
 export default function Quiz() {
   const { mode = "free", id, chapter } = useLocalSearchParams<{ mode?: QuizMode; id?: string; chapter?: string }>();
-  const { content, progress, premium, lang, t, recordAttempt } = useApp();
+  const { content, progress, premium, lang, t, recordAttempt, offer } = useApp();
   const c = useColors();
 
-  const isPremiumMode = mode !== "free";
-  const exam = mode === "free" || mode === "mock";          // feedback at the end, timer on
+  const locked = !FREE_MODES.includes(mode) && !premium;
+  const exam = mode === "mock";   // real-test rules: timer on, answers revealed at the end
   const questions = useMemo(
-    () => (isPremiumMode && !premium ? [] : buildQuiz(content, mode, id ?? chapter, progress)),
+    () => (locked ? [] : buildQuiz(content, mode, id ?? chapter, progress)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [mode, id, chapter],
   );
@@ -27,8 +31,14 @@ export default function Quiz() {
   const [revealed, setRevealed] = useState(false);
   const [done, setDone] = useState(false);
   const [showReview, setShowReview] = useState(false);
+  // Stories opened in this test (question index → shown). Free users get `freeStories` per test.
+  const [stories, setStories] = useState<Set<number>>(new Set());
   const startedAt = useRef(Date.now());
   const [now, setNow] = useState(Date.now());
+
+  const storyLimit = premium ? -1 : offer?.freeStories ?? 4;
+  const canOpenStory = (k: number) => stories.has(k) || storyLimit < 0 || stories.size < storyLimit;
+  const openStory = (k: number) => { if (canOpenStory(k)) setStories((s) => new Set(s).add(k)); };
 
   useEffect(() => {
     if (!exam || done) return;
@@ -38,8 +48,11 @@ export default function Quiz() {
   const left = Math.max(0, TEST.minutes * 60 - Math.floor((now - startedAt.current) / 1000));
   useEffect(() => { if (exam && left === 0 && !done) finish(); }); // time's up
 
-  if (isPremiumMode && !premium) {
+  if (locked) {
     return <Screen><H1>{t("premium")}</H1><P>{t("progressLockedDesc")}</P><Button title={t("unlock")} onPress={() => router.replace("/premium")} /></Screen>;
+  }
+  if (mode === "smart" && answeredCount(progress) < SMART_MIN_ANSWERS) {
+    return <Screen><H2>🧠 {t("smartTest")}</H2><P>{t("notEnoughData")}</P><Button title={t("mockTest")} onPress={() => router.replace({ pathname: "/quiz", params: { mode: "mock" } })} /><Button kind="secondary" title={t("backHome")} onPress={() => router.back()} /></Screen>;
   }
   if (!questions.length) {
     return <Screen><H2>✓</H2><P>{mode === "mistakes" ? t("noMistakes") : t("noQuestions")}</P><Button title={t("backHome")} onPress={() => router.back()} /></Screen>;
@@ -52,7 +65,10 @@ export default function Quiz() {
   function choose(orig: number) {
     if (!exam && revealed) return;
     setAnswers((prev) => { const n = [...prev]; n[i] = orig; return n; });
-    if (!exam) setRevealed(true);
+    if (!exam) {
+      setRevealed(true);
+      if (orig !== q.correct && q.story) openStory(i); // a wrong answer opens its story automatically
+    }
   }
 
   function next() {
@@ -76,6 +92,15 @@ export default function Quiz() {
     if (Platform.OS === "web") { if (window.confirm(`${t("exitQuiz")}\n${t("exitQuizMsg")}`)) go(); }
     else Alert.alert(t("exitQuiz"), t("exitQuizMsg"), [{ text: t("cancel"), style: "cancel" }, { text: "OK", style: "destructive", onPress: go }]);
   }
+
+  /** Story slot under an answer: the story, a "read the story" button (right answers), or the Premium teaser. */
+  const storySlot = (k: number, wrong: boolean) => {
+    const qq = questions[k];
+    if (!qq.story) return null;
+    if (stories.has(k)) return <StoryCard q={qq} />;
+    if (!canOpenStory(k)) return wrong ? <StoryLocked /> : null;
+    return <Button kind="ghost" title={`📜 ${t("readStory")}`} onPress={() => openStory(k)} />;
+  };
 
   // ── Results ───────────────────────────────────────────
   if (done) {
@@ -104,6 +129,7 @@ export default function Quiz() {
               {!ok && answers[k] !== null && answers[k]! >= 0 && <P style={{ color: c.bad }}>✗ {L(qq.options[answers[k]!], lang)}</P>}
               <P style={{ color: c.good }}>✓ {L(qq.options[qq.correct], lang)}</P>
               {qq.explanation && <P sub style={{ fontSize: 14 }}>{L(qq.explanation, lang)}</P>}
+              {storySlot(k, !ok)}
             </Card>
           );
         })}
@@ -114,6 +140,7 @@ export default function Quiz() {
 
   // ── Question ──────────────────────────────────────────
   const mm = String(Math.floor(left / 60)).padStart(2, "0"), ss = String(left % 60).padStart(2, "0");
+  const wrong = revealed && picked !== q.correct;
   return (
     <Screen>
       <Row style={{ justifyContent: "space-between" }}>
@@ -122,6 +149,7 @@ export default function Quiz() {
         {exam ? <Text style={{ color: left < 300 ? c.bad : c.sub, fontWeight: "700", fontVariant: ["tabular-nums"] }}>⏱ {mm}:{ss}</Text> : <View style={{ width: 24 }} />}
       </Row>
       <Bar value={(i + 1) / questions.length} />
+      {mode === "free" && i === 0 && !revealed && <P sub style={{ fontSize: 13, textAlign: "center" }}>{t("practiceNote")}</P>}
 
       <H2 style={{ fontSize: 22, lineHeight: 30, marginTop: space(2) }}>{L(q.prompt, lang)}</H2>
 
@@ -134,10 +162,10 @@ export default function Quiz() {
           if (revealed && isRight) { bg = c.goodSoft; border = c.good; fg = c.text; }
           if (revealed && selected && !isRight) { bg = c.badSoft; border = c.bad; }
           return (
-            <Pressable key={orig} accessibilityRole="radio" accessibilityState={{ selected }} onPress={() => choose(orig)}
+            <Pressable key={orig} accessibilityRole="radio" accessibilityState={{ selected, disabled: revealed }} onPress={() => choose(orig)}
               style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: space(3), padding: space(4), minHeight: 60, borderRadius: radius.md, borderWidth: 2, borderColor: border, backgroundColor: bg, opacity: pressed ? 0.9 : 1 })}>
               <View style={{ width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: selected || (revealed && isRight) ? border : c.border, alignItems: "center", justifyContent: "center" }}>
-                <Text style={{ fontWeight: "800", color: selected ? c.brand : c.sub }}>{revealed && isRight ? "✓" : revealed && selected ? "✗" : "ABCD"[k]}</Text>
+                <Text style={{ fontWeight: "800", color: revealed && isRight ? c.good : revealed && selected ? c.bad : selected ? c.brand : c.sub }}>{revealed && isRight ? "✓" : revealed && selected ? "✗" : "ABCD"[k]}</Text>
               </View>
               <Text style={{ flex: 1, fontSize: 17, lineHeight: 23, color: fg }}>{L(q.options[orig], lang)}</Text>
             </Pressable>
@@ -145,11 +173,16 @@ export default function Quiz() {
         })}
       </View>
 
-      {revealed && q.explanation && (
-        <Card style={{ backgroundColor: picked === q.correct ? c.goodSoft : c.badSoft, borderColor: "transparent", gap: space(1) }}>
-          <Text style={{ fontWeight: "800", color: picked === q.correct ? c.good : c.bad }}>{picked === q.correct ? t("correct") : t("incorrect")}</Text>
-          <P>{L(q.explanation, lang)}</P>
-        </Card>
+      {revealed && (
+        <View style={{ gap: space(3) }} accessibilityLiveRegion="polite">
+          <Card style={{ backgroundColor: wrong ? c.badSoft : c.goodSoft, borderColor: "transparent", gap: space(1) }}>
+            <Text style={{ fontWeight: "800", color: wrong ? c.bad : c.good }}>
+              {wrong ? `${t("incorrect")} — ${t("rightAnswer")}: ${L(q.options[q.correct], lang)}` : t("correct")}
+            </Text>
+            {q.explanation && <P>{L(q.explanation, lang)}</P>}
+          </Card>
+          {storySlot(i, wrong)}
+        </View>
       )}
 
       <Row style={{ marginTop: space(2) }}>
