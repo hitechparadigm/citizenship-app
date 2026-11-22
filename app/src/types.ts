@@ -6,7 +6,7 @@ export interface Question {
   id: string; chapter: string; prompt: Localized; options: Localized[]; correct: number;
   explanation?: Localized; province?: string | null; freeSet?: number | null;
 }
-export interface GlossaryItem { term: string; def: string }
+export interface GlossaryItem { id?: string; term: Localized | string; def: Localized | string }
 export interface FreeTest { id: string; title: Localized; questionIds: string[] }
 
 export interface Content {

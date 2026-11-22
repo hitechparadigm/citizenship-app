@@ -2,32 +2,53 @@
 // Apple/Google in-app purchases. No SDKs: plain fetch keeps the Lambda tiny.
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { grantPremium, isPremium, revokePremium } from "../lib/entitlements";
+import { computeOffer, getPricing, recordCouponUse } from "../lib/pricing";
+import { get, put } from "../lib/db";
 import { Event, HttpError, body, claims, json, rawBody, userId } from "../lib/http";
 import { secrets } from "../lib/secrets";
 
 const APP_URL = process.env.APP_URL!;           // e.g. https://app.example.com
-const PRICE = process.env.PRICE_AMOUNT || "14.99";
-const CURRENCY = process.env.PRICE_CURRENCY || "CAD";
+const PRODUCT = { en: "Citizenship Test Prep — Premium (lifetime)", fr: "Préparation à l'examen de citoyenneté — Premium (à vie)" };
+
+/** Public: current price, live sale and (optionally) a discount code check. */
+export async function pricing(ev: Event) {
+  const code = ev.queryStringParameters?.code;
+  return { ...json(200, computeOffer(await getPricing(), code)), headers: { "content-type": "application/json", "cache-control": code ? "no-store" : "public, max-age=60" } };
+}
+
+/** 100%-off codes: grant immediately without a payment page. */
+async function grantIfFree(sub: string, offer: ReturnType<typeof computeOffer>, email?: string) {
+  if (offer.price > 0) return null;
+  await grantPremium(sub, "admin", `code-${offer.code}-${Date.now()}`, { amount: "0.00", currency: offer.currency, email });
+  await recordCouponUse(offer.code);
+  return json(200, { granted: true });
+}
 
 // ───────────────────────── Stripe ─────────────────────────
 export async function stripeCheckout(ev: Event) {
   const sub = userId(ev);
   if (await isPremium(sub)) throw new HttpError(409, "Already premium");
+  const { lang, code } = body<{ lang?: string; code?: string }>(ev);
+  const offer = computeOffer(await getPricing(), code);
+  const free = await grantIfFree(sub, offer, claims(ev)?.email);
+  if (free) return free;
   const s = await secrets();
   const form = new URLSearchParams({
     mode: "payment",
-    "line_items[0][price]": s.STRIPE_PRICE_ID!,
+    "line_items[0][price_data][currency]": offer.currency.toLowerCase(),
+    "line_items[0][price_data][unit_amount]": String(Math.round(offer.price * 100)),
+    "line_items[0][price_data][product_data][name]": lang === "fr" ? PRODUCT.fr : PRODUCT.en,
     "line_items[0][quantity]": "1",
     client_reference_id: sub,
     "metadata[sub]": sub,
+    "metadata[code]": offer.code ?? "",
     "payment_intent_data[metadata][sub]": sub,
     success_url: `${APP_URL}/purchase/success?provider=stripe&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${APP_URL}/premium?cancelled=1`,
-    allow_promotion_codes: "true",
   });
   const email = claims(ev)?.email;
   if (email) form.set("customer_email", String(email));
-  form.set("locale", body<{ lang?: string }>(ev).lang === "fr" ? "fr-CA" : "en");
+  form.set("locale", lang === "fr" ? "fr-CA" : "en");
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
     headers: { Authorization: `Bearer ${s.STRIPE_SECRET_KEY}`, "content-type": "application/x-www-form-urlencoded" },
@@ -57,9 +78,12 @@ export async function stripeWebhook(ev: Event) {
   const obj = event.data?.object ?? {};
   if (event.type === "checkout.session.completed" && obj.payment_status === "paid") {
     const sub = obj.client_reference_id || obj.metadata?.sub;
-    if (sub) await grantPremium(sub, "stripe", obj.id, {
-      amount: (obj.amount_total / 100).toFixed(2), currency: String(obj.currency).toUpperCase(), email: obj.customer_details?.email,
-    });
+    if (sub) {
+      await grantPremium(sub, "stripe", obj.id, {
+        amount: (obj.amount_total / 100).toFixed(2), currency: String(obj.currency).toUpperCase(), email: obj.customer_details?.email,
+      });
+      await recordCouponUse(obj.metadata?.code || null);
+    }
   }
   if (event.type === "charge.refunded" && obj.refunded && obj.metadata?.sub) {
     await revokePremium(obj.metadata.sub, "stripe:refund");
@@ -87,15 +111,20 @@ async function paypal() {
 export async function paypalCreate(ev: Event) {
   const sub = userId(ev);
   if (await isPremium(sub)) throw new HttpError(409, "Already premium");
+  const { lang, code } = body<{ lang?: string; code?: string }>(ev);
+  const offer = computeOffer(await getPricing(), code);
+  const free = await grantIfFree(sub, offer, claims(ev)?.email);
+  if (free) return free;
+  const amount = offer.price.toFixed(2);
   const { base, headers } = await paypal();
   const r = await fetch(`${base}/v2/checkout/orders`, {
     method: "POST", headers,
     body: JSON.stringify({
       intent: "CAPTURE",
-      purchase_units: [{ custom_id: sub, description: "Citizenship Test Prep — Premium (lifetime)", amount: { currency_code: CURRENCY, value: PRICE } }],
+      purchase_units: [{ custom_id: sub, description: lang === "fr" ? PRODUCT.fr : PRODUCT.en, amount: { currency_code: offer.currency, value: amount } }],
       payment_source: { paypal: { experience_context: {
         brand_name: "Citizenship Test Prep", user_action: "PAY_NOW", shipping_preference: "NO_SHIPPING",
-        locale: body<{ lang?: string }>(ev).lang === "fr" ? "fr-CA" : "en-CA",
+        locale: lang === "fr" ? "fr-CA" : "en-CA",
         return_url: `${APP_URL}/purchase/success?provider=paypal`, cancel_url: `${APP_URL}/premium?cancelled=1`,
       } } },
     }),
@@ -103,6 +132,8 @@ export async function paypalCreate(ev: Event) {
   const order: any = await r.json();
   if (!r.ok) throw new HttpError(502, order?.message ?? "PayPal error");
   const approve = order.links?.find((l: any) => l.rel === "payer-action" || l.rel === "approve")?.href;
+  // Remember what this order must be paid for (checked at capture), expires with the order.
+  await put({ pk: "PPORDER", sk: order.id, sub, amount, currency: offer.currency, code: offer.code, createdAt: new Date().toISOString() });
   return json(200, { id: order.id, url: approve });
 }
 
@@ -110,6 +141,7 @@ export async function paypalCapture(ev: Event) {
   const sub = userId(ev);
   const { orderId } = body<{ orderId: string }>(ev);
   if (!orderId || !/^[A-Z0-9]+$/.test(orderId)) throw new HttpError(400, "orderId required");
+  if (await isPremium(sub)) return json(200, { premium: true }); // already captured (page refresh)
   const { base, headers } = await paypal();
   const r = await fetch(`${base}/v2/checkout/orders/${orderId}/capture`, { method: "POST", headers });
   const data: any = await r.json();
@@ -117,9 +149,11 @@ export async function paypalCapture(ev: Event) {
   const order: any = r.ok ? data : await (await fetch(`${base}/v2/checkout/orders/${orderId}`, { headers })).json();
   const unit = order.purchase_units?.[0];
   const capture = unit?.payments?.captures?.[0];
-  const okAmount = capture?.amount?.value === PRICE && capture?.amount?.currency_code === CURRENCY;
-  if (order.status !== "COMPLETED" || unit?.custom_id !== sub || !okAmount) throw new HttpError(402, "Payment not completed");
-  await grantPremium(sub, "paypal", capture.id, { amount: PRICE, currency: CURRENCY, email: order.payer?.email_address });
+  const expected = await get<{ sub: string; amount: string; currency: string; code?: string }>("PPORDER", orderId);
+  const okAmount = !!expected && capture?.amount?.value === expected.amount && capture?.amount?.currency_code === expected.currency;
+  if (order.status !== "COMPLETED" || unit?.custom_id !== sub || expected?.sub !== sub || !okAmount) throw new HttpError(402, "Payment not completed");
+  await grantPremium(sub, "paypal", capture.id, { amount: expected.amount, currency: expected.currency, email: order.payer?.email_address });
+  await recordCouponUse(expected.code);
   return json(200, { premium: true });
 }
 

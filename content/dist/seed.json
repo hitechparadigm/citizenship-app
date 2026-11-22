@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T19:16:39.981Z",
+  "version": "2026-11-22T19:19:09.004Z",
   "chapters": [
     {
       "id": "rights",
@@ -273,60 +273,130 @@
   ],
   "glossary": [
     {
-      "term": "Confederation",
-      "def": "The union of provinces that created the Dominion of Canada on July 1, 1867."
+      "id": "Confederation",
+      "term": {
+        "en": "Confederation"
+      },
+      "def": {
+        "en": "The union of provinces that created the Dominion of Canada on July 1, 1867."
+      }
     },
     {
-      "term": "Constitutional monarchy",
-      "def": "A system where the Sovereign is Head of State but governs according to a constitution."
+      "id": "Constitutional monarchy",
+      "term": {
+        "en": "Constitutional monarchy"
+      },
+      "def": {
+        "en": "A system where the Sovereign is Head of State but governs according to a constitution."
+      }
     },
     {
-      "term": "Habeas corpus",
-      "def": "The right to challenge unlawful detention by the state."
+      "id": "Habeas corpus",
+      "term": {
+        "en": "Habeas corpus"
+      },
+      "def": {
+        "en": "The right to challenge unlawful detention by the state."
+      }
     },
     {
-      "term": "Riding",
-      "def": "An electoral district; voters in each riding elect one MP."
+      "id": "Riding",
+      "term": {
+        "en": "Riding"
+      },
+      "def": {
+        "en": "An electoral district; voters in each riding elect one MP."
+      }
     },
     {
-      "term": "Royal Assent",
-      "def": "The final step that turns a bill passed by Parliament into law."
+      "id": "Royal Assent",
+      "term": {
+        "en": "Royal Assent"
+      },
+      "def": {
+        "en": "The final step that turns a bill passed by Parliament into law."
+      }
     },
     {
-      "term": "Responsible government",
-      "def": "Ministers must have the confidence of the elected assembly to govern."
+      "id": "Responsible government",
+      "term": {
+        "en": "Responsible government"
+      },
+      "def": {
+        "en": "Ministers must have the confidence of the elected assembly to govern."
+      }
     },
     {
-      "term": "Loyalists",
-      "def": "People loyal to the Crown who left the U.S. after the American Revolution."
+      "id": "Loyalists",
+      "term": {
+        "en": "Loyalists"
+      },
+      "def": {
+        "en": "People loyal to the Crown who left the U.S. after the American Revolution."
+      }
     },
     {
-      "term": "Métis",
-      "def": "A distinct people of mixed Indigenous and European ancestry."
+      "id": "Métis",
+      "term": {
+        "en": "Métis"
+      },
+      "def": {
+        "en": "A distinct people of mixed Indigenous and European ancestry."
+      }
     },
     {
-      "term": "Inuit",
-      "def": "Indigenous people of the Arctic; the word means 'the people'."
+      "id": "Inuit",
+      "term": {
+        "en": "Inuit"
+      },
+      "def": {
+        "en": "Indigenous people of the Arctic; the word means 'the people'."
+      }
     },
     {
-      "term": "Premier",
-      "def": "Head of a provincial or territorial government."
+      "id": "Premier",
+      "term": {
+        "en": "Premier"
+      },
+      "def": {
+        "en": "Head of a provincial or territorial government."
+      }
     },
     {
-      "term": "Lieutenant Governor",
-      "def": "The Sovereign's representative in a province."
+      "id": "Lieutenant Governor",
+      "term": {
+        "en": "Lieutenant Governor"
+      },
+      "def": {
+        "en": "The Sovereign's representative in a province."
+      }
     },
     {
-      "term": "Commissioner",
-      "def": "Represents the federal government in a territory."
+      "id": "Commissioner",
+      "term": {
+        "en": "Commissioner"
+      },
+      "def": {
+        "en": "Represents the federal government in a territory."
+      }
     },
     {
-      "term": "First-past-the-post",
-      "def": "Electoral system where the candidate with the most votes wins."
+      "id": "First-past-the-post",
+      "term": {
+        "en": "First-past-the-post"
+      },
+      "def": {
+        "en": "Electoral system where the candidate with the most votes wins."
+      }
     },
     {
-      "term": "Rule of law",
-      "def": "Everyone, including government, must obey the law."
+      "id": "Rule of law",
+      "term": {
+        "en": "Rule of law"
+      },
+      "def": {
+        "en": "Everyone, including government, must obey the law."
+      }
     }
   ],
   "questions": [

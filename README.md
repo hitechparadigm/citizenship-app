@@ -89,12 +89,13 @@ Put the real values into the **PaymentSecrets** secret in Secrets Manager (its A
 | Key | Where to get it |
 |---|---|
 | `STRIPE_SECRET_KEY` | Stripe → Developers → API keys |
-| `STRIPE_PRICE_ID` | Stripe → Products → create "Premium (lifetime)", one-time price e.g. 14.99 CAD |
 | `STRIPE_WEBHOOK_SECRET` | Stripe → Webhooks → add endpoint `<ApiUrl>/pay/stripe/webhook`, events `checkout.session.completed`, `charge.refunded` |
 | `PAYPAL_CLIENT_ID` / `PAYPAL_SECRET` / `PAYPAL_ENV` | developer.paypal.com → Apps & Credentials (`sandbox` then `live`) |
 | `REVENUECAT_WEBHOOK_AUTH` | Any long random string. Paste the same value in RevenueCat → Integrations → Webhooks → Authorization header, URL `<ApiUrl>/pay/revenuecat/webhook` |
 
-Keep the PayPal price in sync with Stripe: `cdk deploy -c priceAmount=14.99`.
+**Prices, sales and discount codes are set in Admin → Pricing.** The server calculates every Stripe and PayPal amount from those settings, so there's nothing to keep in sync. A live sale shows as a banner on the app's home screen.
+
+**"✨ Write with AI"** (Admin → Pricing) uses Amazon Bedrock. Enable the model once: Bedrock console (ca-central-1) → **Model access** → *Claude 3 Haiku*. To use another model, deploy with `-c bedrockModel=<model or inference-profile id>`.
 
 **Mobile in-app purchase:**
 1. Create a **non-consumable** product `premium_lifetime` in App Store Connect and Google Play Console.

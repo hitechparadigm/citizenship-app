@@ -4,6 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useColors, radius, space } from "../theme";
 import { useApp } from "../store";
 import { languages } from "../i18n";
+import { money } from "../lib/pricing";
 
 export function Screen({ children, scroll = true, padded = true }: { children: React.ReactNode; scroll?: boolean; padded?: boolean }) {
   const c = useColors();
@@ -130,5 +131,33 @@ export function LangToggle({ onDark }: { onDark?: boolean }) {
         );
       })}
     </View>
+  );
+}
+
+/** Sale banner (Black Friday etc.), driven by Admin → Pricing. Renders nothing when no sale is live. */
+export function SaleBanner({ onPress }: { onPress: () => void }) {
+  const { offer, lang, t, premium } = useApp();
+  const c = useColors();
+  if (premium || !offer?.sale) return null;
+  const L = (v?: { en?: string; fr?: string }) => (v ? (v as any)[lang] || v.en || "" : "");
+  const salePrice = Math.round(offer.basePrice * (1 - offer.sale.percentOff / 100) * 100) / 100;
+  const ends = offer.sale.endsAt ? new Date(offer.sale.endsAt).toLocaleDateString(`${lang}-CA`, { month: "long", day: "numeric" }) : null;
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button"
+      style={({ pressed }) => ({ backgroundColor: "#111", borderRadius: radius.lg, padding: space(4), gap: space(2), opacity: pressed ? 0.9 : 1 })}>
+      <Row style={{ justifyContent: "space-between" }}>
+        <Text style={{ color: "#fff", fontSize: 20, fontWeight: "900", flex: 1 }}>{L(offer.sale.title) || `−${offer.sale.percentOff}%`}</Text>
+        <View style={{ backgroundColor: c.brand, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 }}>
+          <Text style={{ color: "#fff", fontWeight: "900" }}>−{offer.sale.percentOff}% {t("off")}</Text>
+        </View>
+      </Row>
+      {L(offer.sale.message) ? <Text style={{ color: "#ddd", fontSize: 15, lineHeight: 21 }}>{L(offer.sale.message)}</Text> : null}
+      <Row>
+        <Text style={{ color: "#999", fontSize: 16, textDecorationLine: "line-through" }}>{money(offer.basePrice, lang, offer.currency)}</Text>
+        <Text style={{ color: "#fff", fontSize: 24, fontWeight: "900" }}>{money(salePrice, lang, offer.currency)}</Text>
+        {ends ? <Text style={{ color: "#bbb", fontSize: 13, marginLeft: "auto" }}>{t("endsOn")} {ends}</Text> : null}
+      </Row>
+      <Text style={{ color: "#fff", fontWeight: "800", fontSize: 15 }}>{t("unlockNow")} →</Text>
+    </Pressable>
   );
 }

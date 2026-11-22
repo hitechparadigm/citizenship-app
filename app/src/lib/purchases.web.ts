@@ -10,13 +10,16 @@ export async function storeHasPremium(): Promise<boolean> { return false; }
 export async function logOutPurchases() {}
 
 export const webCheckout = {
-  async stripe(lang: string) {
-    const { url } = await api<{ url: string }>("/pay/stripe/checkout", { method: "POST", auth: true, body: { lang } });
-    window.location.assign(url);
+  /** Returns "granted" for 100%-off codes (no payment page), otherwise redirects to Stripe. */
+  async stripe(lang: string, code?: string) {
+    const r = await api<{ url?: string; granted?: boolean }>("/pay/stripe/checkout", { method: "POST", auth: true, body: { lang, code } });
+    if (r.granted) return "granted";
+    window.location.assign(r.url!);
   },
-  async paypal(lang: string) {
-    const { url } = await api<{ url: string }>("/pay/paypal/order", { method: "POST", auth: true, body: { lang } });
-    window.location.assign(url);
+  async paypal(lang: string, code?: string) {
+    const r = await api<{ url?: string; granted?: boolean }>("/pay/paypal/order", { method: "POST", auth: true, body: { lang, code } });
+    if (r.granted) return "granted";
+    window.location.assign(r.url!);
   },
   async capturePaypal(orderId: string) {
     return api<{ premium: boolean }>("/pay/paypal/capture", { method: "POST", auth: true, body: { orderId } });

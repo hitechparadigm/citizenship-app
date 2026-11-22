@@ -1,17 +1,35 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { Platform, Pressable, Text, View } from "react-native";
+import { Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Button, Card, H1, P, Row, Screen } from "../src/components/ui";
 import { config, demoMode } from "../src/config";
 import { buyPremium, restore, storePrice, webCheckout } from "../src/lib/purchases";
+import { fetchOffer, money, type Offer } from "../src/lib/pricing";
+import { L } from "../src/i18n";
 import { useApp } from "../src/store";
-import { useColors, space } from "../src/theme";
+import { useColors, radius, space } from "../src/theme";
 
 export default function Premium() {
-  const { t, me, premium, content, signIn, refreshMe, lang } = useApp();
+  const { t, me, premium, content, signIn, refreshMe, lang, offer: baseOffer } = useApp();
   const { cancelled } = useLocalSearchParams<{ cancelled?: string }>();
   const c = useColors();
   const [price, setPrice] = useState(config.priceLabel);
+  const [codeInput, setCodeInput] = useState("");
+  const [offer, setOffer] = useState<Offer | null>(baseOffer);
+  useEffect(() => { if (!offer?.code) setOffer(baseOffer); }, [baseOffer]);
+  const web = Platform.OS === "web";
+  const discounted = !!offer && offer.percentOff > 0;
+  async function applyCode() {
+    if (!codeInput.trim()) return;
+    setBusy("code"); setError(null);
+    const o = await fetchOffer(codeInput.trim());
+    setOffer(o); setBusy(null);
+    if (o.codeStatus === "invalid") setError(t("codeInvalid"));
+  }
+  const pay = async (provider: "stripe" | "paypal") => {
+    const r = await webCheckout![provider](lang, offer?.code ?? undefined);
+    if (r === "granted") await refreshMe();
+  };
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(cancelled ? "Payment cancelled." : null);
 
@@ -44,8 +62,18 @@ export default function Premium() {
       <View style={{ alignItems: "center", gap: space(2) }}>
         <Text style={{ fontSize: 56 }}>🍁</Text>
         <H1 style={{ textAlign: "center" }}>{t("unlock")}</H1>
-        <Text style={{ fontSize: 34, fontWeight: "800", color: c.brand }}>{price}</Text>
+        {web && offer ? (
+          <View style={{ alignItems: "center" }}>
+            {discounted && <Text style={{ fontSize: 18, color: c.sub, textDecorationLine: "line-through" }}>{t("regularPrice")} {money(offer.basePrice, lang, offer.currency)}</Text>}
+            <Row>
+              <Text style={{ fontSize: 34, fontWeight: "800", color: c.brand }}>{money(offer.price, lang, offer.currency)}</Text>
+              {discounted && <View style={{ backgroundColor: c.brand, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 }}><Text style={{ color: "#fff", fontWeight: "900" }}>−{offer.percentOff}%</Text></View>}
+            </Row>
+            {offer.source === "code" && <P style={{ color: c.good }}>✓ {t("codeApplied")}: {offer.code}</P>}
+          </View>
+        ) : <Text style={{ fontSize: 34, fontWeight: "800", color: c.brand }}>{price}</Text>}
         <P sub>{t("oneTime")}</P>
+        {offer?.description && L(offer.description, lang) ? <P style={{ textAlign: "center" }}>{L(offer.description, lang)}</P> : null}
       </View>
       <Card style={{ gap: space(3) }}>
         {features.map(([i, f]) => <Row key={f} style={{ alignItems: "flex-start" }}><Text style={{ fontSize: 20 }}>{i}</Text><P style={{ flex: 1 }}>{f}</P></Row>)}
@@ -62,8 +90,14 @@ export default function Premium() {
         </>
       ) : Platform.OS === "web" ? (
         <>
-          <Button title={`💳 ${t("payCard")}`} loading={busy === "stripe"} onPress={() => run("stripe", () => webCheckout!.stripe(lang))} />
-          <Button kind="secondary" title={t("payPaypal")} loading={busy === "paypal"} onPress={() => run("paypal", () => webCheckout!.paypal(lang))} />
+          <Row>
+            <TextInput value={codeInput} onChangeText={(v) => setCodeInput(v.toUpperCase())} placeholder={t("haveCode")} placeholderTextColor={c.sub}
+              autoCapitalize="characters" onSubmitEditing={applyCode}
+              style={{ flex: 1, borderWidth: 1, borderColor: c.border, borderRadius: radius.sm, padding: 12, fontSize: 16, color: c.text, backgroundColor: c.card }} />
+            <Button kind="secondary" title={t("apply")} loading={busy === "code"} onPress={applyCode} />
+          </Row>
+          <Button title={`💳 ${t("payCard")}`} loading={busy === "stripe"} onPress={() => run("stripe", () => pay("stripe"))} />
+          <Button kind="secondary" title={t("payPaypal")} loading={busy === "paypal"} onPress={() => run("paypal", () => pay("paypal"))} />
           <P sub style={{ textAlign: "center", fontSize: 12 }}>Secure checkout by Stripe or PayPal. Apple Pay and Google Pay available at checkout.</P>
         </>
       ) : (

@@ -1,0 +1,103 @@
+// Pricing, sales and discount codes — edited in Admin → Pricing, stored in DynamoDB (pk "CONFIG", sk "pricing").
+// The server is the single source of truth: checkout amounts are always computed here.
+import { get, put } from "./db";
+
+type L10n = { en?: string; fr?: string };
+export interface Sale {
+  active: boolean;
+  percentOff: number;          // e.g. 40
+  startsAt?: string | null;    // ISO; null = now
+  endsAt?: string | null;      // ISO; null = until switched off
+  title?: L10n;                // banner headline, e.g. "Black Friday"
+  message?: L10n;              // banner text
+}
+export interface Coupon {
+  code: string;                // stored upper-case
+  percentOff: number;
+  expiresAt?: string | null;
+  maxUses?: number | null;
+  uses?: number;
+  active: boolean;
+  note?: string;
+}
+export interface Pricing {
+  currency: string;            // "CAD"
+  basePrice: number;           // 14.99
+  description?: L10n;          // text on the Premium screen
+  sale?: Sale;
+  coupons: Coupon[];
+  updatedAt?: string;
+}
+
+const KEY = { pk: "CONFIG", sk: "pricing" };
+let cache: { at: number; value: Pricing } | undefined;
+
+export async function getPricing(fresh = false): Promise<Pricing> {
+  if (!fresh && cache && Date.now() - cache.at < 30_000) return cache.value;
+  const item = await get<Pricing & { pk: string; sk: string }>(KEY.pk, KEY.sk);
+  const value: Pricing = item
+    ? { currency: item.currency, basePrice: Number(item.basePrice), description: item.description, sale: item.sale, coupons: item.coupons ?? [], updatedAt: item.updatedAt }
+    : { currency: process.env.PRICE_CURRENCY || "CAD", basePrice: Number(process.env.PRICE_AMOUNT || "14.99"), coupons: [] };
+  cache = { at: Date.now(), value };
+  return value;
+}
+
+export async function savePricing(p: Pricing) {
+  if (!(p.basePrice > 0 && p.basePrice < 1000)) throw new Error("basePrice must be between 0 and 1000");
+  if (p.sale && !(p.sale.percentOff >= 0 && p.sale.percentOff < 100)) throw new Error("sale.percentOff must be 0–99");
+  for (const c of p.coupons ?? []) {
+    if (!/^[A-Z0-9_-]{3,30}$/.test(c.code)) throw new Error(`Invalid code "${c.code}" (3–30 letters/digits)`);
+    if (!(c.percentOff > 0 && c.percentOff <= 100)) throw new Error(`Code ${c.code}: percentOff must be 1–100`);
+  }
+  const value = { ...p, coupons: (p.coupons ?? []).map((c) => ({ ...c, code: c.code.toUpperCase() })), updatedAt: new Date().toISOString() };
+  await put({ ...KEY, ...value });
+  cache = { at: Date.now(), value };
+  return value;
+}
+
+export function saleIsLive(s: Sale | undefined, now = Date.now()) {
+  if (!s?.active || !s.percentOff) return false;
+  if (s.startsAt && Date.parse(s.startsAt) > now) return false;
+  if (s.endsAt && Date.parse(s.endsAt) < now) return false;
+  return true;
+}
+
+function couponIsValid(c: Coupon | undefined, now = Date.now()) {
+  if (!c?.active) return false;
+  if (c.expiresAt && Date.parse(c.expiresAt) < now) return false;
+  if (c.maxUses && (c.uses ?? 0) >= c.maxUses) return false;
+  return true;
+}
+
+const round = (n: number) => Math.round(n * 100) / 100;
+
+/** The offer a customer sees / pays. A code and a sale don't stack: the bigger discount wins. */
+export function computeOffer(p: Pricing, code?: string) {
+  const sale = saleIsLive(p.sale) ? p.sale! : undefined;
+  const coupon = code ? p.coupons.find((c) => c.code === code.trim().toUpperCase()) : undefined;
+  const couponOk = couponIsValid(coupon);
+  const salePct = sale?.percentOff ?? 0;
+  const codePct = couponOk ? coupon!.percentOff : 0;
+  const percentOff = Math.max(salePct, codePct);
+  const price = Math.max(0, round(p.basePrice * (1 - percentOff / 100)));
+  return {
+    currency: p.currency,
+    basePrice: p.basePrice,
+    price,
+    percentOff,
+    source: percentOff === 0 ? null : codePct >= salePct && couponOk ? "code" : "sale",
+    code: couponOk ? coupon!.code : null,
+    codeStatus: !code ? null : couponOk ? "valid" : "invalid",
+    sale: sale ? { title: sale.title, message: sale.message, endsAt: sale.endsAt ?? null, percentOff: salePct } : null,
+    description: p.description ?? null,
+  };
+}
+
+export async function recordCouponUse(code: string | null | undefined) {
+  if (!code) return;
+  const p = await getPricing(true);
+  const c = p.coupons.find((x) => x.code === code);
+  if (!c) return;
+  c.uses = (c.uses ?? 0) + 1;
+  await savePricing(p);
+}

@@ -17,6 +17,15 @@ let raw = [...base];
 for (const f of readdirSync(extraDir).filter((f) => f.endsWith(".mjs")).sort()) {
   raw = raw.concat((await import(join(extraDir, f))).questions);
 }
+// French: content/source/fr/*.mjs export `fr` = { "<English prompt>": [promptFr, [correctFr, wrongFr…] (same order as EN source), explanationFr] }
+//         and optionally `lessonsFr` = { lessonId: { title, body } }, `glossaryFr` = { "<English term>": [termFr, defFr] }
+const frDir = join(here, "source", "fr");
+const FR = {}, LESSONS_FR = {}, GLOSSARY_FR = {};
+for (const f of readdirSync(frDir).filter((f) => f.endsWith(".mjs")).sort()) {
+  const m = await import(join(frDir, f));
+  Object.assign(FR, m.fr ?? {}); Object.assign(LESSONS_FR, m.lessonsFr ?? {}); Object.assign(GLOSSARY_FR, m.glossaryFr ?? {});
+}
+const missingFr = [];
 const FREE_SETS = 3, PER_SET = 20;
 
 // deterministic PRNG so option order is stable between builds
@@ -35,13 +44,16 @@ const questions = raw.map(([chapter, prompt, opts, explanation], i) => {
   for (let k = 0; k < 5; k++) r();
   const order = [0, 1, 2, 3];
   for (let k = 3; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+  const fr = FR[prompt];
+  if (!fr) missingFr.push(prompt);
+  else if (fr[1].length !== opts.length) throw new Error(`FR option count mismatch: ${prompt}`);
   return {
     id: `q_${h.slice(0, 10)}`, // stable: derived from the English prompt
     chapter,
-    prompt: { en: prompt },
-    options: order.map((k) => ({ en: opts[k] })),
+    prompt: fr ? { en: prompt, fr: fr[0] } : { en: prompt },
+    options: order.map((k) => (fr ? { en: opts[k], fr: fr[1][k] } : { en: opts[k] })),
     correct: order.indexOf(0),
-    explanation: { en: explanation },
+    explanation: fr ? { en: explanation, fr: fr[2] } : { en: explanation },
     freeSet: null,
     status: "published",
   };
@@ -67,16 +79,27 @@ while (sets.some((x) => x.length < PER_SET)) {
   if (!progressed) throw new Error("Not enough questions for free sets");
 }
 
+// merge French lessons + glossary
+for (const l of lessons) {
+  const t = LESSONS_FR[l.id];
+  if (t) { l.title = { ...l.title, fr: t.title }; l.body = { ...l.body, fr: t.body }; }
+}
+const glossaryOut = glossary.map((g) => {
+  const t = GLOSSARY_FR[g.term];
+  return { id: g.term, term: { en: g.term, ...(t ? { fr: t[0] } : {}) }, def: { en: g.def, ...(t ? { fr: t[1] } : {}) } };
+});
+const unusedFr = Object.keys(FR).filter((p) => !seenPrompts.has(p));
+
 const freeTests = sets.map((ids, i) => ({ id: `free-${i + 1}`, title: { en: `Free practice test ${i + 1}`, fr: `Test gratuit ${i + 1}` }, questionIds: ids }));
 const version = new Date().toISOString();
-const full = { version, chapters, lessons, glossary, questions, freeTests };
+const full = { version, chapters, lessons, glossary: glossaryOut, questions, freeTests };
 
 const free = {
   version,
   chapters,
   // locked lessons ship as title-only stubs so the Learn tab can show what Premium contains
   lessons: lessons.map((l) => (l.free ? l : { id: l.id, chapter: l.chapter, order: l.order, title: l.title, free: false, locked: true })),
-  glossary: glossary.slice(0, 5),
+  glossary: glossaryOut.slice(0, 5),
   questions: questions.filter((q) => q.freeSet),
   freeTests,
   counts: { questions: questions.length, lessons: lessons.length, glossary: glossary.length },
@@ -91,4 +114,6 @@ function out(rel, data) {
 out("content/dist/seed.json", full);
 out("app/src/data/free.json", free);
 console.log(`${questions.length} questions, ${lessons.length} lessons, free sets:`, sets.map((x) => x.length).join("/"));
+console.log(`French: ${questions.length - missingFr.length}/${questions.length} questions, ${lessons.filter((l) => l.body.fr).length}/${lessons.length} lessons, ${glossaryOut.filter((g) => g.def.fr).length}/${glossaryOut.length} glossary`);
+if (unusedFr.length) console.log("⚠ French entries whose English prompt no longer exists:", unusedFr);
 const dist = [0, 0, 0, 0]; questions.forEach((q) => dist[q.correct]++); console.log("correct-index distribution", dist);

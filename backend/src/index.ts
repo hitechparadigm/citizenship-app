@@ -4,11 +4,15 @@ import * as content from "./routes/content";
 import * as me from "./routes/me";
 import * as pay from "./routes/payments";
 import * as admin from "./routes/admin";
+import * as ai from "./routes/ai";
+import { getPricing, savePricing } from "./lib/pricing";
+import { body, json as j } from "./lib/http";
 import { Event, HttpError, Result, json, requireAdmin } from "./lib/http";
 
 type Handler = (ev: Event, ...params: string[]) => Promise<Result>;
 const routes: [string, RegExp, Handler, boolean?][] = [
   ["GET", /^\/content\/free$/, content.getFree],
+  ["GET", /^\/pricing$/, pay.pricing],
   ["GET", /^\/content\/full$/, content.getFull],
   ["GET", /^\/me$/, me.getMe],
   ["DELETE", /^\/me$/, me.deleteMe],
@@ -27,6 +31,9 @@ const routes: [string, RegExp, Handler, boolean?][] = [
   ["GET", /^\/admin\/users\/([^/]+)$/, admin.userDetail, true],
   ["PUT", /^\/admin\/users\/([^/]+)\/premium$/, admin.setPremium, true],
   ["GET", /^\/admin\/purchases$/, admin.purchases, true],
+  ["GET", /^\/admin\/pricing$/, async () => j(200, await getPricing(true)), true],
+  ["PUT", /^\/admin\/pricing$/, async (ev) => { try { return j(200, await savePricing(body(ev))); } catch (e: any) { return j(400, { error: e.message }); } }, true],
+  ["POST", /^\/admin\/ai\/write$/, ai.write, true],
   ["GET", /^\/admin\/c\/([a-z]+)$/, admin.list, true],
   ["PUT", /^\/admin\/c\/([a-z]+)$/, admin.upsert, true],
   ["DELETE", /^\/admin\/c\/([a-z]+)\/([^/]+)$/, admin.remove, true],

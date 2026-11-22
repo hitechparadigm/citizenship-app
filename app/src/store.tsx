@@ -9,6 +9,7 @@ import * as auth from "./lib/auth";
 import { api } from "./lib/api";
 import { initPurchases, logOutPurchases, storeHasPremium } from "./lib/purchases";
 import { demoMode } from "./config";
+import { fetchOffer, type Offer } from "./lib/pricing";
 
 const emptyProgress = (): Progress => ({ attempts: [], stats: {}, lessonsDone: [], updatedAt: new Date(0).toISOString() });
 
@@ -21,6 +22,8 @@ interface AppState {
   me: Me | null;
   premium: boolean;
   progress: Progress;
+  /** Current price / live sale (from Admin → Pricing). */
+  offer: Offer | null;
   t: (k: Key) => string;
   setSettings: (s: Partial<Settings>) => void;
   signIn: () => Promise<boolean>;
@@ -47,6 +50,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [me, setMe] = useState<Me | null>(null);
   const [storePremium, setStorePremium] = useState(false);
   const [progress, setProgress] = useState<Progress>(emptyProgress());
+  const [offer, setOffer] = useState<Offer | null>(null);
+  useEffect(() => { fetchOffer().then(setOffer); }, []);
   const premium = !!me?.premium || storePremium;
   const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -152,9 +157,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [signOut]);
 
   const value = useMemo<AppState>(() => ({
-    ready, content, settings, lang, me, premium, progress, t,
+    ready, content, settings, lang, me, premium, progress, offer, t,
     setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount,
-  }), [ready, content, settings, lang, me, premium, progress, t, setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount]);
+  }), [ready, content, settings, lang, me, premium, progress, offer, t, setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

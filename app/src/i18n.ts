@@ -32,7 +32,7 @@ const strings = {
     disclaimer: "Independent study app. Not affiliated with or endorsed by the Government of Canada.",
     payCard: "Pay with card", payPaypal: "Pay with PayPal", buy: "Buy", signInToBuy: "Sign in to buy — your purchase works on web, iPhone and Android.",
     thanks: "Welcome to Premium!", processing: "Confirming your payment…",
-    explanation: "Why", timeLeft: "left", exitQuiz: "Exit test?", exitQuizMsg: "Your answers in this test will be lost.",
+    explanation: "Why", timeLeft: "left", off: "off", endsOn: "Ends", haveCode: "Have a discount code?", apply: "Apply", codeApplied: "Code applied", codeInvalid: "This code is not valid or has expired", regularPrice: "Regular price", unlockNow: "Get the offer", exitQuiz: "Exit test?", exitQuizMsg: "Your answers in this test will be lost.",
   },
   fr: {
     home: "Accueil", learn: "Étudier", tests: "Tests", progress: "Progrès", settings: "Réglages",
@@ -54,7 +54,7 @@ const strings = {
     disclaimer: "Application d'étude indépendante, non affiliée au gouvernement du Canada.",
     payCard: "Payer par carte", payPaypal: "Payer avec PayPal", buy: "Acheter", signInToBuy: "Connectez-vous pour acheter — votre achat fonctionne sur le Web, iPhone et Android.",
     thanks: "Bienvenue dans Premium !", processing: "Confirmation du paiement…",
-    explanation: "Pourquoi", timeLeft: "restantes", exitQuiz: "Quitter le test ?", exitQuizMsg: "Vos réponses seront perdues.",
+    explanation: "Pourquoi", timeLeft: "restantes", off: "de rabais", endsOn: "Se termine le", haveCode: "Vous avez un code promo ?", apply: "Appliquer", codeApplied: "Code appliqué", codeInvalid: "Ce code n'est pas valide ou a expiré", regularPrice: "Prix régulier", unlockNow: "Profiter de l'offre", exitQuiz: "Quitter le test ?", exitQuizMsg: "Vos réponses seront perdues.",
   },
   uk: {
     home: "Головна", learn: "Навчання", tests: "Тести", progress: "Прогрес", settings: "Налаштування",
@@ -76,7 +76,7 @@ const strings = {
     disclaimer: "Незалежний навчальний застосунок. Не пов'язаний з урядом Канади.",
     payCard: "Оплатити карткою", payPaypal: "Оплатити через PayPal", buy: "Купити", signInToBuy: "Увійдіть, щоб купити — покупка працює на вебі, iPhone та Android.",
     thanks: "Ласкаво просимо до Преміум!", processing: "Підтверджуємо оплату…",
-    explanation: "Чому", timeLeft: "залишилось", exitQuiz: "Вийти з тесту?", exitQuizMsg: "Ваші відповіді буде втрачено.",
+    explanation: "Чому", timeLeft: "залишилось", off: "знижка", endsOn: "До", haveCode: "Маєте промокод?", apply: "Застосувати", codeApplied: "Код застосовано", codeInvalid: "Код недійсний або прострочений", regularPrice: "Звичайна ціна", unlockNow: "Скористатися", exitQuiz: "Вийти з тесту?", exitQuizMsg: "Ваші відповіді буде втрачено.",
   },
 } as const;
 

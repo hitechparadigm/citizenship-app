@@ -136,7 +136,7 @@ const views = {
 
   Glossary() {
     return `<div class="toolbar"><button class="btn" onclick="editGlossary()">+ New term</button></div><div class="card" style="padding:0"><table><tbody>
-      ${S.glossary.sort((a, b) => a.term.localeCompare(b.term)).map((g) => `<tr class="click" onclick="editGlossary('${esc(g.id || g.term)}')"><td style="width:220px"><b>${esc(g.term)}</b></td><td>${esc(g.def)}</td></tr>`).join("")}</tbody></table></div>`;
+      ${S.glossary.map(normG).sort((a, b) => a.term.en.localeCompare(b.term.en)).map((g) => `<tr class="click" onclick="editGlossary('${esc(g.id)}')"><td style="width:220px"><b>${esc(g.term.en)}</b><div class="muted">${esc(g.term.fr || "— FR missing")}</div></td><td>${esc(g.def.en)}</td></tr>`).join("")}</tbody></table></div>`;
   },
 
   "Free tests"() {
@@ -149,6 +149,37 @@ const views = {
     const users = await api("/admin/users");
     return `<div class="toolbar"><input id="uSearch" placeholder="Search email…" oninput="filterUsers()" /><span class="muted">${users.length} users</span></div><div class="card" style="padding:0"><table><thead><tr><th>Email</th><th>Joined</th><th>Paid</th><th></th></tr></thead><tbody id="uBody">
       ${users.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || "")).map((u) => `<tr data-email="${esc((u.email || "").toLowerCase())}"><td>${esc(u.email)}</td><td class="muted">${esc((u.createdAt || "").slice(0, 10))}</td><td>${u.hasPurchase ? "✓" : ""}</td><td style="text-align:right"><button class="btn ghost" onclick="userDetail('${esc(u.sub)}')">Details</button></td></tr>`).join("")}</tbody></table></div>`;
+  },
+
+  async Pricing() {
+    const P = await api("/admin/pricing");
+    window._pricing = P;
+    const sale = P.sale || { active: false, percentOff: 0, title: {}, message: {} };
+    const salePrice = (P.basePrice * (1 - (sale.percentOff || 0) / 100)).toFixed(2);
+    const d = (iso) => (iso ? iso.slice(0, 16) : "");
+    return `<div class="card"><h3>Price</h3>
+      <div class="row2"><div><label>Regular price</label><input id="prBase" type="number" step="0.01" min="0.99" value="${P.basePrice}" /></div>
+      <div><label>Currency</label><input id="prCur" value="${esc(P.currency)}" maxlength="3" /></div></div>
+      ${langInputs("prDesc", P.description || {}, true)}
+      <p><button class="btn ghost" onclick="aiWrite('description')">✨ Write with AI</button></p>
+      <p class="muted">Web (Stripe/PayPal) charges this price. iPhone/Android prices are set in App Store Connect / Google Play Console.</p></div>
+
+    <div class="card"><h3>Sale (shown as a banner on the app's home screen)</h3>
+      <label><input type="checkbox" id="slActive" ${sale.active ? "checked" : ""} style="width:auto" /> Sale active</label>
+      <div class="row2"><div><label>Percent off</label><input id="slPct" type="number" min="0" max="99" value="${sale.percentOff || 0}" oninput="document.getElementById('slPreview').textContent=(document.getElementById('prBase').value*(1-this.value/100)).toFixed(2)" /></div>
+      <div><label>Starts (optional)</label><input id="slStart" type="datetime-local" value="${d(sale.startsAt)}" /></div>
+      <div><label>Ends (optional)</label><input id="slEnd" type="datetime-local" value="${d(sale.endsAt)}" /></div></div>
+      <p>Sale price: <b>$<span id="slPreview">${salePrice}</span></b> <span class="muted">(regular $${P.basePrice})</span></p>
+      ${langInputs("slTitle", sale.title || {})}
+      ${langInputs("slMsg", sale.message || {}, true)}
+      <p><input id="aiBrief" placeholder="Brief for AI, e.g. 'Black Friday, friendly, mention it ends Sunday'" style="max-width:520px" />
+      <button class="btn ghost" onclick="aiWrite('banner')">✨ Write banner with AI</button></p></div>
+
+    <div class="card"><h3>Discount codes</h3><p class="muted">A code and a sale don't stack — the customer gets the bigger discount. 100% codes unlock Premium without payment (gifts, partners).</p>
+      <table><thead><tr><th>Code</th><th>% off</th><th>Expires</th><th>Max uses</th><th>Used</th><th>Active</th><th>Note</th><th></th></tr></thead><tbody id="cpBody">
+      ${(P.coupons || []).map((c, i) => couponRow(c, i)).join("")}</tbody></table>
+      <p><button class="btn sec" onclick="addCoupon()">+ Add code</button></p></div>
+    <p><button class="btn" onclick="savePricing()">Save pricing</button> <span id="prMsg" class="muted"></span></p>`;
   },
 
   async Purchases() {
@@ -185,6 +216,46 @@ function renderQuestions() {
     <td><span class="pill ${q.status === "draft" ? "draft" : "pub"}">${esc(q.status)}</span> ${q.freeSet ? `<span class="pill free">free ${q.freeSet}</span>` : ""}</td>
     <td class="muted">${LANGS.filter((l) => q.prompt[l]).join(", ")}</td></tr>`).join("");
 }
+
+// ── Pricing helpers ─────────────────────────────────────
+window.couponRow = (c, i) => `<tr data-i="${i}">
+  <td><input class="cpCode" value="${esc(c.code)}" style="text-transform:uppercase;width:130px" /></td>
+  <td><input class="cpPct" type="number" min="1" max="100" value="${c.percentOff}" style="width:70px" /></td>
+  <td><input class="cpExp" type="date" value="${(c.expiresAt || "").slice(0, 10)}" /></td>
+  <td><input class="cpMax" type="number" min="0" value="${c.maxUses || ""}" style="width:80px" /></td>
+  <td>${c.uses || 0}</td>
+  <td><input class="cpAct" type="checkbox" ${c.active !== false ? "checked" : ""} style="width:auto" /></td>
+  <td><input class="cpNote" value="${esc(c.note)}" /></td>
+  <td><button class="btn ghost" onclick="this.closest('tr').remove()">✕</button></td></tr>`;
+window.addCoupon = () => $("#cpBody").insertAdjacentHTML("beforeend", couponRow({ code: "", percentOff: 20, active: true }, Date.now()));
+const formLang = (prefix) => { const o = {}; LANGS.forEach((l) => { const el = document.querySelector(`[name="${prefix}.${l}"]`); if (el && el.value.trim()) o[l] = el.value.trim(); }); return o; };
+const setLang = (prefix, obj) => LANGS.forEach((l) => { const el = document.querySelector(`[name="${prefix}.${l}"]`); if (el && obj?.[l]) el.value = obj[l]; });
+const iso = (v) => (v ? new Date(v).toISOString() : null);
+window.savePricing = async () => {
+  const old = window._pricing || {};
+  const coupons = [...document.querySelectorAll("#cpBody tr")].map((tr) => {
+    const prev = (old.coupons || []).find((c) => c.code === tr.querySelector(".cpCode").value.trim().toUpperCase());
+    return { code: tr.querySelector(".cpCode").value.trim().toUpperCase(), percentOff: Number(tr.querySelector(".cpPct").value),
+      expiresAt: tr.querySelector(".cpExp").value ? iso(tr.querySelector(".cpExp").value + "T23:59:59") : null,
+      maxUses: Number(tr.querySelector(".cpMax").value) || null, uses: prev?.uses || 0,
+      active: tr.querySelector(".cpAct").checked, note: tr.querySelector(".cpNote").value };
+  }).filter((c) => c.code);
+  const body = { currency: $("#prCur").value.trim().toUpperCase() || "CAD", basePrice: Number($("#prBase").value), description: formLang("prDesc"),
+    sale: { active: $("#slActive").checked, percentOff: Number($("#slPct").value) || 0, startsAt: iso($("#slStart").value), endsAt: iso($("#slEnd").value), title: formLang("slTitle"), message: formLang("slMsg") },
+    coupons };
+  try { window._pricing = await api("/admin/pricing", { method: "PUT", body }); $("#prMsg").textContent = "Saved ✓ — live in the app within a minute"; toast("Pricing saved"); }
+  catch (e) { $("#prMsg").textContent = e.message; }
+};
+window.aiWrite = async (kind) => {
+  const base = Number($("#prBase").value), pct = Number($("#slPct").value) || 0;
+  toast("Writing…");
+  try {
+    const r = await api("/admin/ai/write", { method: "POST", body: { kind, brief: $("#aiBrief")?.value || "", basePrice: base, percentOff: pct || undefined,
+      price: pct ? (base * (1 - pct / 100)).toFixed(2) : undefined, endsAt: $("#slEnd").value || undefined } });
+    if (kind === "banner") { setLang("slTitle", r.title); setLang("slMsg", r.message); } else setLang("prDesc", r.message);
+    toast("Draft ready — review and Save");
+  } catch (e) { toast("AI: " + e.message); }
+};
 
 // ── Editors ─────────────────────────────────────────────
 function langInputs(name, obj = {}, area = false) {
@@ -247,10 +318,11 @@ window.editChapter = (id) => {
     id ? () => api("/admin/c/chapters/" + encodeURIComponent(id), { method: "DELETE" }) : null);
 };
 
+const normG = (g) => ({ ...g, id: g.id || (typeof g.term === "string" ? g.term : g.term.en), term: typeof g.term === "string" ? { en: g.term } : g.term, def: typeof g.def === "string" ? { en: g.def } : g.def });
 window.editGlossary = (id) => {
-  const g = S.glossary.find((x) => (x.id || x.term) === id) || {};
-  openDialog(`<h2>Glossary term</h2><label>Term</label><input name="term" value="${esc(g.term)}" required /><label>Definition</label><textarea name="def">${esc(g.def)}</textarea>`,
-    async (fd) => api("/admin/c/glossary", { method: "PUT", body: { id: g.id || fd.get("term"), term: fd.get("term"), def: fd.get("def") } }),
+  const g = normG(S.glossary.find((x) => normG(x).id === id) || { term: {}, def: {} });
+  openDialog(`<h2>Glossary term</h2>${langInputs("term", g.term)}${langInputs("def", g.def, true)}`,
+    async (fd) => { const term = readLang(fd, "term"); if (!term.en) throw new Error("English term required"); return api("/admin/c/glossary", { method: "PUT", body: { id: g.id || term.en, term, def: readLang(fd, "def") } }); },
     id ? () => api("/admin/c/glossary/" + encodeURIComponent(id), { method: "DELETE" }) : null);
 };
 

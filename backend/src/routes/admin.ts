@@ -25,7 +25,10 @@ function validate(kind: string, item: any) {
   }
   if (kind === "lessons") { req(item.title?.en && item.body?.en && item.chapter, "title.en, body.en, chapter required"); }
   if (kind === "chapters") { req(item.id && item.title?.en, "id and title.en required"); }
-  if (kind === "glossary") { req(item.term && item.def, "term and def required"); item.id = item.id || item.term; }
+  if (kind === "glossary") {
+    const en = (v: any) => (typeof v === "string" ? v : v?.en);
+    req(en(item.term) && en(item.def), "term.en and def.en required"); item.id = item.id || en(item.term);
+  }
   if (kind === "freetests") { req(Array.isArray(item.questionIds), "questionIds required"); }
 }
 
@@ -57,7 +60,7 @@ export async function importBundle(ev: Event) {
     const key = kind === "freetests" ? "freeTests" : kind;
     const items: any[] = b[key] ?? [];
     items.forEach((it) => validate(kind, it));
-    await batchPut(items.map((it) => ({ ...it, pk, sk: String(it.id ?? it.term) })));
+    await batchPut(items.map((it) => ({ ...it, pk, sk: String(it.id ?? (typeof it.term === "string" ? it.term : it.term?.en)) })));
     n += items.length;
   }
   return json(200, { imported: n });

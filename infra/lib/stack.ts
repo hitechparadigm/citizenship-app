@@ -13,6 +13,7 @@ import { HttpLambdaIntegration } from "aws-cdk-lib/aws-apigatewayv2-integrations
 import { HttpJwtAuthorizer } from "aws-cdk-lib/aws-apigatewayv2-authorizers";
 import * as secretsmanager from "aws-cdk-lib/aws-secretsmanager";
 import * as logs from "aws-cdk-lib/aws-logs";
+import * as iam from "aws-cdk-lib/aws-iam";
 import * as budgets from "aws-cdk-lib/aws-budgets";
 
 export interface CitizenshipStackProps extends cdk.StackProps {
@@ -158,12 +159,18 @@ export class CitizenshipStack extends cdk.Stack {
         APP_URL: appUrl,
         PRICE_AMOUNT: props.priceAmount ?? "14.99",
         PRICE_CURRENCY: props.priceCurrency ?? "CAD",
+        BEDROCK_MODEL_ID: this.node.tryGetContext("bedrockModel") ?? "anthropic.claude-3-haiku-20240307-v1:0",
       },
     });
     table.grantReadWriteData(fn);
     contentBucket.grantReadWrite(fn);
     secret.grantRead(fn);
     userPool.grant(fn, "cognito-idp:AdminDeleteUser");
+    // Admin "Write with AI" (Amazon Bedrock). Enable the model once: Bedrock console → Model access.
+    fn.addToRolePolicy(new iam.PolicyStatement({
+      actions: ["bedrock:InvokeModel"],
+      resources: ["arn:aws:bedrock:*::foundation-model/*", `arn:aws:bedrock:*:${this.account}:inference-profile/*`],
+    }));
 
     const api = new apigw.HttpApi(this, "HttpApi", {
       corsPreflight: {
@@ -186,6 +193,7 @@ export class CitizenshipStack extends cdk.Stack {
     // Public routes (webhooks verify their own signatures)
     for (const [m, p] of [
       [apigw.HttpMethod.GET, "/content/free"],
+      [apigw.HttpMethod.GET, "/pricing"],
       [apigw.HttpMethod.POST, "/pay/stripe/webhook"],
       [apigw.HttpMethod.POST, "/pay/revenuecat/webhook"],
     ] as const) api.addRoutes({ path: p, methods: [m], integration });

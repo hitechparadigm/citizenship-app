@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { Text, View } from "react-native";
-import { Badge, Button, Card, H1, H2, LangToggle, P, Row, Screen } from "../../src/components/ui";
+import { Badge, Button, Card, H1, H2, LangToggle, P, Row, SaleBanner, Screen } from "../../src/components/ui";
 import { L } from "../../src/i18n";
 import { readiness } from "../../src/lib/quiz";
 import { useApp } from "../../src/store";
@@ -28,6 +28,8 @@ export default function Home() {
           <Text style={{ color: c.onBrand, fontSize: 15 }}>{t("readiness")}: <Text style={{ fontWeight: "800" }}>{ready}%</Text></Text>
         )}
       </View>
+
+      <SaleBanner onPress={() => router.push("/premium")} />
 
       {premium && (
         <Row style={{ gap: space(3) }}>
