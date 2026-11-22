@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T21:04:12.205Z",
+  "version": "2026-11-22T21:05:38.542Z",
   "chapters": [
     {
       "id": "rights",
@@ -17834,6 +17834,897 @@
       },
       "freeSet": null,
       "status": "published"
+    },
+    {
+      "id": "q_aef4a93e55",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which province is the most easterly point in North America?",
+        "fr": "Quelle province se trouve à l’extrême est de l’Amérique du Nord?"
+      },
+      "options": [
+        {
+          "en": "Nova Scotia",
+          "fr": "La Nouvelle-Écosse"
+        },
+        {
+          "en": "New Brunswick",
+          "fr": "Le Nouveau-Brunswick"
+        },
+        {
+          "en": "Newfoundland and Labrador",
+          "fr": "Terre-Neuve-et-Labrador"
+        },
+        {
+          "en": "Prince Edward Island",
+          "fr": "L’Île-du-Prince-Édouard"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Newfoundland and Labrador is the most easterly point in North America and has its own time zone.",
+        "fr": "Terre-Neuve-et-Labrador, à l’extrême est de l’Amérique du Nord, occupe son propre fuseau horaire."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_43231a3bfe",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What contributes a substantial part of Newfoundland and Labrador’s economy today?",
+        "fr": "Qu’est-ce qui contribue aujourd’hui à une part importante de l’économie de Terre-Neuve-et-Labrador?"
+      },
+      "options": [
+        {
+          "en": "Wheat farming",
+          "fr": "La culture du blé"
+        },
+        {
+          "en": "Diamond mining",
+          "fr": "L’exploitation de mines de diamants"
+        },
+        {
+          "en": "Car manufacturing",
+          "fr": "La fabrication d’automobiles"
+        },
+        {
+          "en": "Off-shore oil and gas extraction",
+          "fr": "L’extraction de pétrole et de gaz en mer"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The province has long been known for its fisheries; today off-shore oil and gas extraction contributes a substantial part of the economy, and Labrador has immense hydro-electric resources.",
+        "fr": "La province est connue depuis longtemps pour ses pêches; aujourd’hui, l’extraction de pétrole et de gaz en mer constitue une part importante de l’économie, et le Labrador possède d’immenses ressources hydroélectriques."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e3c9bc9944",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which city is the principal Francophone Acadian centre of New Brunswick?",
+        "fr": "Quelle ville est le principal centre acadien francophone du Nouveau-Brunswick?"
+      },
+      "options": [
+        {
+          "en": "Moncton",
+          "fr": "Moncton"
+        },
+        {
+          "en": "Saint John",
+          "fr": "Saint John"
+        },
+        {
+          "en": "Halifax",
+          "fr": "Halifax"
+        },
+        {
+          "en": "Fredericton",
+          "fr": "Fredericton"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Saint John is New Brunswick’s largest city, port and manufacturing centre; Moncton is the principal Francophone Acadian centre; and Fredericton is the historic capital.",
+        "fr": "Saint John est la plus grande ville et le principal centre portuaire et manufacturier du Nouveau-Brunswick; Moncton est le principal centre acadien francophone; Fredericton est la capitale historique."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d45ad951ca",
+      "chapter": "regions",
+      "prompt": {
+        "en": "About what share of New Brunswick’s people live and work in French?",
+        "fr": "Environ quelle proportion de la population du Nouveau-Brunswick vit et travaille en français?"
+      },
+      "options": [
+        {
+          "en": "Almost all",
+          "fr": "Presque toute"
+        },
+        {
+          "en": "About one-third",
+          "fr": "Environ le tiers"
+        },
+        {
+          "en": "About half",
+          "fr": "Environ la moitié"
+        },
+        {
+          "en": "About one-tenth",
+          "fr": "Environ le dixième"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "New Brunswick is the only officially bilingual province, and about one-third of the population lives and works in French.",
+        "fr": "Le Nouveau-Brunswick est la seule province officiellement bilingue, et environ le tiers de sa population vit et travaille en français."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d77524f30c",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which much-loved story by Lucy Maud Montgomery is set in Prince Edward Island?",
+        "fr": "Quelle histoire bien-aimée de Lucy Maud Montgomery se déroule à l’Île-du-Prince-Édouard?"
+      },
+      "options": [
+        {
+          "en": "The Jack Pine",
+          "fr": "Le Pin"
+        },
+        {
+          "en": "Two Solitudes",
+          "fr": "Deux solitudes"
+        },
+        {
+          "en": "The Stone Angel",
+          "fr": "L’Ange de pierre"
+        },
+        {
+          "en": "Anne of Green Gables",
+          "fr": "Anne… la maison aux pignons verts"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Anne of Green Gables, set in P.E.I. by Lucy Maud Montgomery, is about the adventures of a little red-headed orphan girl.",
+        "fr": "Anne… la maison aux pignons verts, de Lucy Maud Montgomery, se déroule à l’Î.-P.-É. et raconte les aventures d’une petite orpheline aux cheveux roux."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_5a633fc8b6",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Why is Halifax important to Canada’s defence and Atlantic trade?",
+        "fr": "Pourquoi Halifax est-elle importante pour la défense et le commerce atlantique du Canada?"
+      },
+      "options": [
+        {
+          "en": "It is the national capital",
+          "fr": "C’est la capitale nationale"
+        },
+        {
+          "en": "It is the only port on the Pacific",
+          "fr": "C’est le seul port du Pacifique"
+        },
+        {
+          "en": "It is Canada’s largest city",
+          "fr": "C’est la plus grande ville du Canada"
+        },
+        {
+          "en": "It is Canada’s largest east coast port, deep-water and ice-free, with the largest naval base",
+          "fr": "C’est le plus grand port de la côte est, en eau profonde et libre de glace, avec la plus grande base navale du pays"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Halifax, Canada’s largest east coast port, deep-water and ice-free, has played an important role in Atlantic trade and defence and is home to Canada’s largest naval base.",
+        "fr": "Halifax, plus grand port de la côte est, en eau profonde et libre de glace, a joué un rôle important dans le commerce atlantique et la défense et abrite la plus grande base navale du Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_f95bbc98e5",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which traditions sustain a vibrant culture in Nova Scotia?",
+        "fr": "Quelles traditions nourrissent une culture dynamique en Nouvelle-Écosse?"
+      },
+      "options": [
+        {
+          "en": "Dutch traditions",
+          "fr": "Les traditions néerlandaises"
+        },
+        {
+          "en": "Spanish traditions",
+          "fr": "Les traditions espagnoles"
+        },
+        {
+          "en": "Viking traditions",
+          "fr": "Les traditions vikings"
+        },
+        {
+          "en": "Celtic and Gaelic traditions",
+          "fr": "Les traditions celtiques et gaéliques"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Nova Scotia’s Celtic and Gaelic traditions sustain a vibrant culture; the province hosts over 700 annual festivals, including the military tattoo in Halifax.",
+        "fr": "Les traditions celtiques et gaéliques de la Nouvelle-Écosse nourrissent une culture dynamique; la province compte plus de 700 festivals annuels, dont le carrousel militaire de Halifax."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_ae451399d3",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Together, what share of all Canadian manufactured goods do Ontario and Quebec produce?",
+        "fr": "Ensemble, quelle part de tous les biens fabriqués au Canada l’Ontario et le Québec produisent-ils?"
+      },
+      "options": [
+        {
+          "en": "About one-quarter",
+          "fr": "Environ le quart"
+        },
+        {
+          "en": "About half",
+          "fr": "Environ la moitié"
+        },
+        {
+          "en": "Less than one-tenth",
+          "fr": "Moins du dixième"
+        },
+        {
+          "en": "More than three-quarters",
+          "fr": "Plus des trois quarts"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "More than half of Canadians live near the Great Lakes and the St. Lawrence River, the industrial and manufacturing heartland. Ontario and Quebec produce more than three-quarters of all manufactured goods.",
+        "fr": "Plus de la moitié de la population vit près des Grands Lacs et du fleuve Saint-Laurent, cœur industriel et manufacturier du pays. L’Ontario et le Québec produisent plus des trois quarts de tous les biens fabriqués au pays."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_7c6d1152ad",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which province is Canada’s main producer of pulp and paper and its largest producer of hydro-electricity?",
+        "fr": "Quelle province est le principal producteur de pâtes et papiers et le plus grand producteur d’hydroélectricité du Canada?"
+      },
+      "options": [
+        {
+          "en": "Quebec",
+          "fr": "Le Québec"
+        },
+        {
+          "en": "Manitoba",
+          "fr": "Le Manitoba"
+        },
+        {
+          "en": "British Columbia",
+          "fr": "La Colombie-Britannique"
+        },
+        {
+          "en": "Ontario",
+          "fr": "L’Ontario"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Quebec is Canada’s main producer of pulp and paper, and its huge supply of fresh water has made it Canada’s largest producer of hydro-electricity.",
+        "fr": "Le Québec est le principal producteur de pâtes et papiers du Canada, et ses immenses réserves d’eau douce en ont fait le plus grand producteur d’hydroélectricité du pays."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_b7c636346e",
+      "chapter": "regions",
+      "prompt": {
+        "en": "In which cutting-edge industries are Quebecers leaders?",
+        "fr": "Dans quelles industries de pointe les Québécois sont-ils des chefs de file?"
+      },
+      "options": [
+        {
+          "en": "Fishing and lobster",
+          "fr": "La pêche et le homard"
+        },
+        {
+          "en": "Oil sands and potash",
+          "fr": "Les sables bitumineux et la potasse"
+        },
+        {
+          "en": "Wheat and canola",
+          "fr": "Le blé et le canola"
+        },
+        {
+          "en": "Pharmaceuticals and aeronautics",
+          "fr": "L’industrie pharmaceutique et l’aéronautique"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Quebecers are leaders in cutting-edge industries such as pharmaceuticals and aeronautics.",
+        "fr": "Les Québécois sont des chefs de file dans des industries de pointe comme l’industrie pharmaceutique et l’aéronautique."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_188d3db89c",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which province has the largest French-speaking population outside Quebec?",
+        "fr": "Quelle province compte la plus importante population francophone à l’extérieur du Québec?"
+      },
+      "options": [
+        {
+          "en": "Manitoba",
+          "fr": "Le Manitoba"
+        },
+        {
+          "en": "Ontario",
+          "fr": "L’Ontario"
+        },
+        {
+          "en": "New Brunswick",
+          "fr": "Le Nouveau-Brunswick"
+        },
+        {
+          "en": "Nova Scotia",
+          "fr": "La Nouvelle-Écosse"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Ontario, founded by United Empire Loyalists, also has the largest French-speaking population outside of Quebec.",
+        "fr": "Fondé par les loyalistes de l’Empire-Uni, l’Ontario compte aussi la plus importante population francophone à l’extérieur du Québec."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_8893d3bd04",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What is the most famous street intersection in Canada, in Winnipeg’s Exchange District?",
+        "fr": "Quelle est l’intersection la plus célèbre du Canada, dans le quartier de la Bourse de Winnipeg?"
+      },
+      "options": [
+        {
+          "en": "Granville and Georgia",
+          "fr": "L’angle des rues Granville et Georgia"
+        },
+        {
+          "en": "Portage and Main",
+          "fr": "L’angle de l’avenue Portage et de la rue Main"
+        },
+        {
+          "en": "Yonge and Bloor",
+          "fr": "L’angle des rues Yonge et Bloor"
+        },
+        {
+          "en": "Sainte-Catherine and Saint-Laurent",
+          "fr": "L’angle des rues Sainte-Catherine et Saint-Laurent"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Winnipeg’s Exchange District includes the most famous street intersection in Canada, Portage and Main.",
+        "fr": "C’est à Winnipeg qu’on trouve l’intersection la plus célèbre du Canada : l’angle de l’avenue Portage et de la rue Main."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_bd70f3e7b4",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which province has the largest Aboriginal population of any province, at over 15%?",
+        "fr": "Quelle province a la plus forte population autochtone de toutes les provinces, à plus de 15 pour 100?"
+      },
+      "options": [
+        {
+          "en": "Ontario",
+          "fr": "L’Ontario"
+        },
+        {
+          "en": "British Columbia",
+          "fr": "La Colombie-Britannique"
+        },
+        {
+          "en": "Quebec",
+          "fr": "Le Québec"
+        },
+        {
+          "en": "Manitoba",
+          "fr": "Le Manitoba"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Manitoba has the largest Aboriginal population of any province, at over 15%.",
+        "fr": "Le Manitoba compte la plus forte population autochtone de toutes les provinces, soit plus de 15 pour 100."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_9b5461f226",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What share of Canada’s arable land is in Saskatchewan?",
+        "fr": "Quelle part des terres arables du Canada se trouve en Saskatchewan?"
+      },
+      "options": [
+        {
+          "en": "25%",
+          "fr": "25 pour 100"
+        },
+        {
+          "en": "75%",
+          "fr": "75 pour 100"
+        },
+        {
+          "en": "10%",
+          "fr": "10 pour 100"
+        },
+        {
+          "en": "40%",
+          "fr": "40 pour 100"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Saskatchewan has 40% of the arable land in Canada and is the country’s largest producer of grains and oilseeds.",
+        "fr": "La Saskatchewan compte 40 pour 100 des terres arables du Canada et est la plus grande productrice de céréales et d’oléagineux."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_94df23d9e1",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which Saskatchewan city is the headquarters of the mining industry and the province’s largest city?",
+        "fr": "Quelle ville de la Saskatchewan est le siège de l’industrie minière et la ville la plus populeuse de la province?"
+      },
+      "options": [
+        {
+          "en": "Regina",
+          "fr": "Regina"
+        },
+        {
+          "en": "Prince Albert",
+          "fr": "Prince Albert"
+        },
+        {
+          "en": "Saskatoon",
+          "fr": "Saskatoon"
+        },
+        {
+          "en": "Moose Jaw",
+          "fr": "Moose Jaw"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Saskatoon, the largest city, is the headquarters of the mining industry and an important educational, research and technology centre.",
+        "fr": "Saskatoon, la ville la plus populeuse, est le siège de l’industrie minière et un important centre d’éducation, de recherche et de technologie."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d9168859ac",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which British Columbia valley is known for fruit orchards and wine?",
+        "fr": "Quelle vallée de la Colombie-Britannique est connue pour ses vergers et ses vins?"
+      },
+      "options": [
+        {
+          "en": "The Annapolis Valley",
+          "fr": "La vallée d’Annapolis"
+        },
+        {
+          "en": "The Fraser Valley",
+          "fr": "La vallée du Fraser"
+        },
+        {
+          "en": "The Okanagan Valley",
+          "fr": "La vallée de l’Okanagan"
+        },
+        {
+          "en": "The Ottawa Valley",
+          "fr": "La vallée de l’Outaouais"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "B.C. is known for mining, fishing, and the fruit orchards and wine industry of the Okanagan Valley.",
+        "fr": "La C.-B. est connue pour ses mines, ses pêches et les vergers et l’industrie vinicole de la vallée de l’Okanagan."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_69e4618110",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which province has the most extensive park system in Canada, with about 600 provincial parks?",
+        "fr": "Quelle province possède le plus vaste réseau de parcs au Canada, avec environ 600 parcs provinciaux?"
+      },
+      "options": [
+        {
+          "en": "Quebec",
+          "fr": "Le Québec"
+        },
+        {
+          "en": "British Columbia",
+          "fr": "La Colombie-Britannique"
+        },
+        {
+          "en": "Ontario",
+          "fr": "L’Ontario"
+        },
+        {
+          "en": "Alberta",
+          "fr": "L’Alberta"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "British Columbia has the most extensive park system in Canada, with approximately 600 provincial parks.",
+        "fr": "La Colombie-Britannique possède environ 600 parcs provinciaux, formant le plus vaste réseau de parcs au Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_38f2ada75f",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which city is the headquarters of the Canadian Navy’s Pacific fleet?",
+        "fr": "Quelle ville est le port d’attache de la flotte du Pacifique de la Marine canadienne?"
+      },
+      "options": [
+        {
+          "en": "Victoria",
+          "fr": "Victoria"
+        },
+        {
+          "en": "Nanaimo",
+          "fr": "Nanaimo"
+        },
+        {
+          "en": "Vancouver",
+          "fr": "Vancouver"
+        },
+        {
+          "en": "Prince Rupert",
+          "fr": "Prince Rupert"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The capital of British Columbia, Victoria, is a tourist centre and headquarters of the navy’s Pacific fleet.",
+        "fr": "Victoria, capitale de la Colombie-Britannique, est un centre touristique et le port d’attache de la flotte du Pacifique."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_57e9fe9f95",
+      "chapter": "regions",
+      "prompt": {
+        "en": "About how many people live in the three territories, which cover one-third of Canada’s land mass?",
+        "fr": "Environ combien de personnes vivent dans les trois territoires, qui couvrent le tiers du territoire canadien?"
+      },
+      "options": [
+        {
+          "en": "About 5 million",
+          "fr": "Environ 5 millions"
+        },
+        {
+          "en": "About 1 million",
+          "fr": "Environ 1 million"
+        },
+        {
+          "en": "About 100,000",
+          "fr": "Environ 100 000"
+        },
+        {
+          "en": "About 10,000",
+          "fr": "Environ 10 000"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The Northwest Territories, Nunavut and Yukon contain one-third of Canada’s land mass but have a population of only 100,000.",
+        "fr": "Les Territoires du Nord-Ouest, le Nunavut et le Yukon couvrent le tiers du territoire canadien, mais leur population n’est que de 100 000 habitants."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_82af2a4ef7",
+      "chapter": "regions",
+      "prompt": {
+        "en": "How long does darkness last in the North in winter?",
+        "fr": "Combien de temps dure l’obscurité dans le Nord en hiver?"
+      },
+      "options": [
+        {
+          "en": "About one week",
+          "fr": "Environ une semaine"
+        },
+        {
+          "en": "It never gets dark",
+          "fr": "Il ne fait jamais noir"
+        },
+        {
+          "en": "About three months",
+          "fr": "Environ trois mois"
+        },
+        {
+          "en": "About six months",
+          "fr": "Environ six mois"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "In summer daylight can last up to 24 hours; in winter the sun disappears and darkness sets in for three months.",
+        "fr": "En été, le jour peut durer 24 heures; en hiver, le soleil disparaît et l’obscurité règne pendant trois mois."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_8d2a75401e",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Whose poetry celebrated the Yukon Gold Rush of the 1890s?",
+        "fr": "De quel poète l’œuvre a-t-elle célébré la ruée vers l’or du Yukon des années 1890?"
+      },
+      "options": [
+        {
+          "en": "Émile Nelligan",
+          "fr": "Émile Nelligan"
+        },
+        {
+          "en": "Robert W. Service",
+          "fr": "Robert W. Service"
+        },
+        {
+          "en": "Pauline Johnson",
+          "fr": "Pauline Johnson"
+        },
+        {
+          "en": "Stephen Leacock",
+          "fr": "Stephen Leacock"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Thousands of miners came to the Yukon during the Gold Rush of the 1890s, as celebrated in the poetry of Robert W. Service.",
+        "fr": "Des milliers de mineurs sont venus au Yukon pendant la ruée vers l’or des années 1890, célébrée dans la poésie de Robert W. Service."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_cbacad6de6",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which territory holds the record for the coldest temperature ever recorded in Canada?",
+        "fr": "Quel territoire détient le record de la température la plus froide jamais enregistrée au Canada?"
+      },
+      "options": [
+        {
+          "en": "Northwest Territories (−45°C)",
+          "fr": "Les Territoires du Nord-Ouest (−45 °C)"
+        },
+        {
+          "en": "Yukon (−63°C)",
+          "fr": "Le Yukon (−63 °C)"
+        },
+        {
+          "en": "Nunavut (−50°C)",
+          "fr": "Le Nunavut (−50 °C)"
+        },
+        {
+          "en": "Manitoba (−40°C)",
+          "fr": "Le Manitoba (−40 °C)"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Yukon holds the record for the coldest temperature ever recorded in Canada: −63°C.",
+        "fr": "Le Yukon détient le record de la température la plus froide jamais enregistrée au Canada : −63 °C."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_365381a925",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What was Iqaluit, the capital of Nunavut, formerly called?",
+        "fr": "Comment s’appelait autrefois Iqaluit, la capitale du Nunavut?"
+      },
+      "options": [
+        {
+          "en": "Frobisher Bay",
+          "fr": "Frobisher Bay"
+        },
+        {
+          "en": "Fort Garry",
+          "fr": "Fort Garry"
+        },
+        {
+          "en": "Port-Royal",
+          "fr": "Port-Royal"
+        },
+        {
+          "en": "Bytown",
+          "fr": "Bytown"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Iqaluit was formerly Frobisher Bay, named after the English explorer Martin Frobisher, who entered the uncharted Arctic in 1576.",
+        "fr": "Iqaluit s’appelait autrefois Frobisher Bay, en l’honneur de l’explorateur anglais Martin Frobisher, qui a exploré l’Arctique inconnu en 1576."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_4a11a0b989",
+      "chapter": "regions",
+      "prompt": {
+        "en": "About what share of Nunavut’s population is Inuit?",
+        "fr": "Environ quelle proportion de la population du Nunavut est inuite?"
+      },
+      "options": [
+        {
+          "en": "About 10%",
+          "fr": "Environ 10 pour 100"
+        },
+        {
+          "en": "About 50%",
+          "fr": "Environ 50 pour 100"
+        },
+        {
+          "en": "About 85%",
+          "fr": "Environ 85 pour 100"
+        },
+        {
+          "en": "About 25%",
+          "fr": "Environ 25 pour 100"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Nunavut’s population is about 85% Inuit, and Inuktitut is an official language and the first language in schools.",
+        "fr": "La population du Nunavut est composée à environ 85 pour 100 d’Inuits; l’inuktitut y est une langue officielle et la première langue d’enseignement."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_b07898f20c",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which city is called the “diamond capital of North America”?",
+        "fr": "Quelle ville est appelée la « capitale du diamant de l’Amérique du Nord »?"
+      },
+      "options": [
+        {
+          "en": "Whitehorse",
+          "fr": "Whitehorse"
+        },
+        {
+          "en": "Sudbury",
+          "fr": "Sudbury"
+        },
+        {
+          "en": "Iqaluit",
+          "fr": "Iqaluit"
+        },
+        {
+          "en": "Yellowknife",
+          "fr": "Yellowknife"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Yellowknife, capital of the Northwest Territories, is called the “diamond capital of North America.” More than half the N.W.T. population is Aboriginal (Dene, Inuit and Métis).",
+        "fr": "Yellowknife, capitale des Territoires du Nord-Ouest, est appelée la « capitale du diamant de l’Amérique du Nord ». Plus de la moitié de la population des T.N.-O. est autochtone (Dénés, Inuits et Métis)."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_950b1fe4be",
+      "chapter": "regions",
+      "prompt": {
+        "en": "After whom is Mount Logan, Canada’s highest mountain, named?",
+        "fr": "En l’honneur de qui le mont Logan, plus haute montagne du Canada, a-t-il été nommé?"
+      },
+      "options": [
+        {
+          "en": "A Prime Minister named Logan",
+          "fr": "Un premier ministre nommé Logan"
+        },
+        {
+          "en": "Sir William Logan, a world-famous geologist",
+          "fr": "Sir William Logan, un géologue de renommée mondiale"
+        },
+        {
+          "en": "A Logan family of Loyalists",
+          "fr": "Une famille de loyalistes nommée Logan"
+        },
+        {
+          "en": "John Logan, a fur trader",
+          "fr": "John Logan, un commerçant de fourrures"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Mount Logan is named after Sir William Logan, a geologist born in Montreal in 1798, who founded and directed the Geological Survey of Canada.",
+        "fr": "Le mont Logan porte le nom de sir William Logan, géologue né à Montréal en 1798, qui a fondé et dirigé la Commission géologique du Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_ca85f1d650",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What was Ottawa’s Rideau Canal originally, and what is it today?",
+        "fr": "Qu’était à l’origine le canal Rideau à Ottawa, et qu’est-il aujourd’hui?"
+      },
+      "options": [
+        {
+          "en": "A military waterway, now a tourist attraction and winter skateway",
+          "fr": "Une voie navigable militaire, aujourd’hui un attrait touristique et une patinoire l’hiver"
+        },
+        {
+          "en": "A railway, now a bike path",
+          "fr": "Un chemin de fer, aujourd’hui une piste cyclable"
+        },
+        {
+          "en": "A trade route for furs, now a highway",
+          "fr": "Une route des fourrures, aujourd’hui une autoroute"
+        },
+        {
+          "en": "A border with the U.S., now a park",
+          "fr": "Une frontière avec les États-Unis, aujourd’hui un parc"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Ottawa’s Rideau Canal, once a military waterway, is now a tourist attraction and winter skateway.",
+        "fr": "Le canal Rideau, autrefois une voie navigable militaire, est aujourd’hui un attrait touristique et une patinoire l’hiver."
+      },
+      "freeSet": null,
+      "status": "published"
     }
   ],
   "freeTests": [
@@ -18051,7 +18942,7 @@
     }
   },
   "counts": {
-    "questions": 485,
+    "questions": 512,
     "lessons": 16,
     "glossary": 102,
     "byChapter": {
@@ -18064,7 +18955,7 @@
       "justice": 27,
       "symbols": 68,
       "economy": 21,
-      "regions": 66
+      "regions": 93
     }
   }
 }
