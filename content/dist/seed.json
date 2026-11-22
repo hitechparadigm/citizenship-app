@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T21:10:20.851Z",
+  "version": "2026-11-22T21:11:38.031Z",
   "chapters": [
     {
       "id": "rights",
@@ -21706,6 +21706,1020 @@
       },
       "freeSet": null,
       "status": "published"
+    },
+    {
+      "id": "q_e185408b7e",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The French and the Iroquois made peace in 1701.",
+        "fr": "Vrai ou faux : les Français et les Iroquois ont conclu la paix en 1701."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The Iroquois were enemies of French settlements for a century; the French and the Iroquois made peace in 1701.",
+        "fr": "Les Iroquois ont été les ennemis des établissements français pendant un siècle; les Français et les Iroquois ont conclu la paix en 1701."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_9becc0f723",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: In 1776, the 13 British colonies south of Quebec declared independence and formed the United States.",
+        "fr": "Vrai ou faux : en 1776, les 13 colonies britanniques au sud du Québec ont déclaré leur indépendance et formé les États-Unis."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "In 1776 the 13 colonies declared independence. More than 40,000 Loyalists then moved north to Nova Scotia and Quebec.",
+        "fr": "En 1776, les 13 colonies ont déclaré leur indépendance. Plus de 40 000 loyalistes sont ensuite venus s’établir en Nouvelle-Écosse et au Québec."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_9835f02ffc",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The Montreal Stock Exchange opened in 1832.",
+        "fr": "Vrai ou faux : la Bourse de Montréal a ouvert ses portes en 1832."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The first financial institutions opened in the late 18th and early 19th centuries; the Montreal Stock Exchange opened in 1832.",
+        "fr": "Les premières institutions financières ont vu le jour à la fin du XVIIIe et au début du XIXe siècle; la Bourse de Montréal a ouvert en 1832."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_0c5fe16524",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Manitoba joined Confederation in 1870.",
+        "fr": "Vrai ou faux : le Manitoba s’est joint à la Confédération en 1870."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Manitoba and the Northwest Territories joined Canada in 1870, after the Red River Resistance.",
+        "fr": "Le Manitoba et les Territoires du Nord-Ouest se sont joints au Canada en 1870, après la résistance de la rivière Rouge."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_9ebb55c653",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: British Columbia joined Canada in 1905.",
+        "fr": "Vrai ou faux : la Colombie-Britannique s’est jointe au Canada en 1905."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "British Columbia joined Canada in 1871, after Ottawa promised to build a railway to the West Coast. Alberta and Saskatchewan joined in 1905.",
+        "fr": "La Colombie-Britannique s’est jointe au Canada en 1871, après qu’Ottawa eut promis de construire un chemin de fer jusqu’à la côte Ouest. L’Alberta et la Saskatchewan se sont jointes en 1905."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e8699e1c98",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Prince Edward Island joined Canada in 1873.",
+        "fr": "Vrai ou faux : l’Île-du-Prince-Édouard s’est jointe au Canada en 1873."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Prince Edward Island, the birthplace of Confederation, joined Canada in 1873.",
+        "fr": "L’Île-du-Prince-Édouard, berceau de la Confédération, s’est jointe au Canada en 1873."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_22b62a4a04",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The Yukon Territory was created in 1898.",
+        "fr": "Vrai ou faux : le territoire du Yukon a été créé en 1898."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Yukon became a territory in 1898, during the Gold Rush era.",
+        "fr": "Le Yukon est devenu un territoire en 1898, à l’époque de la ruée vers l’or."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_464b6ad830",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Alberta and Saskatchewan joined Canada in 1867.",
+        "fr": "Vrai ou faux : l’Alberta et la Saskatchewan se sont jointes au Canada en 1867."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Alberta and Saskatchewan joined Canada in 1905. In 1867, the four founding provinces were Ontario, Quebec, Nova Scotia and New Brunswick.",
+        "fr": "L’Alberta et la Saskatchewan se sont jointes au Canada en 1905. En 1867, les quatre provinces fondatrices étaient l’Ontario, le Québec, la Nouvelle-Écosse et le Nouveau-Brunswick."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_346d4614d2",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The Arctic Islands were transferred to the Northwest Territories in 1880.",
+        "fr": "Vrai ou faux : les îles de l’Arctique ont été transférées aux Territoires du Nord-Ouest en 1880."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The Confederation timeline includes the transfer of the Arctic Islands to the Northwest Territories in 1880.",
+        "fr": "La chronologie de la Confédération comprend le transfert des îles de l’Arctique aux Territoires du Nord-Ouest en 1880."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_51f540aa6d",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: During the First World War, thousands of Ukrainian men were interned as “enemy aliens” in labour camps.",
+        "fr": "Vrai ou faux : pendant la Première Guerre mondiale, des milliers d’Ukrainiens ont été internés comme « ressortissants d’un pays ennemi » dans des camps de travail."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Thousands of former Austro-Hungarian subjects, mainly Ukrainian men, were interned as “enemy aliens” in 24 labour camps across Canada, even though Britain advised against it.",
+        "fr": "Des milliers d’anciens sujets austro-hongrois, surtout des Ukrainiens, ont été internés comme « ressortissants d’un pays ennemi » dans 24 camps de travail partout au pays, même si la Grande-Bretagne avait déconseillé cette mesure."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_43218866a5",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Louis Riel was the leader of the Métis in the Red River Resistance.",
+        "fr": "Vrai ou faux : louis Riel a dirigé les Métis lors de la résistance de la rivière Rouge."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Louis Riel led the Métis uprising at Red River in 1869; he is seen by many as a defender of Métis rights and the father of Manitoba.",
+        "fr": "Louis Riel a mené le soulèvement des Métis à la rivière Rouge en 1869; beaucoup le considèrent comme un défenseur des droits des Métis et le père du Manitoba."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_35801effc1",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Sir Wilfrid Laurier was the first French-Canadian Prime Minister since Confederation.",
+        "fr": "Vrai ou faux : Sir Wilfrid Laurier a été le premier premier ministre canadien-français depuis la Confédération."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Sir Wilfrid Laurier became the first French-Canadian Prime Minister since Confederation and encouraged immigration to the West.",
+        "fr": "Sir Wilfrid Laurier a été le premier premier ministre canadien-français depuis la Confédération et a encouragé l’immigration dans l’Ouest."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_3ce1b14657",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The Bank of Canada was created in 1934.",
+        "fr": "Vrai ou faux : la Banque du Canada a été créée en 1934."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The Bank of Canada, a central bank, was created in 1934 to manage the money supply and bring stability to the financial system.",
+        "fr": "La Banque du Canada, banque centrale, a été créée en 1934 pour gérer la masse monétaire et stabiliser le système financier."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_549b5285af",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Canadian soldiers fought at Vimy Ridge in the Second World War.",
+        "fr": "Vrai ou faux : les soldats canadiens ont combattu à la crête de Vimy pendant la Seconde Guerre mondiale."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The Battle of Vimy Ridge was fought in April 1917, during the First World War.",
+        "fr": "La bataille de la crête de Vimy a eu lieu en avril 1917, pendant la Première Guerre mondiale."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_1e792a0d59",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: The Governor General is elected by Canadians every five years.",
+        "fr": "Vrai ou faux : le gouverneur général est élu par les Canadiens tous les cinq ans."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The Governor General is appointed by the Sovereign on the advice of the Prime Minister, usually for five years.",
+        "fr": "Le gouverneur général est nommé par le souverain sur l’avis du premier ministre, habituellement pour cinq ans."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_00211f0ee2",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Parliament has three parts: the Sovereign, the Senate and the House of Commons.",
+        "fr": "Vrai ou faux : le Parlement se compose de trois parties : le souverain, le Sénat et la Chambre des communes."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Parliament has three parts: the Sovereign (Queen or King), the Senate and the House of Commons.",
+        "fr": "Le Parlement a trois composantes : le souverain (reine ou roi), le Sénat et la Chambre des communes."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_2d97d7111a",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Municipal councils pass laws called by-laws that affect only the local community.",
+        "fr": "Vrai ou faux : les conseils municipaux adoptent des lois appelées règlements, qui ne touchent que la communauté locale."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Municipal governments usually have a council that passes laws called “by-laws” that affect only the local community.",
+        "fr": "Les administrations municipales ont habituellement un conseil qui adopte des lois — appelées « règlements » — touchant seulement la communauté locale."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_b9aebb6a3b",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: First Nations band chiefs and councillors have responsibilities such as housing and schools on reserves.",
+        "fr": "Vrai ou faux : les chefs et conseillers de bande des Premières Nations ont des responsabilités comme le logement et les écoles dans les réserves."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "First Nations have band chiefs and councillors who have major responsibilities on reserves, including housing, schools and other services.",
+        "fr": "Les Premières Nations ont des chefs et des conseillers de bande qui ont d’importantes responsabilités dans les réserves, notamment le logement, les écoles et d’autres services."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_edddb2f26e",
+      "chapter": "elections",
+      "prompt": {
+        "en": "True or false: Federal elections are held on the third Monday in October every four years, unless an earlier election is called.",
+        "fr": "Vrai ou faux : les élections fédérales ont lieu le troisième lundi d’octobre tous les quatre ans, à moins qu’une élection soit déclenchée plus tôt."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Under the law, elections are held on the third Monday in October every four years after the last general election; the Prime Minister may ask the Governor General to call one earlier.",
+        "fr": "Selon la loi, les élections ont lieu le troisième lundi d’octobre tous les quatre ans après la dernière élection générale; le premier ministre peut demander au gouverneur général d’en déclencher une plus tôt."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c2075671a1",
+      "chapter": "elections",
+      "prompt": {
+        "en": "True or false: After an election, the Senate chooses the Prime Minister.",
+        "fr": "Vrai ou faux : après une élection, c’est le Sénat qui choisit le premier ministre."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Ordinarily, the Governor General invites the leader of the party with the most seats in the House of Commons to form the government; that leader becomes Prime Minister.",
+        "fr": "Habituellement, le gouverneur général invite le chef du parti qui a le plus de sièges à la Chambre des communes à former le gouvernement; ce chef devient premier ministre."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_69908d02fa",
+      "chapter": "elections",
+      "prompt": {
+        "en": "True or false: The opposition party with the most members is called the Official Opposition.",
+        "fr": "Vrai ou faux : le parti de l’opposition qui compte le plus de députés s’appelle l’Opposition officielle."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The opposition party with the most members of the House of Commons is the Official Opposition, or His Majesty’s Loyal Opposition.",
+        "fr": "Le parti d’opposition qui a le plus de députés à la Chambre des communes est l’Opposition officielle, ou la loyale Opposition de Sa Majesté."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_ca003258b6",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: The Stanley Cup was donated by a Governor General.",
+        "fr": "Vrai ou faux : la coupe Stanley a été offerte par un gouverneur général."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The National Hockey League plays for the Stanley Cup, donated by Lord Stanley, the Governor General, in 1892.",
+        "fr": "La Ligue nationale de hockey dispute la coupe Stanley, offerte par lord Stanley, gouverneur général, en 1892."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_55795b5d1f",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: Remembrance Day is on November 11.",
+        "fr": "Vrai ou faux : le jour du Souvenir a lieu le 11 novembre."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "On Remembrance Day, November 11, Canadians remember the sacrifices of veterans and those who died in all wars, and wear the red poppy.",
+        "fr": "Le 11 novembre, jour du Souvenir, les Canadiens se souviennent des sacrifices des anciens combattants et de ceux qui sont morts dans toutes les guerres, et portent le coquelicot rouge."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_8e10414c3c",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: Thanksgiving Day in Canada is the fourth Thursday of November.",
+        "fr": "Vrai ou faux : l’Action de grâces, au Canada, est le quatrième jeudi de novembre."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Thanksgiving Day in Canada is the second Monday of October.",
+        "fr": "Au Canada, l’Action de grâces est le deuxième lundi d’octobre."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d960ba78f4",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: The Order of Canada was created in 1967, Canada’s centennial.",
+        "fr": "Vrai ou faux : l’Ordre du Canada a été créé en 1967, année du centenaire du Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "After using British honours for many years, Canada started its own honours system with the Order of Canada in 1967, the centennial of Confederation.",
+        "fr": "Après avoir utilisé longtemps les distinctions britanniques, le Canada a créé son propre régime avec l’Ordre du Canada en 1967, année du centenaire de la Confédération."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_bd0a08b390",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: Basketball was invented by a Canadian.",
+        "fr": "Vrai ou faux : le basketball a été inventé par un Canadien."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Basketball was invented by Canadian James Naismith in 1891.",
+        "fr": "Le basketball a été inventé par le Canadien James Naismith en 1891."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_02e53c0d42",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: Curling was introduced to Canada by Scottish pioneers.",
+        "fr": "Vrai ou faux : le curling a été introduit au Canada par des pionniers écossais."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Curling, an ice game introduced by Scottish pioneers, is popular in Canada.",
+        "fr": "Le curling, jeu sur glace introduit par des pionniers écossais, est populaire au Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_621050daa0",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: You must have adequate knowledge of English or French to become a Canadian citizen (with an exemption for older adults).",
+        "fr": "Vrai ou faux : il faut avoir une connaissance suffisante du français ou de l’anglais pour devenir citoyen canadien (sauf exemption pour les adultes plus âgés)."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "You must have adequate knowledge of English or French to become a citizen; the guide notes an exemption for adult applicants 55 or older.",
+        "fr": "Il faut avoir une connaissance suffisante du français ou de l’anglais pour devenir citoyen; le guide précise une exemption pour les demandeurs adultes de 55 ans ou plus."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_8fffb31d1d",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Prince Edward Island is the largest province.",
+        "fr": "Vrai ou faux : l’Île-du-Prince-Édouard est la plus grande province."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Prince Edward Island is the smallest province, known for its beaches, red soil and agriculture, especially potatoes.",
+        "fr": "L’Île-du-Prince-Édouard est la plus petite province; elle est connue pour ses plages, sa terre rouge et son agriculture, surtout la pomme de terre."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_6da0023959",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: The three territories together contain one-third of Canada’s land mass.",
+        "fr": "Vrai ou faux : ensemble, les trois territoires couvrent le tiers du territoire canadien."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The Northwest Territories, Nunavut and Yukon contain one-third of Canada’s land mass but have a population of only about 100,000.",
+        "fr": "Les Territoires du Nord-Ouest, le Nunavut et le Yukon couvrent le tiers du territoire canadien, mais ne comptent qu’environ 100 000 habitants."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_7c67788307",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: There are no trees on the Arctic tundra.",
+        "fr": "Vrai ou faux : il n’y a pas d’arbres dans la toundra arctique."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Because of the cold Arctic climate, there are no trees on the tundra and the soil is permanently frozen.",
+        "fr": "En raison du climat froid de l’Arctique, la toundra est dépourvue d’arbres et le sol est constamment gelé."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_a3db912aab",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Regina is the capital of Manitoba.",
+        "fr": "Vrai ou faux : regina est la capitale du Manitoba."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Regina is the capital of Saskatchewan. Winnipeg is the capital of Manitoba.",
+        "fr": "Regina est la capitale de la Saskatchewan. Winnipeg est la capitale du Manitoba."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_fc50359f28",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Edmonton is the capital of Alberta.",
+        "fr": "Vrai ou faux : edmonton est la capitale de l’Alberta."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Edmonton is the capital of Alberta, the most populous Prairie province.",
+        "fr": "Edmonton est la capitale de l’Alberta."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_fbbacd68f2",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Fredericton is the capital of New Brunswick.",
+        "fr": "Vrai ou faux : fredericton est la capitale du Nouveau-Brunswick."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Fredericton is New Brunswick’s historic capital; Saint John is its largest city and port.",
+        "fr": "Fredericton est la capitale historique du Nouveau-Brunswick; Saint John en est la plus grande ville et le principal port."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_b20f70c7c3",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Halifax is the capital of New Brunswick.",
+        "fr": "Vrai ou faux : halifax est la capitale du Nouveau-Brunswick."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Halifax is the capital of Nova Scotia. The capital of New Brunswick is Fredericton.",
+        "fr": "Halifax est la capitale de la Nouvelle-Écosse. La capitale du Nouveau-Brunswick est Fredericton."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_3b3cf5173d",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Whitehorse is the capital of Yukon.",
+        "fr": "Vrai ou faux : whitehorse est la capitale du Yukon."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Whitehorse is the capital of Yukon; the White Pass and Yukon Railway reached it from Skagway, Alaska, in 1900.",
+        "fr": "Whitehorse est la capitale du Yukon; le chemin de fer White Pass and Yukon, qui l’a reliée à Skagway (Alaska) en 1900, est aujourd’hui une excursion touristique."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_fcbf4a6cff",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: More than three-quarters of Quebecers speak French as their first language.",
+        "fr": "Vrai ou faux : plus des trois quarts des Québécois ont le français comme langue maternelle."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Nearly eight million people live in Quebec; more than three-quarters speak French as their first language.",
+        "fr": "Près de huit millions de personnes vivent au Québec; plus des trois quarts ont le français comme langue maternelle."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_0c8df50477",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: The Mackenzie River is the longest river system in North America.",
+        "fr": "Vrai ou faux : le fleuve Mackenzie est le plus long réseau fluvial d’Amérique du Nord."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "At 4,200 km, the Mackenzie River is the second-longest river system in North America, after the Mississippi.",
+        "fr": "Avec ses 4 200 km, le fleuve Mackenzie est le deuxième réseau fluvial d’Amérique du Nord, après le Mississippi."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_9aabd1a502",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: The Canadian Rangers are part of the Canadian Forces Reserves and patrol the Arctic.",
+        "fr": "Vrai ou faux : les Rangers canadiens font partie de la Réserve des Forces canadiennes et patrouillent l’Arctique."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The Canadian Rangers, part of the Canadian Forces Reserves (militia), draw on indigenous knowledge to patrol the North and keep the flag flying in Canada’s Arctic.",
+        "fr": "Les Rangers canadiens, qui font partie de la Réserve des Forces canadiennes (Milice), s’appuient sur les connaissances autochtones pour patrouiller le Nord et y faire flotter le drapeau."
+      },
+      "freeSet": null,
+      "status": "published"
     }
   ],
   "freeTests": [
@@ -21923,20 +22937,20 @@
     }
   },
   "counts": {
-    "questions": 621,
+    "questions": 660,
     "lessons": 16,
     "glossary": 102,
     "byChapter": {
       "rights": 37,
       "who": 41,
-      "history": 153,
+      "history": 167,
       "modern": 40,
-      "government": 74,
-      "elections": 40,
+      "government": 78,
+      "elections": 43,
       "justice": 32,
-      "symbols": 77,
+      "symbols": 84,
       "economy": 24,
-      "regions": 103
+      "regions": 114
     }
   }
 }
