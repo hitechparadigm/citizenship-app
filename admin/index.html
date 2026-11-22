@@ -160,7 +160,7 @@ const views = {
     return `<div class="card"><h3>Price</h3>
       <div class="row2"><div><label>Regular price</label><input id="prBase" type="number" step="0.01" min="0.99" value="${P.basePrice}" /></div>
       <div><label>Currency</label><input id="prCur" value="${esc(P.currency)}" maxlength="3" /></div></div>
-      ${langInputs("prDesc", P.description || {}, true)}
+      ${langInputs("prDesc", P.description || {}, true, "Product description")}
       <p><button class="btn ghost" onclick="aiWrite('description')">✨ Write with AI</button></p>
       <p class="muted">Web (Stripe/PayPal) charges this price. iPhone/Android prices are set in App Store Connect / Google Play Console.</p></div>
 
@@ -170,8 +170,8 @@ const views = {
       <div><label>Starts (optional)</label><input id="slStart" type="datetime-local" value="${d(sale.startsAt)}" /></div>
       <div><label>Ends (optional)</label><input id="slEnd" type="datetime-local" value="${d(sale.endsAt)}" /></div></div>
       <p>Sale price: <b>$<span id="slPreview">${salePrice}</span></b> <span class="muted">(regular $${P.basePrice})</span></p>
-      ${langInputs("slTitle", sale.title || {})}
-      ${langInputs("slMsg", sale.message || {}, true)}
+      ${langInputs("slTitle", sale.title || {}, false, "Banner title")}
+      ${langInputs("slMsg", sale.message || {}, true, "Banner message")}
       <p><input id="aiBrief" placeholder="Brief for AI, e.g. 'Black Friday, friendly, mention it ends Sunday'" style="max-width:520px" />
       <button class="btn ghost" onclick="aiWrite('banner')">✨ Write banner with AI</button></p></div>
 
@@ -260,8 +260,8 @@ window.aiWrite = async (kind) => {
 };
 
 // ── Editors ─────────────────────────────────────────────
-function langInputs(name, obj = {}, area = false) {
-  return `<div class="row2">${LANGS.map((l) => `<div><label>${name} (${l})</label>${area ? `<textarea name="${name}.${l}">${esc(obj[l])}</textarea>` : `<input name="${name}.${l}" value="${esc(obj[l])}" />`}</div>`).join("")}</div>`;
+function langInputs(name, obj = {}, area = false, label = name) {
+  return `<div class="row2">${LANGS.map((l) => `<div><label>${label} (${l})</label>${area ? `<textarea name="${name}.${l}">${esc(obj[l])}</textarea>` : `<input name="${name}.${l}" value="${esc(obj[l])}" />`}</div>`).join("")}</div>`;
 }
 const chapterSelect = (v) => `<select name="chapter">${S.chapters.map((c) => `<option value="${c.id}" ${c.id === v ? "selected" : ""}>${esc(c.title.en)}</option>`).join("")}</select>`;
 function readLang(fd, name) { const o = {}; LANGS.forEach((l) => { const v = (fd.get(`${name}.${l}`) || "").trim(); if (v) o[l] = v; }); return o; }
