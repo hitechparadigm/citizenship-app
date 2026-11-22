@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Citizenship App — Admin</title>
+<script src="config.js"></script>
+<style>
+  :root { --brand:#C8102E; --bg:#F6F4F1; --card:#fff; --text:#1b1b1f; --sub:#5c5f66; --border:#e6e2dc; --good:#1e8e5a; --bad:#c62828; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; align-items:center; gap:16px; padding:12px 20px; background:var(--brand); color:#fff; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:18px; margin:0; flex:1; }
+  nav { display:flex; gap:4px; flex-wrap:wrap; padding:10px 20px; background:var(--card); border-bottom:1px solid var(--border); }
+  nav button { background:none; border:0; padding:8px 14px; border-radius:8px; font:inherit; cursor:pointer; color:var(--sub); font-weight:600; }
+  nav button.on { background:#fbe7ea; color:var(--brand); }
+  main { max-width:1200px; margin:0 auto; padding:20px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; }
+  .stat b { display:block; font-size:28px; }
+  .stat span { color:var(--sub); font-size:13px; }
+  button.btn { background:var(--brand); color:#fff; border:0; border-radius:10px; padding:9px 16px; font:inherit; font-weight:700; cursor:pointer; }
+  button.btn.sec { background:#fbe7ea; color:var(--brand); }
+  button.btn.ghost { background:none; color:var(--sub); border:1px solid var(--border); }
+  button.btn:disabled { opacity:.5; cursor:default; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { font-size:12px; text-transform:uppercase; color:var(--sub); letter-spacing:.04em; }
+  tr.click:hover { background:#faf8f6; cursor:pointer; }
+  input, select, textarea { font:inherit; padding:8px 10px; border:1px solid var(--border); border-radius:8px; width:100%; background:#fff; color:var(--text); }
+  textarea { min-height:90px; resize:vertical; }
+  label { font-size:12px; font-weight:700; color:var(--sub); text-transform:uppercase; letter-spacing:.04em; display:block; margin:10px 0 4px; }
+  .toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  .toolbar input, .toolbar select { width:auto; min-width:180px; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:700; background:#eee; }
+  .pill.pub { background:#e3f4ec; color:var(--good); } .pill.draft { background:#fdf1dc; color:#a86500; } .pill.free { background:#e6eefc; color:#2554b0; }
+  dialog { border:0; border-radius:16px; padding:0; width:min(860px,95vw); max-height:92vh; }
+  dialog::backdrop { background:rgba(0,0,0,.4); }
+  dialog form { padding:20px; overflow:auto; max-height:92vh; }
+  .opts { display:grid; grid-template-columns:28px 1fr 1fr 1fr; gap:6px; align-items:center; }
+  .row2 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .muted { color:var(--sub); } .err { color:var(--bad); }
+  #login { text-align:center; padding:80px 20px; }
+  #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#222; color:#fff; padding:10px 18px; border-radius:10px; display:none; z-index:20; }
+</style>
+</head>
+<body>
+<header><h1>🍁 Citizenship App — Admin</h1><span id="who" class="muted" style="color:#fff;opacity:.9"></span><button class="btn sec" id="publishBtn" hidden>Publish content</button><button class="btn ghost" id="logoutBtn" style="color:#fff;border-color:#fff8" hidden>Sign out</button></header>
+<nav id="nav" hidden></nav>
+<main id="main"><div id="login"><h2>Admin sign-in</h2><p class="muted">Only users in the Cognito <b>admin</b> group can use this panel.</p><button class="btn" id="loginBtn">Sign in</button></div></main>
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<div id="toast"></div>
+
+<script>
+const C = window.ADMIN_CONFIG || {};
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const toast = (m) => { const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => (t.style.display = "none"), 2500); };
+const LANGS = ["en", "fr", "uk"];
+
+// ── Auth: Cognito managed login, code flow + PKCE ──────────────────────
+const redirectUri = location.origin + location.pathname;
+const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+async function login() {
+  const verifier = b64url(crypto.getRandomValues(new Uint8Array(32)));
+  const challenge = b64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
+  sessionStorage.setItem("pkce", verifier);
+  location.href = `${C.authDomain}/oauth2/authorize?` + new URLSearchParams({ response_type: "code", client_id: C.clientId, redirect_uri: redirectUri, scope: "openid email", code_challenge: challenge, code_challenge_method: "S256" });
+}
+async function finishLogin(code) {
+  const r = await fetch(`${C.authDomain}/oauth2/token`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ grant_type: "authorization_code", client_id: C.clientId, code, redirect_uri: redirectUri, code_verifier: sessionStorage.getItem("pkce") || "" }) });
+  if (!r.ok) throw new Error("Sign-in failed");
+  const t = await r.json();
+  sessionStorage.setItem("idToken", t.id_token);
+  history.replaceState(null, "", redirectUri);
+}
+const token = () => sessionStorage.getItem("idToken");
+const claims = () => { try { return JSON.parse(atob(token().split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))); } catch { return null; } };
+function logout() { sessionStorage.clear(); location.href = `${C.authDomain}/logout?` + new URLSearchParams({ client_id: C.clientId, logout_uri: redirectUri }); }
+
+async function api(path, opts = {}) {
+  const r = await fetch(C.apiUrl + path, { method: opts.method || "GET", headers: { authorization: "Bearer " + token(), "content-type": "application/json" }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  if (r.status === 401) { sessionStorage.removeItem("idToken"); location.reload(); }
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || r.statusText);
+  return data;
+}
+
+// ── State ───────────────────────────────────────────────
+const S = { chapters: [], questions: [], lessons: [], glossary: [], freetests: [] };
+const chapterName = (id) => S.chapters.find((c) => c.id === id)?.title?.en || id;
+async function loadAll() {
+  const [chapters, questions, lessons, glossary, freetests] = await Promise.all(["chapters", "questions", "lessons", "glossary", "freetests"].map((k) => api("/admin/c/" + k)));
+  Object.assign(S, { chapters: chapters.sort((a, b) => a.order - b.order), questions, lessons, glossary, freetests });
+}
+
+// ── Views ───────────────────────────────────────────────
+const views = {
+  async Dashboard() {
+    const s = await api("/admin/stats");
+    const rev = Object.entries(s.revenue).map(([c, v]) => `${v.toFixed(2)} ${c}`).join(" · ") || "—";
+    return `<div class="grid">
+      ${[["Questions", s.questions], ["Published", s.published], ["Lessons", s.lessons], ["Users", s.users], ["Purchases", s.purchases], ["Revenue", rev]].map(([l, v]) => `<div class="card stat"><b>${esc(v)}</b><span>${l}</span></div>`).join("")}
+    </div>
+    <div class="card"><h3>Questions per chapter</h3><table>${S.chapters.map((c) => { const n = S.questions.filter((q) => q.chapter === c.id).length; return `<tr><td>${esc(c.title.en)}</td><td style="width:60%"><div style="background:#fbe7ea;border-radius:6px"><div style="width:${Math.min(100, n)}%;background:var(--brand);height:10px;border-radius:6px"></div></div></td><td>${n}</td></tr>`; }).join("")}</table></div>
+    <div class="card muted">Edits are saved immediately to the database. Click <b>Publish content</b> to push them to the apps (users get the update on next launch).</div>`;
+  },
+
+  Questions() {
+    return `<div class="toolbar">
+      <input id="qSearch" placeholder="Search questions…" />
+      <select id="qChapter"><option value="">All chapters</option>${S.chapters.map((c) => `<option value="${c.id}">${esc(c.title.en)}</option>`).join("")}</select>
+      <select id="qStatus"><option value="">Any status</option><option>published</option><option>draft</option></select>
+      <button class="btn" onclick="editQuestion()">+ New question</button>
+      <span class="muted" id="qCount"></span>
+    </div><div class="card" style="padding:0"><table><thead><tr><th>Question</th><th>Chapter</th><th>Status</th><th>Langs</th></tr></thead><tbody id="qBody"></tbody></table></div>`;
+  },
+
+  Lessons() {
+    return `<div class="toolbar"><button class="btn" onclick="editLesson()">+ New lesson</button></div>
+    ${S.chapters.map((c) => `<div class="card"><h3>${esc(c.icon || "")} ${esc(c.title.en)}</h3><table>${S.lessons.filter((l) => l.chapter === c.id).sort((a, b) => a.order - b.order)
+      .map((l) => `<tr class="click" onclick="editLesson('${esc(l.id)}')"><td style="width:40px">${l.order}</td><td>${esc(l.title.en)}</td><td>${l.free ? '<span class="pill free">free</span>' : ""} ${l.status === "draft" ? '<span class="pill draft">draft</span>' : ""}</td><td class="muted">${LANGS.filter((x) => l.body?.[x]).join(", ")}</td></tr>`).join("") || '<tr><td class="muted">No lessons yet</td></tr>'}</table></div>`).join("")}`;
+  },
+
+  Chapters() {
+    return `<div class="toolbar"><button class="btn" onclick="editChapter()">+ New chapter</button></div><div class="card" style="padding:0"><table><thead><tr><th>#</th><th>Icon</th><th>Title (en)</th><th>fr</th><th>uk</th><th>ID</th></tr></thead><tbody>
+      ${S.chapters.map((c) => `<tr class="click" onclick="editChapter('${esc(c.id)}')"><td>${c.order}</td><td>${esc(c.icon)}</td><td>${esc(c.title.en)}</td><td>${esc(c.title.fr)}</td><td>${esc(c.title.uk)}</td><td class="muted">${esc(c.id)}</td></tr>`).join("")}</tbody></table></div>`;
+  },
+
+  Glossary() {
+    return `<div class="toolbar"><button class="btn" onclick="editGlossary()">+ New term</button></div><div class="card" style="padding:0"><table><tbody>
+      ${S.glossary.sort((a, b) => a.term.localeCompare(b.term)).map((g) => `<tr class="click" onclick="editGlossary('${esc(g.id || g.term)}')"><td style="width:220px"><b>${esc(g.term)}</b></td><td>${esc(g.def)}</td></tr>`).join("")}</tbody></table></div>`;
+  },
+
+  "Free tests"() {
+    return S.freetests.sort((a, b) => a.id.localeCompare(b.id)).map((t) => `<div class="card"><h3>${esc(t.title?.en || t.id)} <span class="muted">(${t.questionIds.length} questions)</span></h3>
+      <label>Question IDs (one per line, 20 recommended)</label><textarea id="ft-${esc(t.id)}" style="min-height:140px;font-family:monospace">${esc(t.questionIds.join("\n"))}</textarea>
+      <p><button class="btn" onclick="saveFreeTest('${esc(t.id)}')">Save</button></p></div>`).join("");
+  },
+
+  async Users() {
+    const users = await api("/admin/users");
+    return `<div class="toolbar"><input id="uSearch" placeholder="Search email…" oninput="filterUsers()" /><span class="muted">${users.length} users</span></div><div class="card" style="padding:0"><table><thead><tr><th>Email</th><th>Joined</th><th>Paid</th><th></th></tr></thead><tbody id="uBody">
+      ${users.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || "")).map((u) => `<tr data-email="${esc((u.email || "").toLowerCase())}"><td>${esc(u.email)}</td><td class="muted">${esc((u.createdAt || "").slice(0, 10))}</td><td>${u.hasPurchase ? "✓" : ""}</td><td style="text-align:right"><button class="btn ghost" onclick="userDetail('${esc(u.sub)}')">Details</button></td></tr>`).join("")}</tbody></table></div>`;
+  },
+
+  async Purchases() {
+    const p = await api("/admin/purchases");
+    return `<div class="card" style="padding:0"><table><thead><tr><th>Date</th><th>Email</th><th>Source</th><th>Amount</th><th>Ref</th></tr></thead><tbody>
+      ${p.map((x) => `<tr><td>${esc((x.at || "").replace("T", " ").slice(0, 16))}</td><td>${esc(x.email || x.sub)}</td><td><span class="pill">${esc(x.source)}</span></td><td>${esc(x.amount || "")} ${esc(x.currency || "")}</td><td class="muted" style="font-size:12px">${esc(x.ref)}</td></tr>`).join("") || '<tr><td class="muted">No purchases yet</td></tr>'}</tbody></table></div>`;
+  },
+
+  Import() {
+    return `<div class="card"><h3>Bulk import</h3><p class="muted">Upload a JSON file shaped like <code>content/dist/seed.json</code> — keys <code>chapters, lessons, questions, glossary, freeTests</code>. Items with an existing <code>id</code> are overwritten.</p>
+      <input type="file" id="impFile" accept="application/json" /><p><button class="btn" onclick="doImport()">Import</button></p><pre id="impOut" class="muted"></pre></div>
+      <div class="card"><h3>Export</h3><p class="muted">Download all content as JSON (backup, or to edit in bulk and re-import).</p><button class="btn sec" onclick="doExport()">Download JSON</button></div>`;
+  },
+};
+
+let current = "Dashboard";
+async function show(name) {
+  current = name;
+  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.textContent === name));
+  $("#main").innerHTML = '<p class="muted">Loading…</p>';
+  try { $("#main").innerHTML = await views[name](); } catch (e) { $("#main").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  if (name === "Questions") { ["qSearch", "qChapter", "qStatus"].forEach((id) => $("#" + id).addEventListener("input", renderQuestions)); renderQuestions(); }
+}
+
+function renderQuestions() {
+  const s = $("#qSearch").value.toLowerCase(), ch = $("#qChapter").value, st = $("#qStatus").value;
+  const rows = S.questions.filter((q) => (!ch || q.chapter === ch) && (!st || q.status === st) && (!s || JSON.stringify(q).toLowerCase().includes(s)))
+    .sort((a, b) => a.id.localeCompare(b.id));
+  $("#qCount").textContent = `${rows.length} of ${S.questions.length}`;
+  $("#qBody").innerHTML = rows.slice(0, 500).map((q) => `<tr class="click" onclick="editQuestion('${esc(q.id)}')">
+    <td><b>${esc(q.prompt.en)}</b><div class="muted" style="font-size:13px">✓ ${esc(q.options[q.correct]?.en)}</div></td>
+    <td class="muted">${esc(chapterName(q.chapter))}</td>
+    <td><span class="pill ${q.status === "draft" ? "draft" : "pub"}">${esc(q.status)}</span> ${q.freeSet ? `<span class="pill free">free ${q.freeSet}</span>` : ""}</td>
+    <td class="muted">${LANGS.filter((l) => q.prompt[l]).join(", ")}</td></tr>`).join("");
+}
+
+// ── Editors ─────────────────────────────────────────────
+function langInputs(name, obj = {}, area = false) {
+  return `<div class="row2">${LANGS.map((l) => `<div><label>${name} (${l})</label>${area ? `<textarea name="${name}.${l}">${esc(obj[l])}</textarea>` : `<input name="${name}.${l}" value="${esc(obj[l])}" />`}</div>`).join("")}</div>`;
+}
+const chapterSelect = (v) => `<select name="chapter">${S.chapters.map((c) => `<option value="${c.id}" ${c.id === v ? "selected" : ""}>${esc(c.title.en)}</option>`).join("")}</select>`;
+function readLang(fd, name) { const o = {}; LANGS.forEach((l) => { const v = (fd.get(`${name}.${l}`) || "").trim(); if (v) o[l] = v; }); return o; }
+
+function openDialog(html, onSave, onDelete) {
+  const f = $("#dlgForm");
+  f.innerHTML = html + `<div class="toolbar" style="margin-top:18px"><button class="btn" value="save">Save</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button>${onDelete ? '<span style="flex:1"></span><button class="btn ghost" value="delete" style="color:var(--bad)">Delete</button>' : ""}<span id="dlgErr" class="err"></span></div>`;
+  f.onsubmit = async (e) => {
+    const action = e.submitter?.value;
+    if (action === "cancel") return;
+    e.preventDefault();
+    try {
+      if (action === "delete") { if (!confirm("Delete permanently?")) return; await onDelete(); }
+      else await onSave(new FormData(f));
+      $("#dlg").close(); await loadAll(); show(current); toast("Saved");
+    } catch (err) { $("#dlgErr").textContent = err.message; }
+  };
+  $("#dlg").showModal();
+}
+
+window.editQuestion = (id) => {
+  const q = S.questions.find((x) => x.id === id) || { prompt: {}, options: [{}, {}, {}, {}], correct: 0, explanation: {}, chapter: S.chapters[0]?.id, status: "draft" };
+  while (q.options.length < 4) q.options.push({});
+  openDialog(`<h2>${id ? "Edit question " + esc(id) : "New question"}</h2>
+    ${langInputs("prompt", q.prompt)}
+    <label>Options — select the correct one</label>
+    <div class="opts"><span></span>${LANGS.map((l) => `<b class="muted" style="font-size:12px">${l}</b>`).join("")}
+      ${q.options.map((o, i) => `<input type="radio" name="correct" value="${i}" ${q.correct === i ? "checked" : ""} style="width:auto" />${LANGS.map((l) => `<input name="opt${i}.${l}" value="${esc(o[l])}" />`).join("")}`).join("")}</div>
+    ${langInputs("explanation", q.explanation, true)}
+    <div class="row2"><div><label>Chapter</label>${chapterSelect(q.chapter)}</div>
+      <div><label>Status</label><select name="status"><option ${q.status === "published" ? "selected" : ""}>published</option><option ${q.status === "draft" ? "selected" : ""}>draft</option></select></div>
+      <div><label>Province (optional)</label><input name="province" value="${esc(q.province)}" placeholder="e.g. MB" /></div></div>`,
+    async (fd) => {
+      const options = [0, 1, 2, 3].map((i) => readLang(fd, "opt" + i)).filter((o) => o.en);
+      await api("/admin/c/questions", { method: "PUT", body: { ...q, id: q.id, prompt: readLang(fd, "prompt"), options, correct: Number(fd.get("correct")), explanation: readLang(fd, "explanation"), chapter: fd.get("chapter"), status: fd.get("status"), province: fd.get("province") || null } });
+    },
+    id ? () => api("/admin/c/questions/" + encodeURIComponent(id), { method: "DELETE" }) : null);
+};
+
+window.editLesson = (id) => {
+  const l = S.lessons.find((x) => x.id === id) || { title: {}, body: {}, chapter: S.chapters[0]?.id, order: 1 };
+  openDialog(`<h2>${id ? "Edit lesson" : "New lesson"}</h2>${langInputs("title", l.title)}
+    <p class="muted" style="margin:8px 0 0">Body supports paragraphs (blank line), bullets (<code>- </code>) and <code>**bold**</code>. Write original notes — don't paste the government guide text.</p>
+    ${LANGS.map((x) => `<label>Body (${x})</label><textarea name="body.${x}" style="min-height:${x === "en" ? 220 : 100}px">${esc(l.body?.[x])}</textarea>`).join("")}
+    <div class="row2"><div><label>Chapter</label>${chapterSelect(l.chapter)}</div><div><label>Order</label><input type="number" name="order" value="${l.order}" /></div>
+    <div><label>Access</label><select name="free"><option value="0">Premium</option><option value="1" ${l.free ? "selected" : ""}>Free preview</option></select></div></div>
+    <label>Status</label><select name="status"><option value="published">published</option><option value="draft" ${l.status === "draft" ? "selected" : ""}>draft</option></select>`,
+    async (fd) => api("/admin/c/lessons", { method: "PUT", body: { ...l, title: readLang(fd, "title"), body: readLang(fd, "body"), chapter: fd.get("chapter"), order: Number(fd.get("order")), free: fd.get("free") === "1", status: fd.get("status") } }),
+    id ? () => api("/admin/c/lessons/" + encodeURIComponent(id), { method: "DELETE" }) : null);
+};
+
+window.editChapter = (id) => {
+  const c = S.chapters.find((x) => x.id === id) || { title: {}, order: S.chapters.length + 1 };
+  openDialog(`<h2>${id ? "Edit chapter" : "New chapter"}</h2><div class="row2"><div><label>ID (slug)</label><input name="id" value="${esc(c.id)}" ${id ? "readonly" : "required"} /></div><div><label>Order</label><input type="number" name="order" value="${c.order}" /></div><div><label>Icon (emoji)</label><input name="icon" value="${esc(c.icon)}" /></div></div>${langInputs("title", c.title)}`,
+    async (fd) => api("/admin/c/chapters", { method: "PUT", body: { id: fd.get("id"), order: Number(fd.get("order")), icon: fd.get("icon"), title: readLang(fd, "title") } }),
+    id ? () => api("/admin/c/chapters/" + encodeURIComponent(id), { method: "DELETE" }) : null);
+};
+
+window.editGlossary = (id) => {
+  const g = S.glossary.find((x) => (x.id || x.term) === id) || {};
+  openDialog(`<h2>Glossary term</h2><label>Term</label><input name="term" value="${esc(g.term)}" required /><label>Definition</label><textarea name="def">${esc(g.def)}</textarea>`,
+    async (fd) => api("/admin/c/glossary", { method: "PUT", body: { id: g.id || fd.get("term"), term: fd.get("term"), def: fd.get("def") } }),
+    id ? () => api("/admin/c/glossary/" + encodeURIComponent(id), { method: "DELETE" }) : null);
+};
+
+window.saveFreeTest = async (id) => {
+  const t = S.freetests.find((x) => x.id === id);
+  const ids = $("#ft-" + CSS.escape(id)).value.split(/\s+/).filter(Boolean);
+  const unknown = ids.filter((x) => !S.questions.some((q) => q.id === x));
+  if (unknown.length) return toast("Unknown IDs: " + unknown.join(", "));
+  await api("/admin/c/freetests", { method: "PUT", body: { ...t, questionIds: ids } });
+  await loadAll(); toast("Saved");
+};
+
+window.filterUsers = () => { const s = $("#uSearch").value.toLowerCase(); document.querySelectorAll("#uBody tr").forEach((tr) => (tr.style.display = tr.dataset.email.includes(s) ? "" : "none")); };
+window.userDetail = async (sub) => {
+  const items = await api("/admin/users/" + encodeURIComponent(sub));
+  const ent = items.find((i) => i.sk === "ENT#premium");
+  const prem = ent?.active;
+  const prog = items.find((i) => i.sk === "PROGRESS")?.data;
+  openDialog(`<h2>User</h2><p><b>${esc(items.find((i) => i.sk === "PROFILE")?.email)}</b><br><span class="muted">${esc(sub)}</span></p>
+    <p>Premium: <b>${prem ? "Yes (" + esc(ent.source) + ")" : "No"}</b></p>
+    <p class="muted">Attempts: ${prog?.attempts?.length ?? 0} · Lessons done: ${prog?.lessonsDone?.length ?? 0}</p>
+    <h3>Purchases</h3><table>${items.filter((i) => i.sk.startsWith("PURCHASE#")).map((p) => `<tr><td>${esc(p.at)}</td><td>${esc(p.source)}</td><td>${esc(p.amount)} ${esc(p.currency)}</td></tr>`).join("") || '<tr><td class="muted">None</td></tr>'}</table>
+    <input type="hidden" name="premium" value="${prem ? "0" : "1"}" /><p class="muted">Saving will <b>${prem ? "revoke" : "grant"}</b> premium for this user.</p>`,
+    async (fd) => api(`/admin/users/${encodeURIComponent(sub)}/premium`, { method: "PUT", body: { premium: fd.get("premium") === "1" } }));
+};
+
+window.doImport = async () => {
+  const f = $("#impFile").files[0]; if (!f) return toast("Choose a file");
+  try { const r = await api("/admin/import", { method: "POST", body: JSON.parse(await f.text()) }); $("#impOut").textContent = JSON.stringify(r); await loadAll(); toast("Imported — remember to Publish"); }
+  catch (e) { $("#impOut").textContent = e.message; }
+};
+window.doExport = () => {
+  const blob = new Blob([JSON.stringify({ chapters: S.chapters, lessons: S.lessons, questions: S.questions, glossary: S.glossary, freeTests: S.freetests }, null, 2)], { type: "application/json" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `content-${new Date().toISOString().slice(0, 10)}.json` }); a.click();
+};
+
+// ── Boot ────────────────────────────────────────────────
+(async () => {
+  $("#loginBtn").onclick = login;
+  const code = new URLSearchParams(location.search).get("code");
+  try { if (code) await finishLogin(code); } catch (e) { $("#login").insertAdjacentHTML("beforeend", `<p class="err">${esc(e.message)}</p>`); }
+  const cl = token() && claims();
+  if (!cl || cl.exp * 1000 < Date.now()) return;
+  if (!String(cl["cognito:groups"] || "").includes("admin")) { $("#main").innerHTML = '<p class="err">Your account is not in the admin group.</p>'; return; }
+  $("#who").textContent = cl.email;
+  $("#logoutBtn").hidden = $("#publishBtn").hidden = $("#nav").hidden = false;
+  $("#logoutBtn").onclick = logout;
+  $("#publishBtn").onclick = async (e) => { e.target.disabled = true; try { const r = await api("/admin/publish", { method: "POST" }); toast(`Published ${r.questions} questions, ${r.lessons} lessons`); } catch (err) { toast(err.message); } e.target.disabled = false; };
+  $("#nav").innerHTML = Object.keys(views).map((v) => `<button>${v}</button>`).join("");
+  $("#nav").onclick = (e) => e.target.tagName === "BUTTON" && show(e.target.textContent);
+  await loadAll();
+  show("Dashboard");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+# 🍁 Citizenship Test Prep
+
+Study app for the Canadian citizenship test. One codebase runs on **web, Android and iOS**. A simple **browser admin panel** manages the content, and the whole backend runs on **AWS**.
+
+| | Free | Premium (one-time, lifetime) |
+|---|---|---|
+| 3 full practice tests (20 questions each) | ✓ | ✓ |
+| Answers + explanations after each test | ✓ | ✓ |
+| Saved progress, history, readiness score | — | ✓ |
+| Full question bank, exam simulator (20 random, 45 min) | — | ✓ |
+| Practice by chapter, review of mistakes, all-questions mode | — | ✓ |
+| All lessons with text-to-speech audio, full glossary | 1 preview lesson | ✓ |
+| Offline, dark mode, reminders, EN / FR / UK interface | ✓ | ✓ |
+
+Free users can take the 3 tests without creating an account. Their results are shown but never saved: **progress is the paid feature**.
+
+---
+
+## Repository layout
+
+```
+app/        Expo (React Native) app — web, iOS, Android
+admin/      Single-file browser admin panel (static HTML)
+backend/    AWS Lambda API (TypeScript, no SDK dependencies for payments)
+infra/      AWS CDK stack — everything is created by `cdk deploy`
+content/    Source questions & lessons → build.mjs → seed.json + app/src/data/free.json
+scripts/    Deploy helpers
+```
+
+## Architecture
+
+```
+ iOS / Android app ──┐                          ┌── Cognito (sign-in: email, Google, Apple)
+ Web app (CloudFront)├── API Gateway (HTTP) ── Lambda ──┼── DynamoDB (content, users, purchases, progress)
+ Admin (CloudFront) ─┘                          ├── S3 content bucket → free.json (public via CloudFront)
+                                                │                     → full.json (signed URL, premium only)
+                                                └── Secrets Manager (Stripe / PayPal / RevenueCat keys)
+ Stripe ─webhook─▶ /pay/stripe/webhook     PayPal ─capture─▶ /pay/paypal/capture
+ Apple/Google IAP ─▶ RevenueCat ─webhook─▶ /pay/revenuecat/webhook
+```
+
+* **Content is published as JSON bundles.** Admins edit in DynamoDB, then click **Publish** to write `free.json` and `full.json` to S3. Apps cache the bundle, so they work offline.
+* **Payments:** in Canada, Apple and Google require their own in-app purchase for unlocking digital content inside mobile apps. So:
+  * **Web:** Stripe Checkout (cards, Apple Pay, Google Pay) or PayPal.
+  * **iOS and Android:** Apple and Google in-app purchase through RevenueCat.
+  * All of them grant the same `premium` entitlement on the user's account, so **one purchase unlocks every platform**.
+* **Region:** `ca-central-1` (Montreal) keeps user data in Canada.
+
+---
+
+## 1. AWS account (one time)
+
+1. In your existing AWS account, go to **AWS Organizations → Create organization**, then **Add account → Create** `citizenship-prod`, using its own email (e.g. `you+citizenship@gmail.com`).
+2. Turn on **IAM Identity Center** and give yourself *AdministratorAccess* to `citizenship-prod`.
+3. On your computer, run `aws configure sso` and name the profile `citizenship-prod`.
+4. In the new account, add an **AWS Budgets** alert (e.g. $20/month).
+5. Bootstrap CDK once:
+   ```bash
+   npx cdk bootstrap aws://<ACCOUNT_ID>/ca-central-1 --profile citizenship-prod
+   ```
+
+Add a `citizenship-dev` account later, once you have paying users. The same code deploys there with `--profile citizenship-dev`.
+
+## 2. Deploy the backend
+
+```bash
+cd infra && npm install
+AWS_PROFILE=citizenship-prod npm run deploy      # writes ../cdk-outputs.json
+```
+
+## 3. Deploy the web app and admin panel
+
+```bash
+cd app && npm install && npx expo install --fix && cd ..
+AWS_PROFILE=citizenship-prod ./scripts/deploy-frontends.sh
+```
+
+## 4. Make yourself an admin and load the content
+
+1. Open the **Admin URL** from the output, click **Sign in → Sign up**, and confirm your email.
+2. Run `AWS_PROFILE=citizenship-prod ./scripts/make-admin.sh you@example.com`.
+3. Sign out of the admin panel and sign back in.
+4. Go to **Import**, upload `content/dist/seed.json`, then click **Publish content**.
+
+## 5. Payments
+
+Put the real values into the **PaymentSecrets** secret in Secrets Manager (its ARN is in the outputs). Start with test/sandbox keys.
+
+| Key | Where to get it |
+|---|---|
+| `STRIPE_SECRET_KEY` | Stripe → Developers → API keys |
+| `STRIPE_PRICE_ID` | Stripe → Products → create "Premium (lifetime)", one-time price e.g. 14.99 CAD |
+| `STRIPE_WEBHOOK_SECRET` | Stripe → Webhooks → add endpoint `<ApiUrl>/pay/stripe/webhook`, events `checkout.session.completed`, `charge.refunded` |
+| `PAYPAL_CLIENT_ID` / `PAYPAL_SECRET` / `PAYPAL_ENV` | developer.paypal.com → Apps & Credentials (`sandbox` then `live`) |
+| `REVENUECAT_WEBHOOK_AUTH` | Any long random string. Paste the same value in RevenueCat → Integrations → Webhooks → Authorization header, URL `<ApiUrl>/pay/revenuecat/webhook` |
+
+Keep the PayPal price in sync with Stripe: `cdk deploy -c priceAmount=14.99`.
+
+**Mobile in-app purchase:**
+1. Create a **non-consumable** product `premium_lifetime` in App Store Connect and Google Play Console.
+2. In RevenueCat, attach it to an entitlement named **`premium`** inside the *current* offering.
+3. Put the RevenueCat public SDK keys in `app/.env` (`EXPO_PUBLIC_RC_IOS_KEY`, `EXPO_PUBLIC_RC_ANDROID_KEY`).
+
+## 6. Build the mobile apps
+
+```bash
+cd app
+npx eas build --platform ios       # needs an Apple Developer account ($99/yr)
+npx eas build --platform android   # needs a Google Play developer account ($25 once)
+```
+
+Purchases need a dev build, not Expo Go.
+
+---
+
+## Running locally
+
+```bash
+cd app && npm install && npx expo install --fix
+npx expo start --web     # or press i / a for simulators
+```
+
+Without `app/.env` the app runs in **demo mode**: it's fully offline, uses the bundled free tests, and has payments and sign-in turned off. That's handy for UI work.
+
+## Editing content
+
+* **Day to day:** use the admin panel. You can edit questions in EN, FR and UK, mark the correct answer, set the chapter, mark questions as draft or published, edit lessons, set which questions make up the 3 free tests, and export or import JSON. Click **Publish** when you're done.
+* **In bulk:** edit `content/source/*.mjs`, run `node content/build.mjs`, then import `content/dist/seed.json`.
+* The question bank is growing toward 700–800 questions. See `content/source/`.
+
+## Compliance notes (read before launch)
+
+* **Copyright:** *Discover Canada* is © Crown (IRCC). Reproducing it **commercially** needs written permission. This project ships **original** study notes and questions based on the guide's facts, and links to the free official guide. Don't paste guide text into lessons. Also don't use the Canada wordmark or Government of Canada symbols.
+* **Disclaimer:** the app states that it is not affiliated with the Government of Canada (keep this for store review).
+* **App Store / Google Play:** account deletion is built in (Settings → Delete account), as is restoring purchases. Mobile builds never show Stripe or PayPal.
+* **Privacy policy:** you need a privacy policy URL for both stores. The app collects email, progress and purchase records.
+
+## Cost estimate (launch)
+
+Lambda, API Gateway, DynamoDB on-demand, S3 and CloudFront together cost about **$1–5/month** at low volume. Cognito is free up to 10k monthly active users. Payment fees:
+* Stripe: 2.9% + $0.30
+* PayPal: about 2.9% + fixed fee
+* Apple and Google: 15% under their small-business programs

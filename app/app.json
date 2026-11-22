@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Citizenship Test Prep",
+    "slug": "citizenship-test-prep",
+    "scheme": "citizenship",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": { "bundleIdentifier": "ca.citizenshipprep.app", "supportsTablet": true },
+    "android": { "package": "ca.citizenshipprep.app" },
+    "web": { "bundler": "metro", "output": "single", "favicon": "./assets/favicon.png" },
+    "plugins": ["expo-router", "expo-web-browser", ["expo-notifications", {}]],
+    "experiments": { "typedRoutes": false }
+  }
+}

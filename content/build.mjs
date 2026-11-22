@@ -1,0 +1,85 @@
+// Builds content bundles from content/source/*.mjs
+//   node content/build.mjs
+// Outputs:
+//   content/dist/seed.json        full content (for DynamoDB seeding via scripts/seed.mjs)
+//   app/src/data/free.json        free bundle shipped inside the app (3 free tests + chapter list + 1 free lesson)
+import { writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { questions as raw } from "./source/questions.mjs";
+import { chapters, lessons, glossary } from "./source/lessons.mjs";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const FREE_SETS = 3, PER_SET = 20;
+
+// deterministic PRNG so option order is stable between builds
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32); }
+
+const chapterIds = new Set(chapters.map((c) => c.id));
+const seenPrompts = new Set();
+const questions = raw.map(([chapter, prompt, opts, explanation], i) => {
+  if (!chapterIds.has(chapter)) throw new Error(`Q${i}: unknown chapter ${chapter}`);
+  if (opts.length !== 4) throw new Error(`Q${i}: needs 4 options`);
+  if (new Set(opts).size !== 4) throw new Error(`Q${i}: duplicate options`);
+  if (seenPrompts.has(prompt)) throw new Error(`Q${i}: duplicate prompt`);
+  seenPrompts.add(prompt);
+  const r = rng((i + 1) * 2654435761);
+  for (let k = 0; k < 5; k++) r();
+  const order = [0, 1, 2, 3];
+  for (let k = 3; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+  return {
+    id: `q${String(i + 1).padStart(4, "0")}`,
+    chapter,
+    prompt: { en: prompt },
+    options: order.map((k) => ({ en: opts[k] })),
+    correct: order.indexOf(0),
+    explanation: { en: explanation },
+    freeSet: null,
+    status: "published",
+  };
+});
+
+// Assign the 3 free tests: walk chapters round-robin so each test covers every topic.
+const byChapter = new Map(chapters.map((c) => [c.id, questions.filter((q) => q.chapter === c.id)]));
+const sets = [[], [], []];
+let s = 0;
+while (sets.some((x) => x.length < PER_SET)) {
+  let progressed = false;
+  for (const c of chapters) {
+    const pool = byChapter.get(c.id);
+    if (!pool.length) continue;
+    while (sets[s].length >= PER_SET) s = (s + 1) % FREE_SETS;
+    const q = pool.shift();
+    q.freeSet = s + 1;
+    sets[s].push(q.id);
+    s = (s + 1) % FREE_SETS;
+    progressed = true;
+    if (sets.every((x) => x.length >= PER_SET)) break;
+  }
+  if (!progressed) throw new Error("Not enough questions for free sets");
+}
+
+const freeTests = sets.map((ids, i) => ({ id: `free-${i + 1}`, title: { en: `Free practice test ${i + 1}`, fr: `Test gratuit ${i + 1}` }, questionIds: ids }));
+const version = new Date().toISOString();
+const full = { version, chapters, lessons, glossary, questions, freeTests };
+
+const free = {
+  version,
+  chapters,
+  lessons: lessons.filter((l) => l.free),
+  glossary: glossary.slice(0, 5),
+  questions: questions.filter((q) => q.freeSet),
+  freeTests,
+  counts: { questions: questions.length, lessons: lessons.length, glossary: glossary.length },
+};
+
+function out(rel, data) {
+  const p = join(here, "..", rel);
+  mkdirSync(dirname(p), { recursive: true });
+  writeFileSync(p, JSON.stringify(data, null, 2));
+  console.log("wrote", rel);
+}
+out("content/dist/seed.json", full);
+out("app/src/data/free.json", free);
+console.log(`${questions.length} questions, ${lessons.length} lessons, free sets:`, sets.map((x) => x.length).join("/"));
+const dist = [0, 0, 0, 0]; questions.forEach((q) => dist[q.correct]++); console.log("correct-index distribution", dist);

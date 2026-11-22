@@ -1,0 +1,96 @@
+import { randomUUID } from "node:crypto";
+import { batchPut, clean, del, get, put, queryAll } from "../lib/db";
+import { grantPremium, revokePremium } from "../lib/entitlements";
+import { Event, HttpError, body, json } from "../lib/http";
+
+// Content collections editable in the admin panel → DynamoDB partition key
+const KINDS: Record<string, string> = {
+  questions: "Q", lessons: "LESSON", chapters: "CHAPTER", glossary: "GLOSSARY", freetests: "FREETEST",
+};
+
+function kindPk(kind: string) {
+  const pk = KINDS[kind];
+  if (!pk) throw new HttpError(404, "Unknown collection");
+  return pk;
+}
+
+function validate(kind: string, item: any) {
+  const req = (cond: any, msg: string) => { if (!cond) throw new HttpError(400, msg); };
+  if (kind === "questions") {
+    req(item.prompt?.en, "prompt.en required");
+    req(Array.isArray(item.options) && item.options.length >= 2 && item.options.every((o: any) => o?.en), "at least 2 options with .en");
+    req(Number.isInteger(item.correct) && item.correct >= 0 && item.correct < item.options.length, "correct index out of range");
+    req(item.chapter, "chapter required");
+    item.status = item.status === "draft" ? "draft" : "published";
+  }
+  if (kind === "lessons") { req(item.title?.en && item.body?.en && item.chapter, "title.en, body.en, chapter required"); }
+  if (kind === "chapters") { req(item.id && item.title?.en, "id and title.en required"); }
+  if (kind === "glossary") { req(item.term && item.def, "term and def required"); item.id = item.id || item.term; }
+  if (kind === "freetests") { req(Array.isArray(item.questionIds), "questionIds required"); }
+}
+
+export async function list(_ev: Event, kind: string) {
+  const items = await queryAll(kindPk(kind));
+  return json(200, items.map(clean));
+}
+
+export async function upsert(ev: Event, kind: string) {
+  const pk = kindPk(kind);
+  const item = body<any>(ev);
+  validate(kind, item);
+  item.id = item.id || (kind === "questions" ? `q${Date.now().toString(36)}` : randomUUID());
+  item.updatedAt = new Date().toISOString();
+  await put({ ...item, pk, sk: String(item.id) });
+  return json(200, item);
+}
+
+export async function remove(_ev: Event, kind: string, id: string) {
+  await del(kindPk(kind), id);
+  return json(200, { deleted: id });
+}
+
+/** Bulk import: { questions: [...], lessons: [...], ... } — same shape as content/dist/seed.json */
+export async function importBundle(ev: Event) {
+  const b = body<any>(ev);
+  let n = 0;
+  for (const [kind, pk] of Object.entries(KINDS)) {
+    const key = kind === "freetests" ? "freeTests" : kind;
+    const items: any[] = b[key] ?? [];
+    items.forEach((it) => validate(kind, it));
+    await batchPut(items.map((it) => ({ ...it, pk, sk: String(it.id ?? it.term) })));
+    n += items.length;
+  }
+  return json(200, { imported: n });
+}
+
+export async function users() {
+  const [list, purchases] = await Promise.all([queryAll("USERS"), queryAll("PURCHASES", { desc: true, limit: 500 })]);
+  const paid = new Set(purchases.map((p: any) => p.sub));
+  return json(200, list.map((u: any) => ({ sub: u.sk, email: u.email, createdAt: u.createdAt, hasPurchase: paid.has(u.sk) })));
+}
+
+export async function userDetail(_ev: Event, sub: string) {
+  const items = await queryAll(`USER#${sub}`);
+  return json(200, items.map((i: any) => ({ sk: i.sk, ...clean(i) })));
+}
+
+export async function purchases() {
+  return json(200, (await queryAll("PURCHASES", { desc: true, limit: 500 })).map(clean));
+}
+
+export async function setPremium(ev: Event, sub: string) {
+  const { premium } = body<{ premium: boolean }>(ev);
+  if (premium) await grantPremium(sub, "admin", `admin-${Date.now()}`);
+  else await revokePremium(sub, "admin");
+  return json(200, { sub, premium: !!premium, ent: await get(`USER#${sub}`, "ENT#premium") });
+}
+
+export async function stats() {
+  const [q, l, u, p] = await Promise.all([queryAll("Q"), queryAll("LESSON"), queryAll("USERS"), queryAll("PURCHASES")]);
+  const revenue: Record<string, number> = {};
+  p.forEach((x: any) => { if (x.amount) revenue[x.currency || "?"] = (revenue[x.currency || "?"] || 0) + Number(x.amount); });
+  return json(200, {
+    questions: q.length, published: q.filter((x: any) => x.status === "published").length,
+    lessons: l.length, users: u.length, purchases: p.length, revenue,
+  });
+}

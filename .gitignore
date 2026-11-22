@@ -1,0 +1,15 @@
+node_modules/
+.expo/
+dist/
+!content/dist/
+web-build/
+*.log
+.env
+.env.*
+!.env.example
+admin/config.js
+cdk.out/
+cdk-outputs.json
+ios/
+android/
+.DS_Store

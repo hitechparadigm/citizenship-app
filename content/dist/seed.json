@@ -1,0 +1,3609 @@
+{
+  "version": "2026-11-22T18:08:26.467Z",
+  "chapters": [
+    {
+      "id": "rights",
+      "order": 1,
+      "icon": "⚖️",
+      "title": {
+        "en": "Rights and Responsibilities",
+        "fr": "Droits et responsabilités"
+      }
+    },
+    {
+      "id": "who",
+      "order": 2,
+      "icon": "🍁",
+      "title": {
+        "en": "Who We Are",
+        "fr": "Qui nous sommes"
+      }
+    },
+    {
+      "id": "history",
+      "order": 3,
+      "icon": "📜",
+      "title": {
+        "en": "Canada's History",
+        "fr": "L'histoire du Canada"
+      }
+    },
+    {
+      "id": "modern",
+      "order": 4,
+      "icon": "🏙️",
+      "title": {
+        "en": "Modern Canada",
+        "fr": "Le Canada moderne"
+      }
+    },
+    {
+      "id": "government",
+      "order": 5,
+      "icon": "🏛️",
+      "title": {
+        "en": "How Canadians Govern Themselves",
+        "fr": "Le gouvernement"
+      }
+    },
+    {
+      "id": "elections",
+      "order": 6,
+      "icon": "🗳️",
+      "title": {
+        "en": "Federal Elections",
+        "fr": "Les élections fédérales"
+      }
+    },
+    {
+      "id": "justice",
+      "order": 7,
+      "icon": "👩‍⚖️",
+      "title": {
+        "en": "The Justice System",
+        "fr": "Le système judiciaire"
+      }
+    },
+    {
+      "id": "symbols",
+      "order": 8,
+      "icon": "🏒",
+      "title": {
+        "en": "Canadian Symbols",
+        "fr": "Les symboles canadiens"
+      }
+    },
+    {
+      "id": "economy",
+      "order": 9,
+      "icon": "💼",
+      "title": {
+        "en": "Canada's Economy",
+        "fr": "L'économie"
+      }
+    },
+    {
+      "id": "regions",
+      "order": 10,
+      "icon": "🗺️",
+      "title": {
+        "en": "Canada's Regions",
+        "fr": "Les régions du Canada"
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "rights-1",
+      "chapter": "rights",
+      "order": 1,
+      "free": true,
+      "title": {
+        "en": "Where Canadian rights come from"
+      },
+      "body": {
+        "en": "Canadian freedoms rest on centuries of tradition. Two big building blocks:\n\n- **Magna Carta (1215)** — the English charter that started the idea that even rulers must obey the law.\n- **The Charter of Rights and Freedoms (1982)** — added to the Constitution and begins by recognizing the supremacy of God and the rule of law.\n\nThe Constitution Act, 1867 describes the goal of **\"Peace, Order and Good Government\"**, a phrase worth remembering for the test."
+      }
+    },
+    {
+      "id": "rights-2",
+      "chapter": "rights",
+      "order": 2,
+      "title": {
+        "en": "Freedoms protected by the Charter"
+      },
+      "body": {
+        "en": "The Charter protects **fundamental freedoms**:\n\n- freedom of conscience and religion\n- freedom of thought, belief, opinion and expression (including speech and the press)\n- freedom of peaceful assembly\n- freedom of association\n\nIt also protects **mobility rights** (live and work anywhere in Canada, leave and return freely), **Aboriginal peoples' rights**, **official language rights**, **minority language education rights** and **multiculturalism**.\n\n**Habeas corpus** means a person who is detained can challenge that detention in court."
+      }
+    },
+    {
+      "id": "rights-3",
+      "chapter": "rights",
+      "order": 3,
+      "title": {
+        "en": "Responsibilities of citizens"
+      },
+      "body": {
+        "en": "Rights come with responsibilities. Know this list:\n\n- obeying the law\n- taking responsibility for yourself and your family (getting a job, taking care of family)\n- serving on a jury when called\n- voting in elections\n- helping others in the community (volunteering)\n- protecting and enjoying our heritage and environment\n\nMilitary service is **not** compulsory, but serving in the Canadian Forces, police or fire services is an honourable choice. Men and women are **equal** under the law."
+      }
+    },
+    {
+      "id": "who-1",
+      "chapter": "who",
+      "order": 1,
+      "title": {
+        "en": "Indigenous peoples, French and English"
+      },
+      "body": {
+        "en": "Canada was built by three founding peoples: **Aboriginal, French and British**.\n\nIndigenous peoples are recognized in three groups: **First Nations, Inuit and Métis**. \"Inuit\" means *the people* in Inuktitut. The Métis are a distinct people of mixed Indigenous and European ancestry.\n\nFrom the 1800s until the 1980s many Indigenous children were placed in **residential schools**. In **2008** Ottawa formally apologized.\n\n**English and French** are the official languages (Official Languages Act, **1969**). Acadians descend from French colonists who arrived in the Maritimes from **1604**; many were deported during the **Great Upheaval (1755–1763)**. In **2006** the House of Commons recognized that Quebecers form a nation within a united Canada."
+      }
+    },
+    {
+      "id": "history-1",
+      "chapter": "history",
+      "order": 1,
+      "title": {
+        "en": "Explorers and New France"
+      },
+      "body": {
+        "en": "- **Vikings** reached Newfoundland about 1,000 years ago (L'Anse aux Meadows).\n- **John Cabot** mapped the Atlantic shore in **1497**.\n- **Jacques Cartier** made three voyages (1534–1542) up the St. Lawrence; the word *kanata* (village) became \"Canada\".\n- **Samuel de Champlain** helped found the first European settlement north of Florida (1604) and founded **Quebec City in 1608**.\n- The **Hudson's Bay Company** received trading rights in **1670**.\n- In **1759** the British defeated the French at the **Plains of Abraham**."
+      }
+    },
+    {
+      "id": "history-2",
+      "chapter": "history",
+      "order": 2,
+      "title": {
+        "en": "From Loyalists to responsible government"
+      },
+      "body": {
+        "en": "- **Quebec Act (1774):** religious freedom for Catholics, French civil law.\n- **Loyalists:** more than 40,000 people loyal to the Crown came north after the American Revolution.\n- **Constitutional Act (1791):** created Upper Canada (Ontario) and Lower Canada (Quebec).\n- **1793:** Upper Canada moved to abolish slavery; slavery ended across the British Empire in **1833**.\n- **War of 1812:** Sir Isaac Brock, Laura Secord and Charles de Salaberry defended Canada.\n- **Responsible government:** Nova Scotia first (1847–48); ministers must keep the confidence of elected members."
+      }
+    },
+    {
+      "id": "history-3",
+      "chapter": "history",
+      "order": 3,
+      "title": {
+        "en": "Confederation and expansion"
+      },
+      "body": {
+        "en": "On **July 1, 1867** Ontario, Quebec, Nova Scotia and New Brunswick formed the **Dominion of Canada**. Sir John A. Macdonald became the first Prime Minister; Sir Leonard Tilley suggested the word \"Dominion\".\n\nJoining dates to remember: Manitoba and NWT **1870**, BC **1871**, PEI **1873**, Yukon **1898**, Alberta and Saskatchewan **1905**, Newfoundland and Labrador **1949**, Nunavut **1999**.\n\nLouis Riel led the Métis and is seen as the founder of Manitoba. The NWMP (now RCMP) was created in **1873**. The CPR's last spike was driven at **Craigellachie, BC in 1885**."
+      }
+    },
+    {
+      "id": "history-4",
+      "chapter": "history",
+      "order": 4,
+      "title": {
+        "en": "The World Wars"
+      },
+      "body": {
+        "en": "- **Vimy Ridge (April 1917):** a defining Canadian victory; about 10,000 killed or wounded.\n- **Women's vote:** Manitoba first (1916); Agnes Macphail first woman MP (1921).\n- **D-Day, June 6, 1944:** Canadians captured **Juno Beach**.\n- Canadians helped liberate **the Netherlands**.\n- **Remembrance Day (November 11):** wear a poppy; John McCrae wrote *In Flanders Fields*."
+      }
+    },
+    {
+      "id": "modern-1",
+      "chapter": "modern",
+      "order": 1,
+      "title": {
+        "en": "Canada after 1945"
+      },
+      "body": {
+        "en": "Canada was a founding member of the **United Nations (1945)** and **NATO (1949)**, and fought in the **Korean War (1950–53)**. Quebec's **Quiet Revolution** in the 1960s brought rapid change. The Constitution was patriated with the Charter in **1982**. **Terry Fox** began his Marathon of Hope in 1980."
+      }
+    },
+    {
+      "id": "government-1",
+      "chapter": "government",
+      "order": 1,
+      "title": {
+        "en": "Parliament, the Crown and the PM"
+      },
+      "body": {
+        "en": "Canada is a **federal state, a parliamentary democracy and a constitutional monarchy**.\n\n- **Head of State:** the Sovereign (King Charles III), represented by the **Governor General** and, in provinces, by **Lieutenant Governors**. Territories have **Commissioners**.\n- **Head of Government:** the **Prime Minister**, who chooses Cabinet ministers.\n- **Parliament** = Sovereign + Senate + House of Commons.\n- **Senators** are appointed on the PM's advice and serve until **75**.\n- A bill needs **three readings** in both houses plus **Royal Assent**.\n- Branches: **executive, legislative, judicial**."
+      }
+    },
+    {
+      "id": "government-2",
+      "chapter": "government",
+      "order": 2,
+      "title": {
+        "en": "Who does what"
+      },
+      "body": {
+        "en": "- **Federal:** defence, foreign policy, currency, criminal law, citizenship, interprovincial trade.\n- **Provincial:** education, health care, natural resources, property and civil rights, highways, municipal government.\n- **Shared:** agriculture and immigration.\n- **Municipal:** led by a mayor or reeve and councillors.\n\nA party with at least half the seats forms a **majority government**."
+      }
+    },
+    {
+      "id": "elections-1",
+      "chapter": "elections",
+      "order": 1,
+      "title": {
+        "en": "Voting in federal elections"
+      },
+      "body": {
+        "en": "- To vote you must be a **citizen**, **18 or older** on election day, and on the **voters' list**.\n- Canada is divided into **ridings** (electoral districts); each elects one **MP**.\n- The candidate with **the most votes** wins (first-past-the-post).\n- Elections are held on the **third Monday in October every four years** unless called earlier.\n- Voting is by **secret ballot**. Elections Canada mails a **voter information card**."
+      }
+    },
+    {
+      "id": "justice-1",
+      "chapter": "justice",
+      "order": 1,
+      "title": {
+        "en": "Courts and police"
+      },
+      "body": {
+        "en": "Key principles: **rule of law**, **presumption of innocence**, and **due process**.\n\n- The **Supreme Court of Canada** is the highest court.\n- **Small claims court** handles disputes over small amounts.\n- The **RCMP** enforces federal laws everywhere and acts as provincial police except in **Ontario** (OPP) and **Quebec** (Sûreté du Québec)."
+      }
+    },
+    {
+      "id": "symbols-1",
+      "chapter": "symbols",
+      "order": 1,
+      "title": {
+        "en": "Symbols, holidays and sports"
+      },
+      "body": {
+        "en": "- **Flag:** first raised in **1965**. **Anthem:** *O Canada* (proclaimed 1980).\n- **Motto:** *A Mari Usque ad Mare* — from sea to sea.\n- **Sports:** hockey (winter), lacrosse (summer). Lord Stanley donated the **Stanley Cup (1892)**.\n- **Beaver** — fur-trade emblem. **Victoria Cross** — highest military honour.\n- **Holidays:** Canada Day (July 1), Vimy Day (April 9), Remembrance Day (November 11)."
+      }
+    },
+    {
+      "id": "economy-1",
+      "chapter": "economy",
+      "order": 1,
+      "title": {
+        "en": "How Canada earns its living"
+      },
+      "body": {
+        "en": "Three main industries: **service**, **manufacturing** and **natural resources**. Most Canadians (over 75%) work in services. Canada is a member of the **G7**, and the **United States** is its largest trading partner."
+      }
+    },
+    {
+      "id": "regions-1",
+      "chapter": "regions",
+      "order": 1,
+      "title": {
+        "en": "Five regions, 13 capitals"
+      },
+      "body": {
+        "en": "Regions: **Atlantic, Central, Prairie, West Coast, North**. Capital of Canada: **Ottawa** (chosen 1857).\n\nProvinces and territories with their capitals:\n\n- Newfoundland and Labrador — St. John's\n- Prince Edward Island — Charlottetown\n- Nova Scotia — Halifax\n- New Brunswick — Fredericton (only officially bilingual province)\n- Quebec — Quebec City\n- Ontario — Toronto (over one-third of Canadians)\n- Manitoba — Winnipeg\n- Saskatchewan — Regina\n- Alberta — Edmonton\n- British Columbia — Victoria\n- Yukon — Whitehorse\n- Northwest Territories — Yellowknife\n- Nunavut — Iqaluit (\"Nunavut\" = our land)"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Confederation",
+      "def": "The union of provinces that created the Dominion of Canada on July 1, 1867."
+    },
+    {
+      "term": "Constitutional monarchy",
+      "def": "A system where the Sovereign is Head of State but governs according to a constitution."
+    },
+    {
+      "term": "Habeas corpus",
+      "def": "The right to challenge unlawful detention by the state."
+    },
+    {
+      "term": "Riding",
+      "def": "An electoral district; voters in each riding elect one MP."
+    },
+    {
+      "term": "Royal Assent",
+      "def": "The final step that turns a bill passed by Parliament into law."
+    },
+    {
+      "term": "Responsible government",
+      "def": "Ministers must have the confidence of the elected assembly to govern."
+    },
+    {
+      "term": "Loyalists",
+      "def": "People loyal to the Crown who left the U.S. after the American Revolution."
+    },
+    {
+      "term": "Métis",
+      "def": "A distinct people of mixed Indigenous and European ancestry."
+    },
+    {
+      "term": "Inuit",
+      "def": "Indigenous people of the Arctic; the word means 'the people'."
+    },
+    {
+      "term": "Premier",
+      "def": "Head of a provincial or territorial government."
+    },
+    {
+      "term": "Lieutenant Governor",
+      "def": "The Sovereign's representative in a province."
+    },
+    {
+      "term": "Commissioner",
+      "def": "Represents the federal government in a territory."
+    },
+    {
+      "term": "First-past-the-post",
+      "def": "Electoral system where the candidate with the most votes wins."
+    },
+    {
+      "term": "Rule of law",
+      "def": "Everyone, including government, must obey the law."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q0001",
+      "chapter": "rights",
+      "prompt": {
+        "en": "In what year was the Canadian Charter of Rights and Freedoms added to the Constitution?"
+      },
+      "options": [
+        {
+          "en": "1931"
+        },
+        {
+          "en": "1867"
+        },
+        {
+          "en": "1960"
+        },
+        {
+          "en": "1982"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The Charter was entrenched in the Constitution of Canada in 1982."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0002",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Which document, signed in England in 1215, is the foundation of many Canadian freedoms?"
+      },
+      "options": [
+        {
+          "en": "The Quebec Act"
+        },
+        {
+          "en": "Magna Carta"
+        },
+        {
+          "en": "The Royal Proclamation"
+        },
+        {
+          "en": "The Statute of Westminster"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Canadian law has roots in Magna Carta (the Great Charter of Freedoms), signed in 1215."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0003",
+      "chapter": "rights",
+      "prompt": {
+        "en": "What does 'habeas corpus' protect?"
+      },
+      "options": [
+        {
+          "en": "The right to a free education"
+        },
+        {
+          "en": "The right to vote in secret"
+        },
+        {
+          "en": "The right to own property"
+        },
+        {
+          "en": "The right to challenge unlawful detention by the state"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Habeas corpus is the right of a detained person to challenge their detention before a court."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0004",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Which of these is a fundamental freedom protected by the Charter?"
+      },
+      "options": [
+        {
+          "en": "Freedom of peaceful assembly"
+        },
+        {
+          "en": "Freedom from jury duty"
+        },
+        {
+          "en": "Freedom from paying taxes"
+        },
+        {
+          "en": "Freedom to drive without a licence"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Fundamental freedoms include conscience and religion; thought, belief, opinion and expression; peaceful assembly; and association."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0005",
+      "chapter": "rights",
+      "prompt": {
+        "en": "What do 'mobility rights' allow Canadians to do?"
+      },
+      "options": [
+        {
+          "en": "Drive in any country"
+        },
+        {
+          "en": "Move to any country without a passport"
+        },
+        {
+          "en": "Change provinces only with permission"
+        },
+        {
+          "en": "Live and work anywhere in Canada, and enter and leave the country freely"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Mobility rights let Canadians live and work anywhere in Canada, enter and leave Canada freely, and apply for a passport."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0006",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Which of the following is a responsibility of Canadian citizens?"
+      },
+      "options": [
+        {
+          "en": "Joining the military"
+        },
+        {
+          "en": "Owning a home"
+        },
+        {
+          "en": "Serving on a jury when called"
+        },
+        {
+          "en": "Belonging to a political party"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Citizen responsibilities include obeying the law, serving on a jury, voting, helping others, and protecting heritage and the environment."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0007",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Is military service compulsory in Canada?"
+      },
+      "options": [
+        {
+          "en": "No, but serving in the Canadian Forces is a noble way to contribute"
+        },
+        {
+          "en": "Yes, for all men aged 18 to 25"
+        },
+        {
+          "en": "Yes, for all citizens for one year"
+        },
+        {
+          "en": "Only during elections"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "There is no compulsory military service in Canada; serving is voluntary and honourable."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0008",
+      "chapter": "rights",
+      "prompt": {
+        "en": "Who must Canadians swear or affirm allegiance to in the Oath of Citizenship?"
+      },
+      "options": [
+        {
+          "en": "The Chief Justice"
+        },
+        {
+          "en": "The King of Canada, His Majesty King Charles the Third"
+        },
+        {
+          "en": "The Governor General"
+        },
+        {
+          "en": "The Prime Minister"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "New citizens swear or affirm faithful allegiance to the Sovereign, King Charles III, King of Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0009",
+      "chapter": "rights",
+      "prompt": {
+        "en": "In Canada, are men and women equal under the law?"
+      },
+      "options": [
+        {
+          "en": "Only in federal matters"
+        },
+        {
+          "en": "Yes"
+        },
+        {
+          "en": "Only in some provinces"
+        },
+        {
+          "en": "No"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Men and women are equal under the law in Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0010",
+      "chapter": "rights",
+      "prompt": {
+        "en": "What do 'Peace, Order and Good Government' refer to?"
+      },
+      "options": [
+        {
+          "en": "The title of the national anthem"
+        },
+        {
+          "en": "The oath taken by police officers"
+        },
+        {
+          "en": "Key words in the Constitution Act, 1867, describing Canada's commitment to orderly government"
+        },
+        {
+          "en": "The motto on the Canadian flag"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The phrase comes from the Constitution Act, 1867 and expresses Canadians' commitment to orderly, good government."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0011",
+      "chapter": "who",
+      "prompt": {
+        "en": "What are the three main groups of Aboriginal (Indigenous) peoples in Canada?"
+      },
+      "options": [
+        {
+          "en": "Cree, Mohawk and Haida"
+        },
+        {
+          "en": "Inuit, Acadians and Métis"
+        },
+        {
+          "en": "First Nations, Inuit and Métis"
+        },
+        {
+          "en": "First Nations, Acadians and Loyalists"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The Constitution recognizes three groups: First Nations (formerly 'Indians'), Inuit and Métis."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0012",
+      "chapter": "who",
+      "prompt": {
+        "en": "What does the word 'Inuit' mean in Inuktitut?"
+      },
+      "options": [
+        {
+          "en": "Northern lights"
+        },
+        {
+          "en": "The people"
+        },
+        {
+          "en": "Village"
+        },
+        {
+          "en": "Our land"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Inuit means 'the people' in the Inuktitut language."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0013",
+      "chapter": "who",
+      "prompt": {
+        "en": "Who are the Métis?"
+      },
+      "options": [
+        {
+          "en": "A distinct people of mixed Indigenous and European ancestry"
+        },
+        {
+          "en": "French settlers in the Maritimes"
+        },
+        {
+          "en": "Inuit living in Nunavut"
+        },
+        {
+          "en": "Loyalists who came from the United States"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The Métis are a distinct people of mixed Indigenous and French or British ancestry; many speak Michif."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0014",
+      "chapter": "who",
+      "prompt": {
+        "en": "What are Canada's two official languages?"
+      },
+      "options": [
+        {
+          "en": "English and French"
+        },
+        {
+          "en": "French and Cree"
+        },
+        {
+          "en": "English and Spanish"
+        },
+        {
+          "en": "English and Inuktitut"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "English and French are Canada's official languages, with equal status in Parliament and federal government."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0015",
+      "chapter": "who",
+      "prompt": {
+        "en": "Who are the Acadians?"
+      },
+      "options": [
+        {
+          "en": "Descendants of Scottish settlers in Nova Scotia"
+        },
+        {
+          "en": "Loyalists who settled in New Brunswick"
+        },
+        {
+          "en": "Descendants of French colonists who began settling in the Maritimes in 1604"
+        },
+        {
+          "en": "Inuit of northern Quebec"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Acadians descend from French colonists who settled in what is now the Maritime provinces from 1604."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0016",
+      "chapter": "who",
+      "prompt": {
+        "en": "What was the 'Great Upheaval'?"
+      },
+      "options": [
+        {
+          "en": "The construction of the railway"
+        },
+        {
+          "en": "The 1837 rebellions"
+        },
+        {
+          "en": "The deportation of Acadians from their homeland between 1755 and 1763"
+        },
+        {
+          "en": "The Klondike Gold Rush"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "During the Great Upheaval, more than two-thirds of Acadians were deported by the British."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0017",
+      "chapter": "who",
+      "prompt": {
+        "en": "In 2008, what did the federal government formally apologize for?"
+      },
+      "options": [
+        {
+          "en": "The residential school system for Indigenous children"
+        },
+        {
+          "en": "The deportation of the Acadians"
+        },
+        {
+          "en": "The War of 1812"
+        },
+        {
+          "en": "The Chinese head tax only"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "In 2008 Ottawa formally apologized to former students of residential schools, which separated Indigenous children from their families."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0018",
+      "chapter": "who",
+      "prompt": {
+        "en": "Which law, passed in 1969, made English and French Canada's official languages?"
+      },
+      "options": [
+        {
+          "en": "The Quebec Act"
+        },
+        {
+          "en": "The Official Languages Act"
+        },
+        {
+          "en": "The Multiculturalism Act"
+        },
+        {
+          "en": "The Constitution Act, 1867"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The Official Languages Act (1969) gave English and French equal status in the federal government."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0019",
+      "chapter": "who",
+      "prompt": {
+        "en": "What did the House of Commons recognize about Quebecers in 2006?"
+      },
+      "options": [
+        {
+          "en": "That French is the only official language"
+        },
+        {
+          "en": "That they form a nation within a united Canada"
+        },
+        {
+          "en": "That Quebec is an independent country"
+        },
+        {
+          "en": "That Quebec has its own army"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "In 2006 the House of Commons recognized that the Québécois form a nation within a united Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0020",
+      "chapter": "who",
+      "prompt": {
+        "en": "Which three founding peoples are described in Canada's history?"
+      },
+      "options": [
+        {
+          "en": "Aboriginal, Dutch and French"
+        },
+        {
+          "en": "British, American and French"
+        },
+        {
+          "en": "Aboriginal, French and British"
+        },
+        {
+          "en": "French, Spanish and British"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Canada's three founding peoples are Aboriginal, French and British."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0021",
+      "chapter": "history",
+      "prompt": {
+        "en": "Who were the first Europeans to reach Canada, about 1,000 years ago?"
+      },
+      "options": [
+        {
+          "en": "The French"
+        },
+        {
+          "en": "The British"
+        },
+        {
+          "en": "The Vikings"
+        },
+        {
+          "en": "The Portuguese"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Norse Vikings from Iceland and Greenland reached Labrador and Newfoundland; their settlement at L'Anse aux Meadows is a World Heritage Site."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0022",
+      "chapter": "history",
+      "prompt": {
+        "en": "Who was the first explorer to map Canada's Atlantic shore, in 1497?"
+      },
+      "options": [
+        {
+          "en": "Jacques Cartier"
+        },
+        {
+          "en": "Henry Hudson"
+        },
+        {
+          "en": "Samuel de Champlain"
+        },
+        {
+          "en": "John Cabot"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "John Cabot, an Italian sailing for England, mapped the Atlantic shore in 1497."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0023",
+      "chapter": "history",
+      "prompt": {
+        "en": "Where does the name 'Canada' come from?"
+      },
+      "options": [
+        {
+          "en": "The Iroquoian word 'kanata', meaning village"
+        },
+        {
+          "en": "The name of a British king"
+        },
+        {
+          "en": "A French word for 'north'"
+        },
+        {
+          "en": "A Cree word for 'land of lakes'"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Jacques Cartier heard the Iroquoian word 'kanata' (village); by the 1550s 'Canada' appeared on maps."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0024",
+      "chapter": "history",
+      "prompt": {
+        "en": "Who explored the St. Lawrence River and claimed land for the King of France between 1534 and 1542?"
+      },
+      "options": [
+        {
+          "en": "Pierre Radisson"
+        },
+        {
+          "en": "La Salle"
+        },
+        {
+          "en": "John Cabot"
+        },
+        {
+          "en": "Jacques Cartier"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Jacques Cartier made three voyages and was the first European to explore the St. Lawrence River."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0025",
+      "chapter": "history",
+      "prompt": {
+        "en": "Who founded Quebec City in 1608?"
+      },
+      "options": [
+        {
+          "en": "Jacques Cartier"
+        },
+        {
+          "en": "Louis Riel"
+        },
+        {
+          "en": "Samuel de Champlain"
+        },
+        {
+          "en": "Comte de Frontenac"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Samuel de Champlain founded the fortress of Quebec in 1608."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0026",
+      "chapter": "history",
+      "prompt": {
+        "en": "Which company was granted exclusive trading rights in the Hudson Bay region in 1670?"
+      },
+      "options": [
+        {
+          "en": "The East India Company"
+        },
+        {
+          "en": "The North West Company"
+        },
+        {
+          "en": "The Canadian Pacific Railway"
+        },
+        {
+          "en": "The Hudson's Bay Company"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "King Charles II granted the Hudson's Bay Company exclusive trading rights over the Hudson Bay watershed in 1670."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0027",
+      "chapter": "history",
+      "prompt": {
+        "en": "What happened at the Battle of the Plains of Abraham in 1759?"
+      },
+      "options": [
+        {
+          "en": "The British defeated the French at Quebec City"
+        },
+        {
+          "en": "The French defeated the British at Montreal"
+        },
+        {
+          "en": "The Métis defeated the Canadian militia"
+        },
+        {
+          "en": "Canada defeated the United States"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "British forces under Wolfe defeated the French under Montcalm, ending France's empire in America."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0028",
+      "chapter": "history",
+      "prompt": {
+        "en": "What did the Quebec Act of 1774 do?"
+      },
+      "options": [
+        {
+          "en": "Abolished slavery"
+        },
+        {
+          "en": "United Canada into one province"
+        },
+        {
+          "en": "Created Upper and Lower Canada"
+        },
+        {
+          "en": "Allowed religious freedom for Catholics and restored French civil law"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The Quebec Act accommodated French Canadians: religious freedom for Catholics, French civil law and British criminal law."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0029",
+      "chapter": "history",
+      "prompt": {
+        "en": "Who were the United Empire Loyalists?"
+      },
+      "options": [
+        {
+          "en": "People who stayed loyal to the Crown and left the U.S. after the American Revolution"
+        },
+        {
+          "en": "Fur traders of the North West Company"
+        },
+        {
+          "en": "French settlers who stayed after 1759"
+        },
+        {
+          "en": "Soldiers in the War of 1812"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "More than 40,000 Loyalists resettled in Nova Scotia and Quebec after the American Revolution."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0030",
+      "chapter": "history",
+      "prompt": {
+        "en": "What did the Constitutional Act of 1791 do?"
+      },
+      "options": [
+        {
+          "en": "Gave women the right to vote"
+        },
+        {
+          "en": "Created the Dominion of Canada"
+        },
+        {
+          "en": "Ended the fur trade"
+        },
+        {
+          "en": "Divided the Province of Quebec into Upper Canada and Lower Canada"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The 1791 Act created Upper Canada (later Ontario) and Lower Canada (later Quebec), each with an elected assembly."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0031",
+      "chapter": "history",
+      "prompt": {
+        "en": "Which was the first province (colony) to move toward abolishing slavery, in 1793?"
+      },
+      "options": [
+        {
+          "en": "Lower Canada"
+        },
+        {
+          "en": "Upper Canada"
+        },
+        {
+          "en": "Prince Edward Island"
+        },
+        {
+          "en": "Nova Scotia"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Under Lieutenant Governor John Graves Simcoe, Upper Canada moved to abolish slavery in 1793."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0032",
+      "chapter": "history",
+      "prompt": {
+        "en": "In what year was slavery abolished throughout the British Empire?"
+      },
+      "options": [
+        {
+          "en": "1793"
+        },
+        {
+          "en": "1812"
+        },
+        {
+          "en": "1867"
+        },
+        {
+          "en": "1833"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Slavery was abolished throughout the British Empire in 1833."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0033",
+      "chapter": "history",
+      "prompt": {
+        "en": "During the War of 1812, who captured Detroit and is remembered as a hero in defending Canada?"
+      },
+      "options": [
+        {
+          "en": "Major-General Sir Isaac Brock"
+        },
+        {
+          "en": "Sir Sam Steele"
+        },
+        {
+          "en": "Sir John A. Macdonald"
+        },
+        {
+          "en": "General James Wolfe"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Brock led the capture of Detroit but was killed at the Battle of Queenston Heights."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0034",
+      "chapter": "history",
+      "prompt": {
+        "en": "Who walked about 30 km in 1813 to warn British troops of an American attack?"
+      },
+      "options": [
+        {
+          "en": "Agnes Macphail"
+        },
+        {
+          "en": "Mary Ann Shadd"
+        },
+        {
+          "en": "Emily Stowe"
+        },
+        {
+          "en": "Laura Secord"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Laura Secord warned Lieutenant James FitzGibbon, helping win the Battle of Beaver Dams."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0035",
+      "chapter": "history",
+      "prompt": {
+        "en": "Which was the first British North American colony to achieve full responsible government?"
+      },
+      "options": [
+        {
+          "en": "Ontario"
+        },
+        {
+          "en": "British Columbia"
+        },
+        {
+          "en": "Nova Scotia (1847–48)"
+        },
+        {
+          "en": "Quebec"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Nova Scotia achieved responsible government in 1847–48; the Province of Canada followed in 1849."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0036",
+      "chapter": "history",
+      "prompt": {
+        "en": "What is 'responsible government'?"
+      },
+      "options": [
+        {
+          "en": "The ministers of the Crown must have the support of a majority of elected representatives to govern"
+        },
+        {
+          "en": "Every citizen must vote"
+        },
+        {
+          "en": "The King chooses all ministers"
+        },
+        {
+          "en": "Courts decide all laws"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Under responsible government, ministers need the confidence of the elected assembly to stay in office."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0037",
+      "chapter": "history",
+      "prompt": {
+        "en": "When did Confederation take place?"
+      },
+      "options": [
+        {
+          "en": "June 24, 1534"
+        },
+        {
+          "en": "July 1, 1867"
+        },
+        {
+          "en": "April 9, 1917"
+        },
+        {
+          "en": "July 1, 1967"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The Dominion of Canada was created on July 1, 1867."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0038",
+      "chapter": "history",
+      "prompt": {
+        "en": "Which four provinces formed Canada at Confederation?"
+      },
+      "options": [
+        {
+          "en": "Quebec, Nova Scotia, PEI and Newfoundland"
+        },
+        {
+          "en": "Ontario, Quebec, Nova Scotia and New Brunswick"
+        },
+        {
+          "en": "Ontario, Quebec, Manitoba and British Columbia"
+        },
+        {
+          "en": "Ontario, Quebec, Alberta and Saskatchewan"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The four original provinces were Ontario, Quebec, Nova Scotia and New Brunswick."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0039",
+      "chapter": "history",
+      "prompt": {
+        "en": "Who was Canada's first Prime Minister?"
+      },
+      "options": [
+        {
+          "en": "Sir John A. Macdonald"
+        },
+        {
+          "en": "Sir George-Étienne Cartier"
+        },
+        {
+          "en": "Lester B. Pearson"
+        },
+        {
+          "en": "Sir Wilfrid Laurier"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Sir John A. Macdonald, a Father of Confederation, became the first Prime Minister in 1867."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0040",
+      "chapter": "history",
+      "prompt": {
+        "en": "Who suggested the term 'Dominion of Canada'?"
+      },
+      "options": [
+        {
+          "en": "George Brown"
+        },
+        {
+          "en": "Sir John A. Macdonald"
+        },
+        {
+          "en": "Sir Leonard Tilley"
+        },
+        {
+          "en": "Queen Victoria"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Sir Leonard Tilley of New Brunswick suggested the term, inspired by Psalm 72."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0041",
+      "chapter": "history",
+      "prompt": {
+        "en": "Who led the Métis in the Red River Resistance and is considered the founder of Manitoba?"
+      },
+      "options": [
+        {
+          "en": "Tecumseh"
+        },
+        {
+          "en": "Louis Riel"
+        },
+        {
+          "en": "Chief Poundmaker"
+        },
+        {
+          "en": "Gabriel Dumont"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Louis Riel led the 1869 Red River Resistance; Manitoba joined Canada in 1870."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0042",
+      "chapter": "history",
+      "prompt": {
+        "en": "Which police force was established in 1873 and later became the RCMP?"
+      },
+      "options": [
+        {
+          "en": "The North West Mounted Police"
+        },
+        {
+          "en": "The Ontario Provincial Police"
+        },
+        {
+          "en": "The Sûreté du Québec"
+        },
+        {
+          "en": "The Royal Newfoundland Constabulary"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The North West Mounted Police (NWMP) was created in 1873 to pacify the West; it is now the RCMP."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0043",
+      "chapter": "history",
+      "prompt": {
+        "en": "Where was the 'last spike' of the Canadian Pacific Railway driven in 1885?"
+      },
+      "options": [
+        {
+          "en": "Craigellachie, British Columbia"
+        },
+        {
+          "en": "Halifax, Nova Scotia"
+        },
+        {
+          "en": "Calgary, Alberta"
+        },
+        {
+          "en": "Winnipeg, Manitoba"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The transcontinental railway was completed with the last spike at Craigellachie, BC, in 1885."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0044",
+      "chapter": "history",
+      "prompt": {
+        "en": "Who was the first French-Canadian Prime Minister after Confederation?"
+      },
+      "options": [
+        {
+          "en": "Sir George-Étienne Cartier"
+        },
+        {
+          "en": "Pierre Trudeau"
+        },
+        {
+          "en": "Sir Wilfrid Laurier"
+        },
+        {
+          "en": "Louis St. Laurent"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Sir Wilfrid Laurier became Prime Minister in 1896."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0045",
+      "chapter": "history",
+      "prompt": {
+        "en": "In April 1917, Canadian soldiers won a famous victory at which battle?"
+      },
+      "options": [
+        {
+          "en": "Hong Kong"
+        },
+        {
+          "en": "Plains of Abraham"
+        },
+        {
+          "en": "Vimy Ridge"
+        },
+        {
+          "en": "Juno Beach"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Canadians captured Vimy Ridge in April 1917; about 10,000 were killed or wounded. April 9 is Vimy Day."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0046",
+      "chapter": "history",
+      "prompt": {
+        "en": "Which province was the first to grant women the right to vote, in 1916?"
+      },
+      "options": [
+        {
+          "en": "Manitoba"
+        },
+        {
+          "en": "Ontario"
+        },
+        {
+          "en": "Quebec"
+        },
+        {
+          "en": "Nova Scotia"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Manitoba granted women the vote in 1916; Quebec was last, in 1940."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0047",
+      "chapter": "history",
+      "prompt": {
+        "en": "Who was the first woman elected to the House of Commons?"
+      },
+      "options": [
+        {
+          "en": "Kim Campbell"
+        },
+        {
+          "en": "Agnes Macphail"
+        },
+        {
+          "en": "Nellie McClung"
+        },
+        {
+          "en": "Emily Stowe"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Agnes Macphail, a teacher, was elected to Parliament in 1921."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0048",
+      "chapter": "history",
+      "prompt": {
+        "en": "On D-Day, June 6, 1944, which beach did Canadian troops capture?"
+      },
+      "options": [
+        {
+          "en": "Gold Beach"
+        },
+        {
+          "en": "Juno Beach"
+        },
+        {
+          "en": "Omaha Beach"
+        },
+        {
+          "en": "Utah Beach"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "About 15,000 Canadian troops landed on and captured Juno Beach in Normandy."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0049",
+      "chapter": "history",
+      "prompt": {
+        "en": "Which country did Canadian soldiers help liberate in 1944–45 and still shares a special bond with Canada?"
+      },
+      "options": [
+        {
+          "en": "Spain"
+        },
+        {
+          "en": "Norway"
+        },
+        {
+          "en": "The Netherlands"
+        },
+        {
+          "en": "Germany"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Canadians liberated much of the Netherlands; the Dutch still send tulips to Ottawa every year."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0050",
+      "chapter": "history",
+      "prompt": {
+        "en": "Why do Canadians wear poppies on Remembrance Day?"
+      },
+      "options": [
+        {
+          "en": "To celebrate the end of the fur trade"
+        },
+        {
+          "en": "To mark the start of spring"
+        },
+        {
+          "en": "To remember the sacrifice of soldiers who served and died for Canada"
+        },
+        {
+          "en": "To honour the first Prime Minister"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Poppies, inspired by John McCrae's poem 'In Flanders Fields', honour those who served and died."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0051",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Which international military alliance did Canada help found in 1949?"
+      },
+      "options": [
+        {
+          "en": "The Warsaw Pact"
+        },
+        {
+          "en": "The G7"
+        },
+        {
+          "en": "The Commonwealth"
+        },
+        {
+          "en": "NATO"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Canada was a founding member of the North Atlantic Treaty Organization (NATO) in 1949."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0052",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Canada was a founding member of which organization established in 1945?"
+      },
+      "options": [
+        {
+          "en": "The United Nations"
+        },
+        {
+          "en": "The European Union"
+        },
+        {
+          "en": "La Francophonie"
+        },
+        {
+          "en": "NAFTA"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Canada joined the United Nations at its founding in 1945."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0053",
+      "chapter": "modern",
+      "prompt": {
+        "en": "What was the 'Quiet Revolution'?"
+      },
+      "options": [
+        {
+          "en": "The patriation of the Constitution"
+        },
+        {
+          "en": "The creation of Nunavut"
+        },
+        {
+          "en": "The peaceful end of World War II"
+        },
+        {
+          "en": "A period of rapid change in Quebec in the 1960s"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Quebec experienced rapid social, political and economic change in the 1960s."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0054",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Who ran across Canada in 1980 to raise money for cancer research?"
+      },
+      "options": [
+        {
+          "en": "Rick Hansen"
+        },
+        {
+          "en": "Marshall McLuhan"
+        },
+        {
+          "en": "Terry Fox"
+        },
+        {
+          "en": "Wayne Gretzky"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Terry Fox, who lost a leg to cancer, began his Marathon of Hope in 1980."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0055",
+      "chapter": "modern",
+      "prompt": {
+        "en": "Which war did more than 26,000 Canadians serve in between 1950 and 1953?"
+      },
+      "options": [
+        {
+          "en": "The Boer War"
+        },
+        {
+          "en": "The Vietnam War"
+        },
+        {
+          "en": "World War II"
+        },
+        {
+          "en": "The Korean War"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Canada took part in the UN-sanctioned defence of South Korea; 516 Canadians died."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0056",
+      "chapter": "government",
+      "prompt": {
+        "en": "What are the three branches of government in Canada?"
+      },
+      "options": [
+        {
+          "en": "Executive, legislative and judicial"
+        },
+        {
+          "en": "Federal, provincial and municipal"
+        },
+        {
+          "en": "Police, courts and prisons"
+        },
+        {
+          "en": "Senate, House of Commons and Cabinet"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Power is divided among the executive, legislative and judicial branches."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0057",
+      "chapter": "government",
+      "prompt": {
+        "en": "What are the three parts of Parliament?"
+      },
+      "options": [
+        {
+          "en": "The Governor General, Premiers and Mayors"
+        },
+        {
+          "en": "The House of Commons, the courts and the police"
+        },
+        {
+          "en": "The Prime Minister, Cabinet and Senate"
+        },
+        {
+          "en": "The Sovereign, the Senate and the House of Commons"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Parliament consists of the Sovereign (King), the Senate and the House of Commons."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0058",
+      "chapter": "government",
+      "prompt": {
+        "en": "Who is Canada's Head of State?"
+      },
+      "options": [
+        {
+          "en": "The Sovereign (the King)"
+        },
+        {
+          "en": "The Speaker of the House"
+        },
+        {
+          "en": "The Prime Minister"
+        },
+        {
+          "en": "The Chief Justice"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The Sovereign is Head of State; the Prime Minister is Head of Government."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0059",
+      "chapter": "government",
+      "prompt": {
+        "en": "Who represents the Sovereign in Canada?"
+      },
+      "options": [
+        {
+          "en": "The Premier"
+        },
+        {
+          "en": "The Prime Minister"
+        },
+        {
+          "en": "The Speaker of the Senate"
+        },
+        {
+          "en": "The Governor General"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The Governor General represents the Sovereign federally; Lieutenant Governors do so in each province."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0060",
+      "chapter": "government",
+      "prompt": {
+        "en": "Who represents the Sovereign in each province?"
+      },
+      "options": [
+        {
+          "en": "The Premier"
+        },
+        {
+          "en": "The Commissioner"
+        },
+        {
+          "en": "The Lieutenant Governor"
+        },
+        {
+          "en": "The Mayor"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Each province has a Lieutenant Governor appointed by the Governor General on the Prime Minister's advice."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0061",
+      "chapter": "government",
+      "prompt": {
+        "en": "Who represents the federal government in each of the three territories?"
+      },
+      "options": [
+        {
+          "en": "A Lieutenant Governor"
+        },
+        {
+          "en": "A Senator"
+        },
+        {
+          "en": "A Premier"
+        },
+        {
+          "en": "A Commissioner"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Territories have Commissioners who represent the federal government."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0062",
+      "chapter": "government",
+      "prompt": {
+        "en": "How are Senators chosen?"
+      },
+      "options": [
+        {
+          "en": "Appointed by the Governor General on the advice of the Prime Minister"
+        },
+        {
+          "en": "Elected by Members of Parliament"
+        },
+        {
+          "en": "Elected by voters in each province"
+        },
+        {
+          "en": "Chosen by the provincial Premiers"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Senators are appointed and serve until age 75."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0063",
+      "chapter": "government",
+      "prompt": {
+        "en": "Until what age can Senators serve?"
+      },
+      "options": [
+        {
+          "en": "70"
+        },
+        {
+          "en": "For life"
+        },
+        {
+          "en": "65"
+        },
+        {
+          "en": "75"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Senators may serve until they reach 75 years of age."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0064",
+      "chapter": "government",
+      "prompt": {
+        "en": "What is Canada's system of government called?"
+      },
+      "options": [
+        {
+          "en": "A republic with a president"
+        },
+        {
+          "en": "A one-party state"
+        },
+        {
+          "en": "A federal state, parliamentary democracy and constitutional monarchy"
+        },
+        {
+          "en": "An absolute monarchy"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Canada is a federal state, a parliamentary democracy and a constitutional monarchy."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0065",
+      "chapter": "government",
+      "prompt": {
+        "en": "What must happen for a bill to become law?"
+      },
+      "options": [
+        {
+          "en": "It must pass three readings in both the House of Commons and the Senate and receive Royal Assent"
+        },
+        {
+          "en": "The Prime Minister must sign it"
+        },
+        {
+          "en": "The Supreme Court must approve it"
+        },
+        {
+          "en": "A majority of provinces must vote for it"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "A bill passes first, second and third readings in both houses, then receives Royal Assent."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0066",
+      "chapter": "government",
+      "prompt": {
+        "en": "Who is the head of a provincial government?"
+      },
+      "options": [
+        {
+          "en": "The Premier"
+        },
+        {
+          "en": "The Prime Minister"
+        },
+        {
+          "en": "The Mayor"
+        },
+        {
+          "en": "The Lieutenant Governor"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The Premier leads the provincial government, much as the Prime Minister leads the federal government."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0067",
+      "chapter": "government",
+      "prompt": {
+        "en": "Which of these is a federal government responsibility?"
+      },
+      "options": [
+        {
+          "en": "Health care delivery"
+        },
+        {
+          "en": "National defence"
+        },
+        {
+          "en": "Education"
+        },
+        {
+          "en": "Municipal government"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Federal responsibilities include defence, foreign policy, currency, criminal law and citizenship."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0068",
+      "chapter": "government",
+      "prompt": {
+        "en": "Which of these is a provincial responsibility?"
+      },
+      "options": [
+        {
+          "en": "Education"
+        },
+        {
+          "en": "National defence"
+        },
+        {
+          "en": "Foreign policy"
+        },
+        {
+          "en": "Currency"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Provinces are responsible for education, health, natural resources, property and civil rights, and highways."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0069",
+      "chapter": "government",
+      "prompt": {
+        "en": "Which responsibilities are shared by the federal and provincial governments?"
+      },
+      "options": [
+        {
+          "en": "Education and highways"
+        },
+        {
+          "en": "Defence and currency"
+        },
+        {
+          "en": "Agriculture and immigration"
+        },
+        {
+          "en": "Foreign policy and criminal law"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The federal and provincial governments share responsibility for agriculture and immigration."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0070",
+      "chapter": "government",
+      "prompt": {
+        "en": "What is the role of the Cabinet?"
+      },
+      "options": [
+        {
+          "en": "Officials who count election votes"
+        },
+        {
+          "en": "Ministers chosen by the Prime Minister who run federal departments and prepare the budget"
+        },
+        {
+          "en": "Senators who review bills"
+        },
+        {
+          "en": "Judges who interpret the law"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Cabinet ministers are responsible for running federal departments and proposing most new laws."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0071",
+      "chapter": "government",
+      "prompt": {
+        "en": "What is a 'majority government'?"
+      },
+      "options": [
+        {
+          "en": "When the governing party holds at least half of the seats in the House of Commons"
+        },
+        {
+          "en": "When the Prime Minister wins his own riding"
+        },
+        {
+          "en": "When two parties share power"
+        },
+        {
+          "en": "When the Senate agrees with the House"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "A party with at least half of the seats forms a majority government; with fewer it forms a minority."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0072",
+      "chapter": "elections",
+      "prompt": {
+        "en": "Who has the right to vote in federal elections?"
+      },
+      "options": [
+        {
+          "en": "Canadian citizens who are at least 18 years old on voting day and on the voters' list"
+        },
+        {
+          "en": "Permanent residents who have lived in Canada for 3 years"
+        },
+        {
+          "en": "Only property owners"
+        },
+        {
+          "en": "All residents of Canada over 16"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "You must be a Canadian citizen, at least 18 on election day, and on the voters' list."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0073",
+      "chapter": "elections",
+      "prompt": {
+        "en": "What is an 'electoral district' commonly called?"
+      },
+      "options": [
+        {
+          "en": "A township"
+        },
+        {
+          "en": "A riding"
+        },
+        {
+          "en": "A county"
+        },
+        {
+          "en": "A ward"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Canada is divided into electoral districts, also called ridings or constituencies."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0074",
+      "chapter": "elections",
+      "prompt": {
+        "en": "How is the winner in a riding decided?"
+      },
+      "options": [
+        {
+          "en": "The Governor General decides"
+        },
+        {
+          "en": "The party leader chooses the winner"
+        },
+        {
+          "en": "The candidate with the most votes wins"
+        },
+        {
+          "en": "The candidate with over 50% of votes wins"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Canada uses a 'first-past-the-post' system: the candidate with the most votes wins."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0075",
+      "chapter": "elections",
+      "prompt": {
+        "en": "When are federal elections normally held, according to the fixed-date law?"
+      },
+      "options": [
+        {
+          "en": "On the third Monday in October, every four years after the last general election"
+        },
+        {
+          "en": "Every five years on July 1"
+        },
+        {
+          "en": "Every two years in spring"
+        },
+        {
+          "en": "Whenever the Senate decides"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The law sets general elections on the third Monday in October every four years, though an election can be called earlier."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0076",
+      "chapter": "elections",
+      "prompt": {
+        "en": "What is the 'secret ballot'?"
+      },
+      "options": [
+        {
+          "en": "Ballots are destroyed before counting"
+        },
+        {
+          "en": "No one can watch you vote or look at how you voted"
+        },
+        {
+          "en": "Voting is done by mail only"
+        },
+        {
+          "en": "Only the government knows your vote"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Canadian law protects the right to vote in secret."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0077",
+      "chapter": "elections",
+      "prompt": {
+        "en": "What document does Elections Canada mail to people on the voters' list?"
+      },
+      "options": [
+        {
+          "en": "A citizenship certificate"
+        },
+        {
+          "en": "A voter information card"
+        },
+        {
+          "en": "A passport application"
+        },
+        {
+          "en": "A census form"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The voter information card tells you when and where to vote."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0078",
+      "chapter": "elections",
+      "prompt": {
+        "en": "What do you call the elected representatives in the House of Commons?"
+      },
+      "options": [
+        {
+          "en": "Members of the Legislative Assembly (MLAs)"
+        },
+        {
+          "en": "Councillors"
+        },
+        {
+          "en": "Members of Parliament (MPs)"
+        },
+        {
+          "en": "Senators"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Voters in each riding elect one Member of Parliament."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0079",
+      "chapter": "justice",
+      "prompt": {
+        "en": "What is the highest court in Canada?"
+      },
+      "options": [
+        {
+          "en": "The Tax Court"
+        },
+        {
+          "en": "The Federal Court"
+        },
+        {
+          "en": "The Supreme Court of Canada"
+        },
+        {
+          "en": "The Court of Appeal of Ontario"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The Supreme Court of Canada is the country's final court of appeal."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0080",
+      "chapter": "justice",
+      "prompt": {
+        "en": "What does 'presumption of innocence' mean?"
+      },
+      "options": [
+        {
+          "en": "The police decide who is innocent"
+        },
+        {
+          "en": "Judges must believe the accused"
+        },
+        {
+          "en": "Only citizens are innocent"
+        },
+        {
+          "en": "Everyone is considered innocent until proven guilty"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The accused is presumed innocent until proven guilty in a court of law."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0081",
+      "chapter": "justice",
+      "prompt": {
+        "en": "What is the 'rule of law'?"
+      },
+      "options": [
+        {
+          "en": "Everyone, including government and police, is subject to the law"
+        },
+        {
+          "en": "The Prime Minister makes all laws"
+        },
+        {
+          "en": "Courts can ignore the Constitution"
+        },
+        {
+          "en": "Laws apply only to citizens"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "No one is above the law in Canada; government and individuals must follow the law."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0082",
+      "chapter": "justice",
+      "prompt": {
+        "en": "Which police force enforces federal laws throughout Canada?"
+      },
+      "options": [
+        {
+          "en": "The Canadian Armed Forces"
+        },
+        {
+          "en": "The Sûreté du Québec"
+        },
+        {
+          "en": "The Ontario Provincial Police"
+        },
+        {
+          "en": "The Royal Canadian Mounted Police (RCMP)"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The RCMP enforces federal laws and serves as provincial police in all provinces except Ontario and Quebec."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0083",
+      "chapter": "justice",
+      "prompt": {
+        "en": "Which two provinces have their own provincial police forces?"
+      },
+      "options": [
+        {
+          "en": "Alberta and British Columbia"
+        },
+        {
+          "en": "Nova Scotia and New Brunswick"
+        },
+        {
+          "en": "Ontario and Quebec"
+        },
+        {
+          "en": "Manitoba and Saskatchewan"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Ontario (OPP) and Quebec (Sûreté du Québec) have provincial police forces."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0084",
+      "chapter": "justice",
+      "prompt": {
+        "en": "Where can people settle disputes involving small amounts of money?"
+      },
+      "options": [
+        {
+          "en": "Federal Court"
+        },
+        {
+          "en": "The Supreme Court of Canada"
+        },
+        {
+          "en": "The House of Commons"
+        },
+        {
+          "en": "Small claims court"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Small claims courts handle civil disputes involving limited sums of money."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0085",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "In what year was the current Canadian flag first raised?"
+      },
+      "options": [
+        {
+          "en": "1965"
+        },
+        {
+          "en": "1867"
+        },
+        {
+          "en": "1982"
+        },
+        {
+          "en": "1945"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The red-and-white maple leaf flag was first raised in 1965."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0086",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "What is Canada's national anthem?"
+      },
+      "options": [
+        {
+          "en": "God Save the King"
+        },
+        {
+          "en": "Land of Hope and Glory"
+        },
+        {
+          "en": "The Maple Leaf Forever"
+        },
+        {
+          "en": "O Canada"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "'O Canada' was proclaimed the national anthem in 1980; 'God Save the King' is the royal anthem."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0087",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "What is Canada's national motto, meaning 'From sea to sea'?"
+      },
+      "options": [
+        {
+          "en": "Splendor sine occasu"
+        },
+        {
+          "en": "A Mari Usque ad Mare"
+        },
+        {
+          "en": "Je me souviens"
+        },
+        {
+          "en": "Fortis et Liber"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "'A mari usque ad mare' comes from Psalm 72 and appears on the Coat of Arms."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0088",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "What is Canada's official national winter sport?"
+      },
+      "options": [
+        {
+          "en": "Curling"
+        },
+        {
+          "en": "Lacrosse"
+        },
+        {
+          "en": "Skiing"
+        },
+        {
+          "en": "Ice hockey"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Hockey is the national winter sport; lacrosse is the national summer sport."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0089",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "What is Canada's national summer sport?"
+      },
+      "options": [
+        {
+          "en": "Baseball"
+        },
+        {
+          "en": "Canoeing"
+        },
+        {
+          "en": "Lacrosse"
+        },
+        {
+          "en": "Soccer"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Lacrosse, an ancient sport first played by Indigenous peoples, is the official summer sport."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0090",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "Who donated the Stanley Cup in 1892?"
+      },
+      "options": [
+        {
+          "en": "Sir John A. Macdonald"
+        },
+        {
+          "en": "Queen Victoria"
+        },
+        {
+          "en": "The Hudson's Bay Company"
+        },
+        {
+          "en": "Lord Stanley, the Governor General"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Governor General Lord Stanley donated the Stanley Cup in 1892."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0091",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "When is Remembrance Day?"
+      },
+      "options": [
+        {
+          "en": "November 11"
+        },
+        {
+          "en": "May 24"
+        },
+        {
+          "en": "July 1"
+        },
+        {
+          "en": "April 9"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "On November 11 Canadians remember the sacrifice of veterans and those who died in service."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0092",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "What is the highest honour available to Canadians for bravery in battle?"
+      },
+      "options": [
+        {
+          "en": "The Polar Medal"
+        },
+        {
+          "en": "The Medal of Bravery"
+        },
+        {
+          "en": "The Order of Canada"
+        },
+        {
+          "en": "The Victoria Cross"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The Victoria Cross is the highest honour for gallantry in the face of the enemy."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0093",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "Which animal was adopted as a symbol of the Hudson's Bay Company and is an emblem of Canada?"
+      },
+      "options": [
+        {
+          "en": "The loon"
+        },
+        {
+          "en": "The polar bear"
+        },
+        {
+          "en": "The beaver"
+        },
+        {
+          "en": "The moose"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The beaver became an emblem through the fur trade and the Hudson's Bay Company."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0094",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "When is Canada Day celebrated?"
+      },
+      "options": [
+        {
+          "en": "November 11"
+        },
+        {
+          "en": "June 24"
+        },
+        {
+          "en": "July 1"
+        },
+        {
+          "en": "Third Monday in October"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Canada Day, July 1, marks the anniversary of Confederation in 1867."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0095",
+      "chapter": "economy",
+      "prompt": {
+        "en": "What are the three main types of industries in Canada?"
+      },
+      "options": [
+        {
+          "en": "Service, manufacturing and natural resources"
+        },
+        {
+          "en": "Oil, forestry and hockey"
+        },
+        {
+          "en": "Banking, retail and tourism"
+        },
+        {
+          "en": "Fishing, farming and mining"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Canada's economy is built on service, manufacturing and natural resource industries."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0096",
+      "chapter": "economy",
+      "prompt": {
+        "en": "Which type of industry employs most Canadians?"
+      },
+      "options": [
+        {
+          "en": "Natural resources"
+        },
+        {
+          "en": "Service industries"
+        },
+        {
+          "en": "Manufacturing"
+        },
+        {
+          "en": "Agriculture"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "More than 75% of working Canadians work in service industries."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0097",
+      "chapter": "economy",
+      "prompt": {
+        "en": "Which country is Canada's largest trading partner?"
+      },
+      "options": [
+        {
+          "en": "The United States"
+        },
+        {
+          "en": "The United Kingdom"
+        },
+        {
+          "en": "Mexico"
+        },
+        {
+          "en": "China"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Canada and the United States have one of the largest bilateral trading relationships in the world."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0098",
+      "chapter": "economy",
+      "prompt": {
+        "en": "Canada is a member of which group of leading industrialized economies?"
+      },
+      "options": [
+        {
+          "en": "The European Union"
+        },
+        {
+          "en": "OPEC"
+        },
+        {
+          "en": "The G7"
+        },
+        {
+          "en": "ASEAN"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Canada is one of the world's top economies and a member of the G7."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0099",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What are the five regions of Canada?"
+      },
+      "options": [
+        {
+          "en": "Atlantic, Pacific, Arctic, Prairie and Shield"
+        },
+        {
+          "en": "Maritimes, Quebec, Ontario, West and Arctic"
+        },
+        {
+          "en": "Atlantic, Central, Prairie, West Coast and North"
+        },
+        {
+          "en": "East, West, North, South and Central"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Canada is often described as having five regions."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0100",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What is the capital of Canada?"
+      },
+      "options": [
+        {
+          "en": "Toronto"
+        },
+        {
+          "en": "Ottawa"
+        },
+        {
+          "en": "Montreal"
+        },
+        {
+          "en": "Quebec City"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Queen Victoria chose Ottawa as the capital in 1857."
+      },
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q0101",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which is the only officially bilingual province?"
+      },
+      "options": [
+        {
+          "en": "New Brunswick"
+        },
+        {
+          "en": "Ontario"
+        },
+        {
+          "en": "Manitoba"
+        },
+        {
+          "en": "Quebec"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "New Brunswick is Canada's only officially bilingual province."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0102",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which is the smallest province?"
+      },
+      "options": [
+        {
+          "en": "New Brunswick"
+        },
+        {
+          "en": "Prince Edward Island"
+        },
+        {
+          "en": "Nova Scotia"
+        },
+        {
+          "en": "Newfoundland and Labrador"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "PEI is the smallest province, known for its beaches, red soil and agriculture."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0103",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which bridge links Prince Edward Island to mainland New Brunswick?"
+      },
+      "options": [
+        {
+          "en": "The Jacques Cartier Bridge"
+        },
+        {
+          "en": "The Lions Gate Bridge"
+        },
+        {
+          "en": "The Confederation Bridge"
+        },
+        {
+          "en": "The Ambassador Bridge"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The 13-km Confederation Bridge links PEI with New Brunswick."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q0104",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which province is home to more than one-third of Canadians?"
+      },
+      "options": [
+        {
+          "en": "Ontario"
+        },
+        {
+          "en": "Quebec"
+        },
+        {
+          "en": "British Columbia"
+        },
+        {
+          "en": "Alberta"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Ontario has the largest population of any province."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q0105",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What does 'Nunavut' mean in Inuktitut?"
+      },
+      "options": [
+        {
+          "en": "Our land"
+        },
+        {
+          "en": "Big water"
+        },
+        {
+          "en": "Far north"
+        },
+        {
+          "en": "The people"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Nunavut, created in 1999 from the eastern Northwest Territories, means 'our land'."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0106",
+      "chapter": "regions",
+      "prompt": {
+        "en": "In what year was Nunavut established?"
+      },
+      "options": [
+        {
+          "en": "1905"
+        },
+        {
+          "en": "1999"
+        },
+        {
+          "en": "1949"
+        },
+        {
+          "en": "1982"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Nunavut became a territory on April 1, 1999."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0107",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What is the capital of Nunavut?"
+      },
+      "options": [
+        {
+          "en": "Iqaluit"
+        },
+        {
+          "en": "Whitehorse"
+        },
+        {
+          "en": "Rankin Inlet"
+        },
+        {
+          "en": "Yellowknife"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Iqaluit, formerly Frobisher Bay, is the capital of Nunavut."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0108",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What is the capital of the Northwest Territories?"
+      },
+      "options": [
+        {
+          "en": "Inuvik"
+        },
+        {
+          "en": "Whitehorse"
+        },
+        {
+          "en": "Yellowknife"
+        },
+        {
+          "en": "Iqaluit"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Yellowknife is called the 'diamond capital of North America'."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0109",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What is the capital of Yukon?"
+      },
+      "options": [
+        {
+          "en": "Dawson City"
+        },
+        {
+          "en": "Iqaluit"
+        },
+        {
+          "en": "Yellowknife"
+        },
+        {
+          "en": "Whitehorse"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Whitehorse is the capital of Yukon."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0110",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What brought thousands of people to Yukon in the 1890s?"
+      },
+      "options": [
+        {
+          "en": "The Klondike Gold Rush"
+        },
+        {
+          "en": "The fur trade"
+        },
+        {
+          "en": "Oil discoveries"
+        },
+        {
+          "en": "The railway"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Thousands of miners came to Yukon during the Gold Rush of the 1890s."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0111",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which was the last province to join Canada, in 1949?"
+      },
+      "options": [
+        {
+          "en": "Alberta"
+        },
+        {
+          "en": "British Columbia"
+        },
+        {
+          "en": "Prince Edward Island"
+        },
+        {
+          "en": "Newfoundland and Labrador"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Newfoundland and Labrador joined Canada in 1949."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0112",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which two provinces joined Canada in 1905?"
+      },
+      "options": [
+        {
+          "en": "Ontario and Quebec"
+        },
+        {
+          "en": "Alberta and Saskatchewan"
+        },
+        {
+          "en": "Manitoba and British Columbia"
+        },
+        {
+          "en": "PEI and Newfoundland"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Alberta and Saskatchewan were created from the Northwest Territories in 1905."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0113",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What is the capital of British Columbia?"
+      },
+      "options": [
+        {
+          "en": "Vancouver"
+        },
+        {
+          "en": "Kelowna"
+        },
+        {
+          "en": "Prince George"
+        },
+        {
+          "en": "Victoria"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Victoria, on Vancouver Island, is BC's capital; Vancouver is its largest city and port."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0114",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What is the capital of Manitoba?"
+      },
+      "options": [
+        {
+          "en": "Winnipeg"
+        },
+        {
+          "en": "Brandon"
+        },
+        {
+          "en": "Thunder Bay"
+        },
+        {
+          "en": "Regina"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Winnipeg is the capital of Manitoba and home to a large Ukrainian community."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0115",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which province is known as the 'breadbasket of the world' and has the most farmland?"
+      },
+      "options": [
+        {
+          "en": "Alberta"
+        },
+        {
+          "en": "Ontario"
+        },
+        {
+          "en": "Manitoba"
+        },
+        {
+          "en": "Saskatchewan"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Saskatchewan has about 40% of Canada's farmland."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0116",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which city is Canada's largest port, its gateway to the Asia-Pacific?"
+      },
+      "options": [
+        {
+          "en": "Prince Rupert"
+        },
+        {
+          "en": "Vancouver"
+        },
+        {
+          "en": "Halifax"
+        },
+        {
+          "en": "Montreal"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The Port of Vancouver is Canada's largest and busiest port."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0117",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What portion of Canada's land mass do the three territories make up?"
+      },
+      "options": [
+        {
+          "en": "About half"
+        },
+        {
+          "en": "About one-tenth"
+        },
+        {
+          "en": "About two-thirds"
+        },
+        {
+          "en": "About one-third"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The North (Yukon, NWT, Nunavut) covers about one-third of Canada's land mass."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q0118",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What three oceans border Canada?"
+      },
+      "options": [
+        {
+          "en": "Atlantic, Arctic and Indian"
+        },
+        {
+          "en": "Atlantic, Pacific and Indian"
+        },
+        {
+          "en": "Atlantic, Pacific and Arctic"
+        },
+        {
+          "en": "Pacific, Arctic and Southern"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Canada has the longest coastline in the world, on three oceans."
+      },
+      "freeSet": null,
+      "status": "published"
+    }
+  ],
+  "freeTests": [
+    {
+      "id": "free-1",
+      "title": {
+        "en": "Free practice test 1",
+        "fr": "Test gratuit 1"
+      },
+      "questionIds": [
+        "q0001",
+        "q0051",
+        "q0079",
+        "q0099",
+        "q0022",
+        "q0073",
+        "q0096",
+        "q0013",
+        "q0058",
+        "q0087",
+        "q0004",
+        "q0054",
+        "q0082",
+        "q0102",
+        "q0025",
+        "q0076",
+        "q0103",
+        "q0026",
+        "q0084",
+        "q0007"
+      ]
+    },
+    {
+      "id": "free-2",
+      "title": {
+        "en": "Free practice test 2",
+        "fr": "Test gratuit 2"
+      },
+      "questionIds": [
+        "q0011",
+        "q0056",
+        "q0085",
+        "q0002",
+        "q0052",
+        "q0080",
+        "q0100",
+        "q0023",
+        "q0074",
+        "q0097",
+        "q0014",
+        "q0059",
+        "q0088",
+        "q0005",
+        "q0055",
+        "q0083",
+        "q0006",
+        "q0061",
+        "q0090",
+        "q0017"
+      ]
+    },
+    {
+      "id": "free-3",
+      "title": {
+        "en": "Free practice test 3",
+        "fr": "Test gratuit 3"
+      },
+      "questionIds": [
+        "q0021",
+        "q0072",
+        "q0095",
+        "q0012",
+        "q0057",
+        "q0086",
+        "q0003",
+        "q0053",
+        "q0081",
+        "q0101",
+        "q0024",
+        "q0075",
+        "q0098",
+        "q0015",
+        "q0060",
+        "q0089",
+        "q0016",
+        "q0077",
+        "q0104",
+        "q0027"
+      ]
+    }
+  ]
+}

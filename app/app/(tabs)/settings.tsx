@@ -1,0 +1,92 @@
+import { router } from "expo-router";
+import { useState } from "react";
+import { Alert, Platform, Pressable, Text, TextInput, View } from "react-native";
+import { Button, Card, H1, H2, P, Row, Screen } from "../../src/components/ui";
+import { demoMode } from "../../src/config";
+import { languages } from "../../src/i18n";
+import { restore } from "../../src/lib/purchases";
+import { remindersSupported, setDailyReminder } from "../../src/lib/reminders";
+import { useApp } from "../../src/store";
+import { useColors, radius, space } from "../../src/theme";
+
+function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { v: T; label: string }[]; onChange: (v: T) => void }) {
+  const c = useColors();
+  return (
+    <Row style={{ backgroundColor: c.bg, borderRadius: radius.sm, padding: 4, gap: 4 }}>
+      {options.map((o) => (
+        <Pressable key={o.v} accessibilityRole="button" accessibilityState={{ selected: value === o.v }} onPress={() => onChange(o.v)}
+          style={{ flex: 1, paddingVertical: 10, borderRadius: 8, alignItems: "center", backgroundColor: value === o.v ? c.card : "transparent" }}>
+          <Text style={{ color: value === o.v ? c.brand : c.sub, fontWeight: "700" }}>{o.label}</Text>
+        </Pressable>
+      ))}
+    </Row>
+  );
+}
+
+export default function SettingsScreen() {
+  const { settings, setSettings, me, premium, t, signIn, signOut, deleteAccount, refreshMe } = useApp();
+  const c = useColors();
+  const [date, setDate] = useState(settings.testDate ?? "");
+  const [busy, setBusy] = useState(false);
+
+  const confirm = (title: string, msg: string, onOk: () => void) => {
+    if (Platform.OS === "web") { if (window.confirm(`${title}\n\n${msg}`)) onOk(); }
+    else Alert.alert(title, msg, [{ text: "Cancel", style: "cancel" }, { text: "OK", style: "destructive", onPress: onOk }]);
+  };
+
+  return (
+    <Screen>
+      <H1>{t("settings")}</H1>
+
+      <Card style={{ gap: space(3) }}>
+        <H2>{t("language")}</H2>
+        <Segmented value={settings.lang} options={languages.map((l) => ({ v: l.code, label: l.label }))} onChange={(lang) => setSettings({ lang })} />
+        <H2>{t("theme")}</H2>
+        <Segmented value={settings.theme} options={[{ v: "system", label: t("system") }, { v: "light", label: t("light") }, { v: "dark", label: t("dark") }]} onChange={(theme) => setSettings({ theme })} />
+      </Card>
+
+      <Card style={{ gap: space(3) }}>
+        <H2>{t("testDate")}</H2>
+        <TextInput value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" placeholderTextColor={c.sub} inputMode="numeric"
+          onBlur={() => setSettings({ testDate: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : undefined })}
+          style={{ borderWidth: 1, borderColor: c.border, borderRadius: radius.sm, padding: 12, fontSize: 17, color: c.text }} />
+        {remindersSupported && (
+          <>
+            <H2>{t("reminders")}</H2>
+            <Segmented value={settings.reminderHour === undefined ? "off" : String(settings.reminderHour)}
+              options={[{ v: "off", label: "Off" }, { v: "8", label: "8:00" }, { v: "12", label: "12:00" }, { v: "19", label: "19:00" }]}
+              onChange={async (v) => {
+                const hour = v === "off" ? undefined : Number(v);
+                const ok = await setDailyReminder(hour, "🍁 " + t("hello"), t("continue") + " →");
+                if (ok) setSettings({ reminderHour: hour });
+              }} />
+          </>
+        )}
+      </Card>
+
+      <Card style={{ gap: space(3) }}>
+        <H2>{t("account")}</H2>
+        {demoMode ? <P sub>Demo mode — backend not configured (see README).</P> : me ? (
+          <>
+            <P>{me.email}</P>
+            <P sub>{premium ? "⭐ Premium" : "Free plan"}</P>
+            {!premium && <Button title={t("unlock")} onPress={() => router.push("/premium")} />}
+            {Platform.OS !== "web" && (
+              <Button kind="secondary" title={t("restore")} loading={busy} onPress={async () => { setBusy(true); try { await restore(); await refreshMe(); } finally { setBusy(false); } }} />
+            )}
+            <Button kind="secondary" title={t("signOut")} onPress={signOut} />
+            <Button kind="ghost" title={t("deleteAccount")} onPress={() => confirm(t("deleteAccount"), "This permanently deletes your account and progress. Purchases made through Apple or Google must be managed in your store account.", deleteAccount)} />
+          </>
+        ) : (
+          <Button title={t("signIn")} onPress={signIn} />
+        )}
+      </Card>
+
+      <Card onPress={() => router.push("/glossary")}><Row><Text style={{ flex: 1, fontSize: 17, color: c.text }}>{t("glossary")}</Text><Text style={{ color: c.brand }}>›</Text></Row></Card>
+      <View style={{ gap: space(1) }}>
+        <P sub style={{ fontSize: 12, textAlign: "center" }}>{t("disclaimer")}</P>
+        <P sub style={{ fontSize: 12, textAlign: "center" }}>Study notes and questions are original works based on the official guide “Discover Canada” (IRCC).</P>
+      </View>
+    </Screen>
+  );
+}

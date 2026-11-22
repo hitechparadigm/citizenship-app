@@ -1,0 +1,164 @@
+import { router, useLocalSearchParams } from "expo-router";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Alert, Platform, Pressable, Text, View } from "react-native";
+import { Badge, Bar, Button, Card, H1, H2, P, Ring, Row, Screen } from "../src/components/ui";
+import { TEST } from "../src/config";
+import { L } from "../src/i18n";
+import { buildQuiz, optionOrder } from "../src/lib/quiz";
+import { useApp } from "../src/store";
+import { useColors, radius, space } from "../src/theme";
+import type { QuizMode } from "../src/types";
+
+export default function Quiz() {
+  const { mode = "free", id, chapter } = useLocalSearchParams<{ mode?: QuizMode; id?: string; chapter?: string }>();
+  const { content, progress, premium, settings, t, recordAttempt } = useApp();
+  const c = useColors();
+  const lang = settings.lang;
+
+  const isPremiumMode = mode !== "free";
+  const exam = mode === "free" || mode === "mock";          // feedback at the end, timer on
+  const questions = useMemo(
+    () => (isPremiumMode && !premium ? [] : buildQuiz(content, mode, id ?? chapter, progress)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [mode, id, chapter],
+  );
+  const orders = useMemo(() => questions.map(optionOrder), [questions]);
+  const [i, setI] = useState(0);
+  const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
+  const [revealed, setRevealed] = useState(false);
+  const [done, setDone] = useState(false);
+  const [showReview, setShowReview] = useState(false);
+  const startedAt = useRef(Date.now());
+  const [now, setNow] = useState(Date.now());
+
+  useEffect(() => {
+    if (!exam || done) return;
+    const h = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(h);
+  }, [exam, done]);
+  const left = Math.max(0, TEST.minutes * 60 - Math.floor((now - startedAt.current) / 1000));
+  useEffect(() => { if (exam && left === 0 && !done) finish(); }); // time's up
+
+  if (isPremiumMode && !premium) {
+    return <Screen><H1>{t("premium")}</H1><P>{t("progressLockedDesc")}</P><Button title={t("unlock")} onPress={() => router.replace("/premium")} /></Screen>;
+  }
+  if (!questions.length) {
+    return <Screen><H2>✓</H2><P>{mode === "mistakes" ? "No mistakes to review yet — great job!" : "No questions available."}</P><Button title={t("backHome")} onPress={() => router.back()} /></Screen>;
+  }
+
+  const q = questions[i];
+  const picked = answers[i];
+  const score = answers.filter((a, k) => a === questions[k].correct).length;
+
+  function choose(orig: number) {
+    if (!exam && revealed) return;
+    setAnswers((prev) => { const n = [...prev]; n[i] = orig; return n; });
+    if (!exam) setRevealed(true);
+  }
+
+  function next() {
+    setRevealed(false);
+    if (i < questions.length - 1) setI(i + 1); else finish();
+  }
+
+  function finish() {
+    if (done) return;
+    setDone(true);
+    recordAttempt({
+      id: String(Date.now()), mode, at: new Date().toISOString(), score, total: questions.length,
+      seconds: Math.round((Date.now() - startedAt.current) / 1000),
+      answers: questions.map((qq, k) => ({ q: qq.id, a: answers[k] ?? -1, ok: answers[k] === qq.correct })),
+    });
+  }
+
+  function exit() {
+    if (done) return router.back();
+    const go = () => router.back();
+    if (Platform.OS === "web") { if (window.confirm(`${t("exitQuiz")}\n${t("exitQuizMsg")}`)) go(); }
+    else Alert.alert(t("exitQuiz"), t("exitQuizMsg"), [{ text: "Cancel", style: "cancel" }, { text: "OK", style: "destructive", onPress: go }]);
+  }
+
+  // ── Results ───────────────────────────────────────────
+  if (done) {
+    const pct = Math.round((score / questions.length) * 100);
+    const passed = questions.length === TEST.questions ? score >= TEST.passMark : pct >= 75;
+    return (
+      <Screen>
+        <View style={{ alignItems: "center", gap: space(3), paddingTop: space(4) }}>
+          <Ring pct={pct} size={140} label={`${score}/${questions.length}`} />
+          <H1 style={{ textAlign: "center" }}>{passed ? `🎉 ${t("passed")}` : t("failed")}</H1>
+          <P sub style={{ textAlign: "center" }}>{TEST.passMark}/{TEST.questions} = 75% needed to pass</P>
+        </View>
+        {!premium && (
+          <Card style={{ borderColor: c.brand, borderWidth: 1.5, gap: space(2) }}>
+            <Badge text={t("premium")} />
+            <P>{t("progressLockedDesc")}</P>
+            <Button title={t("unlock")} onPress={() => router.push("/premium")} />
+          </Card>
+        )}
+        <Button kind="secondary" title={showReview ? "▲" : t("review")} onPress={() => setShowReview(!showReview)} />
+        {showReview && questions.map((qq, k) => {
+          const ok = answers[k] === qq.correct;
+          return (
+            <Card key={qq.id} style={{ gap: space(2), borderLeftWidth: 4, borderLeftColor: ok ? c.good : c.bad }}>
+              <P style={{ fontWeight: "700" }}>{k + 1}. {L(qq.prompt, lang)}</P>
+              {!ok && answers[k] !== null && answers[k]! >= 0 && <P style={{ color: c.bad }}>✗ {L(qq.options[answers[k]!], lang)}</P>}
+              <P style={{ color: c.good }}>✓ {L(qq.options[qq.correct], lang)}</P>
+              {qq.explanation && <P sub style={{ fontSize: 14 }}>{L(qq.explanation, lang)}</P>}
+            </Card>
+          );
+        })}
+        <Button title={t("backHome")} onPress={() => router.back()} />
+      </Screen>
+    );
+  }
+
+  // ── Question ──────────────────────────────────────────
+  const mm = String(Math.floor(left / 60)).padStart(2, "0"), ss = String(left % 60).padStart(2, "0");
+  return (
+    <Screen>
+      <Row style={{ justifyContent: "space-between" }}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={exit} hitSlop={12}><Text style={{ fontSize: 24, color: c.sub }}>✕</Text></Pressable>
+        <Text style={{ color: c.sub, fontWeight: "600" }}>{t("question")} {i + 1} {t("of")} {questions.length}</Text>
+        {exam ? <Text style={{ color: left < 300 ? c.bad : c.sub, fontWeight: "700", fontVariant: ["tabular-nums"] }}>⏱ {mm}:{ss}</Text> : <View style={{ width: 24 }} />}
+      </Row>
+      <Bar value={(i + 1) / questions.length} />
+
+      <H2 style={{ fontSize: 22, lineHeight: 30, marginTop: space(2) }}>{L(q.prompt, lang)}</H2>
+
+      <View style={{ gap: space(3) }}>
+        {orders[i].map((orig, k) => {
+          const selected = picked === orig;
+          const isRight = orig === q.correct;
+          let bg = c.card, border = c.border, fg = c.text;
+          if (selected) { bg = c.brandSoft; border = c.brand; }
+          if (revealed && isRight) { bg = c.goodSoft; border = c.good; fg = c.text; }
+          if (revealed && selected && !isRight) { bg = c.badSoft; border = c.bad; }
+          return (
+            <Pressable key={orig} accessibilityRole="radio" accessibilityState={{ selected }} onPress={() => choose(orig)}
+              style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: space(3), padding: space(4), minHeight: 60, borderRadius: radius.md, borderWidth: 2, borderColor: border, backgroundColor: bg, opacity: pressed ? 0.9 : 1 })}>
+              <View style={{ width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: selected || (revealed && isRight) ? border : c.border, alignItems: "center", justifyContent: "center" }}>
+                <Text style={{ fontWeight: "800", color: selected ? c.brand : c.sub }}>{revealed && isRight ? "✓" : revealed && selected ? "✗" : "ABCD"[k]}</Text>
+              </View>
+              <Text style={{ flex: 1, fontSize: 17, lineHeight: 23, color: fg }}>{L(q.options[orig], lang)}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      {revealed && q.explanation && (
+        <Card style={{ backgroundColor: picked === q.correct ? c.goodSoft : c.badSoft, borderColor: "transparent", gap: space(1) }}>
+          <Text style={{ fontWeight: "800", color: picked === q.correct ? c.good : c.bad }}>{picked === q.correct ? t("correct") : t("incorrect")}</Text>
+          <P>{L(q.explanation, lang)}</P>
+        </Card>
+      )}
+
+      <Row style={{ marginTop: space(2) }}>
+        {exam && i > 0 && <Button kind="secondary" title="‹" onPress={() => setI(i - 1)} style={{ width: 64 }} />}
+        <Button style={{ flex: 1 }} disabled={picked === null && !exam} title={i === questions.length - 1 ? t("finish") : t("next")}
+          onPress={() => (exam || revealed ? next() : undefined)} />
+      </Row>
+      {exam && <P sub style={{ textAlign: "center", fontSize: 13 }}>{answers.filter((a) => a !== null).length}/{questions.length} answered</P>}
+    </Screen>
+  );
+}

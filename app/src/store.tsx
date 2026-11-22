@@ -1,0 +1,152 @@
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { Platform } from "react-native";
+import type { Attempt, Content, Me, Progress, Settings } from "./types";
+import { Key, translate } from "./i18n";
+import { bundledContent, cachedContent, clearPremiumContent, refreshContent } from "./lib/content";
+import { load, save } from "./lib/storage";
+import * as auth from "./lib/auth";
+import { api } from "./lib/api";
+import { initPurchases, logOutPurchases, storeHasPremium } from "./lib/purchases";
+import { demoMode } from "./config";
+
+const emptyProgress = (): Progress => ({ attempts: [], stats: {}, lessonsDone: [], updatedAt: new Date(0).toISOString() });
+
+interface AppState {
+  ready: boolean;
+  content: Content;
+  settings: Settings;
+  me: Me | null;
+  premium: boolean;
+  progress: Progress;
+  t: (k: Key) => string;
+  setSettings: (s: Partial<Settings>) => void;
+  signIn: () => Promise<boolean>;
+  signOut: () => Promise<void>;
+  refreshMe: () => Promise<Me | null>;
+  recordAttempt: (a: Attempt) => void;
+  toggleLesson: (id: string) => void;
+  deleteAccount: () => Promise<void>;
+}
+
+const Ctx = createContext<AppState | null>(null);
+export const useApp = () => {
+  const v = useContext(Ctx);
+  if (!v) throw new Error("useApp outside provider");
+  return v;
+};
+
+export function AppProvider({ children }: { children: React.ReactNode }) {
+  const [ready, setReady] = useState(false);
+  const [content, setContent] = useState<Content>(bundledContent);
+  const [settings, setSettingsState] = useState<Settings>({ lang: "en", theme: "system" });
+  const [me, setMe] = useState<Me | null>(null);
+  const [storePremium, setStorePremium] = useState(false);
+  const [progress, setProgress] = useState<Progress>(emptyProgress());
+  const premium = !!me?.premium || storePremium;
+  const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const t = useCallback((k: Key) => translate(settings.lang, k), [settings.lang]);
+
+  const refreshMe = useCallback(async (): Promise<Me | null> => {
+    if (demoMode) return null;
+    const token = await auth.getIdToken();
+    if (!token) { setMe(null); return null; }
+    try {
+      const m = await api<Me>("/me", { auth: true });
+      setMe(m);
+      if (Platform.OS !== "web") { await initPurchases(m.sub); setStorePremium(await storeHasPremium()); }
+      return m;
+    } catch { return null; }
+  }, []);
+
+  // Boot: settings → cached content → session → premium content + progress
+  useEffect(() => {
+    (async () => {
+      const s = await load<Settings>("settings", { lang: "en", theme: "system" });
+      setSettingsState(s);
+      const local = await load<Progress | null>("progress", null);
+      setContent(await cachedContent(false));
+      const m = await refreshMe();
+      if (m?.premium) {
+        setContent(await cachedContent(true));
+        if (local) setProgress(local);
+        api<{ attempts: Attempt[] } & Progress | null>("/me/progress", { auth: true })
+          .then((remote) => { if (remote && (!local || remote.updatedAt > local.updatedAt)) { setProgress(remote); save("progress", remote); } })
+          .catch(() => {});
+      }
+      setReady(true);
+      const fresh = await refreshContent(!!m?.premium);
+      if (fresh) setContent(fresh);
+    })();
+  }, [refreshMe]);
+
+  // When premium turns on (purchase), pull the full bundle.
+  useEffect(() => {
+    if (!premium) return;
+    refreshContent(true).then((c) => c && setContent(c));
+  }, [premium]);
+
+  const setSettings = useCallback((patch: Partial<Settings>) => {
+    setSettingsState((prev) => { const next = { ...prev, ...patch }; save("settings", next); return next; });
+  }, []);
+
+  const persistProgress = useCallback((next: Progress) => {
+    save("progress", next);
+    if (syncTimer.current) clearTimeout(syncTimer.current);
+    syncTimer.current = setTimeout(() => { api("/me/progress", { method: "PUT", body: next, auth: true }).catch(() => {}); }, 1500);
+  }, []);
+
+  const recordAttempt = useCallback((a: Attempt) => {
+    if (!premium) return; // free tier: results are shown but never saved
+    setProgress((prev) => {
+      const stats = { ...prev.stats };
+      for (const ans of a.answers) {
+        const s = { ...(stats[ans.q] ?? { seen: 0, right: 0 }) };
+        s.seen += 1;
+        if (ans.ok) { s.right += 1; s.lastRightAt = a.at; } else s.lastWrongAt = a.at;
+        stats[ans.q] = s;
+      }
+      const next: Progress = { ...prev, stats, attempts: [a, ...prev.attempts].slice(0, 200), updatedAt: new Date().toISOString() };
+      persistProgress(next);
+      return next;
+    });
+  }, [premium, persistProgress]);
+
+  const toggleLesson = useCallback((id: string) => {
+    if (!premium) return;
+    setProgress((prev) => {
+      const done = prev.lessonsDone.includes(id) ? prev.lessonsDone.filter((x) => x !== id) : [...prev.lessonsDone, id];
+      const next = { ...prev, lessonsDone: done, updatedAt: new Date().toISOString() };
+      persistProgress(next);
+      return next;
+    });
+  }, [premium, persistProgress]);
+
+  const signIn = useCallback(async () => {
+    const tokens = await auth.signIn();
+    if (!tokens) return false;
+    await refreshMe();
+    return true;
+  }, [refreshMe]);
+
+  const signOut = useCallback(async () => {
+    await auth.signOut();
+    await logOutPurchases();
+    await clearPremiumContent();
+    await save("progress", null);
+    setMe(null); setStorePremium(false); setProgress(emptyProgress());
+    setContent(await cachedContent(false));
+  }, []);
+
+  const deleteAccount = useCallback(async () => {
+    await api("/me", { method: "DELETE", auth: true });
+    await signOut();
+  }, [signOut]);
+
+  const value = useMemo<AppState>(() => ({
+    ready, content, settings, me, premium, progress, t,
+    setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount,
+  }), [ready, content, settings, me, premium, progress, t, setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount]);
+
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}

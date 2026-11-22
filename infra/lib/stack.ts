@@ -1,0 +1,213 @@
+import * as cdk from "aws-cdk-lib";
+import { Construct } from "constructs";
+import * as path from "node:path";
+import * as dynamodb from "aws-cdk-lib/aws-dynamodb";
+import * as s3 from "aws-cdk-lib/aws-s3";
+import * as cloudfront from "aws-cdk-lib/aws-cloudfront";
+import * as origins from "aws-cdk-lib/aws-cloudfront-origins";
+import * as cognito from "aws-cdk-lib/aws-cognito";
+import * as lambda from "aws-cdk-lib/aws-lambda";
+import * as nodejs from "aws-cdk-lib/aws-lambda-nodejs";
+import * as apigw from "aws-cdk-lib/aws-apigatewayv2";
+import { HttpLambdaIntegration } from "aws-cdk-lib/aws-apigatewayv2-integrations";
+import { HttpJwtAuthorizer } from "aws-cdk-lib/aws-apigatewayv2-authorizers";
+import * as secretsmanager from "aws-cdk-lib/aws-secretsmanager";
+import * as logs from "aws-cdk-lib/aws-logs";
+
+export interface CitizenshipStackProps extends cdk.StackProps {
+  /** Public URL of the web app (custom domain later). Defaults to the CloudFront URL after first deploy. */
+  appUrl?: string;
+  priceAmount?: string;   // e.g. "14.99"
+  priceCurrency?: string; // e.g. "CAD"
+}
+
+export class CitizenshipStack extends cdk.Stack {
+  constructor(scope: Construct, id: string, props: CitizenshipStackProps = {}) {
+    super(scope, id, props);
+    const keep = cdk.RemovalPolicy.RETAIN;
+
+    // ── Data ────────────────────────────────────────────────
+    const table = new dynamodb.TableV2(this, "Table", {
+      partitionKey: { name: "pk", type: dynamodb.AttributeType.STRING },
+      sortKey: { name: "sk", type: dynamodb.AttributeType.STRING },
+      billing: dynamodb.Billing.onDemand(),
+      pointInTimeRecoverySpecification: { pointInTimeRecoveryEnabled: true },
+      removalPolicy: keep,
+    });
+
+    const contentBucket = new s3.Bucket(this, "ContentBucket", {
+      blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
+      enforceSSL: true,
+      versioned: true,
+      removalPolicy: keep,
+      cors: [{ allowedMethods: [s3.HttpMethods.GET], allowedOrigins: ["*"], allowedHeaders: ["*"] }],
+    });
+
+    // ── Static hosting: web app (+ /free.json from the content bucket) and admin ──
+    const webBucket = new s3.Bucket(this, "WebBucket", { blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL, enforceSSL: true });
+    const adminBucket = new s3.Bucket(this, "AdminBucket", { blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL, enforceSSL: true });
+
+    const spaRewrite = new cloudfront.Function(this, "SpaRewrite", {
+      code: cloudfront.FunctionCode.fromInline(`function handler(e){var r=e.request;if(r.uri.indexOf('.')===-1){r.uri='/index.html';}return r;}`),
+    });
+    const webDist = new cloudfront.Distribution(this, "WebDist", {
+      defaultRootObject: "index.html",
+      defaultBehavior: {
+        origin: origins.S3BucketOrigin.withOriginAccessControl(webBucket),
+        viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+        functionAssociations: [{ function: spaRewrite, eventType: cloudfront.FunctionEventType.VIEWER_REQUEST }],
+      },
+      additionalBehaviors: {
+        // Only free.json is public. full.json is reached through signed URLs from the API.
+        "/free.json": {
+          origin: origins.S3BucketOrigin.withOriginAccessControl(contentBucket),
+          viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+          responseHeadersPolicy: cloudfront.ResponseHeadersPolicy.CORS_ALLOW_ALL_ORIGINS,
+        },
+      },
+    });
+    const adminDist = new cloudfront.Distribution(this, "AdminDist", {
+      defaultRootObject: "index.html",
+      defaultBehavior: {
+        origin: origins.S3BucketOrigin.withOriginAccessControl(adminBucket),
+        viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+      },
+    });
+    const appUrl = props.appUrl ?? `https://${webDist.distributionDomainName}`;
+    const adminUrl = `https://${adminDist.distributionDomainName}`;
+
+    // ── Auth ───────────────────────────────────────────────
+    const userPool = new cognito.UserPool(this, "Users", {
+      selfSignUpEnabled: true,
+      signInAliases: { email: true },
+      autoVerify: { email: true },
+      standardAttributes: { email: { required: true, mutable: true } },
+      passwordPolicy: { minLength: 8, requireSymbols: false },
+      accountRecovery: cognito.AccountRecovery.EMAIL_ONLY,
+      removalPolicy: keep,
+    });
+    new cognito.CfnUserPoolGroup(this, "AdminGroup", { userPoolId: userPool.userPoolId, groupName: "admin" });
+    const domain = userPool.addDomain("Domain", {
+      cognitoDomain: { domainPrefix: `citizenship-${cdk.Aws.ACCOUNT_ID}`.toLowerCase() },
+      managedLoginVersion: cognito.ManagedLoginVersion.NEWER_MANAGED_LOGIN,
+    });
+
+    // Social sign-in: add Google / Apple identity providers in the console (or here) once you have their client IDs.
+    const appClient = userPool.addClient("AppClient", {
+      generateSecret: false,
+      authFlows: { userSrp: true },
+      oAuth: {
+        flows: { authorizationCodeGrant: true },
+        scopes: [cognito.OAuthScope.OPENID, cognito.OAuthScope.EMAIL, cognito.OAuthScope.PROFILE],
+        callbackUrls: [`${appUrl}/auth`, "http://localhost:8081/auth", "citizenship://auth"],
+        logoutUrls: [`${appUrl}/`, "http://localhost:8081/", "citizenship://"],
+      },
+      supportedIdentityProviders: [cognito.UserPoolClientIdentityProvider.COGNITO],
+      refreshTokenValidity: cdk.Duration.days(365),
+    });
+    const adminClient = userPool.addClient("AdminClient", {
+      generateSecret: false,
+      oAuth: {
+        flows: { authorizationCodeGrant: true },
+        scopes: [cognito.OAuthScope.OPENID, cognito.OAuthScope.EMAIL],
+        callbackUrls: [`${adminUrl}/`, "http://localhost:5500/"],
+        logoutUrls: [`${adminUrl}/`, "http://localhost:5500/"],
+      },
+    });
+    new cognito.CfnManagedLoginBranding(this, "AppLoginBranding", {
+      userPoolId: userPool.userPoolId, clientId: appClient.userPoolClientId, useCognitoProvidedValues: true,
+    });
+    new cognito.CfnManagedLoginBranding(this, "AdminLoginBranding", {
+      userPoolId: userPool.userPoolId, clientId: adminClient.userPoolClientId, useCognitoProvidedValues: true,
+    });
+
+    // ── Secrets (fill in after deploy: Stripe, PayPal, RevenueCat) ──
+    const secret = new secretsmanager.Secret(this, "PaymentSecrets", {
+      description: "Payment provider keys for the citizenship app",
+      secretObjectValue: {
+        STRIPE_SECRET_KEY: cdk.SecretValue.unsafePlainText("sk_test_replace_me"),
+        STRIPE_WEBHOOK_SECRET: cdk.SecretValue.unsafePlainText("whsec_replace_me"),
+        STRIPE_PRICE_ID: cdk.SecretValue.unsafePlainText("price_replace_me"),
+        PAYPAL_CLIENT_ID: cdk.SecretValue.unsafePlainText("replace_me"),
+        PAYPAL_SECRET: cdk.SecretValue.unsafePlainText("replace_me"),
+        PAYPAL_ENV: cdk.SecretValue.unsafePlainText("sandbox"),
+        REVENUECAT_WEBHOOK_AUTH: cdk.SecretValue.unsafePlainText("replace_with_long_random_string"),
+      },
+    });
+
+    // ── API ────────────────────────────────────────────────
+    const fn = new nodejs.NodejsFunction(this, "Api", {
+      entry: path.join(__dirname, "../../backend/src/index.ts"),
+      runtime: lambda.Runtime.NODEJS_22_X,
+      architecture: lambda.Architecture.ARM_64,
+      memorySize: 512,
+      timeout: cdk.Duration.seconds(20),
+      logRetention: logs.RetentionDays.ONE_MONTH,
+      bundling: { format: nodejs.OutputFormat.ESM, minify: true, externalModules: ["@aws-sdk/*"] },
+      environment: {
+        TABLE_NAME: table.tableName,
+        CONTENT_BUCKET: contentBucket.bucketName,
+        SECRET_ARN: secret.secretArn,
+        USER_POOL_ID: userPool.userPoolId,
+        APP_URL: appUrl,
+        PRICE_AMOUNT: props.priceAmount ?? "14.99",
+        PRICE_CURRENCY: props.priceCurrency ?? "CAD",
+      },
+    });
+    table.grantReadWriteData(fn);
+    contentBucket.grantReadWrite(fn);
+    secret.grantRead(fn);
+    userPool.grant(fn, "cognito-idp:AdminDeleteUser");
+
+    const api = new apigw.HttpApi(this, "HttpApi", {
+      corsPreflight: {
+        allowOrigins: [appUrl, adminUrl, "http://localhost:8081", "http://localhost:5500"],
+        allowMethods: [apigw.CorsHttpMethod.ANY],
+        allowHeaders: ["authorization", "content-type"],
+        maxAge: cdk.Duration.days(1),
+      },
+    });
+    const integration = new HttpLambdaIntegration("ApiInt", fn);
+    const authorizer = new HttpJwtAuthorizer("Jwt", `https://cognito-idp.${this.region}.amazonaws.com/${userPool.userPoolId}`, {
+      jwtAudience: [appClient.userPoolClientId, adminClient.userPoolClientId],
+      identitySource: ["$request.header.Authorization"],
+    });
+
+    // Public routes (webhooks verify their own signatures)
+    for (const [m, p] of [
+      [apigw.HttpMethod.GET, "/content/free"],
+      [apigw.HttpMethod.POST, "/pay/stripe/webhook"],
+      [apigw.HttpMethod.POST, "/pay/revenuecat/webhook"],
+    ] as const) api.addRoutes({ path: p, methods: [m], integration });
+
+    // Signed-in routes (Cognito ID token)
+    api.addRoutes({ path: "/content/full", methods: [apigw.HttpMethod.GET], integration, authorizer });
+    api.addRoutes({ path: "/me", methods: [apigw.HttpMethod.GET, apigw.HttpMethod.DELETE], integration, authorizer });
+    api.addRoutes({ path: "/me/progress", methods: [apigw.HttpMethod.GET, apigw.HttpMethod.PUT], integration, authorizer });
+    api.addRoutes({ path: "/pay/stripe/checkout", methods: [apigw.HttpMethod.POST], integration, authorizer });
+    api.addRoutes({ path: "/pay/paypal/order", methods: [apigw.HttpMethod.POST], integration, authorizer });
+    api.addRoutes({ path: "/pay/paypal/capture", methods: [apigw.HttpMethod.POST], integration, authorizer });
+    api.addRoutes({
+      path: "/admin/{proxy+}",
+      methods: [apigw.HttpMethod.GET, apigw.HttpMethod.POST, apigw.HttpMethod.PUT, apigw.HttpMethod.DELETE],
+      integration, authorizer,
+    });
+
+    // ── Outputs (copy these into app/.env and admin/config.js) ──
+    const out = (k: string, v: string) => new cdk.CfnOutput(this, k, { value: v });
+    out("ApiUrl", api.apiEndpoint);
+    out("AppUrl", appUrl);
+    out("AdminUrl", adminUrl);
+    out("UserPoolId", userPool.userPoolId);
+    out("AppClientId", appClient.userPoolClientId);
+    out("AdminClientId", adminClient.userPoolClientId);
+    out("AuthDomain", `https://${domain.domainName}.auth.${this.region}.amazoncognito.com`);
+    out("TableName", table.tableName);
+    out("ContentBucketName", contentBucket.bucketName);
+    out("WebBucketName", webBucket.bucketName);
+    out("AdminBucketName", adminBucket.bucketName);
+    out("WebDistributionId", webDist.distributionId);
+    out("AdminDistributionId", adminDist.distributionId);
+    out("SecretArn", secret.secretArn);
+  }
+}

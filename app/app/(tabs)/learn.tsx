@@ -1,0 +1,49 @@
+import { router } from "expo-router";
+import { Linking, Text, View } from "react-native";
+import { Badge, Bar, Card, H1, P, Row, Screen } from "../../src/components/ui";
+import { L } from "../../src/i18n";
+import { useApp } from "../../src/store";
+import { useColors, space } from "../../src/theme";
+
+export default function Learn() {
+  const { content, settings, premium, progress, t } = useApp();
+  const c = useColors();
+  const chapters = [...content.chapters].sort((a, b) => a.order - b.order);
+
+  return (
+    <Screen>
+      <H1>{t("learn")}</H1>
+      {chapters.map((ch) => {
+        const lessons = content.lessons.filter((l) => l.chapter === ch.id).sort((a, b) => a.order - b.order);
+        const done = lessons.filter((l) => progress.lessonsDone.includes(l.id)).length;
+        return (
+          <Card key={ch.id} style={{ gap: space(3) }}>
+            <Row>
+              <Text style={{ fontSize: 28 }}>{ch.icon ?? "📘"}</Text>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 13, color: c.sub, fontWeight: "600" }}>{ch.order}</Text>
+                <Text style={{ fontSize: 18, fontWeight: "700", color: c.text }}>{L(ch.title, settings.lang)}</Text>
+              </View>
+            </Row>
+            {premium && lessons.length > 0 && <Bar value={done / lessons.length} tone={c.good} />}
+            {lessons.map((l) => (
+              <Card key={l.id} onPress={() => (premium || l.free ? router.push(`/lesson/${l.id}`) : router.push("/premium"))}
+                style={{ backgroundColor: c.bg, padding: space(3) }}>
+                <Row>
+                  <Text style={{ color: progress.lessonsDone.includes(l.id) ? c.good : c.sub }}>{progress.lessonsDone.includes(l.id) ? "✓" : "○"}</Text>
+                  <Text style={{ flex: 1, fontSize: 16, color: c.text }}>{L(l.title, settings.lang)}</Text>
+                  {!premium && !l.free && <Badge text={`🔒 ${t("locked")}`} />}
+                </Row>
+              </Card>
+            ))}
+            {!premium && lessons.length === 0 && <Badge text={`🔒 ${t("locked")}`} />}
+          </Card>
+        );
+      })}
+      <Card onPress={() => router.push("/glossary")}><Row><Text style={{ fontSize: 22 }}>🔤</Text><Text style={{ fontSize: 17, fontWeight: "600", color: c.text, flex: 1 }}>{t("glossary")}</Text><Text style={{ color: c.brand }}>›</Text></Row></Card>
+      <P sub style={{ fontSize: 13 }} >
+        <Text onPress={() => Linking.openURL("https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada.html")} style={{ color: c.brand, textDecorationLine: "underline" }}>{t("officialGuide")} ↗</Text>
+      </P>
+    </Screen>
+  );
+}
