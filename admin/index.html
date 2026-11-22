@@ -190,7 +190,9 @@ const views = {
 
   Import() {
     return `<div class="card"><h3>Bulk import</h3><p class="muted">Upload a JSON file shaped like <code>content/dist/seed.json</code> — keys <code>chapters, lessons, questions, glossary, freeTests</code>. Items with an existing <code>id</code> are overwritten.</p>
-      <input type="file" id="impFile" accept="application/json" /><p><button class="btn" onclick="doImport()">Import</button></p><pre id="impOut" class="muted"></pre></div>
+      <input type="file" id="impFile" accept="application/json" />
+      <p><label style="text-transform:none;font-size:14px;color:var(--text)"><input type="checkbox" id="impReplace" checked style="width:auto" /> Replace all content (delete questions, lessons and glossary not in this file)</label></p>
+      <p><button class="btn" onclick="doImport()">Import</button></p><pre id="impOut" class="muted"></pre></div>
       <div class="card"><h3>Export</h3><p class="muted">Download all content as JSON (backup, or to edit in bulk and re-import).</p><button class="btn sec" onclick="doExport()">Download JSON</button></div>`;
   },
 };
@@ -351,7 +353,9 @@ window.userDetail = async (sub) => {
 
 window.doImport = async () => {
   const f = $("#impFile").files[0]; if (!f) return toast("Choose a file");
-  try { const r = await api("/admin/import", { method: "POST", body: JSON.parse(await f.text()) }); $("#impOut").textContent = JSON.stringify(r); await loadAll(); toast("Imported — remember to Publish"); }
+  const replace = $("#impReplace").checked;
+  if (replace && !confirm("Replace ALL content with this file? Items not in the file will be deleted.")) return;
+  try { const r = await api("/admin/import" + (replace ? "?replace=1" : ""), { method: "POST", body: JSON.parse(await f.text()) }); $("#impOut").textContent = `Imported ${r.imported} items` + (replace ? `, replaced ${r.removed} old items` : ""); await loadAll(); toast("Imported — now click Publish content"); }
   catch (e) { $("#impOut").textContent = e.message; }
 };
 window.doExport = () => {

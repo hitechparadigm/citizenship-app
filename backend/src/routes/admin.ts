@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { batchPut, clean, del, get, put, queryAll } from "../lib/db";
+import { batchPut, clean, del, deletePartition, get, put, queryAll } from "../lib/db";
 import { grantPremium, revokePremium } from "../lib/entitlements";
 import { Event, HttpError, body, json } from "../lib/http";
 
@@ -52,18 +52,21 @@ export async function remove(_ev: Event, kind: string, id: string) {
   return json(200, { deleted: id });
 }
 
-/** Bulk import: { questions: [...], lessons: [...], ... } — same shape as content/dist/seed.json */
+/** Bulk import: { questions: [...], lessons: [...], ... } — same shape as content/dist/seed.json.
+ *  ?replace=1 first deletes every item of each collection present in the file (clean re-import). */
 export async function importBundle(ev: Event) {
   const b = body<any>(ev);
-  let n = 0;
+  const replace = ev.queryStringParameters?.replace === "1";
+  let n = 0, removed = 0;
   for (const [kind, pk] of Object.entries(KINDS)) {
     const key = kind === "freetests" ? "freeTests" : kind;
     const items: any[] = b[key] ?? [];
     items.forEach((it) => validate(kind, it));
+    if (replace && items.length) { removed += (await queryAll(pk)).length; await deletePartition(pk); }
     await batchPut(items.map((it) => ({ ...it, pk, sk: String(it.id ?? (typeof it.term === "string" ? it.term : it.term?.en)) })));
     n += items.length;
   }
-  return json(200, { imported: n });
+  return json(200, { imported: n, removed });
 }
 
 export async function users() {
