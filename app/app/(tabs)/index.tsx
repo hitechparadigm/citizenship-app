@@ -167,9 +167,9 @@ export default function Home() {
           <H2>{t("unlock")}</H2>
           <View style={{ gap: space(1.5) }}>
             {[
-              `${total} ${t("fQuestions")}`,
+              `${total} ${t("fQuestions")}`, `🎯 ${t("retryMistakes")}`,
               `${content.counts?.lessons ?? content.lessons.length} ${t("fLessons")}`,
-              t("fExam"), `🧠 ${t("smartTest")}`, `🃏 ${t("flashcards")}`, `📜 ${t("story")}`, t("fProgress"),
+              t("fExam"), `🧠 ${t("smartTest")}`, `🃏 ${t("flashcards")}`, `📜 ${t("fStories")}`, t("fProgress"),
             ].map((x) => <P key={x}>✓ {x}</P>)}
           </View>
           <Button title={t("unlock")} onPress={() => router.push("/premium")} />

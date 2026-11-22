@@ -38,11 +38,18 @@ Rules: friendly and clear, no exaggeration, no claims of government affiliation,
 Write a natural Canadian English version and a natural Canadian French version (not a literal translation).
 Reply with JSON only: {"title":{"en":"","fr":""},"message":{"en":"","fr":""}} — use "title" only for a banner (otherwise empty strings).`;
 
-  const r = await client.send(new ConverseCommand({
-    modelId: MODEL,
-    messages: [{ role: "user", content: [{ text: prompt }] }],
-    inferenceConfig: { maxTokens: 600, temperature: 0.6 },
-  }));
+  let r;
+  try {
+    r = await client.send(new ConverseCommand({
+      modelId: MODEL,
+      messages: [{ role: "user", content: [{ text: prompt }] }],
+      inferenceConfig: { maxTokens: 600, temperature: 0.6 },
+    }));
+  } catch (e: any) {
+    // Admin-only route: show the Bedrock error so setup problems (model access, IAM, region) are visible.
+    console.error("bedrock", MODEL, e);
+    throw new HttpError(503, `Bedrock: ${e?.name ?? "Error"} — ${e?.message ?? ""} (model ${MODEL})`);
+  }
   const text = r.output?.message?.content?.map((c) => ("text" in c ? c.text : "")).join("") ?? "";
   const match = text.match(/\{[\s\S]*\}/);
   if (!match) throw new HttpError(502, "AI returned no draft — try again");

@@ -95,12 +95,18 @@ ${reviewing ? reviewing + "\n\n" : ""}STUDY MATERIAL
 ${studyText || "(no matching lesson — rely only on the practice question above, or say it is not covered)"}`;
 
   const convo: Message[] = history.map((h) => ({ role: h.role as "user" | "assistant", content: [{ text: h.text.slice(0, MAX_INPUT * 2) }] }));
-  const r = await client.send(new ConverseCommand({
-    modelId: MODEL,
-    system: [{ text: system }],
-    messages: convo,
-    inferenceConfig: { maxTokens: 400, temperature: 0.3 },
-  }));
+  let r;
+  try {
+    r = await client.send(new ConverseCommand({
+      modelId: MODEL,
+      system: [{ text: system }],
+      messages: convo,
+      inferenceConfig: { maxTokens: 400, temperature: 0.3 },
+    }));
+  } catch (e: any) {
+    console.error("bedrock", MODEL, e); // see CloudWatch; users get a polite "unavailable" message (503)
+    throw new HttpError(503, "The coach is not available right now.");
+  }
   const reply = r.output?.message?.content?.map((c) => ("text" in c ? c.text : "")).join("").trim();
   if (!reply) throw new HttpError(502, "The coach couldn't answer — try again");
 

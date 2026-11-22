@@ -194,7 +194,7 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
         <View style={{ gap: space(3) }} accessibilityLiveRegion="polite">
           <Card style={{ backgroundColor: wrong ? c.badSoft : c.goodSoft, borderColor: "transparent", gap: space(1) }}>
             <Text style={{ fontWeight: "800", color: wrong ? c.bad : c.good }}>
-              {wrong ? `${t("incorrect")} — ${t("rightAnswer")}: ${L(q.options[q.correct], lang)}` : t("correct")}
+              {wrong ? `${t("incorrect")} — ${t("rightAnswer")}${lang === "fr" ? " : " : ": "}${L(q.options[q.correct], lang)}` : t("correct")}
             </Text>
             {q.explanation && <P>{L(q.explanation, lang)}</P>}
           </Card>

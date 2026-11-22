@@ -27,7 +27,7 @@ export function StoryCard({ q }: { q: Question }) {
       <P>{text}</P>
       {lesson && (
         <Pressable accessibilityRole="link" onPress={() => router.push(lessonOpen ? `/lesson/${lesson.id}` : "/premium")}>
-          <Text style={{ color: c.brand, fontWeight: "700" }}>{lessonOpen ? "" : "🔒 "}{t("readLesson")}: {L(lesson.title, lang)} ›</Text>
+          <Text style={{ color: c.brand, fontWeight: "700" }}>{lessonOpen ? "" : "🔒 "}{t("readLesson")}{lang === "fr" ? " : " : ": "}{L(lesson.title, lang)} ›</Text>
         </Pressable>
       )}
     </View>
