@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T20:25:18.605Z",
+  "version": "2026-11-22T20:29:39.216Z",
   "chapters": [
     {
       "id": "rights",
@@ -2832,7 +2832,7 @@
     }
   },
   "counts": {
-    "questions": 427,
+    "questions": 467,
     "lessons": 16,
     "glossary": 102,
     "byChapter": {
@@ -2840,9 +2840,9 @@
       "who": 31,
       "history": 117,
       "modern": 35,
-      "government": 44,
-      "elections": 20,
-      "justice": 19,
+      "government": 63,
+      "elections": 33,
+      "justice": 27,
       "symbols": 47,
       "economy": 21,
       "regions": 66

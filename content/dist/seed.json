@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T20:25:18.605Z",
+  "version": "2026-11-22T20:29:39.216Z",
   "chapters": [
     {
       "id": "rights",
@@ -15920,6 +15920,1326 @@
       },
       "freeSet": null,
       "status": "published"
+    },
+    {
+      "id": "q_5594e34dca",
+      "chapter": "government",
+      "prompt": {
+        "en": "What are the three key facts about Canada’s system of government?",
+        "fr": "Quels sont les trois faits principaux qui caractérisent le système de gouvernement du Canada?"
+      },
+      "options": [
+        {
+          "en": "It is a confederacy of provinces with no central government",
+          "fr": "C’est une confédération de provinces sans gouvernement central"
+        },
+        {
+          "en": "It is a republic, a federation and a dictatorship",
+          "fr": "C’est une république, une fédération et une dictature"
+        },
+        {
+          "en": "It is a federal state, a parliamentary democracy and a constitutional monarchy",
+          "fr": "C’est un État fédéral, une démocratie parlementaire et une monarchie constitutionnelle"
+        },
+        {
+          "en": "It is a unitary state, a direct democracy and a monarchy",
+          "fr": "C’est un État unitaire, une démocratie directe et une monarchie"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "There are three key facts about Canada’s system of government: our country is a federal state, a parliamentary democracy and a constitutional monarchy.",
+        "fr": "Trois faits principaux caractérisent le système de gouvernement du Canada : notre pays est un État fédéral, une démocratie parlementaire et une monarchie constitutionnelle."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_2830c08386",
+      "chapter": "government",
+      "prompt": {
+        "en": "In which document were the responsibilities of the federal and provincial governments first defined?",
+        "fr": "Dans quel document les responsabilités des gouvernements fédéral et provinciaux ont-elles d’abord été définies?"
+      },
+      "options": [
+        {
+          "en": "The Quebec Act of 1774",
+          "fr": "L’Acte de Québec de 1774"
+        },
+        {
+          "en": "Magna Carta",
+          "fr": "La Magna Carta"
+        },
+        {
+          "en": "The British North America Act of 1867 (now the Constitution Act, 1867)",
+          "fr": "L’Acte de l’Amérique du Nord britannique de 1867 (aujourd’hui la Loi constitutionnelle de 1867)"
+        },
+        {
+          "en": "The Canadian Charter of Rights and Freedoms",
+          "fr": "La Charte canadienne des droits et libertés"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The responsibilities of the federal and provincial governments were defined in 1867 in the British North America Act, now known as the Constitution Act, 1867.",
+        "fr": "Les responsabilités des gouvernements fédéral et provinciaux ont été définies en 1867 dans l’Acte de l’Amérique du Nord britannique, aujourd’hui appelé Loi constitutionnelle de 1867."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_ac4675c869",
+      "chapter": "government",
+      "prompt": {
+        "en": "Which of these is a federal responsibility?",
+        "fr": "Laquelle de ces responsabilités relève du gouvernement fédéral?"
+      },
+      "options": [
+        {
+          "en": "Currency",
+          "fr": "La monnaie"
+        },
+        {
+          "en": "Municipal government",
+          "fr": "L’administration municipale"
+        },
+        {
+          "en": "Highways",
+          "fr": "Les autoroutes"
+        },
+        {
+          "en": "Education",
+          "fr": "L’éducation"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The federal government is responsible for national and international matters, including defence, foreign policy, interprovincial trade and communications, currency, navigation, criminal law and citizenship.",
+        "fr": "Le gouvernement fédéral s’occupe des questions d’intérêt national et international, dont la défense, la politique étrangère, le commerce et les communications interprovinciaux, la monnaie, la navigation, le droit criminel et la citoyenneté."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_202dd9f71c",
+      "chapter": "government",
+      "prompt": {
+        "en": "Which level of government is responsible for health?",
+        "fr": "Quel ordre de gouvernement est responsable de la santé?"
+      },
+      "options": [
+        {
+          "en": "Municipal governments",
+          "fr": "Les municipalités"
+        },
+        {
+          "en": "The provinces",
+          "fr": "Les provinces"
+        },
+        {
+          "en": "The Senate",
+          "fr": "Le Sénat"
+        },
+        {
+          "en": "The federal government only",
+          "fr": "Le gouvernement fédéral seulement"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The provinces are responsible for municipal government, education, health, natural resources, property and civil rights, and highways.",
+        "fr": "Les provinces sont responsables de l’administration municipale, de l’éducation, de la santé, des ressources naturelles, de la propriété et des droits civils, et des autoroutes."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_3339f8329a",
+      "chapter": "government",
+      "prompt": {
+        "en": "What advantage of federalism does the guide mention?",
+        "fr": "Quel avantage du fédéralisme le guide mentionne-t-il?"
+      },
+      "options": [
+        {
+          "en": "Provinces can adopt policies tailored to their own populations and try new ideas",
+          "fr": "Les provinces peuvent adopter des politiques adaptées à leur population et essayer de nouvelles idées"
+        },
+        {
+          "en": "Laws are the same in every province",
+          "fr": "Les lois sont les mêmes dans toutes les provinces"
+        },
+        {
+          "en": "Provinces do not need elections",
+          "fr": "Les provinces n’ont pas besoin d’élections"
+        },
+        {
+          "en": "The federal government controls everything",
+          "fr": "Le gouvernement fédéral contrôle tout"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Federalism allows different provinces to adopt policies tailored to their own populations, and gives them flexibility to experiment with new ideas and policies.",
+        "fr": "Le fédéralisme permet aux provinces d’adopter des politiques adaptées à leur population et leur donne la souplesse d’essayer de nouvelles idées et politiques."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_45c73e959f",
+      "chapter": "government",
+      "prompt": {
+        "en": "What are elected representatives in Parliament and the legislatures responsible for?",
+        "fr": "De quoi les représentants élus au Parlement et aux assemblées législatives sont-ils responsables?"
+      },
+      "options": [
+        {
+          "en": "Choosing the Sovereign",
+          "fr": "De choisir le souverain"
+        },
+        {
+          "en": "Passing laws, approving and monitoring expenditures, and keeping the government accountable",
+          "fr": "D’adopter les lois, d’approuver et de surveiller les dépenses et de demander des comptes au gouvernement"
+        },
+        {
+          "en": "Running the courts",
+          "fr": "De diriger les tribunaux"
+        },
+        {
+          "en": "Appointing judges for life",
+          "fr": "De nommer les juges à vie"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "In a parliamentary democracy, elected representatives pass laws, approve and monitor expenditures, and keep the government accountable.",
+        "fr": "Dans une démocratie parlementaire, les représentants élus adoptent les lois, approuvent et surveillent les dépenses et demandent des comptes au gouvernement."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_dd96cf2151",
+      "chapter": "government",
+      "prompt": {
+        "en": "What must Cabinet ministers keep in order to stay in office?",
+        "fr": "Que doivent conserver les ministres du Cabinet pour rester en fonction?"
+      },
+      "options": [
+        {
+          "en": "The approval of the Senate",
+          "fr": "L’approbation du Sénat"
+        },
+        {
+          "en": "The “confidence of the House”",
+          "fr": "La « confiance de la Chambre »"
+        },
+        {
+          "en": "The permission of the provinces",
+          "fr": "La permission des provinces"
+        },
+        {
+          "en": "The support of the Supreme Court",
+          "fr": "L’appui de la Cour suprême"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Cabinet ministers are responsible to the elected representatives: they must retain the confidence of the House and resign if defeated in a non-confidence vote.",
+        "fr": "Les ministres du Cabinet sont responsables devant les représentants élus : ils doivent conserver la confiance de la Chambre et démissionner s’ils sont défaits lors d’un vote de censure."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_4c65c50db8",
+      "chapter": "government",
+      "prompt": {
+        "en": "What makes up a provincial legislature?",
+        "fr": "De quoi se compose une législature provinciale?"
+      },
+      "options": [
+        {
+          "en": "The Lieutenant Governor and the elected Assembly",
+          "fr": "Du lieutenant-gouverneur et de l’assemblée élue"
+        },
+        {
+          "en": "The Premier and the Senate",
+          "fr": "Du premier ministre provincial et du Sénat"
+        },
+        {
+          "en": "The Governor General and the House of Commons",
+          "fr": "Du gouverneur général et de la Chambre des communes"
+        },
+        {
+          "en": "The mayors of the province",
+          "fr": "Des maires de la province"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Provincial legislatures comprise the Lieutenant Governor and the elected Assembly.",
+        "fr": "Les législatures provinciales se composent du lieutenant-gouverneur et de l’assemblée élue."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_56f5471d56",
+      "chapter": "government",
+      "prompt": {
+        "en": "Why don’t the three northern territories have the status of provinces?",
+        "fr": "Pourquoi les trois territoires du Nord n’ont-ils pas le statut de province?"
+      },
+      "options": [
+        {
+          "en": "They have no elected assemblies",
+          "fr": "Ils n’ont pas d’assemblée élue"
+        },
+        {
+          "en": "They have small populations, although their governments carry out many of the same functions",
+          "fr": "Leur population est peu nombreuse, même si leurs gouvernements remplissent bon nombre des mêmes fonctions"
+        },
+        {
+          "en": "They belong to Denmark",
+          "fr": "Ils appartiennent au Danemark"
+        },
+        {
+          "en": "They were never part of Confederation",
+          "fr": "Ils n’ont jamais fait partie de la Confédération"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The three northern territories, which have small populations, do not have the status of provinces, but their governments and assemblies carry out many of the same functions.",
+        "fr": "Les trois territoires du Nord, peu peuplés, n’ont pas le statut de province, mais leurs gouvernements et leurs assemblées remplissent bon nombre des mêmes fonctions."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_db40b03aab",
+      "chapter": "government",
+      "prompt": {
+        "en": "How does Canada’s Sovereign come to the throne?",
+        "fr": "Comment le souverain du Canada accède-t-il au trône?"
+      },
+      "options": [
+        {
+          "en": "By election every five years",
+          "fr": "Par une élection tous les cinq ans"
+        },
+        {
+          "en": "By heredity — Canada has a hereditary Sovereign",
+          "fr": "Par hérédité — le Canada a un souverain héréditaire"
+        },
+        {
+          "en": "By appointment of the Prime Minister",
+          "fr": "Par nomination du premier ministre"
+        },
+        {
+          "en": "By a vote of the Senate",
+          "fr": "Par un vote du Sénat"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "As a constitutional monarchy, Canada’s Head of State is a hereditary Sovereign (Queen or King), who reigns in accordance with the Constitution.",
+        "fr": "Comme monarchie constitutionnelle, le Canada a pour chef d’État un souverain héréditaire (reine ou roi), qui règne conformément à la Constitution."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_69184a71b2",
+      "chapter": "government",
+      "prompt": {
+        "en": "Through which organization does the Sovereign link Canada to many other nations?",
+        "fr": "Par quelle organisation le souverain relie-t-il le Canada à de nombreux autres pays?"
+      },
+      "options": [
+        {
+          "en": "NATO",
+          "fr": "L’OTAN"
+        },
+        {
+          "en": "The Organization of American States",
+          "fr": "L’Organisation des États américains"
+        },
+        {
+          "en": "The European Union",
+          "fr": "L’Union européenne"
+        },
+        {
+          "en": "The Commonwealth",
+          "fr": "Le Commonwealth"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "As Head of the Commonwealth, the Sovereign links Canada to other nations that cooperate to advance social, economic and cultural progress.",
+        "fr": "En tant que chef du Commonwealth, le souverain relie le Canada à d’autres pays qui collaborent au progrès social, économique et culturel."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_5ecd67aad1",
+      "chapter": "government",
+      "prompt": {
+        "en": "Which of these countries is also a constitutional monarchy, according to the guide?",
+        "fr": "Selon le guide, lequel de ces pays est aussi une monarchie constitutionnelle?"
+      },
+      "options": [
+        {
+          "en": "France",
+          "fr": "La France"
+        },
+        {
+          "en": "The United States",
+          "fr": "Les États-Unis"
+        },
+        {
+          "en": "Mexico",
+          "fr": "Le Mexique"
+        },
+        {
+          "en": "Japan",
+          "fr": "Le Japon"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Other constitutional monarchies include Denmark, Norway, Sweden, Australia, New Zealand, the Netherlands, Spain, Thailand, Japan, Jordan and Morocco.",
+        "fr": "D’autres monarchies constitutionnelles : le Danemark, la Norvège, la Suède, l’Australie, la Nouvelle-Zélande, les Pays-Bas, l’Espagne, la Thaïlande, le Japon, la Jordanie et le Maroc."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_a7322d77b5",
+      "chapter": "government",
+      "prompt": {
+        "en": "Who actually directs the governing of the country?",
+        "fr": "Qui dirige réellement le gouvernement du pays?"
+      },
+      "options": [
+        {
+          "en": "The Sovereign",
+          "fr": "Le souverain"
+        },
+        {
+          "en": "The Governor General",
+          "fr": "Le gouverneur général"
+        },
+        {
+          "en": "The Prime Minister, the Head of Government",
+          "fr": "Le premier ministre, chef du gouvernement"
+        },
+        {
+          "en": "The Chief Justice",
+          "fr": "Le juge en chef"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "There is a clear distinction between the Head of State — the Sovereign — and the Head of Government — the Prime Minister, who actually directs the governing of the country.",
+        "fr": "On distingue clairement le chef de l’État — le souverain — et le chef du gouvernement — le premier ministre, qui dirige réellement le pays."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_213b23209f",
+      "chapter": "government",
+      "prompt": {
+        "en": "Who appoints a province’s Lieutenant Governor?",
+        "fr": "Qui nomme le lieutenant-gouverneur d’une province?"
+      },
+      "options": [
+        {
+          "en": "The Governor General, on the advice of the Prime Minister",
+          "fr": "Le gouverneur général, sur l’avis du premier ministre"
+        },
+        {
+          "en": "The Senate",
+          "fr": "Le Sénat"
+        },
+        {
+          "en": "The Premier",
+          "fr": "Le premier ministre provincial"
+        },
+        {
+          "en": "The provincial voters",
+          "fr": "Les électeurs de la province"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The Lieutenant Governor is appointed by the Governor General on the advice of the Prime Minister, normally for five years.",
+        "fr": "Le lieutenant-gouverneur est nommé par le gouverneur général sur l’avis du premier ministre, normalement pour cinq ans."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_3ddb94eed5",
+      "chapter": "government",
+      "prompt": {
+        "en": "What are members of the House of Assembly (MHAs) elected to?",
+        "fr": "À quoi les membres de la Chambre d’assemblée sont-ils élus?"
+      },
+      "options": [
+        {
+          "en": "A city council",
+          "fr": "À un conseil municipal"
+        },
+        {
+          "en": "The House of Commons",
+          "fr": "À la Chambre des communes"
+        },
+        {
+          "en": "A provincial legislature (for example, Newfoundland and Labrador)",
+          "fr": "À une législature provinciale (par exemple, à Terre-Neuve-et-Labrador)"
+        },
+        {
+          "en": "The Senate",
+          "fr": "Au Sénat"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Members of provincial and territorial legislatures are called MLAs, MNAs, MPPs or MHAs, depending on the province or territory.",
+        "fr": "Selon la province ou le territoire, les élus provinciaux et territoriaux sont députés ou membres de l’Assemblée législative, de l’Assemblée nationale, du Parlement provincial ou de la Chambre d’assemblée."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_0b3bc64769",
+      "chapter": "government",
+      "prompt": {
+        "en": "What happens at the third reading of a bill?",
+        "fr": "Que se passe-t-il à la troisième lecture d’un projet de loi?"
+      },
+      "options": [
+        {
+          "en": "The Governor General signs it",
+          "fr": "Le gouverneur général le signe"
+        },
+        {
+          "en": "Members debate and vote on the bill",
+          "fr": "Les députés en débattent et votent"
+        },
+        {
+          "en": "A committee studies it clause by clause",
+          "fr": "Un comité l’examine article par article"
+        },
+        {
+          "en": "The bill is printed for the first time",
+          "fr": "Le projet de loi est imprimé pour la première fois"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Third reading: members debate and vote on the bill. It then follows a similar process in the Senate and receives Royal Assent.",
+        "fr": "Troisième lecture : les députés débattent du projet de loi et votent. Il suit ensuite un processus semblable au Sénat, puis reçoit la sanction royale."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_bd1de6bef1",
+      "chapter": "government",
+      "prompt": {
+        "en": "What happens at the report stage of a bill?",
+        "fr": "Que se passe-t-il à l’étape du rapport d’un projet de loi?"
+      },
+      "options": [
+        {
+          "en": "The bill becomes law",
+          "fr": "Le projet de loi devient une loi"
+        },
+        {
+          "en": "The Senate votes first",
+          "fr": "Le Sénat vote en premier"
+        },
+        {
+          "en": "Members can make other amendments",
+          "fr": "Les députés peuvent ajouter d’autres amendements"
+        },
+        {
+          "en": "The bill is sent to the Supreme Court",
+          "fr": "Le projet de loi est envoyé à la Cour suprême"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Report stage: members can make other amendments, before the third reading.",
+        "fr": "Étape du rapport : les députés peuvent ajouter d’autres amendements, avant la troisième lecture."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_a84fde40c8",
+      "chapter": "government",
+      "prompt": {
+        "en": "How many judges sit on the Supreme Court of Canada?",
+        "fr": "Combien de juges siègent à la Cour suprême du Canada?"
+      },
+      "options": [
+        {
+          "en": "Five",
+          "fr": "Cinq"
+        },
+        {
+          "en": "Seven",
+          "fr": "Sept"
+        },
+        {
+          "en": "Twelve",
+          "fr": "Douze"
+        },
+        {
+          "en": "Nine",
+          "fr": "Neuf"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The Supreme Court of Canada, the country’s highest court, has nine judges.",
+        "fr": "La Cour suprême du Canada, le plus haut tribunal du pays, compte neuf juges."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_b35cec8670",
+      "chapter": "government",
+      "prompt": {
+        "en": "What do the three branches of government — executive, legislative and judicial — help secure?",
+        "fr": "Que contribuent à garantir les trois pouvoirs — exécutif, législatif et judiciaire?"
+      },
+      "options": [
+        {
+          "en": "The wealth of the Crown",
+          "fr": "La richesse de la Couronne"
+        },
+        {
+          "en": "The power of one party",
+          "fr": "Le pouvoir d’un seul parti"
+        },
+        {
+          "en": "The rights and freedoms of Canadians",
+          "fr": "Les droits et libertés des Canadiens"
+        },
+        {
+          "en": "The independence of the provinces from Canada",
+          "fr": "L’indépendance des provinces par rapport au Canada"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The interplay between the executive, legislative and judicial branches, which work together but sometimes in creative tension, helps secure Canadians’ rights and freedoms.",
+        "fr": "L’interaction entre les pouvoirs exécutif, législatif et judiciaire, qui collaborent mais sont parfois en tension créatrice, contribue à garantir les droits et libertés des Canadiens."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c2f95d33d6",
+      "chapter": "elections",
+      "prompt": {
+        "en": "Who can ask the Governor General to call a federal election earlier than the fixed date?",
+        "fr": "Qui peut demander au gouverneur général de déclencher une élection fédérale avant la date fixée?"
+      },
+      "options": [
+        {
+          "en": "The Chief Justice",
+          "fr": "Le juge en chef"
+        },
+        {
+          "en": "Elections Canada",
+          "fr": "Élections Canada"
+        },
+        {
+          "en": "The Prime Minister",
+          "fr": "Le premier ministre"
+        },
+        {
+          "en": "The Leader of the Opposition",
+          "fr": "Le chef de l’Opposition"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Federal elections are held on the third Monday in October every four years, but the Prime Minister may ask the Governor General to call an earlier election.",
+        "fr": "Les élections fédérales ont lieu le troisième lundi d’octobre tous les quatre ans, mais le premier ministre peut demander au gouverneur général de déclencher une élection plus tôt."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_68f18d86f3",
+      "chapter": "elections",
+      "prompt": {
+        "en": "Whom does an MP represent?",
+        "fr": "Qui un député représente-t-il?"
+      },
+      "options": [
+        {
+          "en": "Only their political party",
+          "fr": "Seulement son parti politique"
+        },
+        {
+          "en": "The people of their electoral district, as well as all Canadians",
+          "fr": "Les électeurs de sa circonscription ainsi que tous les Canadiens"
+        },
+        {
+          "en": "Only their province’s government",
+          "fr": "Seulement le gouvernement de sa province"
+        },
+        {
+          "en": "Only the people who voted for them",
+          "fr": "Seulement les personnes qui ont voté pour lui"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The citizens in each electoral district elect one MP, who sits in the House of Commons to represent them, as well as all Canadians.",
+        "fr": "Les citoyens de chaque circonscription élisent un député qui siège à la Chambre des communes; ce député représente ses électeurs ainsi que tous les Canadiens."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_43022347c6",
+      "chapter": "elections",
+      "prompt": {
+        "en": "When are the ballots counted in a federal election?",
+        "fr": "Quand les votes sont-ils comptés lors d’une élection fédérale?"
+      },
+      "options": [
+        {
+          "en": "Only if a candidate asks",
+          "fr": "Seulement si un candidat le demande"
+        },
+        {
+          "en": "Immediately after the polling stations close",
+          "fr": "Immédiatement après la fermeture des bureaux de vote"
+        },
+        {
+          "en": "One week after election day",
+          "fr": "Une semaine après le jour de l’élection"
+        },
+        {
+          "en": "Before the polls open",
+          "fr": "Avant l’ouverture des bureaux de vote"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Immediately after the polling stations close, election officers count the ballots and the results are announced.",
+        "fr": "Immédiatement après la fermeture des bureaux de vote, le personnel électoral compte les votes et les résultats sont annoncés."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_3606c0f7df",
+      "chapter": "elections",
+      "prompt": {
+        "en": "Can you be added to the voters’ list on election day itself?",
+        "fr": "Peut-on faire ajouter son nom à la liste électorale le jour même de l’élection?"
+      },
+      "options": [
+        {
+          "en": "Only in your first election",
+          "fr": "Seulement lors de sa première élection"
+        },
+        {
+          "en": "No, the list closes a month before",
+          "fr": "Non, la liste ferme un mois avant"
+        },
+        {
+          "en": "Yes, you can be added at any time, including on election day",
+          "fr": "Oui, en tout temps, même le jour de l’élection"
+        },
+        {
+          "en": "Only if you have voted before",
+          "fr": "Seulement si on a déjà voté"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Even if you are not in the National Register of Electors or don’t receive a voter information card, you can be added to the voters’ list at any time, including on election day.",
+        "fr": "Même si votre nom n’est pas dans le Registre national des électeurs ou que vous ne recevez pas de carte, vous pouvez le faire ajouter à la liste électorale en tout temps, même le jour de l’élection."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d558c20830",
+      "chapter": "elections",
+      "prompt": {
+        "en": "Besides when and where to vote, what does the voter information card tell you?",
+        "fr": "En plus du moment et du lieu du vote, qu’indique la carte d’information de l’électeur?"
+      },
+      "options": [
+        {
+          "en": "How the candidates voted in the past",
+          "fr": "Les votes passés des candidats"
+        },
+        {
+          "en": "Your MP’s home address",
+          "fr": "L’adresse de votre député"
+        },
+        {
+          "en": "Your tax return",
+          "fr": "Votre déclaration de revenus"
+        },
+        {
+          "en": "The number to call if you need an interpreter or other special services",
+          "fr": "Le numéro à composer si vous avez besoin d’un interprète ou d’autres services spéciaux"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The card lists when and where you vote and the number to call if you require an interpreter or other special services.",
+        "fr": "La carte indique quand et où voter ainsi que le numéro à composer si vous avez besoin d’un interprète ou d’autres services spéciaux."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_f5b4591167",
+      "chapter": "elections",
+      "prompt": {
+        "en": "What should you do if you don’t receive a voter information card?",
+        "fr": "Que faire si vous ne recevez pas de carte d’information de l’électeur?"
+      },
+      "options": [
+        {
+          "en": "Call your local elections office or Elections Canada to make sure you are on the voters’ list",
+          "fr": "Téléphoner à votre bureau d’élection local ou à Élections Canada pour vérifier que vous êtes sur la liste électorale"
+        },
+        {
+          "en": "Nothing — you cannot vote",
+          "fr": "Rien — vous ne pouvez pas voter"
+        },
+        {
+          "en": "Wait for the next election",
+          "fr": "Attendre la prochaine élection"
+        },
+        {
+          "en": "Write to the Prime Minister",
+          "fr": "Écrire au premier ministre"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "If you don’t receive a card, call your local elections office (or Elections Canada) to ensure that you are on the voters’ list.",
+        "fr": "Si vous ne recevez pas de carte, téléphonez à votre bureau d’élection local (ou à Élections Canada) pour vérifier que votre nom est sur la liste électorale."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d21b18528b",
+      "chapter": "elections",
+      "prompt": {
+        "en": "What happens to your ballot number before you put your ballot in the box?",
+        "fr": "Qu’arrive-t-il au numéro de votre bulletin avant que vous le déposiez dans l’urne?"
+      },
+      "options": [
+        {
+          "en": "It is given to the candidate",
+          "fr": "Il est remis au candidat"
+        },
+        {
+          "en": "You write your name on it",
+          "fr": "Vous y inscrivez votre nom"
+        },
+        {
+          "en": "It is photographed",
+          "fr": "Il est photographié"
+        },
+        {
+          "en": "The poll official tears it off",
+          "fr": "Le personnel de scrutin le détache"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The poll official tears off the ballot number and gives your ballot back to you to deposit in the ballot box.",
+        "fr": "Le personnel de scrutin détache le numéro du bulletin et vous remet votre bulletin pour que vous le déposiez dans l’urne."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_5f326431ca",
+      "chapter": "elections",
+      "prompt": {
+        "en": "Who has the right to insist that you tell them how you voted?",
+        "fr": "Qui a le droit d’exiger que vous lui disiez pour qui vous avez voté?"
+      },
+      "options": [
+        {
+          "en": "Your family",
+          "fr": "Votre famille"
+        },
+        {
+          "en": "No one — not your family, your employer or your union",
+          "fr": "Personne — ni votre famille, ni votre employeur, ni votre syndicat"
+        },
+        {
+          "en": "Your landlord",
+          "fr": "Votre propriétaire"
+        },
+        {
+          "en": "Your employer",
+          "fr": "Votre employeur"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "You may choose to discuss how you voted, but no one, including family members, your employer or union representative, has the right to insist that you tell them.",
+        "fr": "Vous pouvez parler de votre vote, mais personne, y compris votre famille, votre employeur ou votre représentant syndical, n’a le droit d’exiger que vous le disiez."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d2d1abb1bd",
+      "chapter": "elections",
+      "prompt": {
+        "en": "When is the party in power considered defeated in the House of Commons?",
+        "fr": "Quand le parti au pouvoir est-il défait à la Chambre des communes?"
+      },
+      "options": [
+        {
+          "en": "When one MP leaves the party",
+          "fr": "Quand un député quitte le parti"
+        },
+        {
+          "en": "When the Senate disagrees",
+          "fr": "Quand le Sénat n’est pas d’accord"
+        },
+        {
+          "en": "Every four years automatically",
+          "fr": "Automatiquement tous les quatre ans"
+        },
+        {
+          "en": "When a majority of MPs vote against a major government decision, such as the budget",
+          "fr": "Quand la majorité des députés vote contre une décision importante du gouvernement, comme le budget"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "A major vote such as the budget is a matter of confidence. If a majority votes against it, the government is defeated, and the Prime Minister usually asks the Governor General to call an election.",
+        "fr": "Un vote important comme le budget est une question de confiance. Si la majorité vote contre, le gouvernement est défait, et le premier ministre demande habituellement au gouverneur général de déclencher une élection."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_471cfb8716",
+      "chapter": "elections",
+      "prompt": {
+        "en": "Are provincial, territorial and municipal elections held by secret ballot?",
+        "fr": "Les élections provinciales, territoriales et municipales se tiennent-elles par vote secret?"
+      },
+      "options": [
+        {
+          "en": "There are no provincial elections",
+          "fr": "Il n’y a pas d’élections provinciales"
+        },
+        {
+          "en": "Only municipal elections are secret",
+          "fr": "Seules les élections municipales sont secrètes"
+        },
+        {
+          "en": "No, voting is public",
+          "fr": "Non, le vote est public"
+        },
+        {
+          "en": "Yes, but their rules are not the same as for federal elections",
+          "fr": "Oui, mais leurs règles ne sont pas les mêmes que pour les élections fédérales"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Provincial, territorial and municipal elections are held by secret ballot, but the rules are not the same as for federal elections, so it is important to learn them.",
+        "fr": "Les élections provinciales, territoriales et municipales se tiennent par vote secret, mais leurs règles diffèrent de celles des élections fédérales; il est important de s’en informer."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_308574b278",
+      "chapter": "elections",
+      "prompt": {
+        "en": "What does a municipal council usually consist of?",
+        "fr": "De qui se compose habituellement un conseil municipal?"
+      },
+      "options": [
+        {
+          "en": "A Premier and Cabinet",
+          "fr": "D’un premier ministre et d’un Cabinet"
+        },
+        {
+          "en": "A mayor (or reeve) and councillors or aldermen",
+          "fr": "D’un maire (ou d’un préfet) et de conseillers municipaux ou échevins"
+        },
+        {
+          "en": "Judges",
+          "fr": "De juges"
+        },
+        {
+          "en": "Senators",
+          "fr": "De sénateurs"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The council usually includes a mayor (or a reeve) and councillors or aldermen. It passes by-laws that affect only the local community.",
+        "fr": "Le conseil est habituellement composé d’un maire (ou d’un préfet) et de conseillers ou échevins. Il adopte des règlements qui ne touchent que la communauté locale."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_763b12a1de",
+      "chapter": "elections",
+      "prompt": {
+        "en": "Which of these is normally a municipal responsibility?",
+        "fr": "Laquelle de ces responsabilités relève normalement de la municipalité?"
+      },
+      "options": [
+        {
+          "en": "Citizenship",
+          "fr": "La citoyenneté"
+        },
+        {
+          "en": "Snow removal",
+          "fr": "Le déneigement"
+        },
+        {
+          "en": "National defence",
+          "fr": "La défense nationale"
+        },
+        {
+          "en": "Foreign policy",
+          "fr": "La politique étrangère"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Municipalities are normally responsible for planning, streets and roads, sanitation, snow removal, firefighting, emergency services, recreation, public transit and some local health and social services.",
+        "fr": "Les municipalités s’occupent normalement de la planification, des rues et routes, de l’assainissement, du déneigement, de la lutte contre les incendies, des services d’urgence, des loisirs, du transport en commun et de certains services sociaux et de santé."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_0a713db4b4",
+      "chapter": "elections",
+      "prompt": {
+        "en": "In a federal election, what can citizens 18 years or older do besides vote?",
+        "fr": "Lors d’une élection fédérale, que peuvent faire les citoyens de 18 ans ou plus, en plus de voter?"
+      },
+      "options": [
+        {
+          "en": "Choose the Governor General",
+          "fr": "Choisir le gouverneur général"
+        },
+        {
+          "en": "Count the ballots for their own party",
+          "fr": "Compter les votes de leur parti"
+        },
+        {
+          "en": "Run as candidates",
+          "fr": "Se porter candidats"
+        },
+        {
+          "en": "Appoint Senators",
+          "fr": "Nommer les sénateurs"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Canadian citizens who are 18 or older may run in a federal election. The people who run for office are called candidates.",
+        "fr": "Les citoyens canadiens de 18 ans ou plus peuvent se présenter à une élection fédérale. Les personnes qui se présentent sont appelées candidats."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_0fd34dc88f",
+      "chapter": "justice",
+      "prompt": {
+        "en": "What does the blindfolded Lady Justice symbolize?",
+        "fr": "Que symbolise la statue de la Justice aux yeux bandés?"
+      },
+      "options": [
+        {
+          "en": "That the police are above the law",
+          "fr": "Que la police est au-dessus des lois"
+        },
+        {
+          "en": "That laws are administered impartially, blind to everything but the facts",
+          "fr": "L’application impartiale des lois, qui ne tient compte que des faits"
+        },
+        {
+          "en": "That judges cannot read",
+          "fr": "Que les juges ne savent pas lire"
+        },
+        {
+          "en": "That trials are secret",
+          "fr": "Que les procès sont secrets"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The blindfolded Lady Justice symbolizes the impartial manner in which our laws are administered: blind to all considerations but the facts.",
+        "fr": "La Justice aux yeux bandés symbolise l’impartialité avec laquelle nos lois sont appliquées : sans égard à autre chose qu’aux faits."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_b5d134f109",
+      "chapter": "justice",
+      "prompt": {
+        "en": "Who makes Canada’s laws, according to the guide?",
+        "fr": "Selon le guide, qui fait les lois du Canada?"
+      },
+      "options": [
+        {
+          "en": "The courts",
+          "fr": "Les tribunaux"
+        },
+        {
+          "en": "The police",
+          "fr": "La police"
+        },
+        {
+          "en": "Elected representatives",
+          "fr": "Les représentants élus"
+        },
+        {
+          "en": "The Governor General alone",
+          "fr": "Le gouverneur général seul"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Laws are the written rules intended to guide people. They are made by elected representatives; the courts settle disputes and the police enforce the laws.",
+        "fr": "Les lois sont les règles écrites qui guident la société. Elles sont faites par les représentants élus; les tribunaux règlent les différends et la police applique les lois."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d9e8b39271",
+      "chapter": "justice",
+      "prompt": {
+        "en": "What are Canada’s laws intended to do?",
+        "fr": "À quoi servent les lois du Canada?"
+      },
+      "options": [
+        {
+          "en": "Raise money for the courts",
+          "fr": "À financer les tribunaux"
+        },
+        {
+          "en": "Provide order in society, a peaceful way to settle disputes, and express Canadians’ values",
+          "fr": "À maintenir l’ordre, à régler pacifiquement les différends et à exprimer les valeurs des Canadiens"
+        },
+        {
+          "en": "Protect the government from criticism",
+          "fr": "À protéger le gouvernement de la critique"
+        },
+        {
+          "en": "Replace the Constitution",
+          "fr": "À remplacer la Constitution"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Our laws are intended to provide order in society and a peaceful way to settle disputes, and to express the values and beliefs of Canadians.",
+        "fr": "Nos lois visent à assurer l’ordre dans la société, à offrir un moyen pacifique de régler les différends et à exprimer les valeurs et croyances des Canadiens."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_7a4bf74ec9",
+      "chapter": "justice",
+      "prompt": {
+        "en": "Which courts exist in most provinces, besides provincial courts for lesser offences?",
+        "fr": "En plus des tribunaux provinciaux pour les infractions mineures, quels tribunaux trouve-t-on dans la plupart des provinces?"
+      },
+      "options": [
+        {
+          "en": "Military courts only",
+          "fr": "Seulement des tribunaux militaires"
+        },
+        {
+          "en": "An appeal court and a trial court",
+          "fr": "Une cour d’appel et une cour de première instance"
+        },
+        {
+          "en": "Only the Supreme Court of Canada",
+          "fr": "Seulement la Cour suprême du Canada"
+        },
+        {
+          "en": "Religious courts",
+          "fr": "Des tribunaux religieux"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "In most provinces there is an appeal court and a trial court, plus provincial courts for lesser offences, family courts, traffic courts and small claims courts.",
+        "fr": "Dans la plupart des provinces, il y a une cour d’appel et une cour de première instance, ainsi que des tribunaux pour les infractions mineures, de la famille, de la circulation et des petites créances."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_7b6c55e52b",
+      "chapter": "justice",
+      "prompt": {
+        "en": "In which situations can you ask the police for help?",
+        "fr": "Dans quelles situations pouvez-vous demander l’aide de la police?"
+      },
+      "options": [
+        {
+          "en": "After an accident, a theft, an assault, a crime you witness, or if someone goes missing",
+          "fr": "Après un accident, un vol, une agression, un crime dont vous êtes témoin ou une disparition"
+        },
+        {
+          "en": "Only for traffic tickets",
+          "fr": "Seulement pour des contraventions"
+        },
+        {
+          "en": "Never — call the courts instead",
+          "fr": "Jamais — il faut s’adresser aux tribunaux"
+        },
+        {
+          "en": "Only if you are a citizen",
+          "fr": "Seulement si vous êtes citoyen"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The police keep people safe and enforce the law. You can ask them for help in all kinds of situations: an accident, a theft, an assault, a crime taking place or a missing person.",
+        "fr": "La police assure la sécurité et applique la loi. Vous pouvez lui demander de l’aide dans toutes sortes de situations : accident, vol, agression, crime en cours ou disparition."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_76a89895e6",
+      "chapter": "justice",
+      "prompt": {
+        "en": "Besides the RCMP, which police forces exist in all provinces?",
+        "fr": "En plus de la GRC, quels services de police trouve-t-on dans toutes les provinces?"
+      },
+      "options": [
+        {
+          "en": "Private armies",
+          "fr": "Des armées privées"
+        },
+        {
+          "en": "Federal border patrols only",
+          "fr": "Seulement des patrouilles frontalières fédérales"
+        },
+        {
+          "en": "Municipal police departments",
+          "fr": "Des services de police municipaux"
+        },
+        {
+          "en": "No other police",
+          "fr": "Aucun autre service de police"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "There are provincial police forces in Ontario and Quebec and municipal police departments in all provinces.",
+        "fr": "Il y a une police provinciale en Ontario et au Québec, et des services de police municipaux dans toutes les provinces."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_85f422a26e",
+      "chapter": "justice",
+      "prompt": {
+        "en": "What role do prisons have, according to the guide?",
+        "fr": "Selon le guide, quel rôle jouent les prisons?"
+      },
+      "options": [
+        {
+          "en": "Punishing criminals and deterring crime",
+          "fr": "Punir les criminels et prévenir le crime"
+        },
+        {
+          "en": "Training the police",
+          "fr": "Former les policiers"
+        },
+        {
+          "en": "Housing new immigrants",
+          "fr": "Loger les nouveaux arrivants"
+        },
+        {
+          "en": "Holding people without trial",
+          "fr": "Détenir des personnes sans procès"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Prisons have an essential role in punishing criminals and deterring crime.",
+        "fr": "Les prisons jouent un rôle essentiel pour punir les criminels et prévenir la criminalité."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_81fb8c59f0",
+      "chapter": "justice",
+      "prompt": {
+        "en": "Which of these is part of the heritage Canada’s legal system is based on?",
+        "fr": "Lequel de ces éléments fait partie de l’héritage sur lequel se fonde le système juridique du Canada?"
+      },
+      "options": [
+        {
+          "en": "Trial by combat",
+          "fr": "Le duel judiciaire"
+        },
+        {
+          "en": "Rule by decree",
+          "fr": "Le gouvernement par décret"
+        },
+        {
+          "en": "Guilt until proven innocent",
+          "fr": "La présomption de culpabilité"
+        },
+        {
+          "en": "Freedom under the law",
+          "fr": "La liberté prévue par la loi"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Canada’s legal system is based on a heritage that includes the rule of law, freedom under the law, democratic principles and due process.",
+        "fr": "Le système juridique du Canada se fonde sur un héritage qui comprend la primauté du droit, la liberté prévue par la loi, les principes démocratiques et l’application régulière de la loi."
+      },
+      "freeSet": null,
+      "status": "published"
     }
   ],
   "freeTests": [
@@ -16137,7 +17457,7 @@
     }
   },
   "counts": {
-    "questions": 427,
+    "questions": 467,
     "lessons": 16,
     "glossary": 102,
     "byChapter": {
@@ -16145,9 +17465,9 @@
       "who": 31,
       "history": 117,
       "modern": 35,
-      "government": 44,
-      "elections": 20,
-      "justice": 19,
+      "government": 63,
+      "elections": 33,
+      "justice": 27,
       "symbols": 47,
       "economy": 21,
       "regions": 66
