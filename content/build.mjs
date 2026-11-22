@@ -84,10 +84,25 @@ for (const l of lessons) {
   const t = LESSONS_FR[l.id];
   if (t) { l.title = { ...l.title, fr: t.title }; l.body = { ...l.body, fr: t.body }; }
 }
-const glossaryOut = glossary.map((g) => {
-  const t = GLOSSARY_FR[g.term];
-  return { id: g.term, term: { en: g.term, ...(t ? { fr: t[0] } : {}) }, def: { en: g.def, ...(t ? { fr: t[1] } : {}) } };
-});
+// Core terms (lessons.mjs + glossaryFr) plus bilingual batches in source/glossary/*.mjs ([tag, termEn, defEn, termFr, defFr])
+const CORE_TAGS = { "Confederation": "history", "Constitutional monarchy": "government", "Habeas corpus": "rights", "Riding": "elections",
+  "Royal Assent": "government", "Responsible government": "history", "Métis": "who", "Inuit": "who", "Premier": "government",
+  "Lieutenant Governor": "government", "Commissioner": "government", "First-past-the-post": "elections", "Rule of law": "rights" };
+const glossaryDir = join(here, "source", "glossary");
+const extraTerms = [];
+for (const f of readdirSync(glossaryDir).filter((f) => f.endsWith(".mjs")).sort()) extraTerms.push(...(await import(join(glossaryDir, f))).terms);
+const extraEn = new Set(extraTerms.map((t) => t[1].toLowerCase()));
+const glossaryOut = [
+  ...glossary.filter((g) => !extraEn.has(g.term.toLowerCase())).map((g) => {
+    const t = GLOSSARY_FR[g.term];
+    return { id: g.term, tag: CORE_TAGS[g.term] ?? null, term: { en: g.term, ...(t ? { fr: t[0] } : {}) }, def: { en: g.def, ...(t ? { fr: t[1] } : {}) } };
+  }),
+  ...extraTerms.map(([tag, te, de, tf, df]) => {
+    if (!chapters.some((c) => c.id === tag)) throw new Error(`Glossary "${te}": unknown tag ${tag}`);
+    if (!tf || !df) throw new Error(`Glossary "${te}": missing French`);
+    return { id: te, tag, term: { en: te, fr: tf }, def: { en: de, fr: df } };
+  }),
+].sort((a, b) => a.term.en.localeCompare(b.term.en));
 const unusedFr = Object.keys(FR).filter((p) => !seenPrompts.has(p));
 
 const freeTests = sets.map((ids, i) => ({ id: `free-${i + 1}`, title: { en: `Free practice test ${i + 1}`, fr: `Test gratuit ${i + 1}` }, questionIds: ids }));
@@ -102,7 +117,7 @@ const free = {
   glossary: glossaryOut.slice(0, 5),
   questions: questions.filter((q) => q.freeSet),
   freeTests,
-  counts: { questions: questions.length, lessons: lessons.length, glossary: glossary.length },
+  counts: { questions: questions.length, lessons: lessons.length, glossary: glossaryOut.length },
 };
 
 function out(rel, data) {

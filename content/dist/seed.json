@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T19:36:23.693Z",
+  "version": "2026-11-22T20:09:48.610Z",
   "chapters": [
     {
       "id": "rights",
@@ -305,128 +305,152 @@
   ],
   "glossary": [
     {
-      "id": "Confederation",
+      "id": "Aboriginal peoples",
+      "tag": "who",
       "term": {
-        "en": "Confederation",
-        "fr": "Confédération"
+        "en": "Aboriginal peoples",
+        "fr": "Peuples autochtones"
       },
       "def": {
-        "en": "The union of provinces that created the Dominion of Canada on July 1, 1867.",
-        "fr": "Union des provinces qui a créé le Dominion du Canada le 1er juillet 1867."
+        "en": "The term covers three distinct groups: Indians (First Nations), Inuit and Métis. Their ancestors are believed to have come from Asia thousands of years ago.",
+        "fr": "Le terme désigne trois groupes distincts : les Indiens (Premières Nations), les Inuits et les Métis. On croit que leurs ancêtres sont venus d’Asie il y a des milliers d’années."
       }
     },
     {
-      "id": "Constitutional monarchy",
+      "id": "Acadians",
+      "tag": "who",
       "term": {
-        "en": "Constitutional monarchy",
-        "fr": "Monarchie constitutionnelle"
+        "en": "Acadians",
+        "fr": "Acadiens"
       },
       "def": {
-        "en": "A system where the Sovereign is Head of State but governs according to a constitution.",
-        "fr": "Système où le souverain est chef d'État mais règne selon une constitution."
+        "en": "Descendants of French colonists who began settling in today’s Maritime provinces in 1604.",
+        "fr": "Descendants des colons français établis dès 1604 dans ce qu’on appelle aujourd’hui les Maritimes."
       }
     },
     {
-      "id": "Habeas corpus",
+      "id": "Anglophones and Francophones",
+      "tag": "who",
       "term": {
-        "en": "Habeas corpus",
-        "fr": "Habeas corpus"
+        "en": "Anglophones and Francophones",
+        "fr": "Anglophones et francophones"
       },
       "def": {
-        "en": "The right to challenge unlawful detention by the state.",
-        "fr": "Droit de contester la légalité d'une détention par l'État."
+        "en": "People whose first language is English or French. Canada has about 18 million Anglophones and 7 million Francophones.",
+        "fr": "Personnes dont la langue maternelle est l’anglais ou le français. Le Canada compte environ 18 millions d’anglophones et 7 millions de francophones."
       }
     },
     {
-      "id": "Riding",
+      "id": "Band council",
+      "tag": "government",
       "term": {
-        "en": "Riding",
-        "fr": "Circonscription"
+        "en": "Band council",
+        "fr": "Conseil de bande"
       },
       "def": {
-        "en": "An electoral district; voters in each riding elect one MP.",
-        "fr": "Région électorale; les électeurs de chaque circonscription élisent un député."
+        "en": "Elected chiefs and councillors who govern a First Nation, with responsibilities for housing, schools and other services on reserve.",
+        "fr": "Chefs et conseillers élus qui gouvernent une Première Nation et sont responsables du logement, des écoles et d’autres services dans la réserve."
       }
     },
     {
-      "id": "Royal Assent",
+      "id": "Beaver",
+      "tag": "symbols",
       "term": {
-        "en": "Royal Assent",
-        "fr": "Sanction royale"
+        "en": "Beaver",
+        "fr": "Castor"
       },
       "def": {
-        "en": "The final step that turns a bill passed by Parliament into law.",
-        "fr": "Dernière étape qui fait d'un projet de loi adopté par le Parlement une loi."
+        "en": "Adopted by the Hudson’s Bay Company centuries ago, it is an emblem of Canada.",
+        "fr": "Adopté il y a des siècles par la Compagnie de la Baie d’Hudson, il est un emblème du Canada."
       }
     },
     {
-      "id": "Responsible government",
+      "id": "Bill",
+      "tag": "government",
       "term": {
-        "en": "Responsible government",
-        "fr": "Gouvernement responsable"
+        "en": "Bill",
+        "fr": "Projet de loi"
       },
       "def": {
-        "en": "Ministers must have the confidence of the elected assembly to govern.",
-        "fr": "Les ministres doivent avoir la confiance de l'assemblée élue pour gouverner."
+        "en": "A proposed law. It must pass both houses of Parliament and receive Royal Assent to become law.",
+        "fr": "Proposition de loi. Il doit être adopté par les deux Chambres du Parlement et recevoir la sanction royale pour devenir une loi."
       }
     },
     {
-      "id": "Loyalists",
+      "id": "British North America Act",
+      "tag": "history",
       "term": {
-        "en": "Loyalists",
-        "fr": "Loyalistes"
+        "en": "British North America Act",
+        "fr": "Acte de l’Amérique du Nord britannique"
       },
       "def": {
-        "en": "People loyal to the Crown who left the U.S. after the American Revolution.",
-        "fr": "Personnes fidèles à la Couronne qui ont quitté les États-Unis après la Révolution américaine."
+        "en": "Canada’s original constitutional document, passed in 1867. It is the source of the phrase “Peace, Order and Good Government.”",
+        "fr": "Premier document constitutionnel du Canada, adopté en 1867. C’est de là que vient l’expression « la paix, l’ordre et le bon gouvernement »."
       }
     },
     {
-      "id": "Métis",
+      "id": "Cabinet",
+      "tag": "government",
       "term": {
-        "en": "Métis",
-        "fr": "Métis"
+        "en": "Cabinet",
+        "fr": "Cabinet"
       },
       "def": {
-        "en": "A distinct people of mixed Indigenous and European ancestry.",
-        "fr": "Peuple distinct d'ascendance mixte autochtone et européenne."
+        "en": "The ministers chosen by the Prime Minister. They prepare the budget, propose most new laws and run government departments.",
+        "fr": "Les ministres choisis par le premier ministre. Ils préparent le budget, proposent la plupart des nouvelles lois et dirigent les ministères."
       }
     },
     {
-      "id": "Inuit",
+      "id": "Canadian Charter of Rights and Freedoms",
+      "tag": "rights",
       "term": {
-        "en": "Inuit",
-        "fr": "Inuits"
+        "en": "Canadian Charter of Rights and Freedoms",
+        "fr": "Charte canadienne des droits et libertés"
       },
       "def": {
-        "en": "Indigenous people of the Arctic; the word means 'the people'.",
-        "fr": "Peuple autochtone de l'Arctique; le mot signifie « le peuple »."
+        "en": "Part of the Constitution since 1982. It sets out fundamental freedoms and rights such as mobility rights and official language rights.",
+        "fr": "Elle fait partie de la Constitution depuis 1982. Elle énonce les libertés fondamentales et d’autres droits, comme la liberté de circulation et d’établissement et les droits relatifs aux langues officielles."
       }
     },
     {
-      "id": "Premier",
+      "id": "Canadian Pacific Railway",
+      "tag": "history",
       "term": {
-        "en": "Premier",
-        "fr": "Premier ministre provincial"
+        "en": "Canadian Pacific Railway",
+        "fr": "Chemin de fer Canadien Pacifique"
       },
       "def": {
-        "en": "Head of a provincial or territorial government.",
-        "fr": "Chef du gouvernement d'une province ou d'un territoire."
+        "en": "The railway to British Columbia, completed in 1885 when the “last spike” was driven.",
+        "fr": "Chemin de fer jusqu’en Colombie-Britannique, achevé en 1885 avec la pose du « dernier crampon »."
       }
     },
     {
-      "id": "Lieutenant Governor",
+      "id": "Canadian Shield",
+      "tag": "regions",
       "term": {
-        "en": "Lieutenant Governor",
-        "fr": "Lieutenant-gouverneur"
+        "en": "Canadian Shield",
+        "fr": "Bouclier canadien"
       },
       "def": {
-        "en": "The Sovereign's representative in a province.",
-        "fr": "Représentant du souverain dans une province."
+        "en": "Ancient rock covering much of central Canada, rich in forests, minerals and hydro-electric resources.",
+        "fr": "Roche ancienne couvrant une grande partie du centre du Canada, riche en forêts, en minéraux et en ressources hydroélectriques."
+      }
+    },
+    {
+      "id": "Coat of arms and motto",
+      "tag": "symbols",
+      "term": {
+        "en": "Coat of arms and motto",
+        "fr": "Armoiries et devise"
+      },
+      "def": {
+        "en": "Canada’s coat of arms carries the national motto “A mari usque ad mare” — “from sea to sea.”",
+        "fr": "Les armoiries du Canada portent la devise nationale « A mari usque ad mare », « d’un océan à l’autre »."
       }
     },
     {
       "id": "Commissioner",
+      "tag": "government",
       "term": {
         "en": "Commissioner",
         "fr": "Commissaire"
@@ -437,7 +461,200 @@
       }
     },
     {
+      "id": "Common law and civil code",
+      "tag": "justice",
+      "term": {
+        "en": "Common law and civil code",
+        "fr": "Common law et code civil"
+      },
+      "def": {
+        "en": "Canada’s laws draw on English common law and, in Quebec, the civil code of France.",
+        "fr": "Le droit canadien s’inspire de la common law anglaise et, au Québec, du code civil de la France."
+      }
+    },
+    {
+      "id": "Confederation",
+      "tag": "history",
+      "term": {
+        "en": "Confederation",
+        "fr": "Confédération"
+      },
+      "def": {
+        "en": "The union of provinces that created the Dominion of Canada on July 1, 1867.",
+        "fr": "Union des provinces qui a créé le Dominion du Canada le 1er juillet 1867."
+      }
+    },
+    {
+      "id": "Constitutional Act",
+      "tag": "history",
+      "term": {
+        "en": "Constitutional Act",
+        "fr": "Acte constitutionnel"
+      },
+      "def": {
+        "en": "The 1791 law that divided the Province of Quebec into Upper Canada and Lower Canada.",
+        "fr": "Loi de 1791 qui a divisé la Province de Québec en Haut-Canada et Bas-Canada."
+      }
+    },
+    {
+      "id": "Constitutional monarchy",
+      "tag": "government",
+      "term": {
+        "en": "Constitutional monarchy",
+        "fr": "Monarchie constitutionnelle"
+      },
+      "def": {
+        "en": "A system where the Sovereign is Head of State but governs according to a constitution.",
+        "fr": "Système où le souverain est chef d'État mais règne selon une constitution."
+      }
+    },
+    {
+      "id": "Coureurs des bois and voyageurs",
+      "tag": "history",
+      "term": {
+        "en": "Coureurs des bois and voyageurs",
+        "fr": "Coureurs des bois et voyageurs"
+      },
+      "def": {
+        "en": "French fur traders who travelled by canoe and formed strong alliances with First Nations.",
+        "fr": "Commerçants de fourrures français qui voyageaient en canot et ont formé de solides alliances avec les Premières Nations."
+      }
+    },
+    {
+      "id": "Crown",
+      "tag": "government",
+      "term": {
+        "en": "Crown",
+        "fr": "Couronne"
+      },
+      "def": {
+        "en": "The Sovereign as the symbol of government, including Parliament, the courts, the police and the Canadian Forces.",
+        "fr": "Le souverain en tant que symbole du gouvernement, y compris le Parlement, les tribunaux, les services de police et les Forces canadiennes."
+      }
+    },
+    {
+      "id": "D-Day and Juno Beach",
+      "tag": "history",
+      "term": {
+        "en": "D-Day and Juno Beach",
+        "fr": "Le jour J et la plage Juno"
+      },
+      "def": {
+        "en": "On June 6, 1944, Canadian soldiers captured Juno Beach from the German army during the Allied invasion of Normandy.",
+        "fr": "Le 6 juin 1944, des soldats canadiens se sont emparés de la plage Juno, défendue par l’armée allemande, lors du débarquement allié en Normandie."
+      }
+    },
+    {
+      "id": "Dominion of Canada",
+      "tag": "history",
+      "term": {
+        "en": "Dominion of Canada",
+        "fr": "Dominion du Canada"
+      },
+      "def": {
+        "en": "The name given to the country at Confederation in 1867, inspired by the words “dominion from sea to sea.”",
+        "fr": "Nom donné au pays lors de la Confédération en 1867, inspiré des mots « dominion d’un océan à l’autre »."
+      }
+    },
+    {
+      "id": "Due process",
+      "tag": "justice",
+      "term": {
+        "en": "Due process",
+        "fr": "Application régulière de la loi"
+      },
+      "def": {
+        "en": "The government must respect all the legal rights a person is entitled to under the law.",
+        "fr": "Le gouvernement doit respecter tous les droits juridiques que la loi accorde à une personne."
+      }
+    },
+    {
+      "id": "Durham Report",
+      "tag": "history",
+      "term": {
+        "en": "Durham Report",
+        "fr": "Rapport Durham"
+      },
+      "def": {
+        "en": "Lord Durham’s report after the 1837–38 rebellions. It recommended uniting Upper and Lower Canada and granting responsible government.",
+        "fr": "Rapport de lord Durham après les rébellions de 1837-1838. Il recommandait l’union du Haut-Canada et du Bas-Canada et l’octroi du gouvernement responsable."
+      }
+    },
+    {
+      "id": "Elections Canada",
+      "tag": "elections",
+      "term": {
+        "en": "Elections Canada",
+        "fr": "Élections Canada"
+      },
+      "def": {
+        "en": "The independent agency that runs federal elections and keeps the National Register of Electors.",
+        "fr": "Organisme indépendant qui organise les élections fédérales et tient le Registre national des électeurs."
+      }
+    },
+    {
+      "id": "Electoral district",
+      "tag": "elections",
+      "term": {
+        "en": "Electoral district",
+        "fr": "Circonscription électorale"
+      },
+      "def": {
+        "en": "A geographical area represented by one Member of Parliament. Canada has hundreds of them; they are also called ridings.",
+        "fr": "Région géographique représentée par un député. Le Canada en compte des centaines."
+      }
+    },
+    {
+      "id": "Equality of women and men",
+      "tag": "rights",
+      "term": {
+        "en": "Equality of women and men",
+        "fr": "Égalité entre les femmes et les hommes"
+      },
+      "def": {
+        "en": "In Canada, men and women are equal under the law. Practices such as forced marriage or so-called honour killings are crimes.",
+        "fr": "Au Canada, les femmes et les hommes sont égaux devant la loi. Des pratiques comme les mariages forcés ou les « meurtres d’honneur » sont des crimes."
+      }
+    },
+    {
+      "id": "Fathers of Confederation",
+      "tag": "history",
+      "term": {
+        "en": "Fathers of Confederation",
+        "fr": "Pères de la Confédération"
+      },
+      "def": {
+        "en": "The representatives who worked together from 1864 to 1867 to establish a new country, the Dominion of Canada.",
+        "fr": "Représentants qui ont travaillé ensemble de 1864 à 1867 à la création d’un nouveau pays, le Dominion du Canada."
+      }
+    },
+    {
+      "id": "Federal state",
+      "tag": "government",
+      "term": {
+        "en": "Federal state",
+        "fr": "État fédéral"
+      },
+      "def": {
+        "en": "Canada divides powers between the federal government and the provinces and territories; each has its own responsibilities.",
+        "fr": "Le Canada partage les pouvoirs entre le gouvernement fédéral et les provinces et territoires; chacun a ses propres responsabilités."
+      }
+    },
+    {
+      "id": "First Nations",
+      "tag": "who",
+      "term": {
+        "en": "First Nations",
+        "fr": "Premières Nations"
+      },
+      "def": {
+        "en": "Aboriginal people who are not Inuit or Métis; the term came into use in the 1970s. About half live on reserve land in about 600 communities.",
+        "fr": "Peuples autochtones autres que les Inuits et les Métis; le terme est employé depuis les années 1970. Près de la moitié vivent dans environ 600 communautés dans des réserves."
+      }
+    },
+    {
       "id": "First-past-the-post",
+      "tag": "elections",
       "term": {
         "en": "First-past-the-post",
         "fr": "Scrutin uninominal majoritaire à un tour"
@@ -448,7 +665,692 @@
       }
     },
     {
+      "id": "Fleur-de-lys",
+      "tag": "symbols",
+      "term": {
+        "en": "Fleur-de-lys",
+        "fr": "Fleur de lys"
+      },
+      "def": {
+        "en": "The lily flower, a French royal symbol. It appears on Quebec’s flag.",
+        "fr": "Fleur de lis, symbole de la royauté française. Elle figure sur le drapeau du Québec."
+      }
+    },
+    {
+      "id": "Free trade",
+      "tag": "economy",
+      "term": {
+        "en": "Free trade",
+        "fr": "Libre-échange"
+      },
+      "def": {
+        "en": "Canada enacted free trade with the United States in 1988; Mexico joined in 1994 under NAFTA.",
+        "fr": "Le Canada a conclu le libre-échange avec les États-Unis en 1988; le Mexique s’y est joint en 1994 dans le cadre de l’ALENA."
+      }
+    },
+    {
+      "id": "Fundamental freedoms",
+      "tag": "rights",
+      "term": {
+        "en": "Fundamental freedoms",
+        "fr": "Libertés fondamentales"
+      },
+      "def": {
+        "en": "Freedoms protected by the Charter: conscience and religion; thought, belief, opinion and expression, including speech and the press; peaceful assembly; and association.",
+        "fr": "Libertés protégées par la Charte : liberté de conscience et de religion; de pensée, de croyance, d’opinion et d’expression, y compris la liberté de la presse; de réunion pacifique; et d’association."
+      }
+    },
+    {
+      "id": "Governor General",
+      "tag": "government",
+      "term": {
+        "en": "Governor General",
+        "fr": "Gouverneur général"
+      },
+      "def": {
+        "en": "The Sovereign’s representative in Canada, appointed on the Prime Minister’s advice, usually for five years.",
+        "fr": "Représentant du souverain au Canada, nommé sur l’avis du premier ministre, habituellement pour cinq ans."
+      }
+    },
+    {
+      "id": "Great Upheaval",
+      "tag": "who",
+      "term": {
+        "en": "Great Upheaval",
+        "fr": "Grand Dérangement"
+      },
+      "def": {
+        "en": "The deportation of more than two-thirds of the Acadians from their homeland between 1755 and 1763, during the war between Britain and France.",
+        "fr": "Déportation de plus des deux tiers des Acadiens hors de leur patrie, de 1755 à 1763, pendant la guerre entre la Grande-Bretagne et la France."
+      }
+    },
+    {
+      "id": "Group of Seven",
+      "tag": "modern",
+      "term": {
+        "en": "Group of Seven",
+        "fr": "Groupe des Sept"
+      },
+      "def": {
+        "en": "Painters founded in 1920 who developed a style to capture Canada’s rugged wilderness landscapes.",
+        "fr": "Peintres réunis en 1920 qui ont créé un style pour représenter les paysages sauvages du Canada."
+      }
+    },
+    {
+      "id": "Habeas corpus",
+      "tag": "rights",
+      "term": {
+        "en": "Habeas corpus",
+        "fr": "Habeas corpus"
+      },
+      "def": {
+        "en": "The right to challenge unlawful detention by the state.",
+        "fr": "Droit de contester la légalité d'une détention par l'État."
+      }
+    },
+    {
+      "id": "Head of State and Head of Government",
+      "tag": "government",
+      "term": {
+        "en": "Head of State and Head of Government",
+        "fr": "Chef d’État et chef du gouvernement"
+      },
+      "def": {
+        "en": "In Canada the Head of State is the Sovereign; the Head of Government is the Prime Minister.",
+        "fr": "Au Canada, le chef d’État est le souverain; le chef du gouvernement est le premier ministre."
+      }
+    },
+    {
+      "id": "House of Commons",
+      "tag": "government",
+      "term": {
+        "en": "House of Commons",
+        "fr": "Chambre des communes"
+      },
+      "def": {
+        "en": "The representative chamber, made up of Members of Parliament elected by the people, traditionally every four years.",
+        "fr": "Chambre représentative, composée des députés élus par la population, traditionnellement tous les quatre ans."
+      }
+    },
+    {
+      "id": "Hudson’s Bay Company",
+      "tag": "history",
+      "term": {
+        "en": "Hudson’s Bay Company",
+        "fr": "Compagnie de la Baie d’Hudson"
+      },
+      "def": {
+        "en": "Fur-trading company created in 1670 and given exclusive trading rights over the lands draining into Hudson Bay.",
+        "fr": "Compagnie de traite des fourrures créée en 1670, qui avait l’exclusivité du commerce sur le territoire du bassin hydrographique de la baie d’Hudson."
+      }
+    },
+    {
+      "id": "Inuit",
+      "tag": "who",
+      "term": {
+        "en": "Inuit",
+        "fr": "Inuits"
+      },
+      "def": {
+        "en": "Indigenous people of the Arctic; the word means 'the people'.",
+        "fr": "Peuple autochtone de l'Arctique; le mot signifie « le peuple »."
+      }
+    },
+    {
+      "id": "Inukshuk",
+      "tag": "regions",
+      "term": {
+        "en": "Inukshuk",
+        "fr": "Inukshuk"
+      },
+      "def": {
+        "en": "A stone landmark built by the Inuit. Inukshuk images appear in Nunavut.",
+        "fr": "Repère de pierres construit par les Inuits, que l’on voit notamment au Nunavut."
+      }
+    },
+    {
+      "id": "Inuktitut",
+      "tag": "who",
+      "term": {
+        "en": "Inuktitut",
+        "fr": "Inuktitut"
+      },
+      "def": {
+        "en": "The language of the Inuit. In Inuktitut, “Inuit” means “the people.”",
+        "fr": "Langue des Inuits. En inuktitut, le mot « Inuits » signifie « le peuple »."
+      }
+    },
+    {
+      "id": "Jury duty",
+      "tag": "rights",
+      "term": {
+        "en": "Jury duty",
+        "fr": "Faire partie d’un jury"
+      },
+      "def": {
+        "en": "When called, citizens are legally required to serve on a jury. Impartial juries of citizens make the justice system work.",
+        "fr": "Lorsqu’on vous le demande, la loi vous oblige à faire partie d’un jury. Des jurys impartiaux formés de citoyens sont essentiels au système judiciaire."
+      }
+    },
+    {
+      "id": "Kanata",
+      "tag": "history",
+      "term": {
+        "en": "Kanata",
+        "fr": "Kanata"
+      },
+      "def": {
+        "en": "An Iroquoian word meaning “village.” It gave Canada its name.",
+        "fr": "Mot iroquoien qui signifie « village ». Il a donné son nom au Canada."
+      }
+    },
+    {
+      "id": "La Francophonie",
+      "tag": "modern",
+      "term": {
+        "en": "La Francophonie",
+        "fr": "Francophonie"
+      },
+      "def": {
+        "en": "International association of French-speaking countries that Canada helped found in 1970.",
+        "fr": "Association internationale des pays francophones que le Canada a aidé à fonder en 1970."
+      }
+    },
+    {
+      "id": "Legislative Assembly",
+      "tag": "government",
+      "term": {
+        "en": "Legislative Assembly",
+        "fr": "Assemblée législative"
+      },
+      "def": {
+        "en": "The elected legislature of a province or territory. Its members are called MLAs, MNAs, MPPs or MHAs depending on the province.",
+        "fr": "Assemblée élue d’une province ou d’un territoire. Ses membres portent le titre de député, de député provincial ou de membre de l’Assemblée selon la province."
+      }
+    },
+    {
+      "id": "Lieutenant Governor",
+      "tag": "government",
+      "term": {
+        "en": "Lieutenant Governor",
+        "fr": "Lieutenant-gouverneur"
+      },
+      "def": {
+        "en": "The Sovereign's representative in a province.",
+        "fr": "Représentant du souverain dans une province."
+      }
+    },
+    {
+      "id": "Loyalists",
+      "tag": "history",
+      "term": {
+        "en": "Loyalists",
+        "fr": "Loyalistes"
+      },
+      "def": {
+        "en": "More than 40,000 people loyal to the Crown who came to Canada from the United States after the American Revolution.",
+        "fr": "Plus de 40 000 personnes fidèles à la Couronne venues des États-Unis au Canada après la Révolution américaine."
+      }
+    },
+    {
+      "id": "Magna Carta",
+      "tag": "rights",
+      "term": {
+        "en": "Magna Carta",
+        "fr": "Magna Carta"
+      },
+      "def": {
+        "en": "The Great Charter of Freedoms, signed in England in 1215. Canadian freedoms trace an 800-year tradition of ordered liberty back to it.",
+        "fr": "La Grande Charte des libertés, signée en Angleterre en 1215. Les libertés des Canadiens s’inscrivent dans cette tradition de liberté ordonnée vieille de 800 ans."
+      }
+    },
+    {
+      "id": "Majority and minority government",
+      "tag": "government",
+      "term": {
+        "en": "Majority and minority government",
+        "fr": "Gouvernement majoritaire et minoritaire"
+      },
+      "def": {
+        "en": "A majority government holds at least half the seats in the House of Commons; a minority government holds fewer than half and needs other parties’ support.",
+        "fr": "Un gouvernement majoritaire détient au moins la moitié des sièges à la Chambre des communes; un gouvernement minoritaire en détient moins et a besoin de l’appui d’autres partis."
+      }
+    },
+    {
+      "id": "Maple leaf",
+      "tag": "symbols",
+      "term": {
+        "en": "Maple leaf",
+        "fr": "Feuille d’érable"
+      },
+      "def": {
+        "en": "Canada’s best-known symbol, adopted as a symbol by French Canadians in the 1700s and on the national flag since 1965.",
+        "fr": "Le symbole le plus connu du Canada, adopté par les Canadiens français dès le XVIIIe siècle et présent sur le drapeau national depuis 1965."
+      }
+    },
+    {
+      "id": "Member of Parliament (MP)",
+      "tag": "government",
+      "term": {
+        "en": "Member of Parliament (MP)",
+        "fr": "Député"
+      },
+      "def": {
+        "en": "A representative elected to the House of Commons by the voters of one electoral district.",
+        "fr": "Représentant élu à la Chambre des communes par les électeurs d’une circonscription."
+      }
+    },
+    {
+      "id": "Métis",
+      "tag": "who",
+      "term": {
+        "en": "Métis",
+        "fr": "Métis"
+      },
+      "def": {
+        "en": "A distinct people of mixed Indigenous and European ancestry.",
+        "fr": "Peuple distinct d'ascendance mixte autochtone et européenne."
+      }
+    },
+    {
+      "id": "Michif",
+      "tag": "who",
+      "term": {
+        "en": "Michif",
+        "fr": "Michif"
+      },
+      "def": {
+        "en": "The dialect spoken by the Métis, who come from both French- and English-speaking backgrounds.",
+        "fr": "Dialecte parlé par les Métis, qui viennent de milieux à la fois francophones et anglophones."
+      }
+    },
+    {
+      "id": "Military service",
+      "tag": "rights",
+      "term": {
+        "en": "Military service",
+        "fr": "Service militaire"
+      },
+      "def": {
+        "en": "Canada has no compulsory military service. Citizens can serve in the Canadian Forces, the reserves, the cadets, the Coast Guard or local emergency services.",
+        "fr": "Le Canada n’impose pas le service militaire obligatoire. On peut servir dans les Forces canadiennes, la Réserve, les Cadets, la Garde côtière ou les services d’urgence locaux."
+      }
+    },
+    {
+      "id": "Mobility rights",
+      "tag": "rights",
+      "term": {
+        "en": "Mobility rights",
+        "fr": "Liberté de circulation et d’établissement"
+      },
+      "def": {
+        "en": "Canadians can live and work anywhere in Canada, enter and leave the country freely, and apply for a passport.",
+        "fr": "Les Canadiens peuvent vivre et travailler n’importe où au Canada, entrer au pays et en sortir librement, et demander un passeport."
+      }
+    },
+    {
+      "id": "Multiculturalism",
+      "tag": "rights",
+      "term": {
+        "en": "Multiculturalism",
+        "fr": "Multiculturalisme"
+      },
+      "def": {
+        "en": "A fundamental characteristic of Canadian heritage and identity, protected by the Charter. Canadians work to respect pluralism and live in harmony.",
+        "fr": "Caractéristique fondamentale de l’identité et du patrimoine canadiens, protégée par la Charte. Les Canadiens s’efforcent de respecter le pluralisme et de vivre en harmonie."
+      }
+    },
+    {
+      "id": "Municipal government",
+      "tag": "government",
+      "term": {
+        "en": "Municipal government",
+        "fr": "Administration municipale"
+      },
+      "def": {
+        "en": "City or town government, led by a mayor and councillors, responsible for local matters such as policing, firefighting and recycling.",
+        "fr": "Gouvernement d’une ville ou d’un village, dirigé par un maire et des conseillers, chargé des affaires locales comme la police, les pompiers et le recyclage."
+      }
+    },
+    {
+      "id": "NATO",
+      "tag": "modern",
+      "term": {
+        "en": "NATO",
+        "fr": "OTAN"
+      },
+      "def": {
+        "en": "North Atlantic Treaty Organization: the military alliance Canada formed with other Western democracies during the Cold War.",
+        "fr": "Organisation du Traité de l’Atlantique Nord : alliance militaire formée par le Canada et d’autres démocraties occidentales pendant la guerre froide."
+      }
+    },
+    {
+      "id": "Natural resource industries",
+      "tag": "economy",
+      "term": {
+        "en": "Natural resource industries",
+        "fr": "Industries des ressources naturelles"
+      },
+      "def": {
+        "en": "Forestry, fishing, agriculture, mining and energy. A large share of Canada’s exports are natural resources.",
+        "fr": "Foresterie, pêche, agriculture, mines et énergie. Une grande part des exportations du Canada provient des ressources naturelles."
+      }
+    },
+    {
+      "id": "New France",
+      "tag": "history",
+      "term": {
+        "en": "New France",
+        "fr": "Nouvelle-France"
+      },
+      "def": {
+        "en": "The French colony in North America. Samuel de Champlain founded Quebec City in 1608.",
+        "fr": "Colonie française en Amérique du Nord. Samuel de Champlain a fondé la ville de Québec en 1608."
+      }
+    },
+    {
+      "id": "NORAD",
+      "tag": "modern",
+      "term": {
+        "en": "NORAD",
+        "fr": "NORAD"
+      },
+      "def": {
+        "en": "North American Aerospace Defence Command, created by Canada and the United States.",
+        "fr": "Commandement de la défense aérospatiale de l’Amérique du Nord, créé par le Canada et les États-Unis."
+      }
+    },
+    {
+      "id": "North West Mounted Police",
+      "tag": "history",
+      "term": {
+        "en": "North West Mounted Police",
+        "fr": "Police à cheval du Nord-Ouest"
+      },
+      "def": {
+        "en": "Founded in 1873 to pacify the West and assist in negotiations with First Nations. It became today’s RCMP.",
+        "fr": "Fondée en 1873 pour pacifier l’Ouest et faciliter les négociations avec les Premières Nations. Elle est devenue la GRC."
+      }
+    },
+    {
+      "id": "O Canada",
+      "tag": "symbols",
+      "term": {
+        "en": "O Canada",
+        "fr": "Ô Canada"
+      },
+      "def": {
+        "en": "The national anthem, proclaimed in 1980. It was first sung in Quebec City in 1880.",
+        "fr": "L’hymne national, proclamé en 1980. Il a été chanté pour la première fois à Québec en 1880."
+      }
+    },
+    {
+      "id": "Oath of Citizenship",
+      "tag": "rights",
+      "term": {
+        "en": "Oath of Citizenship",
+        "fr": "Serment de citoyenneté"
+      },
+      "def": {
+        "en": "The promise new citizens make to be faithful and bear true allegiance to the Sovereign, observe the laws of Canada and fulfil their duties as citizens.",
+        "fr": "Promesse des nouveaux citoyens d’être fidèles et de porter sincère allégeance au souverain, d’observer les lois du Canada et de remplir leurs devoirs de citoyens."
+      }
+    },
+    {
+      "id": "Official languages",
+      "tag": "who",
+      "term": {
+        "en": "Official languages",
+        "fr": "Langues officielles"
+      },
+      "def": {
+        "en": "English and French. The federal government must provide services in both throughout Canada. New Brunswick is the only officially bilingual province.",
+        "fr": "Le français et l’anglais. Le gouvernement fédéral doit offrir ses services dans les deux langues partout au Canada. Le Nouveau-Brunswick est la seule province officiellement bilingue."
+      }
+    },
+    {
+      "id": "Official Opposition",
+      "tag": "government",
+      "term": {
+        "en": "Official Opposition",
+        "fr": "Opposition officielle"
+      },
+      "def": {
+        "en": "The opposition party with the most seats. Opposition parties oppose or try to improve government proposals.",
+        "fr": "Le parti de l’opposition qui compte le plus de sièges. Les partis de l’opposition s’opposent aux propositions du gouvernement ou cherchent à les améliorer."
+      }
+    },
+    {
+      "id": "Order of Canada",
+      "tag": "symbols",
+      "term": {
+        "en": "Order of Canada",
+        "fr": "Ordre du Canada"
+      },
+      "def": {
+        "en": "Canada’s own honours system began with the Order of Canada in 1967, the centennial of Confederation. It recognizes outstanding citizens.",
+        "fr": "Le régime canadien de distinctions honorifiques a commencé avec l’Ordre du Canada en 1967, année du centenaire de la Confédération. Il récompense des citoyens remarquables."
+      }
+    },
+    {
+      "id": "Parliament",
+      "tag": "government",
+      "term": {
+        "en": "Parliament",
+        "fr": "Parlement"
+      },
+      "def": {
+        "en": "Canada’s federal law-making body, made up of the Sovereign, the Senate and the House of Commons.",
+        "fr": "Organe législatif fédéral du Canada, composé du souverain, du Sénat et de la Chambre des communes."
+      }
+    },
+    {
+      "id": "Parliamentary democracy",
+      "tag": "government",
+      "term": {
+        "en": "Parliamentary democracy",
+        "fr": "Démocratie parlementaire"
+      },
+      "def": {
+        "en": "Citizens elect representatives to the House of Commons in Ottawa and to provincial and territorial legislatures, who make laws and hold the government accountable.",
+        "fr": "Les citoyens élisent des représentants à la Chambre des communes à Ottawa et aux assemblées législatives provinciales et territoriales, qui adoptent les lois et surveillent le gouvernement."
+      }
+    },
+    {
+      "id": "Peacekeeping",
+      "tag": "modern",
+      "term": {
+        "en": "Peacekeeping",
+        "fr": "Maintien de la paix"
+      },
+      "def": {
+        "en": "Canada has taken part in many UN peacekeeping missions, in places such as Egypt, Cyprus and Haiti.",
+        "fr": "Le Canada a participé à de nombreuses missions de maintien de la paix de l’ONU, notamment en Égypte, à Chypre et en Haïti."
+      }
+    },
+    {
+      "id": "Plains of Abraham",
+      "tag": "history",
+      "term": {
+        "en": "Plains of Abraham",
+        "fr": "Plaines d’Abraham"
+      },
+      "def": {
+        "en": "Battlefield at Quebec City where the British defeated the French in 1759, ending France’s empire in America.",
+        "fr": "Champ de bataille à Québec où les Britanniques ont vaincu les Français en 1759, ce qui a mis fin à l’empire français en Amérique."
+      }
+    },
+    {
+      "id": "Premier",
+      "tag": "government",
+      "term": {
+        "en": "Premier",
+        "fr": "Premier ministre provincial"
+      },
+      "def": {
+        "en": "Head of a provincial or territorial government.",
+        "fr": "Chef du gouvernement d'une province ou d'un territoire."
+      }
+    },
+    {
+      "id": "Presumption of innocence",
+      "tag": "justice",
+      "term": {
+        "en": "Presumption of innocence",
+        "fr": "Présomption d’innocence"
+      },
+      "def": {
+        "en": "Everyone is presumed innocent until proven guilty in criminal cases.",
+        "fr": "Dans les affaires criminelles, chacun est présumé innocent jusqu’à ce que sa culpabilité soit établie."
+      }
+    },
+    {
+      "id": "Prime Minister",
+      "tag": "government",
+      "term": {
+        "en": "Prime Minister",
+        "fr": "Premier ministre"
+      },
+      "def": {
+        "en": "The Head of Government. The PM chooses the Cabinet ministers and is responsible to the House of Commons.",
+        "fr": "Chef du gouvernement. Il choisit les ministres du Cabinet et est responsable devant la Chambre des communes."
+      }
+    },
+    {
+      "id": "Quebec Act",
+      "tag": "history",
+      "term": {
+        "en": "Quebec Act",
+        "fr": "Acte de Québec"
+      },
+      "def": {
+        "en": "The 1774 law that allowed religious freedom for Catholics, let them hold public office and restored French civil law, while keeping British criminal law.",
+        "fr": "Loi de 1774 qui a accordé la liberté religieuse aux catholiques, leur a permis d’occuper des charges publiques et a rétabli le droit civil français, tout en maintenant le droit criminel britannique."
+      }
+    },
+    {
+      "id": "Quebecers",
+      "tag": "who",
+      "term": {
+        "en": "Quebecers",
+        "fr": "Québécois"
+      },
+      "def": {
+        "en": "The people of Quebec, most of them French-speaking. In 2006 the House of Commons recognized that the Quebecois form a nation within a united Canada.",
+        "fr": "Les habitants du Québec, en grande majorité francophones. En 2006, la Chambre des communes a reconnu que les Québécois forment une nation au sein d’un Canada uni."
+      }
+    },
+    {
+      "id": "Quiet Revolution",
+      "tag": "modern",
+      "term": {
+        "en": "Quiet Revolution",
+        "fr": "Révolution tranquille"
+      },
+      "def": {
+        "en": "The era of rapid change in Quebec in the 1960s.",
+        "fr": "Période de changements rapides au Québec dans les années 1960."
+      }
+    },
+    {
+      "id": "RCMP",
+      "tag": "justice",
+      "term": {
+        "en": "RCMP",
+        "fr": "GRC"
+      },
+      "def": {
+        "en": "Royal Canadian Mounted Police: enforces federal laws throughout Canada and serves as the provincial police in all provinces except Ontario and Quebec.",
+        "fr": "Gendarmerie royale du Canada : elle applique les lois fédérales partout au pays et sert de police provinciale dans toutes les provinces sauf l’Ontario et le Québec."
+      }
+    },
+    {
+      "id": "Red River Rebellion",
+      "tag": "history",
+      "term": {
+        "en": "Red River Rebellion",
+        "fr": "Rébellion de la rivière Rouge"
+      },
+      "def": {
+        "en": "The 1869 uprising of the Métis led by Louis Riel at Red River. It led to the creation of Manitoba in 1870.",
+        "fr": "Soulèvement des Métis dirigé par Louis Riel à la rivière Rouge en 1869. Il a mené à la création du Manitoba en 1870."
+      }
+    },
+    {
+      "id": "Remembrance Day",
+      "tag": "symbols",
+      "term": {
+        "en": "Remembrance Day",
+        "fr": "Jour du Souvenir"
+      },
+      "def": {
+        "en": "November 11. Canadians wear the red poppy and observe a moment of silence at 11 a.m. to honour those who served and died for Canada.",
+        "fr": "Le 11 novembre. Les Canadiens portent le coquelicot rouge et observent un moment de silence à 11 h pour honorer ceux qui ont servi et sont morts pour le Canada."
+      }
+    },
+    {
+      "id": "Residential schools",
+      "tag": "who",
+      "term": {
+        "en": "Residential schools",
+        "fr": "Pensionnats"
+      },
+      "def": {
+        "en": "From the 1800s to the 1980s, the federal government placed many Aboriginal children in these schools to assimilate them. Ottawa formally apologized in 2008.",
+        "fr": "Des années 1800 aux années 1980, le gouvernement fédéral y a placé de nombreux enfants autochtones pour les assimiler. Ottawa a présenté des excuses officielles en 2008."
+      }
+    },
+    {
+      "id": "Responsible government",
+      "tag": "history",
+      "term": {
+        "en": "Responsible government",
+        "fr": "Gouvernement responsable"
+      },
+      "def": {
+        "en": "Ministers must have the confidence of the elected assembly to govern.",
+        "fr": "Les ministres doivent avoir la confiance de l'assemblée élue pour gouverner."
+      }
+    },
+    {
+      "id": "Riding",
+      "tag": "elections",
+      "term": {
+        "en": "Riding",
+        "fr": "Circonscription"
+      },
+      "def": {
+        "en": "An electoral district; voters in each riding elect one MP.",
+        "fr": "Région électorale; les électeurs de chaque circonscription élisent un député."
+      }
+    },
+    {
+      "id": "Right to vote",
+      "tag": "elections",
+      "term": {
+        "en": "Right to vote",
+        "fr": "Droit de vote"
+      },
+      "def": {
+        "en": "Canadian citizens 18 or older on election day may vote in federal elections, if they are on the voters’ list.",
+        "fr": "Les citoyens canadiens âgés de 18 ans ou plus le jour de l’élection peuvent voter aux élections fédérales s’ils sont inscrits sur la liste électorale."
+      }
+    },
+    {
+      "id": "Royal Assent",
+      "tag": "government",
+      "term": {
+        "en": "Royal Assent",
+        "fr": "Sanction royale"
+      },
+      "def": {
+        "en": "The final step that turns a bill passed by Parliament into law.",
+        "fr": "Dernière étape qui fait d'un projet de loi adopté par le Parlement une loi."
+      }
+    },
+    {
       "id": "Rule of law",
+      "tag": "rights",
       "term": {
         "en": "Rule of law",
         "fr": "Primauté du droit"
@@ -456,6 +1358,174 @@
       "def": {
         "en": "Everyone, including government, must obey the law.",
         "fr": "Tout le monde, y compris le gouvernement, doit respecter la loi."
+      }
+    },
+    {
+      "id": "Rupert’s Land",
+      "tag": "history",
+      "term": {
+        "en": "Rupert’s Land",
+        "fr": "Terre de Rupert"
+      },
+      "def": {
+        "en": "The vast territory of the Hudson’s Bay Company. In 1870 the Northwest Territories were formed from it and the North-Western Territory.",
+        "fr": "Vaste territoire de la Compagnie de la Baie d’Hudson. En 1870, les Territoires du Nord-Ouest ont été formés à partir de cette terre et du Territoire du Nord-Ouest."
+      }
+    },
+    {
+      "id": "Secret ballot",
+      "tag": "elections",
+      "term": {
+        "en": "Secret ballot",
+        "fr": "Vote secret"
+      },
+      "def": {
+        "en": "No one can watch you vote, and no one may look at how you voted. You may choose to discuss it, but no one can force you.",
+        "fr": "Personne ne peut vous regarder voter ni voir pour qui vous avez voté. Vous pouvez en parler si vous le voulez, mais personne ne peut vous y obliger."
+      }
+    },
+    {
+      "id": "Senate",
+      "tag": "government",
+      "term": {
+        "en": "Senate",
+        "fr": "Sénat"
+      },
+      "def": {
+        "en": "The upper chamber. Senators are appointed by the Governor General on the advice of the Prime Minister and serve until age 75.",
+        "fr": "Chambre haute. Les sénateurs sont nommés par le gouverneur général sur l’avis du premier ministre et siègent jusqu’à 75 ans."
+      }
+    },
+    {
+      "id": "Service industries",
+      "tag": "economy",
+      "term": {
+        "en": "Service industries",
+        "fr": "Industries de services"
+      },
+      "def": {
+        "en": "Jobs in transportation, education, health care, construction, banking, retail, tourism and government. More than 75% of working Canadians work in services.",
+        "fr": "Emplois dans le transport, l’éducation, la santé, la construction, les banques, le commerce de détail, le tourisme et l’administration publique. Plus de 75 % des travailleurs canadiens y travaillent."
+      }
+    },
+    {
+      "id": "Sovereign",
+      "tag": "government",
+      "term": {
+        "en": "Sovereign",
+        "fr": "Souverain"
+      },
+      "def": {
+        "en": "The King or Queen of Canada, the Head of State. The Sovereign is part of Parliament.",
+        "fr": "Le roi ou la reine du Canada, chef de l’État. Le souverain fait partie du Parlement."
+      }
+    },
+    {
+      "id": "Supreme Court of Canada",
+      "tag": "justice",
+      "term": {
+        "en": "Supreme Court of Canada",
+        "fr": "Cour suprême du Canada"
+      },
+      "def": {
+        "en": "The highest court in Canada.",
+        "fr": "Le plus haut tribunal du Canada."
+      }
+    },
+    {
+      "id": "Tundra",
+      "tag": "regions",
+      "term": {
+        "en": "Tundra",
+        "fr": "Toundra"
+      },
+      "def": {
+        "en": "The vast, treeless Arctic plain where the ground is always frozen.",
+        "fr": "Vaste plaine arctique sans arbres, où le sol est constamment gelé."
+      }
+    },
+    {
+      "id": "Underground Railroad",
+      "tag": "history",
+      "term": {
+        "en": "Underground Railroad",
+        "fr": "Chemin de fer clandestin"
+      },
+      "def": {
+        "en": "An anti-slavery network of Christians that helped thousands of slaves escape the United States to settle in Canada.",
+        "fr": "Réseau chrétien antiesclavagiste qui a aidé des milliers d’esclaves à fuir les États-Unis pour s’établir au Canada."
+      }
+    },
+    {
+      "id": "Upper Canada and Lower Canada",
+      "tag": "history",
+      "term": {
+        "en": "Upper Canada and Lower Canada",
+        "fr": "Haut-Canada et Bas-Canada"
+      },
+      "def": {
+        "en": "Upper Canada (later Ontario) was mainly English-speaking and Protestant; Lower Canada (later Quebec) was mainly French-speaking and Catholic.",
+        "fr": "Le Haut-Canada (plus tard l’Ontario) était surtout anglophone et protestant; le Bas-Canada (plus tard le Québec), surtout francophone et catholique."
+      }
+    },
+    {
+      "id": "Victoria Cross",
+      "tag": "symbols",
+      "term": {
+        "en": "Victoria Cross",
+        "fr": "Croix de Victoria"
+      },
+      "def": {
+        "en": "The highest honour available to Canadians, awarded for the most conspicuous bravery in the presence of the enemy. It has been awarded to 96 Canadians since 1854.",
+        "fr": "La plus haute distinction offerte aux Canadiens, décernée pour un acte de bravoure remarquable en présence de l’ennemi. Elle a été remise à 96 Canadiens depuis 1854."
+      }
+    },
+    {
+      "id": "Vimy Ridge",
+      "tag": "history",
+      "term": {
+        "en": "Vimy Ridge",
+        "fr": "Crête de Vimy"
+      },
+      "def": {
+        "en": "Battle won by the Canadian Corps in April 1917, at the cost of more than 10,000 killed or wounded. It is often seen as the birth of Canadian nationhood.",
+        "fr": "Bataille remportée par le Corps canadien en avril 1917, au prix de plus de 10 000 morts ou blessés. On y voit souvent la naissance de la nation canadienne."
+      }
+    },
+    {
+      "id": "Voter information card",
+      "tag": "elections",
+      "term": {
+        "en": "Voter information card",
+        "fr": "Carte d’information de l’électeur"
+      },
+      "def": {
+        "en": "A card mailed to people on the voters’ list, telling them when and where to vote.",
+        "fr": "Carte envoyée aux personnes inscrites sur la liste électorale, qui indique le moment et le lieu où voter."
+      }
+    },
+    {
+      "id": "War of 1812",
+      "tag": "history",
+      "term": {
+        "en": "War of 1812",
+        "fr": "Guerre de 1812"
+      },
+      "def": {
+        "en": "American forces invaded Canada in 1812 and were pushed back by British troops, Canadian volunteers and First Nations. The war ensured Canada would remain independent of the United States.",
+        "fr": "Les Américains ont envahi le Canada en 1812 et ont été repoussés par les troupes britanniques, des volontaires canadiens et des Premières Nations. Cette guerre a permis au Canada de rester indépendant des États-Unis."
+      }
+    },
+    {
+      "id": "Women’s suffrage",
+      "tag": "history",
+      "term": {
+        "en": "Women’s suffrage",
+        "fr": "Droit de vote des femmes"
+      },
+      "def": {
+        "en": "The right of women to vote. Manitoba led in 1916; most women gained the federal vote in 1917–18.",
+        "fr": "Droit des femmes de voter. Le Manitoba a été la première province à l’accorder, en 1916; la plupart des femmes ont obtenu le droit de vote fédéral en 1917-1918."
       }
     }
   ],

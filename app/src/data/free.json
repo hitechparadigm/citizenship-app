@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T19:36:23.693Z",
+  "version": "2026-11-22T20:09:48.610Z",
   "chapters": [
     {
       "id": "rights",
@@ -275,58 +275,63 @@
   ],
   "glossary": [
     {
-      "id": "Confederation",
+      "id": "Aboriginal peoples",
+      "tag": "who",
       "term": {
-        "en": "Confederation",
-        "fr": "Confédération"
+        "en": "Aboriginal peoples",
+        "fr": "Peuples autochtones"
       },
       "def": {
-        "en": "The union of provinces that created the Dominion of Canada on July 1, 1867.",
-        "fr": "Union des provinces qui a créé le Dominion du Canada le 1er juillet 1867."
+        "en": "The term covers three distinct groups: Indians (First Nations), Inuit and Métis. Their ancestors are believed to have come from Asia thousands of years ago.",
+        "fr": "Le terme désigne trois groupes distincts : les Indiens (Premières Nations), les Inuits et les Métis. On croit que leurs ancêtres sont venus d’Asie il y a des milliers d’années."
       }
     },
     {
-      "id": "Constitutional monarchy",
+      "id": "Acadians",
+      "tag": "who",
       "term": {
-        "en": "Constitutional monarchy",
-        "fr": "Monarchie constitutionnelle"
+        "en": "Acadians",
+        "fr": "Acadiens"
       },
       "def": {
-        "en": "A system where the Sovereign is Head of State but governs according to a constitution.",
-        "fr": "Système où le souverain est chef d'État mais règne selon une constitution."
+        "en": "Descendants of French colonists who began settling in today’s Maritime provinces in 1604.",
+        "fr": "Descendants des colons français établis dès 1604 dans ce qu’on appelle aujourd’hui les Maritimes."
       }
     },
     {
-      "id": "Habeas corpus",
+      "id": "Anglophones and Francophones",
+      "tag": "who",
       "term": {
-        "en": "Habeas corpus",
-        "fr": "Habeas corpus"
+        "en": "Anglophones and Francophones",
+        "fr": "Anglophones et francophones"
       },
       "def": {
-        "en": "The right to challenge unlawful detention by the state.",
-        "fr": "Droit de contester la légalité d'une détention par l'État."
+        "en": "People whose first language is English or French. Canada has about 18 million Anglophones and 7 million Francophones.",
+        "fr": "Personnes dont la langue maternelle est l’anglais ou le français. Le Canada compte environ 18 millions d’anglophones et 7 millions de francophones."
       }
     },
     {
-      "id": "Riding",
+      "id": "Band council",
+      "tag": "government",
       "term": {
-        "en": "Riding",
-        "fr": "Circonscription"
+        "en": "Band council",
+        "fr": "Conseil de bande"
       },
       "def": {
-        "en": "An electoral district; voters in each riding elect one MP.",
-        "fr": "Région électorale; les électeurs de chaque circonscription élisent un député."
+        "en": "Elected chiefs and councillors who govern a First Nation, with responsibilities for housing, schools and other services on reserve.",
+        "fr": "Chefs et conseillers élus qui gouvernent une Première Nation et sont responsables du logement, des écoles et d’autres services dans la réserve."
       }
     },
     {
-      "id": "Royal Assent",
+      "id": "Beaver",
+      "tag": "symbols",
       "term": {
-        "en": "Royal Assent",
-        "fr": "Sanction royale"
+        "en": "Beaver",
+        "fr": "Castor"
       },
       "def": {
-        "en": "The final step that turns a bill passed by Parliament into law.",
-        "fr": "Dernière étape qui fait d'un projet de loi adopté par le Parlement une loi."
+        "en": "Adopted by the Hudson’s Bay Company centuries ago, it is an emblem of Canada.",
+        "fr": "Adopté il y a des siècles par la Compagnie de la Baie d’Hudson, il est un emblème du Canada."
       }
     }
   ],
@@ -2404,6 +2409,6 @@
   "counts": {
     "questions": 349,
     "lessons": 16,
-    "glossary": 14
+    "glossary": 102
   }
 }
