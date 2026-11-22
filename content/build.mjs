@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { questions as base } from "./source/questions.mjs";
 import { chapters, lessons, glossary } from "./source/lessons.mjs";
+import { stories } from "./source/stories.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 // Extra question batches: content/source/questions/*.mjs, each exporting `questions` in the same format.
@@ -89,6 +90,18 @@ while (sets.some((x) => x.length < PER_SET)) {
   if (!progressed) throw new Error("Not enough questions for free sets");
 }
 
+// Story cards (context after an answer) — validate references, then attach
+const lessonIds = new Set(lessons.map((l) => l.id));
+for (const [id, [lesson, en, fr]] of Object.entries(stories)) {
+  const q = questions.find((x) => x.id === id);
+  if (!q) throw new Error(`Story for unknown question ${id}`);
+  if (!lessonIds.has(lesson)) throw new Error(`Story ${id}: unknown lesson ${lesson}`);
+  if (!en || !fr) throw new Error(`Story ${id}: needs EN and FR`);
+  q.story = { en, fr }; q.lesson = lesson;
+}
+const freeIds = sets.flat();
+const freeWithoutStory = freeIds.filter((id) => !stories[id]);
+
 // merge French lessons + glossary
 for (const l of lessons) {
   const t = LESSONS_FR[l.id];
@@ -139,6 +152,7 @@ function out(rel, data) {
 out("content/dist/seed.json", full);
 out("app/src/data/free.json", free);
 console.log(`${questions.length} questions, ${lessons.length} lessons, free sets:`, sets.map((x) => x.length).join("/"));
+console.log(`Stories: ${Object.keys(stories).length} (free questions without a story: ${freeWithoutStory.length})`);
 console.log(`French: ${questions.length - missingFr.length}/${questions.length} questions, ${lessons.filter((l) => l.body.fr).length}/${lessons.length} lessons, ${glossaryOut.filter((g) => g.def.fr).length}/${glossaryOut.length} glossary`);
 if (unusedFr.length) console.log("⚠ French entries whose English prompt no longer exists:", unusedFr);
 const dist = [0, 0, 0, 0]; questions.forEach((q) => dist[q.correct]++); console.log("correct-index distribution", dist);
