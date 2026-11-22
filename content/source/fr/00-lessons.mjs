@@ -22,13 +22,13 @@ L'**habeas corpus** est le droit de contester la légalité d'une détention par
 `Les droits s'accompagnent de responsabilités. Retenez cette liste :
 
 - respecter les lois
-- assumer la responsabilité de soi-même et de sa famille (travailler, prendre soin de sa famille)
-- faire partie d'un jury lorsqu'on y est appelé
+- répondre à ses propres besoins et à ceux de sa famille (avoir un emploi, prendre soin de sa famille)
+- faire partie d'un jury lorsqu'on vous le demande
 - voter aux élections
-- aider les autres membres de la collectivité (bénévolat)
-- protéger notre patrimoine et notre environnement, et en profiter
+- offrir de l'aide aux membres de la communauté (bénévolat)
+- protéger notre patrimoine et notre environnement
 
-Le service militaire n'est **pas** obligatoire, mais servir dans les Forces canadiennes, la police ou les services d'incendie est un choix honorable. Les hommes et les femmes sont **égaux** devant la loi.` },
+Le Canada n'impose **pas** le service militaire obligatoire, mais servir dans les Forces canadiennes, la police ou les services d'incendie est un choix honorable. Les hommes et les femmes sont **égaux** devant la loi.` },
   "who-1": { title: "Peuples autochtones, francophones et anglophones", body:
 `Le Canada a trois peuples fondateurs : **autochtone, français et britannique**.
 
@@ -56,15 +56,15 @@ L'**anglais et le français** sont les langues officielles (Loi sur les langues 
 
 Dates d'adhésion : Manitoba et T.N.-O. **1870**, C.-B. **1871**, Î.-P.-É. **1873**, Yukon **1898**, Alberta et Saskatchewan **1905**, Terre-Neuve-et-Labrador **1949**, Nunavut **1999**.
 
-Louis Riel a mené les Métis et est vu comme le père du Manitoba. La Police à cheval du Nord-Ouest (aujourd'hui la GRC) est créée en **1873**. La C.-B. se joint au Canada en 1871 en échange d'un chemin de fer; **Donald Smith (lord Strathcona)** pose le dernier crampon du Canadien Pacifique le **7 novembre 1885**. Le chemin de fer a été construit par des ouvriers européens et chinois.` },
+Louis Riel a mené une révolte armée à la rivière Rouge; beaucoup voient en lui le père du Manitoba. La Police à cheval du Nord-Ouest (PCNO, aujourd'hui la GRC) est créée en **1873**. La C.-B. se joint au Canada en 1871 en échange d'un chemin de fer; **Donald Smith (lord Strathcona)** pose le dernier crampon du Chemin de fer Canadien Pacifique (CFCP) le **7 novembre 1885**. Le chemin de fer a été construit par des travailleurs européens et chinois.` },
   "history-4": { title: "Les guerres mondiales", body:
-`- **Crête de Vimy (avril 1917)** : victoire marquante; environ 10 000 Canadiens tués ou blessés.
+`- **Crête de Vimy (avril 1917)** : le Corps canadien s'en empare au prix de 10 000 morts et blessés.
 - **Droit de vote des femmes** : le Manitoba en premier (1916); Agnes Macphail, première femme députée (1921).
 - **Jour J, 6 juin 1944** : les Canadiens prennent la **plage Juno**.
 - L'Armée canadienne libère **les Pays-Bas** en 1944-1945.
 - **Jour du Souvenir (11 novembre)** : on porte le coquelicot; John McCrae a écrit *Au champ d'honneur*.` },
   "modern-1": { title: "Le Canada après 1945", body:
-`Pendant la guerre froide, le Canada a contribué à former l'**OTAN** avec d'autres démocraties occidentales et s'est joint aux États-Unis au sein du **NORAD**. Le Canada a adhéré aux **Nations Unies** et participé à la **guerre de Corée (1950-1953)** — 500 morts et 1 000 blessés — ainsi qu'à de nombreuses missions de maintien de la paix. Le Québec a connu la **Révolution tranquille** dans les années 1960. La Constitution a été modifiée en **1982** pour y enchâsser la Charte. **Terry Fox** a entrepris son marathon de l'espoir en 1980.` },
+`Pendant la guerre froide, le Canada a contribué à former l'**OTAN** avec d'autres démocraties occidentales et s'est joint aux États-Unis au sein du **NORAD**. Le Canada a adhéré aux **Nations Unies** et participé à la **guerre de Corée (1950-1953)** — 500 morts et 1 000 blessés — ainsi qu'à de nombreuses missions de maintien de la paix. Les années 1960 sont au Québec une époque de changements rapides appelée la **Révolution tranquille**. La Constitution a été modifiée en **1982** pour y enchâsser la Charte. **Terry Fox** a entrepris son marathon de l'espoir en 1980.` },
   "government-1": { title: "Le Parlement, la Couronne et le premier ministre", body:
 `Le Canada est un **État fédéral, une démocratie parlementaire et une monarchie constitutionnelle**.
 
@@ -83,10 +83,10 @@ Louis Riel a mené les Métis et est vu comme le père du Manitoba. La Police à
 Un parti qui détient au moins la moitié des sièges forme un **gouvernement majoritaire**.` },
   "elections-1": { title: "Voter aux élections fédérales", body:
 `- Pour voter, il faut être **citoyen**, avoir **18 ans ou plus** le jour du scrutin et être inscrit sur la **liste électorale**.
-- Le Canada est divisé en **circonscriptions**; chacune élit un **député**.
+- Le Canada est divisé en zones électorales appelées **circonscriptions**; chacune élit un **député**.
 - Le candidat qui obtient **le plus de votes** l'emporte.
 - Les élections ont lieu le **troisième lundi d'octobre tous les quatre ans**, sauf si une élection est déclenchée plus tôt.
-- Le vote est **secret**. Élections Canada envoie une **carte d'information de l'électeur**.` },
+- Le **vote est secret**. Élections Canada envoie une **carte d'information de l'électeur**.` },
   "justice-1": { title: "Les tribunaux et la police", body:
 `Principes clés : **primauté du droit**, **présomption d'innocence** et **application régulière de la loi**.
 
@@ -96,11 +96,11 @@ Un parti qui détient au moins la moitié des sièges forme un **gouvernement ma
   "symbols-1": { title: "Symboles, fêtes et sports", body:
 `- **Drapeau** : hissé pour la première fois en **1965**. **Hymne** : *Ô Canada* (proclamé en 1980).
 - **Devise** : *A mari usque ad mare* — d'un océan à l'autre.
-- **Sports** : hockey (hiver), crosse (été). Lord Stanley a offert la **coupe Stanley (1892)**.
+- **Sports** : le hockey (sport d'hiver national), la crosse (sport officiel de l'été). Lord Stanley a donné la **Coupe Stanley (1892)**.
 - **Castor** : emblème de la traite des fourrures. **Croix de Victoria** : plus haute distinction militaire.
-- **Fêtes** : fête du Canada (1er juillet), jour de Vimy (9 avril), jour du Souvenir (11 novembre).` },
+- **Fêtes** : fête du Canada (1er juillet), Jour de Vimy (9 avril), jour du Souvenir (11 novembre).` },
   "economy-1": { title: "L'économie du Canada", body:
-`Trois grands types d'industries : **services**, **fabrication** et **ressources naturelles**. Plus de 75 % des Canadiens travaillent dans les services. Le Canada possède l'une des **dix plus grandes économies** du monde. Le libre-échange avec les États-Unis date de **1988**; le Mexique s'est joint à l'**ALENA** en **1994**. Les **États-Unis** sont le principal partenaire commercial du Canada et achètent plus des trois quarts de ses exportations.` },
+`Trois grands secteurs industriels : les **services**, le **secteur manufacturier** et l'**exploitation des ressources naturelles**. Plus de 75 pour 100 des travailleurs canadiens occupent un emploi dans le secteur des services. Le Canada compte parmi les **dix économies les plus importantes** de la planète. Le Canada a négocié un accord de libre-échange avec les États-Unis en **1988**; le Mexique s'est joint à l'**ALENA** en **1994**. Les **États-Unis** sont le principal partenaire commercial du Canada et achètent plus des trois quarts de ses exportations.` },
   "regions-1": { title: "Cinq régions, treize capitales", body:
 `Régions : **Atlantique, Centre, Prairies, côte Ouest, Nord**. Capitale du Canada : **Ottawa** (choisie en 1857).
 

@@ -54,7 +54,7 @@ export const fr = {
  "When was the maple leaf first used as a symbol by French Canadians?": [
   "Quand les Canadiens français ont-ils adopté la feuille d'érable comme symbole?",
   [
-   "Au XVIIIe siècle (années 1700)",
+   "Au dix-huitième siècle",
    "En 1965",
    "En 1867",
    "En 1982"
@@ -62,14 +62,14 @@ export const fr = {
   "Les Canadiens français ont adopté la feuille d'érable au XVIIIe siècle; elle figure sur les uniformes depuis les années 1850."
  ],
  "What is the Peace Tower on Parliament Hill a memorial to?": [
-  "À la mémoire de qui la tour de la Paix, sur la colline du Parlement, a-t-elle été érigée?",
+  "À la mémoire de qui la Tour de la Paix, sur la colline du Parlement, a-t-elle été érigée?",
   [
    "Des Canadiens morts pendant la Première Guerre mondiale",
    "De la Confédération",
    "Du premier premier ministre",
    "De la guerre de 1812"
   ],
-  "La tour de la Paix a été achevée en 1927 à la mémoire de la Première Guerre mondiale; la Chapelle du Souvenir contient les Livres du Souvenir."
+  "La Tour de la Paix a été achevée en 1927 à la mémoire de la Première Guerre mondiale; la Chapelle du Souvenir contient les Livres du Souvenir."
  ],
  "What happened to the Centre Block of the Parliament Buildings in 1916?": [
   "Qu'est-il arrivé à l'édifice du Centre du Parlement en 1916?",
@@ -86,7 +86,7 @@ export const fr = {
   [
    "L'Ordre du Canada",
    "La Croix de Victoria",
-   "La coupe Stanley",
+   "La Coupe Stanley",
    "La Médaille de la bravoure"
   ],
   "Le Canada a créé son propre régime de distinctions honorifiques avec l'Ordre du Canada en 1967."
@@ -102,14 +102,14 @@ export const fr = {
   "Alexander Roberts Dunn a reçu la Croix de Victoria en 1854, pendant la guerre de Crimée."
  ],
  "Who was the first Black person to win the Victoria Cross, a Nova Scotian sailor?": [
-  "Qui a été le premier Noir à recevoir la Croix de Victoria, un marin de la Nouvelle-Écosse?",
+  "Qui est le premier Noir à avoir mérité la Croix de Victoria, un marin de la Nouvelle-Écosse?",
   [
-   "Le matelot de 1re classe William Hall",
+   "Le matelot de 2e classe William Hall",
    "Le lieutenant Alexander Dunn",
    "Le caporal Filip Konowal",
    "Le capitaine Paul Triquet"
   ],
-  "William Hall, dont les parents étaient des esclaves américains, a reçu la Croix de Victoria pour son rôle au siège de Lucknow en 1857."
+  "Le matelot de 2e classe William Hall, de Horton (N.-É.), dont les parents étaient des esclaves américains, a mérité la Croix de Victoria pour son rôle dans le siège de Lucknow en 1857."
  ],
  "Which soldier, born in Ukraine, won the Victoria Cross at the Battle of Hill 70 in 1917?": [
   "Quel soldat né en Ukraine a reçu la Croix de Victoria à la bataille de la cote 70 en 1917?",
@@ -219,7 +219,7 @@ export const fr = {
    "The Maple Leaf Forever",
    "Land of the Silver Birch"
   ],
-  "« Dieu protège le Roi » peut être joué ou chanté chaque fois que les Canadiens souhaitent honorer le souverain."
+  "« Dieu protège la Reine (ou le Roi) » peut être joué ou chanté chaque fois que les Canadiens souhaitent honorer le souverain."
  ],
  "Which sport has the most registered players in Canada?": [
   "Quel sport compte le plus de joueurs inscrits au Canada?",
@@ -234,42 +234,42 @@ export const fr = {
  "What trophy is awarded to the champion of the Canadian Football League?": [
   "Quel trophée est remis au champion de la Ligue canadienne de football?",
   [
-   "La coupe Grey",
-   "La coupe Stanley",
+   "La Coupe Grey",
+   "La Coupe Stanley",
    "La coupe Memorial",
    "Le Brier"
   ],
-  "Les équipes de la LCF se disputent la coupe Grey, offerte par le gouverneur général lord Grey en 1909."
+  "Les équipes de la LCF se disputent la Coupe Grey, offerte par le gouverneur général lord Grey en 1909."
  ],
  "Which sport, invented in Scotland, is very popular in Canada?": [
   "Quel sport, introduit par des pionniers écossais, est populaire au Canada?",
   [
    "Le curling",
    "La crosse",
-   "Le basketball",
+   "Le basket-ball",
    "Le hockey sur glace"
   ],
   "Le curling, un sport sur glace introduit par des pionniers écossais, est populaire au Canada."
  ],
  "Who invented basketball in 1891?": [
-  "Qui a inventé le basketball en 1891?",
+  "Qui a inventé le basket-ball en 1891?",
   [
    "James Naismith, un Canadien",
    "Wayne Gretzky",
    "Alexander Graham Bell",
    "Lord Stanley"
   ],
-  "Le basketball a été inventé par le Canadien James Naismith en 1891."
+  "Le basket-ball a été inventé par le Canadien James Naismith en 1891."
  ],
  "Who invented the telephone and had a summer home in Cape Breton?": [
-  "Qui a eu l'idée du téléphone et avait une maison d'été au Cap-Breton?",
+  "Qui a eu l'idée du téléphone dans sa maison d'été au Canada?",
   [
    "Alexander Graham Bell",
    "Reginald Fessenden",
    "Sandford Fleming",
    "Joseph-Armand Bombardier"
   ],
-  "Alexander Graham Bell figure parmi les grands inventeurs associés au Canada."
+  "Alexander Graham Bell a eu l'idée du téléphone dans sa maison d'été au Canada."
  ],
  "Which Canadians discovered insulin, a treatment for diabetes?": [
   "Quels Canadiens ont découvert l'insuline, un traitement du diabète?",
@@ -324,12 +324,12 @@ export const fr = {
  "Which group of painters, founded in 1920, developed a style of painting the Canadian wilderness?": [
   "Quel groupe de peintres, fondé en 1920, a créé un style pour représenter la nature sauvage du Canada?",
   [
-   "Le Groupe des Sept",
+   "Le Groupe des sept",
    "Les Pères de la Confédération",
    "Les Célèbres cinq",
    "Le Groupe de Montréal"
   ],
-  "Le Groupe des Sept a développé un style de peinture pour saisir la nature sauvage et accidentée."
+  "Le Groupe des sept a développé un style de peinture pour saisir la nature sauvage et accidentée."
  ],
  "Which artist is famous for painting West Coast forests and Indigenous villages?": [
   "Quelle artiste est célèbre pour ses tableaux des forêts et des artefacts autochtones de la côte Ouest?",
@@ -342,14 +342,14 @@ export const fr = {
   "Emily Carr a peint les forêts et les artefacts autochtones de la côte Ouest."
  ],
  "Who scored the winning goal for Canada in the 1972 Summit Series against the Soviet Union?": [
-  "Qui a marqué le but gagnant pour le Canada lors de la Série du siècle contre l'Union soviétique en 1972?",
+  "Qui a marqué le but gagnant pour le Canada lors de la Série du siècle Canada-URSS en 1972?",
   [
    "Paul Henderson",
    "Wayne Gretzky",
    "Bobby Orr",
    "Sidney Crosby"
   ],
-  "Le but de Paul Henderson est souvent appelé « le but entendu dans le monde entier »."
+  "Le but de Paul Henderson est souvent appelé « le but du siècle »."
  ],
  "Who set a world record and won Olympic gold in the 100 metres in 1996?": [
   "Qui a établi un record du monde et remporté l'or olympique au 100 mètres en 1996?",
@@ -392,34 +392,34 @@ export const fr = {
   "Plus des trois quarts des exportations canadiennes sont destinées aux États-Unis."
  ],
  "Which of these is a service industry?": [
-  "Laquelle de ces activités est une industrie de services?",
+  "Laquelle de ces activités fait partie du secteur des services?",
   [
    "Les services bancaires",
    "Les mines",
    "L'exploitation forestière",
    "La pêche"
   ],
-  "Les industries de services comprennent le transport, l'éducation, la santé, la construction, les banques, les communications, le commerce de détail, le tourisme et le gouvernement."
+  "Le secteur des services comprennent le transport, l'éducation, la santé, la construction, les banques, les communications, le commerce de détail, le tourisme et le gouvernement."
  ],
  "Which of these is a manufacturing industry?": [
-  "Laquelle de ces activités est une industrie de fabrication?",
+  "Laquelle de ces activités fait partie du secteur manufacturier?",
   [
    "La production d'automobiles et de matériel aérospatial",
    "L'enseignement",
    "La vente au détail",
    "Le tourisme"
   ],
-  "Les industries de fabrication produisent du papier, de l'équipement de haute technologie, des produits aérospatiaux, des automobiles, de la machinerie, des aliments et des vêtements."
+  "Le secteur manufacturier produit du papier, de l'équipement de haute technologie, des produits aérospatiaux, des automobiles, de la machinerie, des aliments et des vêtements."
  ],
  "Which of these is a natural resource industry?": [
-  "Laquelle de ces activités est une industrie des ressources naturelles?",
+  "Laquelle de ces activités fait partie du secteur des ressources naturelles?",
   [
    "La foresterie",
    "Le commerce de détail",
    "L'assurance",
    "L'éducation"
   ],
-  "Les industries des ressources naturelles comprennent la foresterie, la pêche, l'agriculture, les mines et l'énergie."
+  "Le secteur de l'exploitation des ressources naturelles comprend la foresterie, la pêche, l'agriculture, les mines et l'énergie."
  ],
  "What energy does Canada export to the United States?": [
   "Quelle énergie le Canada exporte-t-il aux États-Unis?",
@@ -432,14 +432,14 @@ export const fr = {
   "Le Canada exporte pour des milliards de dollars de produits énergétiques aux États-Unis."
  ],
  "Canada has one of the ___ largest economies in the world.": [
-  "Le Canada possède l'une des ___ plus grandes économies du monde.",
+  "Le Canada compte parmi les ___ économies les plus importantes de la planète.",
   [
    "dix",
    "trois",
    "cinquante",
    "cent"
   ],
-  "Le Canada possède l'une des dix plus grandes économies du monde et a toujours été une nation commerçante."
+  "Le Canada compte parmi les dix économies les plus importantes de la planète et a toujours été une nation commerçante."
  ],
  "When was unemployment insurance introduced by the federal government?": [
   "Quand le gouvernement fédéral a-t-il instauré l'assurance-chômage?",
@@ -452,14 +452,14 @@ export const fr = {
   "L'assurance-chômage (aujourd'hui l'assurance-emploi) a été instaurée en 1940."
  ],
  "Canada is the ___ largest country in the world by area.": [
-  "Le Canada est le ___ plus grand pays du monde par sa superficie.",
+  "Le Canada est le ___ pays du monde en étendue.",
   [
    "Deuxième",
    "Premier",
    "Cinquième",
    "Dixième"
   ],
-  "Le Canada est le deuxième plus grand pays du monde : 10 millions de kilomètres carrés."
+  "Le Canada est le deuxième pays du monde en étendue : près de 10 millions de kilomètres carrés."
  ],
  "Which four provinces make up the Atlantic region?": [
   "Quelles quatre provinces forment la région de l'Atlantique?",
@@ -499,7 +499,7 @@ export const fr = {
    "L'Alaska, le Yukon et le Nunavut",
    "Les T.N.-O., le Nunavik et le Yukon"
   ],
-  "Les trois territoires du Nord représentent le tiers de la superficie du Canada."
+  "Les trois territoires du Nord occupent le tiers de la masse terrestre du Canada."
  ],
  "Which province has its own time zone and was Britain's oldest colony in North America?": [
   "Quelle province a son propre fuseau horaire et a été la plus ancienne colonie de l'Empire britannique?",
@@ -592,14 +592,14 @@ export const fr = {
   "Fredericton est la capitale historique; Saint John est la plus grande ville et Moncton le principal centre acadien."
  ],
  "Which river and mountain range are found in New Brunswick?": [
-  "Quels rivière et massif montagneux trouve-t-on au Nouveau-Brunswick?",
+  "Quels massif montagneux et réseau hydrographique trouve-t-on au Nouveau-Brunswick?",
   [
-   "Le fleuve Saint-Jean et les Appalaches",
-   "Le fleuve Fraser et les Rocheuses",
-   "Le fleuve Mackenzie et la chaîne Côtière",
-   "La rivière Rouge et les Laurentides"
+   "Les Appalaches et la rivière Saint-Jean",
+   "Les Rocheuses et le fleuve Fraser",
+   "La chaîne Côtière et le fleuve Mackenzie",
+   "Les Laurentides et la rivière Rouge"
   ],
-  "Situé dans les Appalaches, le Nouveau-Brunswick possède le réseau du fleuve Saint-Jean."
+  "Le Nouveau-Brunswick est traversé par les Appalaches et possède le deuxième réseau hydrographique du littoral atlantique de l'Amérique du Nord, la rivière Saint-Jean."
  ],
  "What is the capital of Quebec?": [
   "Quelle est la capitale du Québec?",
@@ -859,20 +859,20 @@ export const fr = {
    "Le fleuve Fraser",
    "Le fleuve Yukon"
   ],
-  "Le fleuve Mackenzie, long de 4 200 km, draine une superficie de 1,8 million de kilomètres carrés."
+  "À 4 200 kilomètres de longueur, le fleuve Mackenzie n'est surpassé en Amérique du Nord que par le Mississippi; son bassin couvre plus de 1,8 million de kilomètres carrés."
  ],
  "Who are the Canadian Rangers?": [
   "Qui sont les Rangers canadiens?",
   [
-   "Des membres de la Réserve des Forces canadiennes qui patrouillent et protègent le Nord",
+   "Des membres de la Réserve (milice) des Forces canadiennes qui veillent sur le Grand Nord",
    "Des gardes du parc Banff",
    "Des agents de la GRC à Ottawa",
    "Une équipe de hockey"
   ],
-  "Les Rangers canadiens, membres de la Réserve, s'appuient sur les connaissances autochtones pour veiller sur l'Arctique."
+  "Les Rangers canadiens font partie de la Réserve (milice) des Forces canadiennes et veillent à ce que le drapeau du Canada flotte au-dessus de l'Arctique."
  ],
  "Why is the North sometimes called the 'Land of the Midnight Sun'?": [
-  "Pourquoi appelle-t-on parfois le Nord le « pays du soleil de minuit »?",
+  "Pourquoi appelle-t-on parfois le Nord le « terre du soleil de minuit »?",
   [
    "En été, le jour peut durer jusqu'à 24 heures",
    "Il fait soleil toute l'année",

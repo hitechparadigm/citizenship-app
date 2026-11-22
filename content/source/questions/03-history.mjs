@@ -25,7 +25,7 @@ export const questions = [
     ["St. Croix Island", "Cape Breton Island", "Prince Edward Island", "Newfoundland"],
     "The 1604 settlement was on St. Croix Island; it later moved to Port-Royal in present-day Nova Scotia."],
   ["history", "With which Indigenous peoples did Champlain form alliances?",
-    ["The Algonquin, Montagnais (Innu) and Huron", "The Iroquois and Mohawk", "The Sioux and Cree", "The Inuit and Dene"],
+    ["The Algonquin, Montagnais and Huron", "The Iroquois and Mohawk", "The Sioux and Cree", "The Inuit and Dene"],
     "Champlain allied with the Algonquin, Montagnais and Huron, who were enemies of the Iroquois."],
   ["history", "Which product drove the fur-trade economy in New France?",
     ["Beaver pelts", "Seal skins", "Bison hides", "Fox furs"],
@@ -51,7 +51,7 @@ export const questions = [
 
   // Loyalists and early democracy
   ["history", "Who led thousands of Loyalist Mohawk Indians into Canada?",
-    ["Joseph Brant (Thayendanegea)", "Tecumseh", "Poundmaker", "Big Bear"],
+    ["Joseph Brant", "Tecumseh", "Poundmaker", "Big Bear"],
     "Mohawk chief Joseph Brant led Loyalist Mohawks to what is now Ontario."],
   ["history", "About how many Black Loyalists came to Nova Scotia after the American Revolution?",
     ["About 3,000", "About 300", "About 30,000", "About 100,000"],

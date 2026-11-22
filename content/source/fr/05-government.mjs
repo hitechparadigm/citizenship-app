@@ -14,12 +14,12 @@ export const fr = {
  "How is the Governor General appointed?": [
   "Comment le gouverneur général est-il nommé?",
   [
-   "Par le souverain, sur l'avis du premier ministre, habituellement pour cinq ans",
+   "Par le souverain, sur recommandation du premier ministre, habituellement pour cinq ans",
    "Par élection tous les quatre ans",
    "Par le Sénat, à vie",
    "Par les premiers ministres provinciaux"
   ],
-  "Le gouverneur général est nommé par le souverain sur l'avis du premier ministre, habituellement pour cinq ans."
+  "Le gouverneur général est nommé par le souverain sur recommandation du premier ministre, habituellement pour cinq ans."
  ],
  "Who gives Royal Assent to bills passed by Parliament?": [
   "Qui accorde la sanction royale aux projets de loi adoptés par le Parlement?",
@@ -339,7 +339,7 @@ export const fr = {
    "Seulement aux élections provinciales",
    "Seulement si vous le demandez"
   ],
-  "La loi garantit le scrutin secret."
+  "La loi garantit le vote secret."
  ],
  "After an election, who becomes Prime Minister?": [
   "Après une élection, qui devient premier ministre?",
@@ -379,7 +379,7 @@ export const fr = {
    "Seulement en Ontario et au Québec",
    "Seulement pour les maires"
   ],
-  "Les élections provinciales, territoriales et municipales se tiennent aussi par scrutin secret, selon leurs propres règles."
+  "Les élections provinciales, territoriales et municipales se tiennent aussi par vote secret, selon leurs propres règles."
  ],
  "Is voting a right or a responsibility?": [
   "Voter est-il un droit ou une responsabilité?",
@@ -502,14 +502,14 @@ export const fr = {
   "Au Canada, les hommes et les femmes sont égaux devant la loi."
  ],
  "Which of these is NOT tolerated in Canada?": [
-  "Laquelle de ces pratiques n'est PAS tolérée au Canada?",
+  "Laquelle de ces pratiques est exclue par l'ouverture et la générosité du Canada?",
   [
-   "La violence conjugale, les crimes « d'honneur » et le mariage forcé",
+   "La violence conjugale, les « meurtres d'honneur » et les mariages forcés",
    "La liberté de religion",
    "Les manifestations pacifiques",
    "Se porter candidat"
   ],
-  "Les coupables de violence fondée sur le sexe, comme la violence conjugale ou le mariage forcé, sont sévèrement punis par les lois criminelles du Canada."
+  "L'ouverture et la générosité du Canada excluent les pratiques culturelles barbares; les personnes coupables de tels crimes sont sévèrement punies en vertu des lois pénales du Canada."
  ],
  "Who can be called to serve on a jury?": [
   "Qui peut être appelé à faire partie d'un jury?",

@@ -19,17 +19,17 @@ export const fr = {
    "Le Statut de Westminster",
    "La Proclamation royale"
   ],
-  "Le droit canadien s'inspire de la Magna Carta, aussi appelée Grande Charte des libertés, signée en 1215."
+  "Les règles du droit canadien préservent une tradition de liberté ordonnée vieille de 800 ans, qui remonte à la signature de la Magna Carta (aussi appelée Grande Charte des libertés) en 1215."
  ],
  "What does 'habeas corpus' protect?": [
   "Que protège l'habeas corpus?",
   [
-   "Le droit de contester la légalité d'une détention par l'État",
+   "Le droit de contester une détention illégale par l'État",
    "Le droit de voter en secret",
    "Le droit d'être propriétaire",
    "Le droit à l'éducation gratuite"
   ],
-  "L'habeas corpus est le droit de contester la légalité d'une détention par l'État; il vient de la common law anglaise."
+  "L'habeas corpus, ou droit de contester une détention illégale par l'État, est emprunté à la common law britannique."
  ],
  "Which of these is a fundamental freedom protected by the Charter?": [
   "Laquelle de ces libertés est une liberté fondamentale protégée par la Charte?",
@@ -54,12 +54,12 @@ export const fr = {
  "Which of the following is a responsibility of Canadian citizens?": [
   "Laquelle de ces responsabilités incombe aux citoyens canadiens?",
   [
-   "Faire partie d'un jury lorsqu'on y est appelé",
+   "Faire partie d'un jury lorsqu'on vous le demande",
    "S'enrôler dans l'armée",
    "Être membre d'un parti politique",
    "Être propriétaire d'une maison"
   ],
-  "Les responsabilités des citoyens comprennent le respect des lois, la participation à un jury, le vote, l'aide aux autres et la protection du patrimoine et de l'environnement."
+  "Responsabilités : respecter les lois, répondre à ses propres besoins et à ceux de sa famille, faire partie d'un jury, voter aux élections, offrir de l'aide aux membres de la communauté, protéger notre patrimoine et notre environnement."
  ],
  "Is military service compulsory in Canada?": [
   "Le service militaire est-il obligatoire au Canada?",
@@ -196,10 +196,10 @@ export const fr = {
   [
    "Les Autochtones, les Français et les Britanniques",
    "Les Français, les Espagnols et les Britanniques",
-   "Les Autochtones, les Néerlandais et les Français",
+   "Les Autochtones, les Hollandais et les Français",
    "Les Britanniques, les Américains et les Français"
   ],
-  "Pour comprendre ce que signifie être Canadien, il faut connaître nos trois peuples fondateurs : autochtone, français et britannique."
+  "Pour comprendre ce que signifie être Canadien, il faut connaître nos trois peuples fondateurs : les Autochtones, les Français et les Britanniques."
  ],
  "Who were the first Europeans to reach Canada, about 1,000 years ago?": [
   "Qui sont les premiers Européens arrivés au Canada, il y a environ 1 000 ans?",
@@ -224,12 +224,12 @@ export const fr = {
  "Where does the name 'Canada' come from?": [
   "D'où vient le nom « Canada »?",
   [
-   "Du mot iroquoien « kanata », qui signifie village",
+   "Du mot iroquois « kanata », qui signifie village",
    "D'un mot français qui signifie « nord »",
    "D'un mot cri qui signifie « pays des lacs »",
    "Du nom d'un roi britannique"
   ],
-  "Jacques Cartier a entendu le mot iroquoien « kanata » (village); dans les années 1550, le nom « Canada » apparaissait sur les cartes."
+  "Jacques Cartier a entendu le mot iroquois « kanata » (village); dans les années 1550, le nom « Canada » apparaissait sur les cartes."
  ],
  "Who explored the St. Lawrence River and claimed land for the King of France between 1534 and 1542?": [
   "Qui a exploré le fleuve Saint-Laurent et revendiqué des terres pour le roi de France entre 1534 et 1542?",
@@ -322,14 +322,14 @@ export const fr = {
   "Le Parlement britannique a aboli l'esclavage dans tout l'Empire en 1833."
  ],
  "During the War of 1812, who captured Detroit and is remembered as a hero in defending Canada?": [
-  "Pendant la guerre de 1812, qui s'est emparé de Détroit et est resté un héros de la défense du Canada?",
+  "Pendant la guerre de 1812, qui s'est emparé de Detroit et est resté un héros de la défense du Canada?",
   [
    "Le major-général sir Isaac Brock",
    "Sir John A. Macdonald",
    "Le général James Wolfe",
    "Sir Sam Steele"
   ],
-  "Brock s'est emparé de Détroit, mais il a été tué à la bataille de Queenston Heights."
+  "Brock s'est emparé de Detroit, mais il a été tué à la bataille de Queenston Heights."
  ],
  "Who walked about 30 km in 1813 to warn British troops of an American attack?": [
   "Qui a parcouru environ 30 km à pied en 1813 pour avertir les troupes britanniques d'une attaque américaine?",
@@ -402,14 +402,14 @@ export const fr = {
   "Sir Leonard Tilley, du Nouveau-Brunswick, a proposé ce terme en 1864, inspiré du psaume 72 de la Bible."
  ],
  "Who led the Métis in the Red River Resistance and is considered the founder of Manitoba?": [
-  "Qui a dirigé les Métis lors du soulèvement de la rivière Rouge et est considéré comme le père du Manitoba?",
+  "Qui a mené la révolte des Métis de la rivière Rouge et est considéré comme le père du Manitoba?",
   [
    "Louis Riel",
    "Gabriel Dumont",
    "Le chef Poundmaker",
    "Tecumseh"
   ],
-  "Louis Riel a mené le soulèvement de 1869 à la rivière Rouge; le Manitoba est devenu une province en 1870."
+  "En 1869, Louis Riel mène une révolte armée et s'empare de Fort Garry; en 1870, le Canada crée la province du Manitoba. Beaucoup voient en Riel le père du Manitoba."
  ],
  "Which police force was established in 1873 and later became the RCMP?": [
   "Quel corps policier, créé en 1873, est devenu la GRC?",
@@ -419,7 +419,7 @@ export const fr = {
    "La Sûreté du Québec",
    "La Royal Newfoundland Constabulary"
   ],
-  "La Police à cheval du Nord-Ouest (PCN-O) a été créée en 1873 pour pacifier l'Ouest; elle est devenue la Gendarmerie royale du Canada."
+  "La Police à cheval du Nord-Ouest (PCNO) a été créée en 1873 pour pacifier l'Ouest; elle est devenue la Gendarmerie royale du Canada."
  ],
  "Who drove the last spike of the Canadian Pacific Railway on November 7, 1885?": [
   "Qui a posé le dernier crampon du chemin de fer du Canadien Pacifique le 7 novembre 1885?",
@@ -489,7 +489,7 @@ export const fr = {
    "L'Espagne",
    "La Norvège"
   ],
-  "L'Armée canadienne a libéré les Pays-Bas en 1944-1945 et contribué à la capitulation allemande du 8 mai 1945."
+  "L'Armée canadienne libère les Pays-Bas en 1944-1945 et c'est en partie grâce à elle que les Allemands sont forcés de se rendre le 8 mai 1945."
  ],
  "Why do Canadians wear poppies on Remembrance Day?": [
   "Pourquoi les Canadiens portent-ils le coquelicot le jour du Souvenir?",
@@ -539,7 +539,7 @@ export const fr = {
    "Wayne Gretzky",
    "Marshall McLuhan"
   ],
-  "Terry Fox, amputé d'une jambe à cause du cancer, a entrepris le « marathon de l'espoir » en 1980."
+  "En 1980, Terry Fox, qui avait perdu sa jambe droite à la suite d'un cancer, commence le « marathon de l'espoir » pour amasser des fonds pour la recherche sur le cancer."
  ],
  "In which UN operation (1950–53) did about 500 Canadians die defending South Korea?": [
   "Dans quelle opération de l'ONU (1950-1953) environ 500 Canadiens sont-ils morts en défendant la Corée du Sud?",
@@ -599,7 +599,7 @@ export const fr = {
    "Le maire",
    "Le commissaire"
   ],
-  "Le lieutenant-gouverneur est nommé par le gouverneur général sur l'avis du premier ministre, normalement pour cinq ans."
+  "Le lieutenant-gouverneur est nommé par le gouverneur général sur recommandation du premier ministre, normalement pour cinq ans."
  ],
  "Who represents the federal government in each of the three territories?": [
   "Qui représente le gouvernement fédéral dans chacun des trois territoires?",
@@ -609,17 +609,17 @@ export const fr = {
    "Un premier ministre",
    "Un sénateur"
   ],
-  "Dans les territoires, le commissaire représente le gouvernement fédéral et joue un rôle protocolaire."
+  "Dans les trois territoires, le commissaire représente le gouvernement fédéral et joue un rôle cérémonial."
  ],
  "How are Senators chosen?": [
   "Comment les sénateurs sont-ils choisis?",
   [
-   "Ils sont nommés par le gouverneur général sur l'avis du premier ministre",
+   "Ils sont nommés par le gouverneur général sur recommandation du premier ministre",
    "Ils sont élus par les électeurs de chaque province",
    "Ils sont choisis par les premiers ministres provinciaux",
    "Ils sont élus par les députés"
   ],
-  "Les sénateurs sont nommés par le gouverneur général sur l'avis du premier ministre et siègent jusqu'à 75 ans."
+  "Les sénateurs sont nommés par le gouverneur général sur recommandation du premier ministre et siègent jusqu'à 75 ans."
  ],
  "Until what age can Senators serve?": [
   "Jusqu'à quel âge les sénateurs peuvent-ils siéger?",
@@ -722,14 +722,14 @@ export const fr = {
   "Pour voter, il faut être citoyen canadien, avoir au moins 18 ans le jour du scrutin et être inscrit sur la liste électorale."
  ],
  "What is an 'electoral district' commonly called?": [
-  "Comment appelle-t-on aussi une circonscription électorale?",
+  "Comment appelle-t-on une zone électorale représentée par un député?",
   [
-   "Un comté (circonscription ou « riding »)",
-   "Une paroisse",
+   "Une circonscription",
+   "Un comté municipal",
    "Un canton",
    "Un quartier"
   ],
-  "Le Canada est divisé en circonscriptions électorales, une région géographique représentée par un député."
+  "Le Canada est divisé en zones électorales appelées circonscriptions; chaque circonscription est représentée par un député."
  ],
  "How is the winner in a riding decided?": [
   "Comment détermine-t-on le gagnant dans une circonscription?",
@@ -752,14 +752,14 @@ export const fr = {
   "Les élections fédérales ont lieu le troisième lundi d'octobre tous les quatre ans; le premier ministre peut demander au gouverneur général de déclencher une élection plus tôt."
  ],
  "What is the 'secret ballot'?": [
-  "Qu'est-ce que le scrutin secret?",
+  "Qu'est-ce que le vote secret?",
   [
-   "Personne ne peut vous regarder voter ni voir pour qui vous avez voté",
+   "Personne ne peut vous regarder voter et personne ne devrait regarder pour qui vous avez voté",
    "Seul le gouvernement connaît votre vote",
    "On vote uniquement par la poste",
    "Les bulletins sont détruits avant le dépouillement"
   ],
-  "La loi canadienne garantit le droit au scrutin secret : personne n'a le droit d'exiger que vous révéliez votre vote."
+  "La loi canadienne prévoit le droit à un vote secret : personne, y compris votre famille ou votre employeur, n'a le droit d'insister pour savoir pour qui vous avez voté."
  ],
  "What document does Elections Canada mail to people on the voters' list?": [
   "Quel document Élections Canada envoie-t-il aux personnes inscrites sur la liste électorale?",
@@ -859,7 +859,7 @@ export const fr = {
    "The Maple Leaf Forever",
    "Land of Hope and Glory"
   ],
-  "« Ô Canada » est devenu l'hymne national en 1980; « Dieu protège le Roi » est l'hymne royal."
+  "« Ô Canada » a été proclamé hymne national en 1980; « Dieu protège la Reine (ou le Roi) » est l'hymne royal."
  ],
  "What is Canada's national motto, meaning 'From sea to sea'?": [
   "Quelle est la devise nationale du Canada, qui signifie « d'un océan à l'autre »?",
@@ -872,34 +872,34 @@ export const fr = {
   "Après la Première Guerre mondiale, le Canada a adopté des armoiries officielles et la devise « A mari usque ad mare »."
  ],
  "What is Canada's official national winter sport?": [
-  "Quel est le sport national d'hiver officiel du Canada?",
+  "Quel sport est considéré comme le sport d'hiver national du Canada?",
   [
    "Le hockey sur glace",
    "La crosse",
    "Le curling",
    "Le ski"
   ],
-  "Le hockey est le sport national d'hiver; la crosse est le sport national d'été."
+  "Le hockey est considéré comme le sport d'hiver national; la crosse est le sport officiel de l'été."
  ],
  "What is Canada's national summer sport?": [
-  "Quel est le sport national d'été du Canada?",
+  "Quel est le sport officiel de l'été au Canada?",
   [
    "La crosse",
    "Le baseball",
    "Le soccer",
    "Le canot"
   ],
-  "La crosse, un sport ancien pratiqué d'abord par les Autochtones, est le sport officiel d'été."
+  "Le jeu de la crosse, sport ancien joué à l'origine par les Autochtones, est le sport officiel de l'été."
  ],
  "Who donated the Stanley Cup in 1892?": [
-  "Qui a fait don de la coupe Stanley en 1892?",
+  "Qui a donné la Coupe Stanley en 1892?",
   [
    "Lord Stanley, le gouverneur général",
    "Sir John A. Macdonald",
    "La Compagnie de la Baie d'Hudson",
    "La reine Victoria"
   ],
-  "Le gouverneur général lord Stanley a fait don de la coupe Stanley en 1892."
+  "La Coupe Stanley a été donnée en 1892 par lord Stanley, gouverneur général du Canada."
  ],
  "When is Remembrance Day?": [
   "Quand a lieu le jour du Souvenir?",
@@ -942,24 +942,24 @@ export const fr = {
   "La fête du Canada, le 1er juillet, souligne l'anniversaire de la Confédération de 1867."
  ],
  "What are the three main types of industries in Canada?": [
-  "Quels sont les trois principaux types d'industries au Canada?",
+  "Quels sont les trois grands secteurs industriels de l'économie canadienne?",
   [
-   "Les services, la fabrication et les ressources naturelles",
+   "Le secteur des services, le secteur manufacturier et le secteur des ressources naturelles",
    "La pêche, l'agriculture et les mines",
    "Les banques, le commerce de détail et le tourisme",
    "Le pétrole, la foresterie et le hockey"
   ],
-  "L'économie canadienne comprend trois grands types d'industries : les services, la fabrication et les ressources naturelles."
+  "L'économie canadienne comprend trois grands secteurs industriels : les services, le secteur manufacturier et l'exploitation des ressources naturelles."
  ],
  "Which type of industry employs most Canadians?": [
-  "Quel type d'industrie emploie la plupart des Canadiens?",
+  "Quel secteur emploie la plupart des travailleurs canadiens?",
   [
-   "Les industries de services",
+   "Le secteur des services",
    "La fabrication",
    "Les ressources naturelles",
    "L'agriculture"
   ],
-  "Plus de 75 % des Canadiens qui travaillent occupent un emploi dans les industries de services."
+  "Plus de 75 pour 100 des travailleurs canadiens occupent un emploi dans le secteur des services."
  ],
  "Which country is Canada's largest trading partner?": [
   "Quel pays est le plus important partenaire commercial du Canada?",
@@ -1069,7 +1069,7 @@ export const fr = {
    "Iqaluit",
    "Inuvik"
   ],
-  "Yellowknife est surnommée la « capitale du diamant de l'Amérique du Nord »."
+  "Yellowknife est surnommée la « capitale nord-américaine du diamant »."
  ],
  "What is the capital of Yukon?": [
   "Quelle est la capitale du Yukon?",
@@ -1152,14 +1152,14 @@ export const fr = {
   "Le port de Vancouver est le plus grand et le plus actif du Canada."
  ],
  "What portion of Canada's land mass do the three territories make up?": [
-  "Quelle part de la superficie du Canada les trois territoires représentent-ils?",
+  "Quelle part de la masse terrestre du Canada les trois territoires occupent-ils?",
   [
    "Environ le tiers",
    "Environ le dixième",
    "Environ la moitié",
    "Environ les deux tiers"
   ],
-  "Les Territoires du Nord-Ouest, le Nunavut et le Yukon représentent le tiers de la superficie du Canada."
+  "Les Territoires du Nord-Ouest, le Nunavut et le Yukon occupent le tiers de la masse terrestre du Canada."
  ],
  "What three oceans border Canada?": [
   "Quels trois océans bordent le Canada?",

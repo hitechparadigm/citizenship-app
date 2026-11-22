@@ -34,12 +34,12 @@ export const fr = {
  "How did the Inuit traditionally survive?": [
   "Comment les Inuits vivaient-ils traditionnellement?",
   [
-   "De la faune arctique",
+   "Des animaux sauvages de l'Arctique",
    "De la culture du maïs et de la courge",
    "Du commerce des fourrures avec les Français",
    "De la pêche au saumon sur la côte du Pacifique"
   ],
-  "Les Inuits vivaient de la faune arctique."
+  "Les Inuits se nourrissaient des animaux sauvages de l'Arctique."
  ],
  "How did Indigenous peoples on the West Coast preserve fish?": [
   "Comment les peuples autochtones de la côte Ouest conservaient-ils le poisson?",
@@ -74,7 +74,7 @@ export const fr = {
  "With which Indigenous peoples did Champlain form alliances?": [
   "Avec quels peuples autochtones Champlain a-t-il conclu des alliances?",
   [
-   "Les Algonquins, les Montagnais (Innus) et les Hurons",
+   "Les Algonquins, les Montagnais et les Hurons",
    "Les Iroquois et les Mohawks",
    "Les Sioux et les Cris",
    "Les Inuits et les Dénés"
@@ -154,7 +154,7 @@ export const fr = {
  "Who led thousands of Loyalist Mohawk Indians into Canada?": [
   "Qui a mené des milliers de Mohawks loyalistes au Canada?",
   [
-   "Joseph Brant (Thayendanegea)",
+   "Joseph Brant",
    "Tecumseh",
    "Poundmaker",
    "Gros-Ours"
@@ -232,14 +232,14 @@ export const fr = {
   "En 1853, Mary Ann Shadd Cary a contribué à fonder et a dirigé The Provincial Freeman."
  ],
  "When did the first companies trade on the Montreal Stock Exchange?": [
-  "Quand la Bourse de Montréal a-t-elle ouvert ses portes?",
+  "En quelle année la Bourse de Montréal a-t-elle été créée?",
   [
    "1832",
    "1867",
    "1759",
    "1905"
   ],
-  "La Bourse de Montréal a ouvert en 1832."
+  "La Bourse de Montréal est créée en 1832."
  ],
  "What was Canada's early economy largely based on?": [
   "Sur quoi reposait surtout l'économie du Canada pendant des siècles?",
@@ -282,14 +282,14 @@ export const fr = {
   "Le lieutenant-colonel Charles de Salaberry a remporté la bataille de Châteauguay, au sud de Montréal."
  ],
  "In 1813 American forces burned Government House and the Parliament Buildings in which city?": [
-  "En 1813, dans quelle ville les Américains ont-ils incendié la résidence du gouverneur et les édifices du Parlement?",
+  "En 1813, dans quelle ville les Américains ont-ils incendié la résidence du gouverneur général et les édifices du Parlement?",
   [
    "York (aujourd'hui Toronto)",
    "Québec",
    "Halifax",
    "Montréal"
   ],
-  "En 1813, les Américains ont incendié la résidence du gouverneur et les édifices du Parlement à York (Toronto)."
+  "En 1813, les Américains ont incendié la résidence du gouverneur général et les édifices du Parlement à York (Toronto)."
  ],
  "In 1814, what did the British do in retaliation for the burning of York?": [
   "En 1814, qu'ont fait les Britanniques en représailles à l'incendie de York?",
@@ -352,14 +352,14 @@ export const fr = {
   "En 1840, le Haut et le Bas-Canada ont été unis sous le nom de Province du Canada."
  ],
  "Who was the first leader of a responsible government in the Canadas, in 1849, and a champion of French-language rights?": [
-  "Qui, champion des droits du français, a été le premier chef d'un gouvernement responsable au Canada, en 1849?",
+  "Qui, défenseur des droits des francophones, a été le premier chef d'un gouvernement responsable au Canada, en 1849?",
   [
    "Sir Louis-Hippolyte La Fontaine",
    "Sir Wilfrid Laurier",
    "Louis-Joseph Papineau",
    "Sir George-Étienne Cartier"
   ],
-  "Sir Louis-Hippolyte La Fontaine, champion de la démocratie et des droits du français, a été le premier chef d'un gouvernement responsable."
+  "Sir Louis-Hippolyte La Fontaine, défenseur de la démocratie et des droits des francophones, a été le premier chef d'un gouvernement responsable."
  ],
  "Who worked with LaFontaine to bring responsible government to the Province of Canada?": [
   "Qui a travaillé avec La Fontaine pour obtenir un gouvernement responsable dans la Province du Canada?",
@@ -469,7 +469,7 @@ export const fr = {
    "1885",
    "1905"
   ],
-  "Le Manitoba est devenu une province en 1870, après le soulèvement de la rivière Rouge."
+  "Le Manitoba est devenu une province en 1870, après le révolte de la rivière Rouge."
  ],
  "Which territory joined Canada in 1898, during the Klondike Gold Rush?": [
   "Quel territoire s'est joint au Canada en 1898, pendant la ruée vers l'or du Klondike?",
@@ -492,7 +492,7 @@ export const fr = {
   "En 1869, le Canada a pris possession du vaste Nord-Ouest détenu par la Compagnie de la Baie d'Hudson."
  ],
  "During the Red River Resistance of 1869, which fort did Louis Riel seize?": [
-  "Pendant le soulèvement de la rivière Rouge en 1869, de quel fort Louis Riel s'est-il emparé?",
+  "Lors de la révolte de la rivière Rouge en 1869, de quel fort Louis Riel s'est-il emparé?",
   [
    "Fort Garry",
    "Fort Henry",
@@ -529,17 +529,17 @@ export const fr = {
    "Pour percevoir les impôts au Québec",
    "Pour garder le chemin de fer en Ontario"
   ],
-  "Le premier ministre Macdonald a créé la PCN-O pour pacifier l'Ouest et faciliter les négociations avec les Premières Nations."
+  "Le premier ministre Macdonald a créé la PCNO pour pacifier l'Ouest et faciliter les négociations avec les Premières Nations."
  ],
  "Which great frontier hero, Mounted Policeman and soldier came from the ranks of the Mounties?": [
-  "Quel grand héros de la frontière, membre de la police montée et soldat, est issu des rangs de la PCN-O?",
+  "Quel grand héros de la conquête de l'Ouest, membre de la Police à cheval du Nord-Ouest et soldat de la reine, est issu des rangs de la police montée?",
   [
    "Le major-général sir Sam Steele",
    "Sir Isaac Brock",
    "Gabriel Dumont",
    "Sir Arthur Currie"
   ],
-  "Sir Sam Steele compte parmi les héros les plus pittoresques issus des rangs de la police montée."
+  "Certains des héros les plus colorés du Canada, comme le major-général sir Sam Steele, sont issus des rangs de la police montée."
  ],
  "The Canadian Pacific Railway was built by European and which other labourers, who later faced discrimination such as the Head Tax?": [
   "Le chemin de fer du Canadien Pacifique a été construit par des ouvriers européens et par quels autres ouvriers, qui ont ensuite subi de la discrimination comme la taxe d'entrée?",
@@ -642,24 +642,24 @@ export const fr = {
   "Sous le commandement de sir Arthur Currie, le Corps canadien a avancé pendant les cent derniers jours de la guerre."
  ],
  "What was 'Canada's Hundred Days'?": [
-  "Que sont les « cent jours du Canada »?",
+  "Que s'est-il passé pendant les « cent derniers jours » de la Première Guerre mondiale?",
   [
-   "Une série de victoires des troupes canadiennes à la fin de la Première Guerre mondiale, en 1918",
-   "Les 100 premiers jours après la Confédération",
-   "La construction du chemin de fer",
-   "La Révolution tranquille"
+   "Le Corps canadien a remporté une série de victoires, à partir de la bataille d'Amiens (8 août 1918)",
+   "Le Canada a quitté la guerre",
+   "Le Corps canadien a été dissous",
+   "Les femmes ont obtenu le droit de vote"
   ],
-  "À partir de la bataille d'Amiens, le 8 août 1918, le Corps canadien a remporté une série de victoires jusqu'à l'armistice."
+  "En 1918, sous le commandement de sir Arthur Currie, le Corps canadien a progressé pendant les cent derniers jours du conflit : Amiens, Arras, Canal du Nord, Cambrai et Mons."
  ],
  "During the First World War, thousands of former Austro-Hungarian subjects, mainly Ukrainian men, were:": [
-  "Pendant la Première Guerre mondiale, que s'est-il passé pour des milliers d'anciens sujets austro-hongrois, surtout des hommes ukrainiens?",
+  "Pendant la Première Guerre mondiale, qu'est-il arrivé à plus de 8 000 anciens ressortissants austro-hongrois, principalement des Ukrainiens?",
   [
-   "Ils ont été internés comme « étrangers ennemis »",
+   "Ils ont été internés à titre de « ressortissants d'un pays ennemi »",
    "Ils ont reçu des terres gratuites",
    "Ils ont servi dans l'armée britannique",
    "Ils ont été renvoyés en Europe"
   ],
-  "De 1914 à 1920, Ottawa a interné plus de 8 000 anciens sujets austro-hongrois, surtout des Ukrainiens, dans 24 camps de travail."
+  "De 1914 à 1920, Ottawa a interné plus de 8 000 anciens ressortissants austro-hongrois, principalement des Ukrainiens, dans 24 camps de travail, même si la Grande-Bretagne avait déconseillé cette politique."
  ],
  "Which women were among the first to vote in federal elections, in 1917?": [
   "Quelles femmes ont été parmi les premières à voter aux élections fédérales, en 1917?",
@@ -722,17 +722,17 @@ export const fr = {
   "Le lieutenant-colonel John McCrae, médecin militaire, a écrit le poème en 1915."
  ],
  "When was the Great Depression?": [
-  "Quand a eu lieu la Grande Crise?",
+  "Quand a eu lieu la Grande Dépression?",
   [
    "De 1929 à 1939",
    "De 1914 à 1918",
    "De 1945 à 1955",
    "De 1870 à 1885"
   ],
-  "Le krach boursier de 1929 a déclenché la Grande Crise, ou « sales années trente »."
+  "Le krach boursier de 1929 a déclenché la Grande Dépression, ou « sales années trente »."
  ],
  "How high did unemployment rise in Canada in 1933 during the Great Depression?": [
-  "Quel taux de chômage le Canada a-t-il atteint en 1933, pendant la Grande Crise?",
+  "Quel taux de chômage le Canada a-t-il atteint en 1933, pendant la Grande Dépression?",
   [
    "27 %",
    "5 %",
@@ -834,12 +834,12 @@ export const fr = {
  "What happened to Japanese Canadians during the Second World War?": [
   "Qu'est-il arrivé aux Canadiens d'origine japonaise pendant la Seconde Guerre mondiale?",
   [
-   "Ils ont été déplacés de force et leurs biens vendus sans indemnisation",
+   "Le gouvernement fédéral les a déplacés contre leur gré et a vendu leurs biens sans les compenser",
    "Ils sont devenus officiers dans l'armée",
    "Ils ont reçu des terres dans les Prairies",
    "Rien n'a changé"
   ],
-  "Le gouvernement fédéral a déplacé de force les Canadiens d'origine japonaise et vendu leurs biens; il s'est excusé et a indemnisé les victimes en 1988."
+  "En 1988, le gouvernement du Canada a présenté ses excuses aux Canadiens d'origine japonaise pour les torts causés en temps de guerre et a indemnisé les victimes."
  ],
  "In which year did Ottawa apologize for the wartime treatment of Japanese Canadians?": [
   "En quelle année Ottawa a-t-il présenté des excuses pour le traitement des Canadiens d'origine japonaise pendant la guerre?",

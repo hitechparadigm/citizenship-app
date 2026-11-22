@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T19:32:54.274Z",
+  "version": "2026-11-22T19:36:23.693Z",
   "chapters": [
     {
       "id": "rights",
@@ -392,7 +392,7 @@
       "correct": 2,
       "explanation": {
         "en": "Canadian law has roots in Magna Carta (the Great Charter of Freedoms), signed in 1215.",
-        "fr": "Le droit canadien s'inspire de la Magna Carta, aussi appelée Grande Charte des libertés, signée en 1215."
+        "fr": "Les règles du droit canadien préservent une tradition de liberté ordonnée vieille de 800 ans, qui remonte à la signature de la Magna Carta (aussi appelée Grande Charte des libertés) en 1215."
       },
       "freeSet": 2,
       "status": "published"
@@ -411,7 +411,7 @@
         },
         {
           "en": "The right to challenge unlawful detention by the state",
-          "fr": "Le droit de contester la légalité d'une détention par l'État"
+          "fr": "Le droit de contester une détention illégale par l'État"
         },
         {
           "en": "The right to own property",
@@ -425,7 +425,7 @@
       "correct": 1,
       "explanation": {
         "en": "Habeas corpus is the right of a detained person to challenge their detention before a court.",
-        "fr": "L'habeas corpus est le droit de contester la légalité d'une détention par l'État; il vient de la common law anglaise."
+        "fr": "L'habeas corpus, ou droit de contester une détention illégale par l'État, est emprunté à la common law britannique."
       },
       "freeSet": 3,
       "status": "published"
@@ -518,13 +518,13 @@
         },
         {
           "en": "Serving on a jury when called",
-          "fr": "Faire partie d'un jury lorsqu'on y est appelé"
+          "fr": "Faire partie d'un jury lorsqu'on vous le demande"
         }
       ],
       "correct": 3,
       "explanation": {
         "en": "Citizen responsibilities include obeying the law, serving on a jury, voting, helping others, and protecting heritage and the environment.",
-        "fr": "Les responsabilités des citoyens comprennent le respect des lois, la participation à un jury, le vote, l'aide aux autres et la protection du patrimoine et de l'environnement."
+        "fr": "Responsabilités : respecter les lois, répondre à ses propres besoins et à ceux de sa famille, faire partie d'un jury, voter aux élections, offrir de l'aide aux membres de la communauté, protéger notre patrimoine et notre environnement."
       },
       "freeSet": 3,
       "status": "published"
@@ -840,7 +840,7 @@
         },
         {
           "en": "The Iroquoian word 'kanata', meaning village",
-          "fr": "Du mot iroquoien « kanata », qui signifie village"
+          "fr": "Du mot iroquois « kanata », qui signifie village"
         },
         {
           "en": "The name of a British king",
@@ -854,7 +854,7 @@
       "correct": 1,
       "explanation": {
         "en": "Jacques Cartier heard the Iroquoian word 'kanata' (village); by the 1550s 'Canada' appeared on maps.",
-        "fr": "Jacques Cartier a entendu le mot iroquoien « kanata » (village); dans les années 1550, le nom « Canada » apparaissait sur les cartes."
+        "fr": "Jacques Cartier a entendu le mot iroquois « kanata » (village); dans les années 1550, le nom « Canada » apparaissait sur les cartes."
       },
       "freeSet": 2,
       "status": "published"
@@ -1085,7 +1085,7 @@
       "correct": 2,
       "explanation": {
         "en": "Terry Fox, who lost a leg to cancer, began his Marathon of Hope in 1980.",
-        "fr": "Terry Fox, amputé d'une jambe à cause du cancer, a entrepris le « marathon de l'espoir » en 1980."
+        "fr": "En 1980, Terry Fox, qui avait perdu sa jambe droite à la suite d'un cancer, commence le « marathon de l'espoir » pour amasser des fonds pour la recherche sur le cancer."
       },
       "freeSet": 1,
       "status": "published"
@@ -1283,7 +1283,7 @@
       "correct": 1,
       "explanation": {
         "en": "Each province has a Lieutenant Governor appointed by the Governor General on the Prime Minister's advice.",
-        "fr": "Le lieutenant-gouverneur est nommé par le gouverneur général sur l'avis du premier ministre, normalement pour cinq ans."
+        "fr": "Le lieutenant-gouverneur est nommé par le gouverneur général sur recommandation du premier ministre, normalement pour cinq ans."
       },
       "freeSet": 3,
       "status": "published"
@@ -1316,7 +1316,7 @@
       "correct": 0,
       "explanation": {
         "en": "In the territories, the Commissioner represents the federal government and plays a ceremonial role.",
-        "fr": "Dans les territoires, le commissaire représente le gouvernement fédéral et joue un rôle protocolaire."
+        "fr": "Dans les trois territoires, le commissaire représente le gouvernement fédéral et joue un rôle cérémonial."
       },
       "freeSet": 3,
       "status": "published"
@@ -1359,16 +1359,16 @@
       "chapter": "elections",
       "prompt": {
         "en": "What is an 'electoral district' commonly called?",
-        "fr": "Comment appelle-t-on aussi une circonscription électorale?"
+        "fr": "Comment appelle-t-on une zone électorale représentée par un député?"
       },
       "options": [
         {
           "en": "A county",
-          "fr": "Une paroisse"
+          "fr": "Un comté municipal"
         },
         {
           "en": "A riding",
-          "fr": "Un comté (circonscription ou « riding »)"
+          "fr": "Une circonscription"
         },
         {
           "en": "A ward",
@@ -1382,7 +1382,7 @@
       "correct": 1,
       "explanation": {
         "en": "Canada is divided into electoral districts, also called ridings or constituencies.",
-        "fr": "Le Canada est divisé en circonscriptions électorales, une région géographique représentée par un député."
+        "fr": "Le Canada est divisé en zones électorales appelées circonscriptions; chaque circonscription est représentée par un député."
       },
       "freeSet": 1,
       "status": "published"
@@ -1458,7 +1458,7 @@
       "chapter": "elections",
       "prompt": {
         "en": "What is the 'secret ballot'?",
-        "fr": "Qu'est-ce que le scrutin secret?"
+        "fr": "Qu'est-ce que le vote secret?"
       },
       "options": [
         {
@@ -1475,13 +1475,13 @@
         },
         {
           "en": "No one can watch you vote or look at how you voted",
-          "fr": "Personne ne peut vous regarder voter ni voir pour qui vous avez voté"
+          "fr": "Personne ne peut vous regarder voter et personne ne devrait regarder pour qui vous avez voté"
         }
       ],
       "correct": 3,
       "explanation": {
         "en": "Canadian law protects the right to vote in secret.",
-        "fr": "La loi canadienne garantit le droit au scrutin secret : personne n'a le droit d'exiger que vous révéliez votre vote."
+        "fr": "La loi canadienne prévoit le droit à un vote secret : personne, y compris votre famille ou votre employeur, n'a le droit d'insister pour savoir pour qui vous avez voté."
       },
       "freeSet": 1,
       "status": "published"
@@ -1778,7 +1778,7 @@
       "correct": 1,
       "explanation": {
         "en": "'O Canada' was proclaimed the national anthem in 1980; 'God Save the King' is the royal anthem.",
-        "fr": "« Ô Canada » est devenu l'hymne national en 1980; « Dieu protège le Roi » est l'hymne royal."
+        "fr": "« Ô Canada » a été proclamé hymne national en 1980; « Dieu protège la Reine (ou le Roi) » est l'hymne royal."
       },
       "freeSet": 3,
       "status": "published"
@@ -1821,7 +1821,7 @@
       "chapter": "symbols",
       "prompt": {
         "en": "What is Canada's official national winter sport?",
-        "fr": "Quel est le sport national d'hiver officiel du Canada?"
+        "fr": "Quel sport est considéré comme le sport d'hiver national du Canada?"
       },
       "options": [
         {
@@ -1844,7 +1844,7 @@
       "correct": 2,
       "explanation": {
         "en": "Hockey is the national winter sport; lacrosse is the national summer sport.",
-        "fr": "Le hockey est le sport national d'hiver; la crosse est le sport national d'été."
+        "fr": "Le hockey est considéré comme le sport d'hiver national; la crosse est le sport officiel de l'été."
       },
       "freeSet": 2,
       "status": "published"
@@ -1854,7 +1854,7 @@
       "chapter": "symbols",
       "prompt": {
         "en": "What is Canada's national summer sport?",
-        "fr": "Quel est le sport national d'été du Canada?"
+        "fr": "Quel est le sport officiel de l'été au Canada?"
       },
       "options": [
         {
@@ -1877,7 +1877,7 @@
       "correct": 1,
       "explanation": {
         "en": "Lacrosse, an ancient sport first played by Indigenous peoples, is the official summer sport.",
-        "fr": "La crosse, un sport ancien pratiqué d'abord par les Autochtones, est le sport officiel d'été."
+        "fr": "Le jeu de la crosse, sport ancien joué à l'origine par les Autochtones, est le sport officiel de l'été."
       },
       "freeSet": 3,
       "status": "published"
@@ -1887,7 +1887,7 @@
       "chapter": "symbols",
       "prompt": {
         "en": "Who donated the Stanley Cup in 1892?",
-        "fr": "Qui a fait don de la coupe Stanley en 1892?"
+        "fr": "Qui a donné la Coupe Stanley en 1892?"
       },
       "options": [
         {
@@ -1910,7 +1910,7 @@
       "correct": 3,
       "explanation": {
         "en": "Governor General Lord Stanley donated the Stanley Cup in 1892.",
-        "fr": "Le gouverneur général lord Stanley a fait don de la coupe Stanley en 1892."
+        "fr": "La Coupe Stanley a été donnée en 1892 par lord Stanley, gouverneur général du Canada."
       },
       "freeSet": 3,
       "status": "published"
@@ -1920,7 +1920,7 @@
       "chapter": "economy",
       "prompt": {
         "en": "What are the three main types of industries in Canada?",
-        "fr": "Quels sont les trois principaux types d'industries au Canada?"
+        "fr": "Quels sont les trois grands secteurs industriels de l'économie canadienne?"
       },
       "options": [
         {
@@ -1929,7 +1929,7 @@
         },
         {
           "en": "Service, manufacturing and natural resources",
-          "fr": "Les services, la fabrication et les ressources naturelles"
+          "fr": "Le secteur des services, le secteur manufacturier et le secteur des ressources naturelles"
         },
         {
           "en": "Fishing, farming and mining",
@@ -1943,7 +1943,7 @@
       "correct": 1,
       "explanation": {
         "en": "Canada's economy is built on service, manufacturing and natural resource industries.",
-        "fr": "L'économie canadienne comprend trois grands types d'industries : les services, la fabrication et les ressources naturelles."
+        "fr": "L'économie canadienne comprend trois grands secteurs industriels : les services, le secteur manufacturier et l'exploitation des ressources naturelles."
       },
       "freeSet": 3,
       "status": "published"
@@ -1953,12 +1953,12 @@
       "chapter": "economy",
       "prompt": {
         "en": "Which type of industry employs most Canadians?",
-        "fr": "Quel type d'industrie emploie la plupart des Canadiens?"
+        "fr": "Quel secteur emploie la plupart des travailleurs canadiens?"
       },
       "options": [
         {
           "en": "Service industries",
-          "fr": "Les industries de services"
+          "fr": "Le secteur des services"
         },
         {
           "en": "Agriculture",
@@ -1976,7 +1976,7 @@
       "correct": 0,
       "explanation": {
         "en": "More than 75% of working Canadians work in service industries.",
-        "fr": "Plus de 75 % des Canadiens qui travaillent occupent un emploi dans les industries de services."
+        "fr": "Plus de 75 pour 100 des travailleurs canadiens occupent un emploi dans le secteur des services."
       },
       "freeSet": 1,
       "status": "published"
@@ -2283,7 +2283,7 @@
       "chapter": "economy",
       "prompt": {
         "en": "Which of these is a service industry?",
-        "fr": "Laquelle de ces activités est une industrie de services?"
+        "fr": "Laquelle de ces activités fait partie du secteur des services?"
       },
       "options": [
         {
@@ -2306,7 +2306,7 @@
       "correct": 2,
       "explanation": {
         "en": "Service industries include transportation, education, health care, banking, retail, tourism and government.",
-        "fr": "Les industries de services comprennent le transport, l'éducation, la santé, la construction, les banques, les communications, le commerce de détail, le tourisme et le gouvernement."
+        "fr": "Le secteur des services comprennent le transport, l'éducation, la santé, la construction, les banques, les communications, le commerce de détail, le tourisme et le gouvernement."
       },
       "freeSet": 1,
       "status": "published"
