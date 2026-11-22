@@ -105,9 +105,16 @@ aws logs tail "$LG" --since 3h --filter-pattern '?bedrock ?Bedrock ?ERROR' --pro
 ```
 
 **Mobile in-app purchase:**
-1. Create a **non-consumable** product `premium_lifetime` in App Store Connect and Google Play Console.
-2. In RevenueCat, attach it to an entitlement named **`premium`** inside the *current* offering.
+1. Premium lasts **12 months** and does not renew automatically. Create product `premium_12m`:
+   * App Store Connect: a **Non-Renewing Subscription**.
+   * Google Play Console: a one-time **consumable** in-app product (so it can be bought again after a year).
+2. In RevenueCat, attach it to an entitlement named **`premium`** inside the *current* offering. The server is the source of truth: the RevenueCat webhook grants 12 months, and the app reads Premium from `/me`.
 3. Put the RevenueCat public SDK keys in `app/.env` (`EXPO_PUBLIC_RC_IOS_KEY`, `EXPO_PUBLIC_RC_ANDROID_KEY`).
+
+**Premium rules (server-side):**
+* 12 months from purchase. Buying again within 30 days of the end date adds 12 months to the current end date. Each payment counts once, even if a webhook is retried.
+* Up to **3 devices** at a time. Each install or browser sends a random `x-device-id`. A 4th device is asked to remove one (Settings → Manage devices). Devices unused for 30 days drop off.
+* Accounts that add 8+ devices or remove 6+ devices in 30 days appear under **Admin → Dashboard → Possible account sharing**. Open the user to reset their devices.
 
 ## 6. Build the mobile apps
 

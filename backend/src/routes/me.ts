@@ -1,6 +1,6 @@
 import { CognitoIdentityProviderClient, AdminDeleteUserCommand } from "@aws-sdk/client-cognito-identity-provider";
 import { get, put, deletePartition, del } from "../lib/db";
-import { isPremium } from "../lib/entitlements";
+import { premiumHere, removeDevice } from "../lib/devices";
 import { Event, HttpError, body, claims, json, userId } from "../lib/http";
 
 const cognito = new CognitoIdentityProviderClient({});
@@ -14,20 +14,31 @@ export async function getMe(ev: Event) {
     await put({ pk: `USER#${sub}`, sk: "PROFILE", email: c.email, createdAt: now });
     await put({ pk: "USERS", sk: sub, email: c.email, createdAt: now });
   }
-  return json(200, { sub, email: c.email, premium: await isPremium(sub), admin: String(c["cognito:groups"] ?? "").includes("admin") });
+  const p = await premiumHere(ev, sub);
+  return json(200, {
+    sub, email: c.email, admin: String(c["cognito:groups"] ?? "").includes("admin"),
+    premium: p.premium, entitled: p.entitled, premiumUntil: p.expiresAt, deviceLimit: p.deviceLimit, devices: p.devices,
+  });
+}
+
+/** Removes one of the user's devices (to make room on a new one, or to sign a lost device out of Premium). */
+export async function deleteDevice(ev: Event, id: string) {
+  const sub = userId(ev);
+  await removeDevice(ev, sub, decodeURIComponent(id));
+  return getMe(ev);
 }
 
 /** Progress is a single document per user, merged client-side (last-write-wins per field). Premium only. */
 export async function getProgress(ev: Event) {
   const sub = userId(ev);
-  if (!(await isPremium(sub))) throw new HttpError(402, "Premium required");
+  if (!(await premiumHere(ev, sub)).premium) throw new HttpError(402, "Premium required");
   const p = await get(`USER#${sub}`, "PROGRESS");
   return json(200, p?.data ?? null);
 }
 
 export async function putProgress(ev: Event) {
   const sub = userId(ev);
-  if (!(await isPremium(sub))) throw new HttpError(402, "Premium required");
+  if (!(await premiumHere(ev, sub)).premium) throw new HttpError(402, "Premium required");
   const data = body(ev);
   const size = JSON.stringify(data).length;
   if (size > 300_000) throw new HttpError(413, "Progress too large");

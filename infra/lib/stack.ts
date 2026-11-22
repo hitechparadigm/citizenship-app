@@ -186,7 +186,7 @@ export class CitizenshipStack extends cdk.Stack {
       corsPreflight: {
         allowOrigins: [appUrl, adminUrl, "http://localhost:8081", "http://localhost:5500"],
         allowMethods: [apigw.CorsHttpMethod.ANY],
-        allowHeaders: ["authorization", "content-type"],
+        allowHeaders: ["authorization", "content-type", "x-device-id", "x-device-name"],
         maxAge: cdk.Duration.days(1),
       },
     });

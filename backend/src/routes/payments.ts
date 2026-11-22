@@ -1,14 +1,14 @@
 // Web payments (Stripe Checkout + PayPal Orders v2) and the RevenueCat webhook for
 // Apple/Google in-app purchases. No SDKs: plain fetch keeps the Lambda tiny.
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { grantPremium, isPremium, revokePremium } from "../lib/entitlements";
+import { blocksPurchase, grantPremium, revokePremium } from "../lib/entitlements";
 import { computeOffer, getPricing, recordCouponUse } from "../lib/pricing";
 import { get, put } from "../lib/db";
 import { Event, HttpError, body, claims, json, rawBody, userId } from "../lib/http";
 import { secrets } from "../lib/secrets";
 
 const APP_URL = process.env.APP_URL!;           // e.g. https://app.example.com
-const PRODUCT = { en: "Citizenship Test Prep — Premium (lifetime)", fr: "Préparation à l'examen de citoyenneté — Premium (à vie)" };
+const PRODUCT = { en: "Citizenship Test Prep — Premium (12 months)", fr: "Préparation à l'examen de citoyenneté — Premium (12 mois)" };
 
 /** Public: current price, live sale and (optionally) a discount code check. */
 export async function pricing(ev: Event) {
@@ -37,7 +37,7 @@ async function grantIfFree(sub: string, offer: ReturnType<typeof computeOffer>, 
 // ───────────────────────── Stripe ─────────────────────────
 export async function stripeCheckout(ev: Event) {
   const sub = userId(ev);
-  if (await isPremium(sub)) throw new HttpError(409, "Already premium");
+  if (await blocksPurchase(sub)) throw new HttpError(409, "Already premium");
   const { lang, code } = body<{ lang?: string; code?: string }>(ev);
   const offer = computeOffer(await getPricing(), code);
   const free = await grantIfFree(sub, offer, claims(ev)?.email);
@@ -89,10 +89,10 @@ export async function stripeWebhook(ev: Event) {
   if (event.type === "checkout.session.completed" && obj.payment_status === "paid") {
     const sub = obj.client_reference_id || obj.metadata?.sub;
     if (sub) {
-      await grantPremium(sub, "stripe", obj.id, {
+      const g = await grantPremium(sub, "stripe", obj.id, {
         amount: (obj.amount_total / 100).toFixed(2), currency: String(obj.currency).toUpperCase(), email: obj.customer_details?.email,
       });
-      await recordCouponUse(obj.metadata?.code || null);
+      if (g.fresh) await recordCouponUse(obj.metadata?.code || null);
     }
   }
   if (event.type === "charge.refunded" && obj.refunded && obj.metadata?.sub) {
@@ -120,7 +120,7 @@ async function paypal() {
 
 export async function paypalCreate(ev: Event) {
   const sub = userId(ev);
-  if (await isPremium(sub)) throw new HttpError(409, "Already premium");
+  if (await blocksPurchase(sub)) throw new HttpError(409, "Already premium");
   const { lang, code } = body<{ lang?: string; code?: string }>(ev);
   const offer = computeOffer(await getPricing(), code);
   const free = await grantIfFree(sub, offer, claims(ev)?.email);
@@ -151,7 +151,6 @@ export async function paypalCapture(ev: Event) {
   const sub = userId(ev);
   const { orderId } = body<{ orderId: string }>(ev);
   if (!orderId || !/^[A-Z0-9]+$/.test(orderId)) throw new HttpError(400, "orderId required");
-  if (await isPremium(sub)) return json(200, { premium: true }); // already captured (page refresh)
   const { base, headers } = await paypal();
   const r = await fetch(`${base}/v2/checkout/orders/${orderId}/capture`, { method: "POST", headers });
   const data: any = await r.json();
@@ -162,8 +161,8 @@ export async function paypalCapture(ev: Event) {
   const expected = await get<{ sub: string; amount: string; currency: string; code?: string }>("PPORDER", orderId);
   const okAmount = !!expected && capture?.amount?.value === expected.amount && capture?.amount?.currency_code === expected.currency;
   if (order.status !== "COMPLETED" || unit?.custom_id !== sub || expected?.sub !== sub || !okAmount) throw new HttpError(402, "Payment not completed");
-  await grantPremium(sub, "paypal", capture.id, { amount: expected.amount, currency: expected.currency, email: order.payer?.email_address });
-  await recordCouponUse(expected.code);
+  const g = await grantPremium(sub, "paypal", capture.id, { amount: expected.amount, currency: expected.currency, email: order.payer?.email_address });
+  if (g.fresh) await recordCouponUse(expected.code); // a page refresh re-captures the same payment: counted once
   return json(200, { premium: true });
 }
 

@@ -5,7 +5,7 @@ import { Button, Card, H1, P, Row, Screen } from "../src/components/ui";
 import { config, demoMode } from "../src/config";
 import { buyPremium, restore, storePrice, webCheckout } from "../src/lib/purchases";
 import { fetchOffer, money, type Offer } from "../src/lib/pricing";
-import { L } from "../src/i18n";
+import { L, localeTag } from "../src/i18n";
 import { useApp } from "../src/store";
 import { useColors, radius, space } from "../src/theme";
 
@@ -53,8 +53,23 @@ export default function Premium() {
     try { await fn(); } catch (e: any) { if (!e?.userCancelled) setError(e?.message ?? t("genericError")); } finally { setBusy(null); }
   }
 
-  if (premium) {
-    return <Screen><View style={{ alignItems: "center", gap: space(4), paddingTop: space(10) }}><Text style={{ fontSize: 64 }}>⭐</Text><H1>{t("thanks")}</H1><Button title={t("backHome")} onPress={() => router.replace("/")} style={{ alignSelf: "stretch" }} /></View></Screen>;
+  const [renewing, setRenewing] = useState(false);
+  const until = me?.premiumUntil ? new Date(me.premiumUntil) : null;
+  const fmt = (d: Date) => d.toLocaleDateString(localeTag(lang), { day: "numeric", month: "long", year: "numeric" });
+  const canRenew = !!until && until.getTime() - Date.now() < 30 * 86_400_000;
+
+  // Premium is active on 3 other devices: buying again is not the fix — removing a device is.
+  if (me?.deviceLimit) {
+    return <Screen><View style={{ alignItems: "center", gap: space(4), paddingTop: space(10) }}><Text style={{ fontSize: 56 }}>📱</Text>
+      <H1 style={{ textAlign: "center" }}>{t("deviceLimitTitle")}</H1><P style={{ textAlign: "center" }}>{t("deviceLimitMsg")}</P>
+      <Button title={t("manageDevices")} onPress={() => router.replace("/devices")} style={{ alignSelf: "stretch" }} /></View></Screen>;
+  }
+
+  if (premium && !renewing) {
+    return <Screen><View style={{ alignItems: "center", gap: space(4), paddingTop: space(10) }}><Text style={{ fontSize: 64 }}>⭐</Text><H1>{t("thanks")}</H1>
+      {until && <P sub style={{ textAlign: "center" }}>{t("premiumUntil")} {fmt(until)}</P>}
+      <Button title={t("backHome")} onPress={() => router.replace("/")} style={{ alignSelf: "stretch" }} />
+      {canRenew && <Button kind="secondary" title={t("renew")} onPress={() => setRenewing(true)} style={{ alignSelf: "stretch" }} />}</View></Screen>;
   }
 
   return (
@@ -76,6 +91,8 @@ export default function Premium() {
           </View>
         ) : <Text style={{ fontSize: 34, fontWeight: "800", color: c.brand }}>{price}</Text>}
         <P sub>{t("oneTime")}</P>
+        {renewing && until ? <P style={{ textAlign: "center" }}>{t("premiumUntil")} {fmt(until)}. {t("renewNote")}</P>
+          : !premium && until && until.getTime() < Date.now() ? <P style={{ textAlign: "center", color: c.bad }}>{t("premiumEnded")} {fmt(until)}.</P> : null}
         {offer?.description && L(offer.description, lang) ? <P style={{ textAlign: "center" }}>{L(offer.description, lang)}</P> : null}
       </View>
       <Card style={{ gap: space(3) }}>
@@ -107,7 +124,11 @@ export default function Premium() {
         </>
       ) : (
         <>
-          <Button title={`${t("buy")} · ${price}`} loading={busy === "iap"} onPress={() => run("iap", async () => { await buyPremium(); await refreshMe(); })} />
+          <Button title={`${t("buy")} · ${price}`} loading={busy === "iap"} onPress={() => run("iap", async () => {
+            await buyPremium();
+            // The store → RevenueCat → server webhook takes a few seconds; wait for the server to confirm.
+            for (let i = 0; i < 10; i++) { const m = await refreshMe(); if (m?.premium) break; await new Promise((r) => setTimeout(r, 2000)); }
+          })} />
           <Button kind="ghost" title={t("restore")} loading={busy === "restore"} onPress={() => run("restore", async () => { await restore(); await refreshMe(); })} />
         </>
       )}

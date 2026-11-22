@@ -59,4 +59,16 @@ export interface Settings {
   streak?: { count: number; last: string };  // consecutive days with the daily question answered
 }
 
-export interface Me { sub: string; email?: string; premium: boolean; admin?: boolean }
+export interface Device { id: string; name: string; first: string; last: string; current: boolean }
+export interface Me {
+  sub: string; email?: string; admin?: boolean;
+  /** Premium is usable on THIS device right now. */
+  premium: boolean;
+  /** The account has active Premium (it may still be blocked on this device by the 3-device limit). */
+  entitled?: boolean;
+  /** When Premium ends (ISO date); null = no end date. */
+  premiumUntil?: string | null;
+  /** Premium is active on 3 other devices; the user must remove one to use it here. */
+  deviceLimit?: boolean;
+  devices?: Device[];
+}

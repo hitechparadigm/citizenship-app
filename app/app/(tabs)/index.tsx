@@ -51,7 +51,7 @@ function DailyCard() {
 }
 
 export default function Home() {
-  const { t, content, settings, premium, progress, lang, ready } = useApp();
+  const { t, content, settings, premium, progress, lang, ready, me } = useApp();
   const c = useColors();
   useEffect(() => { if (ready && !settings.onboarded) router.replace("/onboarding"); }, [ready, settings.onboarded]);
 
@@ -87,7 +87,13 @@ export default function Home() {
         )}
       </View>
 
-      <SaleBanner onPress={() => router.push("/premium")} />
+      {me?.deviceLimit && (
+        <Card onPress={() => router.push("/devices")} style={{ borderColor: c.brand, borderWidth: 2, gap: space(1) }}>
+          <P style={{ fontWeight: "800" }}>📱 {t("deviceLimitTitle")}</P>
+          <P sub>{t("deviceLimitMsg")}</P>
+        </Card>
+      )}
+      {!me?.deviceLimit && <SaleBanner onPress={() => router.push("/premium")} />}
 
       {premium && weakest && (
         <Card style={{ gap: space(2) }}>

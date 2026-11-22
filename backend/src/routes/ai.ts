@@ -22,7 +22,7 @@ export async function write(ev: Event) {
   if (String(brief).length > 1000) throw new HttpError(400, "brief too long");
   const facts = [
     "Product: a study app for the Canadian citizenship test, based on the official guide Discover Canada / Découvrir le Canada.",
-    "Free: 3 practice tests. Premium (one-time, lifetime): full question bank, exam simulator, lessons with audio, progress tracking.",
+    "Free: 3 practice tests. Premium (one-time payment, 12 months, no auto-renewal): full question bank, exam simulator, lessons with audio, progress tracking.",
     basePrice ? `Regular price: $${basePrice} CAD.` : "",
     price ? `Price during the offer: $${price} CAD.` : "",
     percentOff ? `Discount: ${percentOff}% off.` : "",

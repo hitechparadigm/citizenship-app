@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { batchPut, clean, del, deletePartition, get, put, queryAll } from "../lib/db";
 import { grantPremium, revokePremium } from "../lib/entitlements";
+import { resetDevices } from "../lib/devices";
 import { Event, HttpError, body, json } from "../lib/http";
 
 // Content collections editable in the admin panel → DynamoDB partition key
@@ -98,6 +99,16 @@ export async function userDetail(_ev: Event, sub: string) {
 
 export async function purchases() {
   return json(200, (await queryAll("PURCHASES", { desc: true, limit: 500 })).map(clean));
+}
+
+export async function flags() {
+  return json(200, (await queryAll("FLAGS")).map(clean));
+}
+
+/** Clears a user's device list (they can then sign in again on up to 3 devices) and removes the flag. */
+export async function clearDevices(_ev: Event, sub: string) {
+  await resetDevices(sub);
+  return json(200, { ok: true });
 }
 
 export async function setPremium(ev: Event, sub: string) {

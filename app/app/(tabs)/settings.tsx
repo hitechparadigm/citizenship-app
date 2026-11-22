@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Alert, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Button, Card, H1, H2, P, Row, Screen } from "../../src/components/ui";
 import { demoMode } from "../../src/config";
-import { languages } from "../../src/i18n";
+import { languages, localeTag } from "../../src/i18n";
 import { restore } from "../../src/lib/purchases";
 import { remindersSupported, setDailyReminder } from "../../src/lib/reminders";
 import { useApp } from "../../src/store";
@@ -24,7 +24,7 @@ function Segmented<T extends string>({ value, options, onChange }: { value: T; o
 }
 
 export default function SettingsScreen() {
-  const { settings, setSettings, me, premium, t, signIn, signOut, deleteAccount, refreshMe } = useApp();
+  const { settings, setSettings, me, premium, t, signIn, signOut, deleteAccount, refreshMe, lang } = useApp();
   const c = useColors();
   const [date, setDate] = useState(settings.testDate ?? "");
   const [busy, setBusy] = useState(false);
@@ -69,8 +69,10 @@ export default function SettingsScreen() {
         {demoMode ? <P sub>{t("demoMode")}</P> : me ? (
           <>
             <P>{me.email}</P>
-            <P sub>{premium ? "⭐ Premium" : t("freePlan")}</P>
-            {!premium && <Button title={t("unlock")} onPress={() => router.push("/premium")} />}
+            <P sub>{premium ? "⭐ Premium" : me.deviceLimit ? `⭐ Premium · ${t("deviceLimitTitle")}` : t("freePlan")}</P>
+            {me.entitled && me.premiumUntil && <P sub>{t("premiumUntil")} {new Date(me.premiumUntil).toLocaleDateString(localeTag(lang), { day: "numeric", month: "long", year: "numeric" })}</P>}
+            {me.entitled && <Button kind={me.deviceLimit ? "primary" : "secondary"} title={`📱 ${t("manageDevices")}`} onPress={() => router.push("/devices")} />}
+            {!premium && !me.entitled && <Button title={t("unlock")} onPress={() => router.push("/premium")} />}
             {Platform.OS !== "web" && (
               <Button kind="secondary" title={t("restore")} loading={busy} onPress={async () => { setBusy(true); try { await restore(); await refreshMe(); } finally { setBusy(false); } }} />
             )}

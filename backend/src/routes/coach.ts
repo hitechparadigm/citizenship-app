@@ -6,7 +6,7 @@
 // Nothing personal is sent to the model: only the user's question and our content.
 import { BedrockRuntimeClient, ConverseCommand, type Message } from "@aws-sdk/client-bedrock-runtime";
 import { get, increment, queryAll } from "../lib/db";
-import { isPremium } from "../lib/entitlements";
+import { premiumHere } from "../lib/devices";
 import { Event, HttpError, body, json, userId } from "../lib/http";
 
 const client = new BedrockRuntimeClient({ region: process.env.BEDROCK_REGION || process.env.AWS_REGION });
@@ -45,11 +45,11 @@ function relevant(m: NonNullable<typeof material>, lang: string, text: string, c
 /** GET /coach — how many questions this user has left. */
 export async function status(ev: Event) {
   const sub = userId(ev);
-  return json(200, await allowance(sub));
+  return json(200, await allowance(ev, sub));
 }
 
-async function allowance(sub: string) {
-  const premium = await isPremium(sub);
+async function allowance(ev: Event, sub: string) {
+  const premium = (await premiumHere(ev, sub)).premium;
   if (premium) {
     const d = await get<any>(`USER#${sub}`, `COACH#${day()}`);
     return { premium, limit: PREMIUM_DAILY, used: Number(d?.n ?? 0), left: Math.max(0, PREMIUM_DAILY - Number(d?.n ?? 0)), per: "day" as const };
@@ -69,7 +69,7 @@ export async function ask(ev: Event) {
   if (!last || last.role !== "user" || !last.text.trim()) throw new HttpError(400, "Ask a question");
   if (last.text.length > MAX_INPUT) throw new HttpError(400, `Please keep questions under ${MAX_INPUT} characters`);
 
-  const a = await allowance(sub);
+  const a = await allowance(ev, sub);
   if (a.left <= 0) return json(429, { error: "limit", ...a });
 
   const m = await loadMaterial();

@@ -57,7 +57,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [progress, setProgress] = useState<Progress>(emptyProgress());
   const [offer, setOffer] = useState<Offer | null>(null);
   useEffect(() => { fetchOffer().then(setOffer); }, []);
-  const premium = !!me?.premium || storePremium;
+  // The server decides (12-month Premium + 3-device limit). The store flag only covers the moment before /me loads.
+  const premium = me ? !!me.premium : storePremium;
   const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const t = useCallback((k: Key) => translate(lang, k), [lang]);

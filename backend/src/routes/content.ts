@@ -1,7 +1,7 @@
 import { S3Client, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { get, queryAll, clean } from "../lib/db";
-import { isPremium } from "../lib/entitlements";
+import { premiumHere } from "../lib/devices";
 import { Event, HttpError, json, userId } from "../lib/http";
 
 const s3 = new S3Client({});
@@ -16,7 +16,7 @@ export async function getFree() {
 /** Premium: a short-lived signed URL to the full bundle (all questions, lessons, glossary). */
 export async function getFull(ev: Event) {
   const sub = userId(ev);
-  if (!(await isPremium(sub))) throw new HttpError(402, "Premium required");
+  if (!(await premiumHere(ev, sub)).premium) throw new HttpError(402, "Premium required");
   const url = await getSignedUrl(s3, new GetObjectCommand({ Bucket: BUCKET, Key: "full.json" }), { expiresIn: 600 });
   return json(200, { url });
 }

@@ -98,7 +98,7 @@ async function loadAll() {
 // ── Views ───────────────────────────────────────────────
 const views = {
   async Dashboard() {
-    const s = await api("/admin/stats");
+    const [s, flags] = await Promise.all([api("/admin/stats"), api("/admin/flags").catch(() => [])]);
     const rev = Object.entries(s.revenue).map(([c, v]) => `${v.toFixed(2)} ${c}`).join(" · ") || "—";
     return `<div class="grid">
       ${[["Questions", s.questions], ["Published", s.published], ["Lessons", s.lessons], ["Users", s.users], ["Purchases", s.purchases], ["Revenue", rev]].map(([l, v]) => `<div class="card stat"><b>${esc(v)}</b><span>${l}</span></div>`).join("")}
@@ -110,6 +110,7 @@ const views = {
       return `<tr><td><b>${l.toUpperCase()}</b></td><td>Questions ${qDone}/${S.questions.length}</td><td>Lessons ${lDone}/${S.lessons.length}</td><td><button class="btn ghost" onclick="show('Questions');setTimeout(()=>{$('#qLang').value='${l}';renderQuestions()},50)">Show missing</button></td></tr>`;
     }).join("")}</table><p class="muted">Missing translations fall back to English in the app.</p></div>
     ${s.coach30d ? `<div class="card"><h3>AI coach — last 30 days</h3><p>${s.coach30d.questions} questions answered (${s.coach30d.free} free · ${s.coach30d.premium} Premium) · ${(s.coach30d.inputTokens / 1000).toFixed(0)}k input / ${(s.coach30d.outputTokens / 1000).toFixed(0)}k output tokens</p><p class="muted">Free accounts get 3 questions in total; Premium up to 50 a day. Check the cost in AWS Billing → Bedrock.</p></div>` : ""}
+    ${flags.length ? `<div class="card"><h3>Possible account sharing</h3><table>${flags.map((f) => `<tr><td><a href="#" onclick="userDetail('${esc(f.sk)}');return false">${esc(f.email || f.sk)}</a></td><td>${esc(f.reason)}</td><td class="muted">${esc(String(f.at).slice(0, 10))}</td></tr>`).join("")}</table><p class="muted">Open a user to reset their devices, or refund and revoke Premium. Premium works on up to 3 devices at a time.</p></div>` : ""}
     <div class="card muted">Edits are saved immediately to the database. Click <b>Publish content</b> to push them to the apps (users get the update on next launch).</div>`;
   },
 
@@ -383,11 +384,21 @@ window.userDetail = async (sub) => {
   const prem = ent?.active;
   const prog = items.find((i) => i.sk === "PROGRESS")?.data;
   openDialog(`<h2>User</h2><p><b>${esc(items.find((i) => i.sk === "PROFILE")?.email)}</b><br><span class="muted">${esc(sub)}</span></p>
-    <p>Premium: <b>${prem ? "Yes (" + esc(ent.source) + ")" : "No"}</b></p>
+    <p>Premium: <b>${prem ? "Yes (" + esc(ent.source) + ")" : "No"}</b>${ent?.expiresAt ? ` · ${prem ? "until" : "ended"} ${esc(String(ent.expiresAt).slice(0, 10))}` : prem ? " · no end date" : ""}</p>
+    ${(() => { const d = items.find((i) => i.sk === "DEVICES"); const list = d?.list ?? [];
+      return `<h3>Devices (${list.length}/3)</h3><table>${list.map((x) => `<tr><td>${esc(x.name)}</td><td class="muted">first ${esc(String(x.first).slice(0, 10))} · last ${esc(String(x.last).slice(0, 10))}</td></tr>`).join("") || '<tr><td class="muted">None</td></tr>'}</table>
+        <p class="muted">${(d?.added ?? []).length} added and ${(d?.removals ?? []).length} removed in the last 30 days.</p>
+        ${list.length ? `<button type="button" class="btn ghost" onclick="resetDevices('${esc(sub)}')">Reset devices</button>` : ""}`; })()}
     <p class="muted">Attempts: ${prog?.attempts?.length ?? 0} · Lessons done: ${prog?.lessonsDone?.length ?? 0}</p>
     <h3>Purchases</h3><table>${items.filter((i) => i.sk.startsWith("PURCHASE#")).map((p) => `<tr><td>${esc(p.at)}</td><td>${esc(p.source)}</td><td>${esc(p.amount)} ${esc(p.currency)}</td></tr>`).join("") || '<tr><td class="muted">None</td></tr>'}</table>
-    <input type="hidden" name="premium" value="${prem ? "0" : "1"}" /><p class="muted">Saving will <b>${prem ? "revoke" : "grant"}</b> premium for this user.</p>`,
+    <input type="hidden" name="premium" value="${prem ? "0" : "1"}" /><p class="muted">Saving will <b>${prem ? "revoke" : "grant 12 months of"}</b> Premium for this user.</p>`,
     async (fd) => api(`/admin/users/${encodeURIComponent(sub)}/premium`, { method: "PUT", body: { premium: fd.get("premium") === "1" } }));
+};
+
+window.resetDevices = async (sub) => {
+  if (!confirm("Clear this user's device list? They can then use Premium on up to 3 devices again.")) return;
+  await api(`/admin/users/${encodeURIComponent(sub)}/devices`, { method: "DELETE" });
+  toast("Devices reset"); $("#dlg").close(); userDetail(sub);
 };
 
 window.doImport = async () => {
