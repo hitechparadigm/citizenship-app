@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T21:05:38.542Z",
+  "version": "2026-11-22T21:07:34.151Z",
   "chapters": [
     {
       "id": "rights",
@@ -18725,6 +18725,699 @@
       },
       "freeSet": null,
       "status": "published"
+    },
+    {
+      "id": "q_fcffd6f601",
+      "chapter": "history",
+      "prompt": {
+        "en": "Which leaders of New France built a French empire in North America reaching from Hudson Bay to the Gulf of Mexico?",
+        "fr": "Quels dirigeants de la Nouvelle-France ont bâti un empire français en Amérique du Nord, de la baie d’Hudson au golfe du Mexique?"
+      },
+      "options": [
+        {
+          "en": "Wolfe, Brock and Simcoe",
+          "fr": "Wolfe, Brock et Simcoe"
+        },
+        {
+          "en": "Cabot, Hudson and Frobisher",
+          "fr": "Cabot, Hudson et Frobisher"
+        },
+        {
+          "en": "Macdonald, Cartier and Brown",
+          "fr": "Macdonald, Cartier et Brown"
+        },
+        {
+          "en": "Jean Talon, Bishop Laval and Count Frontenac",
+          "fr": "Jean Talon, Mgr de Laval et le comte de Frontenac"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Outstanding leaders like Jean Talon, Bishop Laval and Count Frontenac built a French empire in North America that reached from Hudson Bay to the Gulf of Mexico.",
+        "fr": "Des dirigeants exceptionnels, comme Jean Talon, Mgr de Laval et le comte de Frontenac, ont bâti en Amérique du Nord un empire français qui s’étendait de la baie d’Hudson au golfe du Mexique."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e29050ef6d",
+      "chapter": "history",
+      "prompt": {
+        "en": "As Governor of Quebec, what did Sir Guy Carleton (Lord Dorchester) do?",
+        "fr": "En tant que gouverneur du Québec, qu’a fait sir Guy Carleton (lord Dorchester)?"
+      },
+      "options": [
+        {
+          "en": "Defended the rights of the Canadiens, defeated an American invasion in 1775 and supervised the Loyalist migration",
+          "fr": "Il a défendu les droits des Canadiens, repoussé l’invasion américaine de 1775 et supervisé la migration des loyalistes"
+        },
+        {
+          "en": "Founded the city of York",
+          "fr": "Il a fondé la ville d’York"
+        },
+        {
+          "en": "Signed the British North America Act",
+          "fr": "Il a signé l’Acte de l’Amérique du Nord britannique"
+        },
+        {
+          "en": "Led the Red River Resistance",
+          "fr": "Il a mené la résistance de la rivière Rouge"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Sir Guy Carleton defended the rights of the Canadiens, defeated an American military invasion of Quebec in 1775, and supervised the Loyalist migration to Nova Scotia and Quebec in 1782–83.",
+        "fr": "Sir Guy Carleton a défendu les droits des Canadiens, repoussé l’invasion militaire américaine de Québec en 1775 et supervisé la migration des loyalistes vers la Nouvelle-Écosse et le Québec en 1782-1783."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_6f763a3b2e",
+      "chapter": "history",
+      "prompt": {
+        "en": "What were the religious backgrounds of the Loyalists, according to the guide?",
+        "fr": "Selon le guide, de quelles confessions religieuses venaient les loyalistes?"
+      },
+      "options": [
+        {
+          "en": "All Catholic",
+          "fr": "Tous catholiques"
+        },
+        {
+          "en": "Many: Presbyterian, Anglican, Baptist, Methodist, Jewish, Quaker and Catholic",
+          "fr": "De plusieurs : presbytérienne, anglicane, baptiste, méthodiste, juive, quaker et catholique"
+        },
+        {
+          "en": "None — they were not religious",
+          "fr": "Aucune — ils n’étaient pas croyants"
+        },
+        {
+          "en": "All Anglican",
+          "fr": "Tous anglicans"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "The Loyalists came from Dutch, German, British, Scandinavian, Aboriginal and other origins, and from Presbyterian, Anglican, Baptist, Methodist, Jewish, Quaker and Catholic backgrounds.",
+        "fr": "Les loyalistes étaient d’origines hollandaise, allemande, britannique, scandinave, autochtone et autres, et de confessions presbytérienne, anglicane, baptiste, méthodiste, juive, quaker et catholique."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_27e692b0ee",
+      "chapter": "history",
+      "prompt": {
+        "en": "After which battle in 1805 did the Royal Navy rule the waves?",
+        "fr": "Après quelle bataille, en 1805, la Royal Navy a-t-elle dominé les mers?"
+      },
+      "options": [
+        {
+          "en": "The Battle of the Plains of Abraham",
+          "fr": "La bataille des plaines d’Abraham"
+        },
+        {
+          "en": "The Battle of Queenston Heights",
+          "fr": "La bataille de Queenston Heights"
+        },
+        {
+          "en": "The Battle of Waterloo",
+          "fr": "La bataille de Waterloo"
+        },
+        {
+          "en": "The Battle of Trafalgar",
+          "fr": "La bataille de Trafalgar"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "After the defeat of Napoleon Bonaparte’s fleet at Trafalgar (1805), the Royal Navy ruled the waves. British interference with American shipping led to resentment, and the U.S. invaded Canada in 1812.",
+        "fr": "Après la défaite de la flotte de Napoléon Bonaparte à Trafalgar (1805), la Royal Navy domine les mers. L’ingérence britannique dans le commerce maritime américain suscite du ressentiment, et les États-Unis envahissent le Canada en 1812."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_8fd04264d6",
+      "chapter": "history",
+      "prompt": {
+        "en": "In 1813, which Royal Navy frigate led the captured USS Chesapeake into Halifax harbour?",
+        "fr": "En 1813, quelle frégate de la Royal Navy a conduit l’USS Chesapeake capturé dans le port de Halifax?"
+      },
+      "options": [
+        {
+          "en": "HMS Victory",
+          "fr": "Le HMS Victory"
+        },
+        {
+          "en": "HMS Shannon",
+          "fr": "Le HMS Shannon"
+        },
+        {
+          "en": "HMS Bounty",
+          "fr": "Le HMS Bounty"
+        },
+        {
+          "en": "HMS Endeavour",
+          "fr": "Le HMS Endeavour"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "During the War of 1812, the Royal Navy frigate HMS Shannon led the captured USS Chesapeake into Halifax harbour in 1813.",
+        "fr": "Pendant la guerre de 1812, la frégate HMS Shannon de la Royal Navy a guidé l’USS Chesapeake capturé jusque dans le port de Halifax, en 1813."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_2ee4387ee2",
+      "chapter": "history",
+      "prompt": {
+        "en": "Laura Secord’s brave walk contributed to the British victory at which battle in 1813?",
+        "fr": "La marche courageuse de Laura Secord a contribué à la victoire britannique à quelle bataille, en 1813?"
+      },
+      "options": [
+        {
+          "en": "The Battle of Châteauguay",
+          "fr": "La bataille de Châteauguay"
+        },
+        {
+          "en": "The Battle of the Plains of Abraham",
+          "fr": "La bataille des plaines d’Abraham"
+        },
+        {
+          "en": "The Battle of Beaver Dams",
+          "fr": "La bataille de Beaver Dams"
+        },
+        {
+          "en": "The Battle of Vimy Ridge",
+          "fr": "La bataille de la crête de Vimy"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "In 1813, Laura Secord walked about 30 km to warn British troops of an American attack. Her bravery contributed to victory at the Battle of Beaver Dams.",
+        "fr": "En 1813, Laura Secord a parcouru environ 30 km à pied pour avertir les troupes britanniques d’une attaque américaine. Son courage a contribué à la victoire de Beaver Dams."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_2cb78c4fbf",
+      "chapter": "history",
+      "prompt": {
+        "en": "Who worked toward responsible government in Nova Scotia, in parallel with La Fontaine and Baldwin in the Canadas?",
+        "fr": "Qui a œuvré à l’établissement du gouvernement responsable en Nouvelle-Écosse, en parallèle avec La Fontaine et Baldwin dans les Canadas?"
+      },
+      "options": [
+        {
+          "en": "Samuel de Champlain",
+          "fr": "Samuel de Champlain"
+        },
+        {
+          "en": "Charles Tupper",
+          "fr": "Charles Tupper"
+        },
+        {
+          "en": "Joseph Howe",
+          "fr": "Joseph Howe"
+        },
+        {
+          "en": "Isaac Brock",
+          "fr": "Isaac Brock"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Reformers such as Sir Louis-Hippolyte La Fontaine and Robert Baldwin, in parallel with Joseph Howe in Nova Scotia, worked with British governors toward responsible government.",
+        "fr": "Des réformateurs comme sir Louis-Hippolyte La Fontaine et Robert Baldwin, de même que Joseph Howe en Nouvelle-Écosse, ont collaboré avec les gouverneurs britanniques à l’établissement d’un gouvernement responsable."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_8c68a99a13",
+      "chapter": "history",
+      "prompt": {
+        "en": "Which reformers later became Fathers of Confederation, along with Sir John A. Macdonald?",
+        "fr": "Quels réformateurs sont devenus plus tard des Pères de la Confédération, comme sir John A. Macdonald?"
+      },
+      "options": [
+        {
+          "en": "William Lyon Mackenzie and Louis-Joseph Papineau",
+          "fr": "William Lyon Mackenzie et Louis-Joseph Papineau"
+        },
+        {
+          "en": "Sir Étienne-Paschal Taché and Sir George-Étienne Cartier",
+          "fr": "Sir Étienne-Paschal Taché et sir George-Étienne Cartier"
+        },
+        {
+          "en": "Louis Riel and Gabriel Dumont",
+          "fr": "Louis Riel et Gabriel Dumont"
+        },
+        {
+          "en": "Lord Durham and Lord Elgin",
+          "fr": "Lord Durham et lord Elgin"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Some reformers, including Sir Étienne-Paschal Taché and Sir George-Étienne Cartier, later became Fathers of Confederation, as did Sir John A. Macdonald.",
+        "fr": "Certains réformateurs, dont sir Étienne-Paschal Taché et sir George-Étienne Cartier, sont devenus plus tard des Pères de la Confédération, tout comme sir John A. Macdonald."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_5ee1a4b4ad",
+      "chapter": "history",
+      "prompt": {
+        "en": "Which Hudson’s Bay Company trading posts later became cities?",
+        "fr": "Quels postes de traite de la Compagnie de la Baie d’Hudson sont devenus des villes?"
+      },
+      "options": [
+        {
+          "en": "Fort Garry (Winnipeg), Fort Edmonton, Fort Langley and Fort Victoria",
+          "fr": "Fort Garry (Winnipeg), Fort Edmonton, Fort Langley et Fort Victoria"
+        },
+        {
+          "en": "Louisbourg and Port-Royal",
+          "fr": "Louisbourg et Port-Royal"
+        },
+        {
+          "en": "Fort Detroit and Fort Niagara",
+          "fr": "Fort Detroit et Fort Niagara"
+        },
+        {
+          "en": "Fort Henry and Fort York",
+          "fr": "Fort Henry et Fort York"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The Hudson’s Bay Company came to dominate the trade in the northwest from Fort Garry (Winnipeg) and Fort Edmonton to Fort Langley and Fort Victoria — trading posts that later became cities.",
+        "fr": "La Compagnie de la Baie d’Hudson a dominé le commerce dans le Nord-Ouest, de Fort Garry (Winnipeg) et Fort Edmonton jusqu’à Fort Langley et Fort Victoria — des postes de traite devenus des villes."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_51b9f5a8c0",
+      "chapter": "history",
+      "prompt": {
+        "en": "Under which Prime Minister did women first receive the right to vote in federal elections, in 1917?",
+        "fr": "Sous quel premier ministre les femmes ont-elles obtenu pour la première fois le droit de vote aux élections fédérales, en 1917?"
+      },
+      "options": [
+        {
+          "en": "Mackenzie King",
+          "fr": "Mackenzie King"
+        },
+        {
+          "en": "Sir Wilfrid Laurier",
+          "fr": "Sir Wilfrid Laurier"
+        },
+        {
+          "en": "Sir Robert Borden",
+          "fr": "Sir Robert Borden"
+        },
+        {
+          "en": "Sir John A. Macdonald",
+          "fr": "Sir John A. Macdonald"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "In 1917, thanks to women such as Dr. Emily Stowe and other suffragettes, the federal government of Sir Robert Borden gave women the vote — first to nurses at the front, then to women related to men in active service.",
+        "fr": "En 1917, grâce à des femmes comme la Dre Emily Stowe et d’autres suffragettes, le gouvernement de sir Robert Borden a donné le droit de vote aux femmes — d’abord aux infirmières du front, puis aux parentes d’hommes en service actif."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d833659fcd",
+      "chapter": "history",
+      "prompt": {
+        "en": "Thanks to the work of Thérèse Casgrain and others, which province granted women the vote in 1940?",
+        "fr": "Grâce au travail de Thérèse Casgrain et d’autres, quelle province a accordé le droit de vote aux femmes en 1940?"
+      },
+      "options": [
+        {
+          "en": "Manitoba",
+          "fr": "Le Manitoba"
+        },
+        {
+          "en": "Quebec",
+          "fr": "Le Québec"
+        },
+        {
+          "en": "Nova Scotia",
+          "fr": "La Nouvelle-Écosse"
+        },
+        {
+          "en": "Ontario",
+          "fr": "L’Ontario"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "Due to the work of Thérèse Casgrain and others, Quebec granted women the vote in 1940.",
+        "fr": "En raison du travail de Thérèse Casgrain et d’autres personnes, le Québec a accordé le droit de vote aux femmes en 1940."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_a8cd84b909",
+      "chapter": "history",
+      "prompt": {
+        "en": "Who were the “Bluebirds” of the First World War?",
+        "fr": "Qui étaient les « oiseaux bleus » de la Première Guerre mondiale?"
+      },
+      "options": [
+        {
+          "en": "More than 3,000 nurses of the Royal Canadian Army Medical Corps",
+          "fr": "Plus de 3 000 infirmières du Corps de santé royal canadien"
+        },
+        {
+          "en": "Canadian fighter pilots",
+          "fr": "Des pilotes de chasse canadiens"
+        },
+        {
+          "en": "Navy sailors",
+          "fr": "Des marins"
+        },
+        {
+          "en": "Women who worked in factories",
+          "fr": "Des ouvrières d’usine"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "More than 3,000 nurses, nicknamed “Bluebirds,” served in the Royal Canadian Army Medical Corps.",
+        "fr": "Plus de 3 000 infirmières, surnommées les « oiseaux bleus », faisaient partie du Corps de santé royal canadien; 2 500 d’entre elles ont travaillé outre-mer."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_34b380fca4",
+      "chapter": "history",
+      "prompt": {
+        "en": "Which battle of August 8, 1918, did the Germans call “the black day of the German Army”?",
+        "fr": "Quelle bataille du 8 août 1918 les Allemands ont-ils appelée « le jour noir de l’armée allemande »?"
+      },
+      "options": [
+        {
+          "en": "The Battle of Amiens",
+          "fr": "La bataille d’Amiens"
+        },
+        {
+          "en": "The Battle of Vimy Ridge",
+          "fr": "La bataille de la crête de Vimy"
+        },
+        {
+          "en": "The Battle of Ypres",
+          "fr": "La bataille d’Ypres"
+        },
+        {
+          "en": "The Battle of the Somme",
+          "fr": "La bataille de la Somme"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "During Canada’s Hundred Days, the victorious Battle of Amiens on August 8, 1918 — “the black day of the German Army” — was followed by Arras, Canal du Nord, Cambrai and Mons.",
+        "fr": "Pendant les Cent jours du Canada, la bataille victorieuse d’Amiens, le 8 août 1918 — « le jour noir de l’armée allemande » —, a été suivie de celles d’Arras, du canal du Nord, de Cambrai et de Mons."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_7134a5e1df",
+      "chapter": "history",
+      "prompt": {
+        "en": "What were the 1920s called in Canada?",
+        "fr": "Comment appelle-t-on les années 1920 au Canada?"
+      },
+      "options": [
+        {
+          "en": "The “Roaring Twenties,” boom times with low unemployment",
+          "fr": "Les « Années folles », une période de prospérité et de faible chômage"
+        },
+        {
+          "en": "The Great Depression",
+          "fr": "La Grande Dépression"
+        },
+        {
+          "en": "The Quiet Revolution",
+          "fr": "La Révolution tranquille"
+        },
+        {
+          "en": "The Cold War",
+          "fr": "La guerre froide"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The “Roaring Twenties” were boom times, with prosperity for businesses and low unemployment, until the stock market crash of 1929.",
+        "fr": "On appelle « Années folles » les années 1920, une période de grande prospérité économique et de faible chômage, jusqu’au krach boursier de 1929."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c2df9e8774",
+      "chapter": "history",
+      "prompt": {
+        "en": "Which event in 1929 led to the Great Depression?",
+        "fr": "Quel événement, en 1929, a mené à la Grande Dépression?"
+      },
+      "options": [
+        {
+          "en": "The stock market crash",
+          "fr": "Le krach boursier"
+        },
+        {
+          "en": "The Statute of Westminster",
+          "fr": "Le Statut de Westminster"
+        },
+        {
+          "en": "The end of the First World War",
+          "fr": "La fin de la Première Guerre mondiale"
+        },
+        {
+          "en": "The creation of the Bank of Canada",
+          "fr": "La création de la Banque du Canada"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The stock market crash of 1929 led to the Great Depression (the “Dirty Thirties”). Western farmers were hit hardest by low grain prices and a terrible drought.",
+        "fr": "Le krach boursier de 1929 a mené à la Grande Dépression. Les agriculteurs de l’Ouest ont été les plus durement touchés, par la faiblesse des prix des céréales et une terrible sécheresse."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_46f1ef12e7",
+      "chapter": "history",
+      "prompt": {
+        "en": "Under the British Commonwealth Air Training Plan, how many Allied air crew trained in Canada?",
+        "fr": "Combien d’aviateurs alliés ont été formés au Canada dans le cadre du Programme d’entraînement aérien du Commonwealth britannique?"
+      },
+      "options": [
+        {
+          "en": "About 13,000",
+          "fr": "Environ 13 000"
+        },
+        {
+          "en": "More than 1 million",
+          "fr": "Plus de 1 million"
+        },
+        {
+          "en": "More than 130,000",
+          "fr": "Plus de 130 000"
+        },
+        {
+          "en": "About 1,300",
+          "fr": "Environ 1 300"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Over 130,000 Allied air crew were trained in Canada under the British Commonwealth Air Training Plan.",
+        "fr": "Plus de 130 000 membres d’équipage alliés ont été formés au Canada dans le cadre du Programme d’entraînement aérien du Commonwealth britannique."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_a8c1ff8477",
+      "chapter": "history",
+      "prompt": {
+        "en": "In which famous Second World War air battle did the Royal Canadian Air Force take part?",
+        "fr": "À quelle célèbre bataille aérienne de la Seconde Guerre mondiale l’Aviation royale du Canada a-t-elle participé?"
+      },
+      "options": [
+        {
+          "en": "The Battle of Hong Kong",
+          "fr": "La bataille de Hong Kong"
+        },
+        {
+          "en": "The Battle of Vimy Ridge",
+          "fr": "La bataille de la crête de Vimy"
+        },
+        {
+          "en": "The Battle of Britain",
+          "fr": "La bataille d’Angleterre"
+        },
+        {
+          "en": "The Battle of the Atlantic",
+          "fr": "La bataille de l’Atlantique"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The Royal Canadian Air Force took part in the Battle of Britain and provided a high proportion of Commonwealth aircrew in bombers and fighters over Europe.",
+        "fr": "L’Aviation royale du Canada a participé à la bataille d’Angleterre et fourni bon nombre des membres d’équipage du Commonwealth pour les bombardiers et les chasseurs en Europe."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_272a6ff992",
+      "chapter": "history",
+      "prompt": {
+        "en": "In the Pacific war, which Canadian territory did Japan attack?",
+        "fr": "Pendant la guerre du Pacifique, quelle cible canadienne le Japon a-t-il attaquée?"
+      },
+      "options": [
+        {
+          "en": "Halifax harbour",
+          "fr": "Le port de Halifax"
+        },
+        {
+          "en": "Québec City",
+          "fr": "La ville de Québec"
+        },
+        {
+          "en": "The Arctic Islands",
+          "fr": "Les îles de l’Arctique"
+        },
+        {
+          "en": "A lighthouse on Vancouver Island",
+          "fr": "Un phare sur l’île de Vancouver"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "Japan invaded the Aleutian Islands, attacked a lighthouse on Vancouver Island and launched fire balloons over B.C. and the Prairies.",
+        "fr": "Le Japon a envahi les îles Aléoutiennes, attaqué un phare sur l’île de Vancouver et lancé des ballons piégés au-dessus de la Colombie-Britannique et des Prairies."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_0f65bceee2",
+      "chapter": "history",
+      "prompt": {
+        "en": "About how many Canadian troops stormed Juno Beach on D-Day?",
+        "fr": "Environ combien de soldats canadiens ont pris d’assaut la plage Juno le jour J?"
+      },
+      "options": [
+        {
+          "en": "150,000",
+          "fr": "150 000"
+        },
+        {
+          "en": "500",
+          "fr": "500"
+        },
+        {
+          "en": "1,500",
+          "fr": "1 500"
+        },
+        {
+          "en": "15,000",
+          "fr": "15 000"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "On June 6, 1944, 15,000 Canadian troops stormed and captured Juno Beach. Approximately one in ten Allied soldiers on D-Day was Canadian.",
+        "fr": "Le 6 juin 1944, 15 000 soldats canadiens se sont lancés à l’assaut de la plage Juno et s’en sont emparés. Ce jour-là, environ un soldat allié sur dix était canadien."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_9e8d9acc15",
+      "chapter": "history",
+      "prompt": {
+        "en": "On what date did Germany surrender, ending six years of war in Europe?",
+        "fr": "À quelle date l’Allemagne a-t-elle capitulé, mettant fin à six années de guerre en Europe?"
+      },
+      "options": [
+        {
+          "en": "November 11, 1918",
+          "fr": "Le 11 novembre 1918"
+        },
+        {
+          "en": "June 6, 1944",
+          "fr": "Le 6 juin 1944"
+        },
+        {
+          "en": "September 1, 1939",
+          "fr": "Le 1er septembre 1939"
+        },
+        {
+          "en": "May 8, 1945",
+          "fr": "Le 8 mai 1945"
+        }
+      ],
+      "correct": 3,
+      "explanation": {
+        "en": "The Canadian Army liberated the Netherlands in 1944–45 and helped force the German surrender of May 8, 1945, ending six years of war in Europe.",
+        "fr": "L’Armée canadienne a libéré les Pays-Bas en 1944-1945 et a contribué à forcer la capitulation allemande du 8 mai 1945, mettant fin à six années de guerre en Europe."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_1ce358b2b9",
+      "chapter": "history",
+      "prompt": {
+        "en": "Who was Phil Edwards?",
+        "fr": "Qui était Phil Edwards?"
+      },
+      "options": [
+        {
+          "en": "An explorer of the Arctic",
+          "fr": "Un explorateur de l’Arctique"
+        },
+        {
+          "en": "The first Prime Minister of Canada",
+          "fr": "Le premier premier ministre du Canada"
+        },
+        {
+          "en": "A track and field champion, born in British Guiana, who won Olympic bronze medals for Canada",
+          "fr": "Un champion d’athlétisme né en Guyane britannique, médaillé de bronze olympique pour le Canada"
+        },
+        {
+          "en": "A Father of Confederation",
+          "fr": "Un Père de la Confédération"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "Phil Edwards, born in British Guiana, won bronze medals for Canada at the 1928, 1932 and 1936 Olympics, then graduated from McGill University Medical School.",
+        "fr": "Phil Edwards, né en Guyane britannique (Guyana), a remporté des médailles de bronze pour le Canada aux Jeux olympiques de 1928, 1932 et 1936, puis a obtenu son diplôme de médecine à l’Université McGill."
+      },
+      "freeSet": null,
+      "status": "published"
     }
   ],
   "freeTests": [
@@ -18942,13 +19635,13 @@
     }
   },
   "counts": {
-    "questions": 512,
+    "questions": 533,
     "lessons": 16,
     "glossary": 102,
     "byChapter": {
       "rights": 27,
       "who": 31,
-      "history": 117,
+      "history": 138,
       "modern": 32,
       "government": 63,
       "elections": 33,
