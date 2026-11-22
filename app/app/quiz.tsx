@@ -42,7 +42,7 @@ export default function Quiz() {
     return <Screen><H1>{t("premium")}</H1><P>{t("progressLockedDesc")}</P><Button title={t("unlock")} onPress={() => router.replace("/premium")} /></Screen>;
   }
   if (!questions.length) {
-    return <Screen><H2>✓</H2><P>{mode === "mistakes" ? "No mistakes to review yet — great job!" : "No questions available."}</P><Button title={t("backHome")} onPress={() => router.back()} /></Screen>;
+    return <Screen><H2>✓</H2><P>{mode === "mistakes" ? t("noMistakes") : t("noQuestions")}</P><Button title={t("backHome")} onPress={() => router.back()} /></Screen>;
   }
 
   const q = questions[i];
@@ -74,7 +74,7 @@ export default function Quiz() {
     if (done) return router.back();
     const go = () => router.back();
     if (Platform.OS === "web") { if (window.confirm(`${t("exitQuiz")}\n${t("exitQuizMsg")}`)) go(); }
-    else Alert.alert(t("exitQuiz"), t("exitQuizMsg"), [{ text: "Cancel", style: "cancel" }, { text: "OK", style: "destructive", onPress: go }]);
+    else Alert.alert(t("exitQuiz"), t("exitQuizMsg"), [{ text: t("cancel"), style: "cancel" }, { text: "OK", style: "destructive", onPress: go }]);
   }
 
   // ── Results ───────────────────────────────────────────
@@ -86,7 +86,7 @@ export default function Quiz() {
         <View style={{ alignItems: "center", gap: space(3), paddingTop: space(4) }}>
           <Ring pct={pct} size={140} label={`${score}/${questions.length}`} />
           <H1 style={{ textAlign: "center" }}>{passed ? `🎉 ${t("passed")}` : t("failed")}</H1>
-          <P sub style={{ textAlign: "center" }}>{TEST.passMark}/{TEST.questions} = 75% needed to pass</P>
+          <P sub style={{ textAlign: "center" }}>{t("needed")}</P>
         </View>
         {!premium && (
           <Card style={{ borderColor: c.brand, borderWidth: 1.5, gap: space(2) }}>
@@ -157,7 +157,7 @@ export default function Quiz() {
         <Button style={{ flex: 1 }} disabled={picked === null && !exam} title={i === questions.length - 1 ? t("finish") : t("next")}
           onPress={() => (exam || revealed ? next() : undefined)} />
       </Row>
-      {exam && <P sub style={{ textAlign: "center", fontSize: 13 }}>{answers.filter((a) => a !== null).length}/{questions.length} answered</P>}
+      {exam && <P sub style={{ textAlign: "center", fontSize: 13 }}>{answers.filter((a) => a !== null).length}/{questions.length} {t("answered")}</P>}
     </Screen>
   );
 }

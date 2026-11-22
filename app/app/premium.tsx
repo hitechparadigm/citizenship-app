@@ -31,23 +31,23 @@ export default function Premium() {
     if (r === "granted") await refreshMe();
   };
   const [busy, setBusy] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(cancelled ? "Payment cancelled." : null);
+  const [error, setError] = useState<string | null>(cancelled ? t("payCancelled") : null);
 
   useEffect(() => { if (Platform.OS !== "web" && me) storePrice().then((p) => p && setPrice(p)); }, [me]);
 
   const features = [
-    ["📚", `${content.counts?.questions ?? content.questions.length}+ practice questions with explanations`],
-    ["⏱️", "Unlimited exam simulations (20 questions, 45 min)"],
-    ["📖", `${content.counts?.lessons ?? content.lessons.length} lessons across every chapter, with audio`],
-    ["📈", "Progress tracking & test-readiness score"],
-    ["🎯", "Smart review of your mistakes"],
-    ["📴", "Offline mode · dark mode · reminders"],
-    ["🔄", "One purchase works on web, iPhone and Android"],
+    ["📚", `${content.counts?.questions ?? content.questions.length}+ ${t("fQuestions")}`],
+    ["⏱️", t("fExam")],
+    ["📖", `${content.counts?.lessons ?? content.lessons.length} ${t("fLessons")}`],
+    ["📈", t("fProgress")],
+    ["🎯", t("fMistakes")],
+    ["📴", t("fOffline")],
+    ["🔄", t("fDevices")],
   ];
 
   async function run(kind: string, fn: () => Promise<unknown>) {
     setBusy(kind); setError(null);
-    try { await fn(); } catch (e: any) { if (!e?.userCancelled) setError(e?.message ?? "Something went wrong"); } finally { setBusy(null); }
+    try { await fn(); } catch (e: any) { if (!e?.userCancelled) setError(e?.message ?? t("genericError")); } finally { setBusy(null); }
   }
 
   if (premium) {
@@ -82,7 +82,7 @@ export default function Premium() {
       {error && <P style={{ color: c.bad, textAlign: "center" }}>{error}</P>}
 
       {demoMode ? (
-        <P sub style={{ textAlign: "center" }}>Payments are disabled in demo mode. Configure the backend (README) to enable Stripe, PayPal and in-app purchases.</P>
+        <P sub style={{ textAlign: "center" }}>{t("demoPay")}</P>
       ) : !me ? (
         <>
           <P sub style={{ textAlign: "center" }}>{t("signInToBuy")}</P>
@@ -98,7 +98,7 @@ export default function Premium() {
           </Row>
           <Button title={`💳 ${t("payCard")}`} loading={busy === "stripe"} onPress={() => run("stripe", () => pay("stripe"))} />
           <Button kind="secondary" title={t("payPaypal")} loading={busy === "paypal"} onPress={() => run("paypal", () => pay("paypal"))} />
-          <P sub style={{ textAlign: "center", fontSize: 12 }}>Secure checkout by Stripe or PayPal. Apple Pay and Google Pay available at checkout.</P>
+          <P sub style={{ textAlign: "center", fontSize: 12 }}>{t("secureCheckout")}</P>
         </>
       ) : (
         <>

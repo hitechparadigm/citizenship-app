@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T19:30:54.165Z",
+  "version": "2026-11-22T19:32:54.274Z",
   "chapters": [
     {
       "id": "rights",
@@ -99,10 +99,12 @@
       "order": 1,
       "free": true,
       "title": {
-        "en": "Where Canadian rights come from"
+        "en": "Where Canadian rights come from",
+        "fr": "D'où viennent les droits des Canadiens"
       },
       "body": {
-        "en": "Canadian freedoms rest on centuries of tradition. Two big building blocks:\n\n- **Magna Carta (1215)** — the English charter that started the idea that even rulers must obey the law.\n- **The Charter of Rights and Freedoms (1982)** — added to the Constitution and begins by recognizing the supremacy of God and the rule of law.\n\nThe Constitution Act, 1867 describes the goal of **\"Peace, Order and Good Government\"**, a phrase worth remembering for the test."
+        "en": "Canadian freedoms rest on centuries of tradition. Two big building blocks:\n\n- **Magna Carta (1215)** — the English charter that started the idea that even rulers must obey the law.\n- **The Charter of Rights and Freedoms (1982)** — added to the Constitution and begins by recognizing the supremacy of God and the rule of law.\n\nThe Constitution Act, 1867 describes the goal of **\"Peace, Order and Good Government\"**, a phrase worth remembering for the test.",
+        "fr": "Les libertés canadiennes reposent sur des siècles de tradition. Deux grands piliers :\n\n- **La Magna Carta (1215)**, ou Grande Charte des libertés, signée en Angleterre : même les dirigeants doivent respecter la loi.\n- **La Charte canadienne des droits et libertés (1982)**, enchâssée dans la Constitution. Elle commence ainsi : le Canada est fondé sur des principes qui reconnaissent la suprématie de Dieu et la primauté du droit.\n\nEn 1867, l'Acte de l'Amérique du Nord britannique énonce l'engagement envers **la paix, l'ordre et le bon gouvernement** — une expression à retenir pour l'examen."
       }
     },
     {
@@ -110,7 +112,8 @@
       "chapter": "rights",
       "order": 2,
       "title": {
-        "en": "Freedoms protected by the Charter"
+        "en": "Freedoms protected by the Charter",
+        "fr": "Les libertés protégées par la Charte"
       },
       "free": false,
       "locked": true
@@ -120,7 +123,8 @@
       "chapter": "rights",
       "order": 3,
       "title": {
-        "en": "Responsibilities of citizens"
+        "en": "Responsibilities of citizens",
+        "fr": "Les responsabilités des citoyens"
       },
       "free": false,
       "locked": true
@@ -130,7 +134,8 @@
       "chapter": "who",
       "order": 1,
       "title": {
-        "en": "Indigenous peoples, French and English"
+        "en": "Indigenous peoples, French and English",
+        "fr": "Peuples autochtones, francophones et anglophones"
       },
       "free": false,
       "locked": true
@@ -140,7 +145,8 @@
       "chapter": "history",
       "order": 1,
       "title": {
-        "en": "Explorers and New France"
+        "en": "Explorers and New France",
+        "fr": "Explorateurs et Nouvelle-France"
       },
       "free": false,
       "locked": true
@@ -150,7 +156,8 @@
       "chapter": "history",
       "order": 2,
       "title": {
-        "en": "From Loyalists to responsible government"
+        "en": "From Loyalists to responsible government",
+        "fr": "Des loyalistes au gouvernement responsable"
       },
       "free": false,
       "locked": true
@@ -160,7 +167,8 @@
       "chapter": "history",
       "order": 3,
       "title": {
-        "en": "Confederation and expansion"
+        "en": "Confederation and expansion",
+        "fr": "La Confédération et l'expansion"
       },
       "free": false,
       "locked": true
@@ -170,7 +178,8 @@
       "chapter": "history",
       "order": 4,
       "title": {
-        "en": "The World Wars"
+        "en": "The World Wars",
+        "fr": "Les guerres mondiales"
       },
       "free": false,
       "locked": true
@@ -180,7 +189,8 @@
       "chapter": "modern",
       "order": 1,
       "title": {
-        "en": "Canada after 1945"
+        "en": "Canada after 1945",
+        "fr": "Le Canada après 1945"
       },
       "free": false,
       "locked": true
@@ -190,7 +200,8 @@
       "chapter": "government",
       "order": 1,
       "title": {
-        "en": "Parliament, the Crown and the PM"
+        "en": "Parliament, the Crown and the PM",
+        "fr": "Le Parlement, la Couronne et le premier ministre"
       },
       "free": false,
       "locked": true
@@ -200,7 +211,8 @@
       "chapter": "government",
       "order": 2,
       "title": {
-        "en": "Who does what"
+        "en": "Who does what",
+        "fr": "Qui fait quoi"
       },
       "free": false,
       "locked": true
@@ -210,7 +222,8 @@
       "chapter": "elections",
       "order": 1,
       "title": {
-        "en": "Voting in federal elections"
+        "en": "Voting in federal elections",
+        "fr": "Voter aux élections fédérales"
       },
       "free": false,
       "locked": true
@@ -220,7 +233,8 @@
       "chapter": "justice",
       "order": 1,
       "title": {
-        "en": "Courts and police"
+        "en": "Courts and police",
+        "fr": "Les tribunaux et la police"
       },
       "free": false,
       "locked": true
@@ -230,7 +244,8 @@
       "chapter": "symbols",
       "order": 1,
       "title": {
-        "en": "Symbols, holidays and sports"
+        "en": "Symbols, holidays and sports",
+        "fr": "Symboles, fêtes et sports"
       },
       "free": false,
       "locked": true
@@ -240,7 +255,8 @@
       "chapter": "economy",
       "order": 1,
       "title": {
-        "en": "How Canada earns its living"
+        "en": "How Canada earns its living",
+        "fr": "L'économie du Canada"
       },
       "free": false,
       "locked": true
@@ -250,7 +266,8 @@
       "chapter": "regions",
       "order": 1,
       "title": {
-        "en": "Five regions, 13 capitals"
+        "en": "Five regions, 13 capitals",
+        "fr": "Cinq régions, treize capitales"
       },
       "free": false,
       "locked": true
@@ -260,46 +277,56 @@
     {
       "id": "Confederation",
       "term": {
-        "en": "Confederation"
+        "en": "Confederation",
+        "fr": "Confédération"
       },
       "def": {
-        "en": "The union of provinces that created the Dominion of Canada on July 1, 1867."
+        "en": "The union of provinces that created the Dominion of Canada on July 1, 1867.",
+        "fr": "Union des provinces qui a créé le Dominion du Canada le 1er juillet 1867."
       }
     },
     {
       "id": "Constitutional monarchy",
       "term": {
-        "en": "Constitutional monarchy"
+        "en": "Constitutional monarchy",
+        "fr": "Monarchie constitutionnelle"
       },
       "def": {
-        "en": "A system where the Sovereign is Head of State but governs according to a constitution."
+        "en": "A system where the Sovereign is Head of State but governs according to a constitution.",
+        "fr": "Système où le souverain est chef d'État mais règne selon une constitution."
       }
     },
     {
       "id": "Habeas corpus",
       "term": {
-        "en": "Habeas corpus"
+        "en": "Habeas corpus",
+        "fr": "Habeas corpus"
       },
       "def": {
-        "en": "The right to challenge unlawful detention by the state."
+        "en": "The right to challenge unlawful detention by the state.",
+        "fr": "Droit de contester la légalité d'une détention par l'État."
       }
     },
     {
       "id": "Riding",
       "term": {
-        "en": "Riding"
+        "en": "Riding",
+        "fr": "Circonscription"
       },
       "def": {
-        "en": "An electoral district; voters in each riding elect one MP."
+        "en": "An electoral district; voters in each riding elect one MP.",
+        "fr": "Région électorale; les électeurs de chaque circonscription élisent un député."
       }
     },
     {
       "id": "Royal Assent",
       "term": {
-        "en": "Royal Assent"
+        "en": "Royal Assent",
+        "fr": "Sanction royale"
       },
       "def": {
-        "en": "The final step that turns a bill passed by Parliament into law."
+        "en": "The final step that turns a bill passed by Parliament into law.",
+        "fr": "Dernière étape qui fait d'un projet de loi adopté par le Parlement une loi."
       }
     }
   ],
@@ -2189,25 +2216,31 @@
       "id": "q_5a99c40b1a",
       "chapter": "economy",
       "prompt": {
-        "en": "In what year did Mexico join Canada and the U.S. in the North American Free Trade Agreement (NAFTA)?"
+        "en": "In what year did Mexico join Canada and the U.S. in the North American Free Trade Agreement (NAFTA)?",
+        "fr": "En quelle année le Mexique s'est-il joint au Canada et aux États-Unis dans l'Accord de libre-échange nord-américain (ALENA)?"
       },
       "options": [
         {
-          "en": "1988"
+          "en": "1988",
+          "fr": "1988"
         },
         {
-          "en": "1867"
+          "en": "1867",
+          "fr": "1867"
         },
         {
-          "en": "1994"
+          "en": "1994",
+          "fr": "1994"
         },
         {
-          "en": "2008"
+          "en": "2008",
+          "fr": "2008"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Canada enacted free trade with the U.S. in 1988; Mexico joined in the broader NAFTA in 1994."
+        "en": "Canada enacted free trade with the U.S. in 1988; Mexico joined in the broader NAFTA in 1994.",
+        "fr": "Le Canada a conclu le libre-échange avec les États-Unis en 1988; le Mexique s'est joint à l'ALENA en 1994."
       },
       "freeSet": 3,
       "status": "published"
@@ -2216,25 +2249,31 @@
       "id": "q_e15b003d53",
       "chapter": "economy",
       "prompt": {
-        "en": "What share of Canada's exports go to the United States?"
+        "en": "What share of Canada's exports go to the United States?",
+        "fr": "Quelle part des exportations canadiennes va aux États-Unis?"
       },
       "options": [
         {
-          "en": "More than three-quarters"
+          "en": "More than three-quarters",
+          "fr": "Plus des trois quarts"
         },
         {
-          "en": "About one-tenth"
+          "en": "About one-tenth",
+          "fr": "Environ un dixième"
         },
         {
-          "en": "About one-quarter"
+          "en": "About one-quarter",
+          "fr": "Environ un quart"
         },
         {
-          "en": "About half"
+          "en": "About half",
+          "fr": "Environ la moitié"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "The U.S. buys well over three-quarters of Canada's exports."
+        "en": "The U.S. buys well over three-quarters of Canada's exports.",
+        "fr": "Plus des trois quarts des exportations canadiennes sont destinées aux États-Unis."
       },
       "freeSet": 1,
       "status": "published"
@@ -2243,25 +2282,31 @@
       "id": "q_c4d400323b",
       "chapter": "economy",
       "prompt": {
-        "en": "Which of these is a service industry?"
+        "en": "Which of these is a service industry?",
+        "fr": "Laquelle de ces activités est une industrie de services?"
       },
       "options": [
         {
-          "en": "Logging"
+          "en": "Logging",
+          "fr": "L'exploitation forestière"
         },
         {
-          "en": "Fishing"
+          "en": "Fishing",
+          "fr": "La pêche"
         },
         {
-          "en": "Banking"
+          "en": "Banking",
+          "fr": "Les services bancaires"
         },
         {
-          "en": "Mining"
+          "en": "Mining",
+          "fr": "Les mines"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Service industries include transportation, education, health care, banking, retail, tourism and government."
+        "en": "Service industries include transportation, education, health care, banking, retail, tourism and government.",
+        "fr": "Les industries de services comprennent le transport, l'éducation, la santé, la construction, les banques, les communications, le commerce de détail, le tourisme et le gouvernement."
       },
       "freeSet": 1,
       "status": "published"

@@ -31,7 +31,7 @@ export default function SettingsScreen() {
 
   const confirm = (title: string, msg: string, onOk: () => void) => {
     if (Platform.OS === "web") { if (window.confirm(`${title}\n\n${msg}`)) onOk(); }
-    else Alert.alert(title, msg, [{ text: "Cancel", style: "cancel" }, { text: "OK", style: "destructive", onPress: onOk }]);
+    else Alert.alert(title, msg, [{ text: t("cancel"), style: "cancel" }, { text: "OK", style: "destructive", onPress: onOk }]);
   };
 
   return (
@@ -54,7 +54,7 @@ export default function SettingsScreen() {
           <>
             <H2>{t("reminders")}</H2>
             <Segmented value={settings.reminderHour === undefined ? "off" : String(settings.reminderHour)}
-              options={[{ v: "off", label: "Off" }, { v: "8", label: "8:00" }, { v: "12", label: "12:00" }, { v: "19", label: "19:00" }]}
+              options={[{ v: "off", label: t("off2") }, { v: "8", label: "8:00" }, { v: "12", label: "12:00" }, { v: "19", label: "19:00" }]}
               onChange={async (v) => {
                 const hour = v === "off" ? undefined : Number(v);
                 const ok = await setDailyReminder(hour, "🍁 " + t("hello"), t("continue") + " →");
@@ -66,16 +66,16 @@ export default function SettingsScreen() {
 
       <Card style={{ gap: space(3) }}>
         <H2>{t("account")}</H2>
-        {demoMode ? <P sub>Demo mode — backend not configured (see README).</P> : me ? (
+        {demoMode ? <P sub>{t("demoMode")}</P> : me ? (
           <>
             <P>{me.email}</P>
-            <P sub>{premium ? "⭐ Premium" : "Free plan"}</P>
+            <P sub>{premium ? "⭐ Premium" : t("freePlan")}</P>
             {!premium && <Button title={t("unlock")} onPress={() => router.push("/premium")} />}
             {Platform.OS !== "web" && (
               <Button kind="secondary" title={t("restore")} loading={busy} onPress={async () => { setBusy(true); try { await restore(); await refreshMe(); } finally { setBusy(false); } }} />
             )}
             <Button kind="secondary" title={t("signOut")} onPress={signOut} />
-            <Button kind="ghost" title={t("deleteAccount")} onPress={() => confirm(t("deleteAccount"), "This permanently deletes your account and progress. Purchases made through Apple or Google must be managed in your store account.", deleteAccount)} />
+            <Button kind="ghost" title={t("deleteAccount")} onPress={() => confirm(t("deleteAccount"), t("deleteConfirm"), deleteAccount)} />
           </>
         ) : (
           <Button title={t("signIn")} onPress={signIn} />
@@ -85,7 +85,7 @@ export default function SettingsScreen() {
       <Card onPress={() => router.push("/glossary")}><Row><Text style={{ flex: 1, fontSize: 17, color: c.text }}>{t("glossary")}</Text><Text style={{ color: c.brand }}>›</Text></Row></Card>
       <View style={{ gap: space(1) }}>
         <P sub style={{ fontSize: 12, textAlign: "center" }}>{t("disclaimer")}</P>
-        <P sub style={{ fontSize: 12, textAlign: "center" }}>Study notes and questions are original works based on the official guide “Discover Canada” (IRCC).</P>
+        <P sub style={{ fontSize: 12, textAlign: "center" }}>{t("originalWork")}</P>
       </View>
     </Screen>
   );

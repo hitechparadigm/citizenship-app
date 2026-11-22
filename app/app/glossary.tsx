@@ -17,10 +17,10 @@ export default function Glossary() {
   return (
     <Screen>
       <Row><Pressable onPress={() => router.back()} hitSlop={12}><Text style={{ fontSize: 26, color: c.brand }}>‹</Text></Pressable><H1>{t("glossary")}</H1></Row>
-      <TextInput value={q} onChangeText={setQ} placeholder={lang === "fr" ? "Rechercher…" : "Search…"} placeholderTextColor={c.sub}
+      <TextInput value={q} onChangeText={setQ} placeholder={t("search")} placeholderTextColor={c.sub}
         style={{ backgroundColor: c.card, borderRadius: radius.sm, borderWidth: 1, borderColor: c.border, padding: 12, fontSize: 16, color: c.text }} />
       {items.map((g) => <Card key={g.term}><Text style={{ fontSize: 17, fontWeight: "700", color: c.text }}>{g.term}</Text><P sub>{g.def}</P></Card>)}
-      {!premium && <Card onPress={() => router.push("/premium")}><Row><Badge text="🔒" /><P style={{ flex: 1 }}>{content.counts?.glossary ?? ""} terms with Premium</P></Row></Card>}
+      {!premium && <Card onPress={() => router.push("/premium")}><Row><Badge text="🔒" /><P style={{ flex: 1 }}>{t("termsPremium")}</P></Row></Card>}
     </Screen>
   );
 }

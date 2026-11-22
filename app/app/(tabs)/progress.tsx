@@ -57,7 +57,7 @@ export default function ProgressScreen() {
         );
       })}
 
-      {exams.length > 0 && <H2>History</H2>}
+      {exams.length > 0 && <H2>{t("history")}</H2>}
       {exams.slice(0, 10).map((a) => (
         <Card key={a.id}>
           <Row>

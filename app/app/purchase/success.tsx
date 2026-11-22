@@ -35,7 +35,7 @@ export default function PurchaseSuccess() {
       <View style={{ alignItems: "center", gap: space(4), paddingTop: space(12) }}>
         {state === "working" && <><ActivityIndicator size="large" color={c.brand} /><P>{t("processing")}</P></>}
         {state === "ok" && <><Text style={{ fontSize: 64 }}>⭐</Text><H1>{t("thanks")}</H1><Button title={t("start")} onPress={() => router.replace("/")} style={{ alignSelf: "stretch" }} /></>}
-        {state === "error" && <><H1>Almost there</H1><P sub style={{ textAlign: "center" }}>We couldn't confirm your payment yet. If you were charged, it will appear shortly — refresh this page or contact support.</P><Button title={t("backHome")} onPress={() => router.replace("/")} style={{ alignSelf: "stretch" }} /></>}
+        {state === "error" && <><H1>{t("almost")}</H1><P sub style={{ textAlign: "center" }}>{t("notConfirmed")}</P><Button title={t("backHome")} onPress={() => router.replace("/")} style={{ alignSelf: "stretch" }} /></>}
       </View>
     </Screen>
   );

@@ -30,7 +30,7 @@ export default function Tests() {
       <H2>{t("freeTests")}</H2>
       {content.freeTests.map((ft) => (
         <Card key={ft.id} onPress={() => router.push({ pathname: "/quiz", params: { mode: "free", id: ft.id } })}>
-          <Row><Text style={{ fontSize: 22 }}>📝</Text><Text style={{ flex: 1, fontSize: 17, fontWeight: "600", color: c.text }}>{L(ft.title, lang)}</Text><Badge text="FREE" tone="good" /></Row>
+          <Row><Text style={{ fontSize: 22 }}>📝</Text><Text style={{ flex: 1, fontSize: 17, fontWeight: "600", color: c.text }}>{L(ft.title, lang)}</Text><Badge text={t("free")} tone="good" /></Row>
         </Card>
       ))}
 
