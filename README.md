@@ -30,7 +30,7 @@ scripts/    Deploy helpers
 ## Architecture
 
 ```
- iOS / Android app ──┐                          ┌── Cognito (sign-in: email, Google, Apple)
+ iOS / Android app ──┐                          ┌── Cognito (sign-in: email, Google, Facebook)
  Web app (CloudFront)├── API Gateway (HTTP) ── Lambda ──┼── DynamoDB (content, users, purchases, progress)
  Admin (CloudFront) ─┘                          ├── S3 content bucket → free.json (public via CloudFront)
                                                 │                     → full.json (signed URL, premium only)
@@ -160,6 +160,18 @@ Lambda, API Gateway, DynamoDB on-demand, S3 and CloudFront together cost about *
 ## Landing page
 
 `landing/build.mjs` generates a static bilingual landing page into `app/public/landing/` (English at `/`, French at `/fr/`), plus `robots.txt` and `sitemap.xml`. `deploy-frontends.mjs` runs it automatically with the live URLs. The CloudFront function in `infra/lib/stack.ts` shows the landing page at `/` to new visitors and search engines; anyone who has opened the app (cookie `app=1`, set by the app) goes straight to the app. The price and any sale banner come live from `/pricing` (Admin → Pricing). Social images: `python3 landing/og.py`.
+
+## Sign in with Google and Facebook
+
+The sign-in page (Cognito managed login) shows **Continue with Google** and **Continue with Facebook** once they are set up. Whatever button people use, they get **one account per email**: a pre sign-up trigger links Google/Facebook to the email account (creating it if needed), so Premium and progress follow the person.
+
+1. Deploy once and copy the **SocialRedirectUri** output (`https://citizenship-<account>.auth.ca-central-1.amazoncognito.com/oauth2/idpresponse`).
+2. **Google** — console.cloud.google.com → new project → *Google Auth Platform*: app name, support email, logo, privacy policy URL, authorized domain `amazoncognito.com` (and later your own domain). *Clients* → *Create client* → Web application → Authorized redirect URI = SocialRedirectUri. Keep the client ID and secret. Scopes: openid, email, profile (no Google review needed). Publish the app (In production).
+3. **Facebook** — developers.facebook.com → *Create app* → use case *Authenticate and request data from users with Facebook Login*. Add permission **email**. *Facebook Login → Settings* → Valid OAuth Redirect URIs = SocialRedirectUri. *App settings → Basic*: privacy policy URL, data deletion instructions URL, category, icon. Keep the App ID and App secret. Switch the app to **Live** (Meta may ask for business verification).
+4. Store the secrets: `aws secretsmanager create-secret --name citizenship/social --secret-string '{"GOOGLE_CLIENT_SECRET":"…","FACEBOOK_APP_SECRET":"…"}'` (use `put-secret-value` to change them later).
+5. Deploy with the IDs: `npm run deploy -- -c googleClientId=<id>.apps.googleusercontent.com -c facebookAppId=<app id>` (either one alone works too). Keep passing them on later deploys, or put them in `infra/cdk.json` → `context`.
+
+Note: until the app has its own domain, Google and Facebook show "amazoncognito.com" on their consent screens. A custom Cognito domain (e.g. `auth.yourdomain.ca`) fixes that.
 
 ## "How Canadian are you?" quiz
 

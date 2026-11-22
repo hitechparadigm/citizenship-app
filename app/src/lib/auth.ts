@@ -27,7 +27,7 @@ function fromResponse(r: AuthSession.TokenResponse, prevRefresh?: string): Token
   };
 }
 
-export async function signIn(lang: string = "en"): Promise<Tokens | null> {
+export async function signIn(lang: string = "en", retried = false): Promise<Tokens | null> {
   const request = new AuthSession.AuthRequest({
     clientId: config.clientId,
     scopes: ["openid", "email", "profile"],
@@ -36,6 +36,10 @@ export async function signIn(lang: string = "en"): Promise<Tokens | null> {
     extraParams: { lang },          // Cognito managed login supports en, fr, …
   });
   const result = await request.promptAsync(discovery);
+  // First Google/Facebook sign-in for an email that already has an account: Cognito links the two
+  // (pre sign-up trigger) and then reports "Already found an entry for username". A second try signs in.
+  const err = result.type === "error" ? `${result.params?.error_description ?? ""} ${result.error?.message ?? ""}` : "";
+  if (!retried && /already found an entry/i.test(err)) return signIn(lang, true);
   if (result.type !== "success") return null;
   const res = await AuthSession.exchangeCodeAsync(
     { clientId: config.clientId, code: result.params.code, redirectUri, extraParams: { code_verifier: request.codeVerifier! } },

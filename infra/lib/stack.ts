@@ -109,7 +109,48 @@ export class CitizenshipStack extends cdk.Stack {
       managedLoginVersion: cognito.ManagedLoginVersion.NEWER_MANAGED_LOGIN,
     });
 
-    // Social sign-in: add Google / Apple identity providers in the console (or here) once you have their client IDs.
+    // ── Social sign-in (Google, Facebook) ──
+    // Turned on by context: npm run deploy -- -c googleClientId=... -c facebookAppId=...
+    // The secrets live in the Secrets Manager secret "citizenship/social": {"GOOGLE_CLIENT_SECRET":"...","FACEBOOK_APP_SECRET":"..."}.
+    const googleClientId = this.node.tryGetContext("googleClientId");
+    const facebookAppId = this.node.tryGetContext("facebookAppId");
+    const idpNames = [cognito.UserPoolClientIdentityProvider.COGNITO];
+    const idps: cognito.UserPoolIdentityProviderBase[] = [];
+    if (googleClientId || facebookAppId) {
+      const social = secretsmanager.Secret.fromSecretNameV2(this, "SocialSecrets", "citizenship/social");
+      if (googleClientId) {
+        idps.push(new cognito.UserPoolIdentityProviderGoogle(this, "Google", {
+          userPool, clientId: googleClientId, clientSecretValue: social.secretValueFromJson("GOOGLE_CLIENT_SECRET"),
+          scopes: ["openid", "email", "profile"],
+          attributeMapping: { email: cognito.ProviderAttribute.GOOGLE_EMAIL, emailVerified: cognito.ProviderAttribute.other("email_verified"), givenName: cognito.ProviderAttribute.GOOGLE_GIVEN_NAME },
+        }));
+        idpNames.push(cognito.UserPoolClientIdentityProvider.GOOGLE);
+      }
+      if (facebookAppId) {
+        idps.push(new cognito.UserPoolIdentityProviderFacebook(this, "Facebook", {
+          userPool, clientId: facebookAppId, clientSecret: social.secretValueFromJson("FACEBOOK_APP_SECRET").unsafeUnwrap(),
+          scopes: ["public_profile", "email"],
+          attributeMapping: { email: cognito.ProviderAttribute.FACEBOOK_EMAIL, givenName: cognito.ProviderAttribute.FACEBOOK_FIRST_NAME },
+        }));
+        idpNames.push(cognito.UserPoolClientIdentityProvider.FACEBOOK);
+      }
+    }
+    // One account per email: Google/Facebook sign-ins are linked to the email user (see backend/src/triggers/preSignUp.ts).
+    const preSignUp = new nodejs.NodejsFunction(this, "PreSignUp", {
+      entry: path.join(__dirname, "../lambda/preSignUp.ts"),
+      runtime: lambda.Runtime.NODEJS_22_X,
+      architecture: lambda.Architecture.ARM_64,
+      timeout: cdk.Duration.seconds(5),
+      logGroup: new logs.LogGroup(this, "PreSignUpLogs", { retention: logs.RetentionDays.ONE_MONTH, removalPolicy: cdk.RemovalPolicy.DESTROY }),
+      bundling: { format: nodejs.OutputFormat.ESM, minify: true, externalModules: ["@aws-sdk/*"] },
+    });
+    // Wildcard pool ARN avoids a circular reference between the pool and its trigger.
+    preSignUp.addToRolePolicy(new iam.PolicyStatement({
+      actions: ["cognito-idp:ListUsers", "cognito-idp:AdminCreateUser", "cognito-idp:AdminSetUserPassword", "cognito-idp:AdminLinkProviderForUser"],
+      resources: [`arn:aws:cognito-idp:${this.region}:${this.account}:userpool/*`],
+    }));
+    userPool.addTrigger(cognito.UserPoolOperation.PRE_SIGN_UP, preSignUp);
+
     const appClient = userPool.addClient("AppClient", {
       generateSecret: false,
       authFlows: { userSrp: true },
@@ -119,9 +160,10 @@ export class CitizenshipStack extends cdk.Stack {
         callbackUrls: [`${appUrl}/auth`, "http://localhost:8081/auth", "citizenship://auth"],
         logoutUrls: [`${appUrl}/`, "http://localhost:8081/", "citizenship://"],
       },
-      supportedIdentityProviders: [cognito.UserPoolClientIdentityProvider.COGNITO],
+      supportedIdentityProviders: idpNames,
       refreshTokenValidity: cdk.Duration.days(365),
     });
+    idps.forEach((p) => appClient.node.addDependency(p));
     const adminClient = userPool.addClient("AdminClient", {
       generateSecret: false,
       oAuth: {
@@ -236,6 +278,8 @@ export class CitizenshipStack extends cdk.Stack {
 
     // ── Outputs (copy these into app/.env and admin/config.js) ──
     const out = (k: string, v: string) => new cdk.CfnOutput(this, k, { value: v });
+    // Paste into Google Cloud (Authorized redirect URI) and Meta (Valid OAuth Redirect URI).
+    out("SocialRedirectUri", `${domain.baseUrl()}/oauth2/idpresponse`);
     out("ApiUrl", api.apiEndpoint);
     out("AppUrl", appUrl);
     out("AdminUrl", adminUrl);
