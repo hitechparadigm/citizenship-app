@@ -188,7 +188,7 @@ export const questions = [
   // Immigration to the West
   ["history", "Between 1890 and 1914, which groups settled the Prairies in large numbers?",
     ["Immigrants from many countries, including Ukrainians, Poles, Germans and Scandinavians", "Only British settlers", "Only Americans", "Only French settlers"],
-    "Millions of immigrants, including many from Ukraine and Eastern Europe, farmed the Prairies."],
+    "The railway let immigrants, including 170,000 Ukrainians and 115,000 Poles, settle in the West before 1914."],
   ["history", "Which group of people helped develop the Prairies through farming after 1890, among many others?",
     ["Ukrainians", "Inuit", "Acadians", "Loyalists"],
     "Ukrainian settlers played a major role in building Prairie agriculture."],

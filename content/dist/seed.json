@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T19:28:18.528Z",
+  "version": "2026-11-22T19:29:55.072Z",
   "chapters": [
     {
       "id": "rights",
@@ -4265,25 +4265,31 @@
       "id": "q_cb89e1e0fa",
       "chapter": "history",
       "prompt": {
-        "en": "Which Indigenous peoples of the Great Lakes region, like the Iroquois, were farmers and hunters?"
+        "en": "Which Indigenous peoples of the Great Lakes region, like the Iroquois, were farmers and hunters?",
+        "fr": "Quels peuples autochtones de la région des Grands Lacs, comme les Iroquois, étaient agriculteurs et chasseurs?"
       },
       "options": [
         {
-          "en": "The Sioux"
+          "en": "The Sioux",
+          "fr": "Les Sioux"
         },
         {
-          "en": "The Dene"
+          "en": "The Dene",
+          "fr": "Les Dénés"
         },
         {
-          "en": "The Inuit"
+          "en": "The Inuit",
+          "fr": "Les Inuits"
         },
         {
-          "en": "The Huron-Wendat"
+          "en": "The Huron-Wendat",
+          "fr": "Les Hurons-Wendats"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The Huron-Wendat of the Great Lakes region, like the Iroquois, were farmers and hunters."
+        "en": "The Huron-Wendat of the Great Lakes region, like the Iroquois, were farmers and hunters.",
+        "fr": "Les Hurons-Wendats de la région des Grands Lacs, comme les Iroquois, étaient agriculteurs et chasseurs."
       },
       "freeSet": null,
       "status": "published"
@@ -4292,25 +4298,31 @@
       "id": "q_9243e06f48",
       "chapter": "history",
       "prompt": {
-        "en": "Which Indigenous peoples of the Northwest were hunter-gatherers?"
+        "en": "Which Indigenous peoples of the Northwest were hunter-gatherers?",
+        "fr": "Quels peuples autochtones du Nord-Ouest étaient des chasseurs-cueilleurs?"
       },
       "options": [
         {
-          "en": "The Haida and Salish"
+          "en": "The Haida and Salish",
+          "fr": "Les Haïdas et les Salish"
         },
         {
-          "en": "The Cree and Dene"
+          "en": "The Cree and Dene",
+          "fr": "Les Cris et les Dénés"
         },
         {
-          "en": "The Mi'kmaq and Maliseet"
+          "en": "The Mi'kmaq and Maliseet",
+          "fr": "Les Micmacs et les Malécites"
         },
         {
-          "en": "The Iroquois and Huron"
+          "en": "The Iroquois and Huron",
+          "fr": "Les Iroquois et les Hurons"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "The Cree and Dene of the Northwest lived by hunting and gathering."
+        "en": "The Cree and Dene of the Northwest lived by hunting and gathering.",
+        "fr": "Les Cris et les Dénés du Nord-Ouest vivaient de la chasse et de la cueillette."
       },
       "freeSet": null,
       "status": "published"
@@ -4319,25 +4331,31 @@
       "id": "q_9edd98607b",
       "chapter": "history",
       "prompt": {
-        "en": "Which people were nomadic and followed the bison herds on the Prairies?"
+        "en": "Which people were nomadic and followed the bison herds on the Prairies?",
+        "fr": "Quel peuple était nomade et suivait les troupeaux de bisons dans les Prairies?"
       },
       "options": [
         {
-          "en": "The Inuit"
+          "en": "The Inuit",
+          "fr": "Les Inuits"
         },
         {
-          "en": "The Sioux"
+          "en": "The Sioux",
+          "fr": "Les Sioux"
         },
         {
-          "en": "The Huron"
+          "en": "The Huron",
+          "fr": "Les Hurons"
         },
         {
-          "en": "The Mohawk"
+          "en": "The Mohawk",
+          "fr": "Les Mohawks"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "The Sioux followed the bison (buffalo) herds across the plains."
+        "en": "The Sioux followed the bison (buffalo) herds across the plains.",
+        "fr": "Les Sioux étaient nomades et suivaient les troupeaux de bisons."
       },
       "freeSet": null,
       "status": "published"
@@ -4346,25 +4364,31 @@
       "id": "q_c6830b8cc9",
       "chapter": "history",
       "prompt": {
-        "en": "How did the Inuit traditionally survive?"
+        "en": "How did the Inuit traditionally survive?",
+        "fr": "Comment les Inuits vivaient-ils traditionnellement?"
       },
       "options": [
         {
-          "en": "By trading furs with the French"
+          "en": "By trading furs with the French",
+          "fr": "Du commerce des fourrures avec les Français"
         },
         {
-          "en": "By fishing for salmon on the Pacific coast"
+          "en": "By fishing for salmon on the Pacific coast",
+          "fr": "De la pêche au saumon sur la côte du Pacifique"
         },
         {
-          "en": "By growing corn and squash"
+          "en": "By growing corn and squash",
+          "fr": "De la culture du maïs et de la courge"
         },
         {
-          "en": "By living off Arctic wildlife"
+          "en": "By living off Arctic wildlife",
+          "fr": "De la faune arctique"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The Inuit lived off Arctic wildlife such as seals, whales and caribou."
+        "en": "The Inuit lived off Arctic wildlife such as seals, whales and caribou.",
+        "fr": "Les Inuits vivaient de la faune arctique."
       },
       "freeSet": null,
       "status": "published"
@@ -4373,25 +4397,31 @@
       "id": "q_7155c7f98a",
       "chapter": "history",
       "prompt": {
-        "en": "How did Indigenous peoples on the West Coast preserve fish?"
+        "en": "How did Indigenous peoples on the West Coast preserve fish?",
+        "fr": "Comment les peuples autochtones de la côte Ouest conservaient-ils le poisson?"
       },
       "options": [
         {
-          "en": "By canning it"
+          "en": "By canning it",
+          "fr": "En le mettant en conserve"
         },
         {
-          "en": "By freezing it in ice houses"
+          "en": "By freezing it in ice houses",
+          "fr": "En le congelant dans des glacières"
         },
         {
-          "en": "By salting it in barrels"
+          "en": "By salting it in barrels",
+          "fr": "En le salant dans des barils"
         },
         {
-          "en": "By drying and smoking it"
+          "en": "By drying and smoking it",
+          "fr": "En le séchant et en le fumant"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "West Coast peoples preserved fish by drying and smoking it, and were skilled fishermen."
+        "en": "West Coast peoples preserved fish by drying and smoking it, and were skilled fishermen.",
+        "fr": "Les Autochtones de la côte Ouest conservaient le poisson en le séchant et en le fumant."
       },
       "freeSet": null,
       "status": "published"
@@ -4400,25 +4430,31 @@
       "id": "q_96f35719b9",
       "chapter": "history",
       "prompt": {
-        "en": "What did the Royal Proclamation of 1763 establish?"
+        "en": "What did the Royal Proclamation of 1763 establish?",
+        "fr": "Qu'a établi la Proclamation royale de 1763?"
       },
       "options": [
         {
-          "en": "The basis for negotiating treaties with First Nations"
+          "en": "The basis for negotiating treaties with First Nations",
+          "fr": "Les fondements de la négociation des traités avec les Premières Nations"
         },
         {
-          "en": "The border with the United States"
+          "en": "The border with the United States",
+          "fr": "La frontière avec les États-Unis"
         },
         {
-          "en": "French as an official language"
+          "en": "French as an official language",
+          "fr": "Le français comme langue officielle"
         },
         {
-          "en": "The Dominion of Canada"
+          "en": "The Dominion of Canada",
+          "fr": "Le Dominion du Canada"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "King George III's Royal Proclamation of 1763 set the basis for treaties with First Nations."
+        "en": "King George III's Royal Proclamation of 1763 set the basis for treaties with First Nations.",
+        "fr": "La Proclamation royale du roi George III (1763) a garanti les droits territoriaux et établi les fondements de la négociation des traités."
       },
       "freeSet": null,
       "status": "published"
@@ -4427,25 +4463,31 @@
       "id": "q_7221f94a14",
       "chapter": "history",
       "prompt": {
-        "en": "On what island did Pierre de Monts and Samuel de Champlain found the first European settlement north of Florida in 1604?"
+        "en": "On what island did Pierre de Monts and Samuel de Champlain found the first European settlement north of Florida in 1604?",
+        "fr": "Sur quelle île Pierre de Monts et Samuel de Champlain ont-ils fondé le premier établissement européen au nord de la Floride, en 1604?"
       },
       "options": [
         {
-          "en": "Cape Breton Island"
+          "en": "Cape Breton Island",
+          "fr": "L'île du Cap-Breton"
         },
         {
-          "en": "St. Croix Island"
+          "en": "St. Croix Island",
+          "fr": "L'île Sainte-Croix"
         },
         {
-          "en": "Newfoundland"
+          "en": "Newfoundland",
+          "fr": "Terre-Neuve"
         },
         {
-          "en": "Prince Edward Island"
+          "en": "Prince Edward Island",
+          "fr": "L'Île-du-Prince-Édouard"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "The 1604 settlement was on St. Croix Island; it later moved to Port-Royal in present-day Nova Scotia."
+        "en": "The 1604 settlement was on St. Croix Island; it later moved to Port-Royal in present-day Nova Scotia.",
+        "fr": "Le premier établissement (1604) était sur l'île Sainte-Croix (Maine actuel), puis à Port-Royal, en Acadie (Nouvelle-Écosse actuelle)."
       },
       "freeSet": null,
       "status": "published"
@@ -4454,25 +4496,31 @@
       "id": "q_4790101216",
       "chapter": "history",
       "prompt": {
-        "en": "With which Indigenous peoples did Champlain form alliances?"
+        "en": "With which Indigenous peoples did Champlain form alliances?",
+        "fr": "Avec quels peuples autochtones Champlain a-t-il conclu des alliances?"
       },
       "options": [
         {
-          "en": "The Inuit and Dene"
+          "en": "The Inuit and Dene",
+          "fr": "Les Inuits et les Dénés"
         },
         {
-          "en": "The Sioux and Cree"
+          "en": "The Sioux and Cree",
+          "fr": "Les Sioux et les Cris"
         },
         {
-          "en": "The Iroquois and Mohawk"
+          "en": "The Iroquois and Mohawk",
+          "fr": "Les Iroquois et les Mohawks"
         },
         {
-          "en": "The Algonquin, Montagnais (Innu) and Huron"
+          "en": "The Algonquin, Montagnais (Innu) and Huron",
+          "fr": "Les Algonquins, les Montagnais (Innus) et les Hurons"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Champlain allied with the Algonquin, Montagnais and Huron, who were enemies of the Iroquois."
+        "en": "Champlain allied with the Algonquin, Montagnais and Huron, who were enemies of the Iroquois.",
+        "fr": "Champlain s'est allié aux Algonquins, aux Montagnais et aux Hurons, ennemis historiques des Iroquois."
       },
       "freeSet": null,
       "status": "published"
@@ -4481,25 +4529,31 @@
       "id": "q_876dd236e1",
       "chapter": "history",
       "prompt": {
-        "en": "Which product drove the fur-trade economy in New France?"
+        "en": "Which product drove the fur-trade economy in New France?",
+        "fr": "Quel produit était au cœur de la traite des fourrures en Nouvelle-France?"
       },
       "options": [
         {
-          "en": "Fox furs"
+          "en": "Fox furs",
+          "fr": "Les fourrures de renard"
         },
         {
-          "en": "Seal skins"
+          "en": "Seal skins",
+          "fr": "Les peaux de phoque"
         },
         {
-          "en": "Bison hides"
+          "en": "Bison hides",
+          "fr": "Les peaux de bison"
         },
         {
-          "en": "Beaver pelts"
+          "en": "Beaver pelts",
+          "fr": "Les peaux de castor"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "European demand for beaver pelts drove the fur trade between the French and Indigenous peoples."
+        "en": "European demand for beaver pelts drove the fur trade between the French and Indigenous peoples.",
+        "fr": "La traite des fourrures était stimulée par la demande de peaux de castor en Europe."
       },
       "freeSet": null,
       "status": "published"
@@ -4508,25 +4562,31 @@
       "id": "q_f2a59d77ff",
       "chapter": "history",
       "prompt": {
-        "en": "What were the 'coureurs des bois' and 'voyageurs'?"
+        "en": "What were the 'coureurs des bois' and 'voyageurs'?",
+        "fr": "Qui étaient les « coureurs des bois » et les « voyageurs »?"
       },
       "options": [
         {
-          "en": "Members of the colonial assembly"
+          "en": "Members of the colonial assembly",
+          "fr": "Des membres de l'assemblée coloniale"
         },
         {
-          "en": "Catholic missionaries"
+          "en": "Catholic missionaries",
+          "fr": "Des missionnaires catholiques"
         },
         {
-          "en": "British soldiers in New France"
+          "en": "British soldiers in New France",
+          "fr": "Des soldats britanniques en Nouvelle-France"
         },
         {
-          "en": "French fur traders who travelled by canoe and on foot"
+          "en": "French fur traders who travelled by canoe and on foot",
+          "fr": "Des marchands de fourrures qui voyageaient en canot"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Coureurs des bois and voyageurs travelled the rivers and forests to trade furs with Indigenous peoples."
+        "en": "Coureurs des bois and voyageurs travelled the rivers and forests to trade furs with Indigenous peoples.",
+        "fr": "Ces hommes habiles et courageux voyageaient en canot et ont noué de solides alliances avec les Premières Nations."
       },
       "freeSet": null,
       "status": "published"
@@ -4535,25 +4595,31 @@
       "id": "q_37a0d4ff69",
       "chapter": "history",
       "prompt": {
-        "en": "For about 100 years after 1670, who did the Hudson's Bay Company compete with in the fur trade?"
+        "en": "For about 100 years after 1670, who did the Hudson's Bay Company compete with in the fur trade?",
+        "fr": "Pendant une centaine d'années après 1670, contre qui la Compagnie de la Baie d'Hudson a-t-elle rivalisé dans la traite des fourrures?"
       },
       "options": [
         {
-          "en": "The Royal Navy"
+          "en": "The Royal Navy",
+          "fr": "La Marine royale"
         },
         {
-          "en": "The Dutch East India Company"
+          "en": "The Dutch East India Company",
+          "fr": "La Compagnie néerlandaise des Indes orientales"
         },
         {
-          "en": "Montreal-based traders"
+          "en": "Montreal-based traders",
+          "fr": "Des commerçants établis à Montréal"
         },
         {
-          "en": "American railway companies"
+          "en": "American railway companies",
+          "fr": "Des compagnies ferroviaires américaines"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The HBC competed with Montreal-based traders; the canoe men were called voyageurs and coureurs des bois."
+        "en": "The HBC competed with Montreal-based traders; the canoe men were called voyageurs and coureurs des bois.",
+        "fr": "La Compagnie de la Baie d'Hudson a rivalisé avec des commerçants de Montréal; les hommes qui voyageaient en canot s'appelaient voyageurs et coureurs des bois."
       },
       "freeSet": null,
       "status": "published"
@@ -4562,25 +4628,31 @@
       "id": "q_c5baeb80f6",
       "chapter": "history",
       "prompt": {
-        "en": "Which French governor refused to surrender Quebec to the English in 1690, replying that his cannons would answer?"
+        "en": "Which French governor refused to surrender Quebec to the English in 1690, replying that his cannons would answer?",
+        "fr": "Quel gouverneur français a refusé de livrer Québec aux Anglais en 1690, répondant que ses canons parleraient?"
       },
       "options": [
         {
-          "en": "Samuel de Champlain"
+          "en": "Samuel de Champlain",
+          "fr": "Samuel de Champlain"
         },
         {
-          "en": "Pierre Le Moyne d'Iberville"
+          "en": "Pierre Le Moyne d'Iberville",
+          "fr": "Pierre Le Moyne d'Iberville"
         },
         {
-          "en": "Marquis de Montcalm"
+          "en": "Marquis de Montcalm",
+          "fr": "Le marquis de Montcalm"
         },
         {
-          "en": "Count Frontenac"
+          "en": "Count Frontenac",
+          "fr": "Le comte de Frontenac"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Count Frontenac famously refused to surrender Quebec in 1690."
+        "en": "Count Frontenac famously refused to surrender Quebec in 1690.",
+        "fr": "Le comte de Frontenac a refusé de rendre Québec en 1690 : « Je n'ai point de réponse à faire à votre général que par la bouche de mes canons! »"
       },
       "freeSet": null,
       "status": "published"
@@ -4589,25 +4661,31 @@
       "id": "q_53283991e0",
       "chapter": "history",
       "prompt": {
-        "en": "Who was a French hero of New France who won many victories over the English from James Bay to Nevis?"
+        "en": "Who was a French hero of New France who won many victories over the English from James Bay to Nevis?",
+        "fr": "Quel héros de la Nouvelle-France a remporté de nombreuses victoires sur les Anglais, de la baie James jusqu'à Nevis?"
       },
       "options": [
         {
-          "en": "Count Frontenac"
+          "en": "Count Frontenac",
+          "fr": "Le comte de Frontenac"
         },
         {
-          "en": "Jacques Cartier"
+          "en": "Jacques Cartier",
+          "fr": "Jacques Cartier"
         },
         {
-          "en": "Pierre Le Moyne, Sieur d'Iberville"
+          "en": "Pierre Le Moyne, Sieur d'Iberville",
+          "fr": "Pierre Le Moyne, sieur d'Iberville"
         },
         {
-          "en": "Louis Riel"
+          "en": "Louis Riel",
+          "fr": "Louis Riel"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Pierre Le Moyne d'Iberville won victories over the English in many places."
+        "en": "Pierre Le Moyne d'Iberville won victories over the English in many places.",
+        "fr": "Pierre Le Moyne d'Iberville a remporté de nombreuses victoires contre les Anglais à la fin du XVIIe et au début du XVIIIe siècle."
       },
       "freeSet": null,
       "status": "published"
@@ -4616,25 +4694,31 @@
       "id": "q_92f86a5e6d",
       "chapter": "history",
       "prompt": {
-        "en": "Which two commanders were killed at the Battle of the Plains of Abraham?"
+        "en": "Which two commanders were killed at the Battle of the Plains of Abraham?",
+        "fr": "Quels deux commandants ont été tués lors de la bataille des plaines d'Abraham?"
       },
       "options": [
         {
-          "en": "Sir Isaac Brock and Tecumseh"
+          "en": "Sir Isaac Brock and Tecumseh",
+          "fr": "Sir Isaac Brock et Tecumseh"
         },
         {
-          "en": "Count Frontenac and Champlain"
+          "en": "Count Frontenac and Champlain",
+          "fr": "Le comte de Frontenac et Champlain"
         },
         {
-          "en": "John Cabot and Jacques Cartier"
+          "en": "John Cabot and Jacques Cartier",
+          "fr": "Jean Cabot et Jacques Cartier"
         },
         {
-          "en": "Brigadier James Wolfe and the Marquis de Montcalm"
+          "en": "Brigadier James Wolfe and the Marquis de Montcalm",
+          "fr": "Le brigadier James Wolfe et le marquis de Montcalm"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Both the British commander Wolfe and the French commander Montcalm died in the 1759 battle."
+        "en": "Both the British commander Wolfe and the French commander Montcalm died in the 1759 battle.",
+        "fr": "Les commandants des deux armées, Wolfe et Montcalm, ont été tués en menant leurs troupes en 1759."
       },
       "freeSet": null,
       "status": "published"
@@ -4643,25 +4727,31 @@
       "id": "q_633b768b36",
       "chapter": "history",
       "prompt": {
-        "en": "After the British conquest, what was the colony of New France renamed?"
+        "en": "After the British conquest, what was the colony of New France renamed?",
+        "fr": "Après la conquête britannique, comment la colonie a-t-elle été renommée?"
       },
       "options": [
         {
-          "en": "Rupert's Land"
+          "en": "Rupert's Land",
+          "fr": "La Terre de Rupert"
         },
         {
-          "en": "Upper Canada"
+          "en": "Upper Canada",
+          "fr": "Le Haut-Canada"
         },
         {
-          "en": "The Province of Quebec"
+          "en": "The Province of Quebec",
+          "fr": "La Province de Québec"
         },
         {
-          "en": "Lower Canada"
+          "en": "Lower Canada",
+          "fr": "Le Bas-Canada"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "After 1763, New France became the Province of Quebec."
+        "en": "After 1763, New France became the Province of Quebec.",
+        "fr": "Après la guerre, la Grande-Bretagne a renommé la colonie « Province de Québec »."
       },
       "freeSet": null,
       "status": "published"
@@ -4670,25 +4760,31 @@
       "id": "q_c6647c4f64",
       "chapter": "history",
       "prompt": {
-        "en": "Who led thousands of Loyalist Mohawk Indians into Canada?"
+        "en": "Who led thousands of Loyalist Mohawk Indians into Canada?",
+        "fr": "Qui a mené des milliers de Mohawks loyalistes au Canada?"
       },
       "options": [
         {
-          "en": "Big Bear"
+          "en": "Big Bear",
+          "fr": "Gros-Ours"
         },
         {
-          "en": "Poundmaker"
+          "en": "Poundmaker",
+          "fr": "Poundmaker"
         },
         {
-          "en": "Tecumseh"
+          "en": "Tecumseh",
+          "fr": "Tecumseh"
         },
         {
-          "en": "Joseph Brant (Thayendanegea)"
+          "en": "Joseph Brant (Thayendanegea)",
+          "fr": "Joseph Brant (Thayendanegea)"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Mohawk chief Joseph Brant led Loyalist Mohawks to what is now Ontario."
+        "en": "Mohawk chief Joseph Brant led Loyalist Mohawks to what is now Ontario.",
+        "fr": "Joseph Brant a conduit des milliers de Mohawks loyalistes au Canada."
       },
       "freeSet": null,
       "status": "published"
@@ -4697,25 +4793,31 @@
       "id": "q_92922576dd",
       "chapter": "history",
       "prompt": {
-        "en": "About how many Black Loyalists came to Nova Scotia after the American Revolution?"
+        "en": "About how many Black Loyalists came to Nova Scotia after the American Revolution?",
+        "fr": "Environ combien de loyalistes noirs sont venus en Nouvelle-Écosse après la Révolution américaine?"
       },
       "options": [
         {
-          "en": "About 300"
+          "en": "About 300",
+          "fr": "Environ 300"
         },
         {
-          "en": "About 100,000"
+          "en": "About 100,000",
+          "fr": "Environ 100 000"
         },
         {
-          "en": "About 3,000"
+          "en": "About 3,000",
+          "fr": "Environ 3 000"
         },
         {
-          "en": "About 30,000"
+          "en": "About 30,000",
+          "fr": "Environ 30 000"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Some 3,000 Black Loyalists came; some later moved to Sierra Leone in 1792."
+        "en": "Some 3,000 Black Loyalists came; some later moved to Sierra Leone in 1792.",
+        "fr": "Environ 3 000 loyalistes noirs, affranchis et esclaves, sont venus chercher une vie meilleure; certains sont partis en Sierra Leone en 1792."
       },
       "freeSet": null,
       "status": "published"
@@ -4724,25 +4826,31 @@
       "id": "q_621db968eb",
       "chapter": "history",
       "prompt": {
-        "en": "In 1792, some Black Nova Scotians moved to establish which settlement in Africa?"
+        "en": "In 1792, some Black Nova Scotians moved to establish which settlement in Africa?",
+        "fr": "En 1792, quelle colonie certains Noirs de la Nouvelle-Écosse ont-ils fondée en Afrique?"
       },
       "options": [
         {
-          "en": "Accra, Ghana"
+          "en": "Accra, Ghana",
+          "fr": "Accra, au Ghana"
         },
         {
-          "en": "Lagos, Nigeria"
+          "en": "Lagos, Nigeria",
+          "fr": "Lagos, au Nigeria"
         },
         {
-          "en": "Cape Town, South Africa"
+          "en": "Cape Town, South Africa",
+          "fr": "Le Cap, en Afrique du Sud"
         },
         {
-          "en": "Freetown, Sierra Leone"
+          "en": "Freetown, Sierra Leone",
+          "fr": "Freetown, en Sierra Leone"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Some Black Loyalists left Nova Scotia to found Freetown, Sierra Leone."
+        "en": "Some Black Loyalists left Nova Scotia to found Freetown, Sierra Leone.",
+        "fr": "Des Néo-Écossais noirs, à qui l'on avait donné de mauvaises terres, ont fondé Freetown (Sierra Leone), une colonie britannique pour esclaves affranchis."
       },
       "freeSet": null,
       "status": "published"
@@ -4751,25 +4859,31 @@
       "id": "q_e20becfbdd",
       "chapter": "history",
       "prompt": {
-        "en": "Where was the first representative assembly in what is now Canada elected, in 1758?"
+        "en": "Where was the first representative assembly in what is now Canada elected, in 1758?",
+        "fr": "Où la première assemblée représentative du Canada actuel a-t-elle été élue, en 1758?"
       },
       "options": [
         {
-          "en": "Quebec City"
+          "en": "Quebec City",
+          "fr": "À Québec"
         },
         {
-          "en": "Kingston, Ontario"
+          "en": "Kingston, Ontario",
+          "fr": "À Kingston, en Ontario"
         },
         {
-          "en": "Charlottetown, PEI"
+          "en": "Charlottetown, PEI",
+          "fr": "À Charlottetown, à l'Î.-P.-É."
         },
         {
-          "en": "Halifax, Nova Scotia"
+          "en": "Halifax, Nova Scotia",
+          "fr": "À Halifax, en Nouvelle-Écosse"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Nova Scotia's assembly was elected in Halifax in 1758; PEI followed in 1773 and New Brunswick in 1785."
+        "en": "Nova Scotia's assembly was elected in Halifax in 1758; PEI followed in 1773 and New Brunswick in 1785.",
+        "fr": "La première assemblée représentative a été élue à Halifax en 1758; l'Î.-P.-É. a suivi en 1773 et le Nouveau-Brunswick en 1785."
       },
       "freeSet": null,
       "status": "published"
@@ -4778,25 +4892,31 @@
       "id": "q_c23bc15855",
       "chapter": "history",
       "prompt": {
-        "en": "Which act of 1791 also made the name 'Canada' official?"
+        "en": "Which act of 1791 also made the name 'Canada' official?",
+        "fr": "Quelle loi de 1791 a aussi rendu officiel le nom « Canada »?"
       },
       "options": [
         {
-          "en": "The Constitutional Act"
+          "en": "The Constitutional Act",
+          "fr": "L'Acte constitutionnel"
         },
         {
-          "en": "The British North America Act"
+          "en": "The British North America Act",
+          "fr": "L'Acte de l'Amérique du Nord britannique"
         },
         {
-          "en": "The Act of Union"
+          "en": "The Act of Union",
+          "fr": "L'Acte d'Union"
         },
         {
-          "en": "The Quebec Act"
+          "en": "The Quebec Act",
+          "fr": "L'Acte de Québec"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "The Constitutional Act of 1791 created Upper and Lower Canada and made 'Canada' official."
+        "en": "The Constitutional Act of 1791 created Upper and Lower Canada and made 'Canada' official.",
+        "fr": "L'Acte constitutionnel de 1791 a créé le Haut-Canada et le Bas-Canada, et le nom Canada est devenu officiel."
       },
       "freeSet": null,
       "status": "published"
@@ -4805,25 +4925,31 @@
       "id": "q_398db07532",
       "chapter": "history",
       "prompt": {
-        "en": "Who was the Lieutenant Governor of Upper Canada who helped move toward abolishing slavery?"
+        "en": "Who was the Lieutenant Governor of Upper Canada who helped move toward abolishing slavery?",
+        "fr": "Quel lieutenant-gouverneur du Haut-Canada a contribué au mouvement vers l'abolition de l'esclavage?"
       },
       "options": [
         {
-          "en": "Sir Isaac Brock"
+          "en": "Sir Isaac Brock",
+          "fr": "Sir Isaac Brock"
         },
         {
-          "en": "Lord Elgin"
+          "en": "Lord Elgin",
+          "fr": "Lord Elgin"
         },
         {
-          "en": "Lord Durham"
+          "en": "Lord Durham",
+          "fr": "Lord Durham"
         },
         {
-          "en": "John Graves Simcoe"
+          "en": "John Graves Simcoe",
+          "fr": "John Graves Simcoe"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Simcoe, Upper Canada's first Lieutenant Governor, supported the 1793 law against slavery."
+        "en": "Simcoe, Upper Canada's first Lieutenant Governor, supported the 1793 law against slavery.",
+        "fr": "Simcoe, premier lieutenant-gouverneur du Haut-Canada et fondateur de York (Toronto), a fait du Haut-Canada la première province de l'Empire à s'engager vers l'abolition."
       },
       "freeSet": null,
       "status": "published"
@@ -4832,25 +4958,31 @@
       "id": "q_14ac046ce3",
       "chapter": "history",
       "prompt": {
-        "en": "What was the 'Underground Railroad'?"
+        "en": "What was the 'Underground Railroad'?",
+        "fr": "Qu'était le « chemin de fer clandestin »?"
       },
       "options": [
         {
-          "en": "A secret tunnel under Montreal"
+          "en": "A secret tunnel under Montreal",
+          "fr": "Un tunnel secret sous Montréal"
         },
         {
-          "en": "A network that helped slaves escape from the United States to Canada"
+          "en": "A network that helped slaves escape from the United States to Canada",
+          "fr": "Un réseau qui aidait les esclaves à fuir les États-Unis vers le Canada"
         },
         {
-          "en": "The first railway in Canada"
+          "en": "The first railway in Canada",
+          "fr": "Le premier chemin de fer du Canada"
         },
         {
-          "en": "A smuggling route during the War of 1812"
+          "en": "A smuggling route during the War of 1812",
+          "fr": "Une route de contrebande pendant la guerre de 1812"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Thousands of slaves escaped to freedom in Canada through the Underground Railroad."
+        "en": "Thousands of slaves escaped to freedom in Canada through the Underground Railroad.",
+        "fr": "Des milliers d'esclaves ont fui les États-Unis en suivant l'étoile du Nord et se sont établis au Canada grâce à ce réseau chrétien antiesclavagiste."
       },
       "freeSet": null,
       "status": "published"
@@ -4859,25 +4991,31 @@
       "id": "q_8de6bcda3f",
       "chapter": "history",
       "prompt": {
-        "en": "Who became the first woman publisher in Canada and was an anti-slavery activist?"
+        "en": "Who became the first woman publisher in Canada and was an anti-slavery activist?",
+        "fr": "Quelle militante antiesclavagiste est devenue la première éditrice de journal au Canada?"
       },
       "options": [
         {
-          "en": "Laura Secord"
+          "en": "Laura Secord",
+          "fr": "Laura Secord"
         },
         {
-          "en": "Mary Ann Shadd Cary"
+          "en": "Mary Ann Shadd Cary",
+          "fr": "Mary Ann Shadd Cary"
         },
         {
-          "en": "Nellie McClung"
+          "en": "Nellie McClung",
+          "fr": "Nellie McClung"
         },
         {
-          "en": "Emily Carr"
+          "en": "Emily Carr",
+          "fr": "Emily Carr"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Mary Ann Shadd Cary published the Provincial Freeman newspaper in the 1850s."
+        "en": "Mary Ann Shadd Cary published the Provincial Freeman newspaper in the 1850s.",
+        "fr": "En 1853, Mary Ann Shadd Cary a contribué à fonder et a dirigé The Provincial Freeman."
       },
       "freeSet": null,
       "status": "published"
@@ -4886,25 +5024,31 @@
       "id": "q_734215eb9b",
       "chapter": "history",
       "prompt": {
-        "en": "When did the first companies trade on the Montreal Stock Exchange?"
+        "en": "When did the first companies trade on the Montreal Stock Exchange?",
+        "fr": "Quand la Bourse de Montréal a-t-elle ouvert ses portes?"
       },
       "options": [
         {
-          "en": "1759"
+          "en": "1759",
+          "fr": "1759"
         },
         {
-          "en": "1832"
+          "en": "1832",
+          "fr": "1832"
         },
         {
-          "en": "1867"
+          "en": "1867",
+          "fr": "1867"
         },
         {
-          "en": "1905"
+          "en": "1905",
+          "fr": "1905"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Companies first traded on the Montreal Stock Exchange in 1832."
+        "en": "Companies first traded on the Montreal Stock Exchange in 1832.",
+        "fr": "La Bourse de Montréal a ouvert en 1832."
       },
       "freeSet": null,
       "status": "published"
@@ -4913,25 +5057,31 @@
       "id": "q_986ac2b1bf",
       "chapter": "history",
       "prompt": {
-        "en": "What was Canada's early economy largely based on?"
+        "en": "What was Canada's early economy largely based on?",
+        "fr": "Sur quoi reposait surtout l'économie du Canada pendant des siècles?"
       },
       "options": [
         {
-          "en": "Banking and finance"
+          "en": "Banking and finance",
+          "fr": "Les banques et la finance"
         },
         {
-          "en": "Farming, exporting natural resources such as fur, timber and fish"
+          "en": "Farming, exporting natural resources such as fur, timber and fish",
+          "fr": "L'agriculture et l'exportation de ressources naturelles comme la fourrure, le poisson et le bois"
         },
         {
-          "en": "Manufacturing cars"
+          "en": "Manufacturing cars",
+          "fr": "La construction automobile"
         },
         {
-          "en": "Gold mining only"
+          "en": "Gold mining only",
+          "fr": "Seulement l'extraction de l'or"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "For most of its history, Canada's economy relied on farming and exporting natural resources."
+        "en": "For most of its history, Canada's economy relied on farming and exporting natural resources.",
+        "fr": "Pendant des siècles, l'économie reposait sur l'agriculture et l'exportation de ressources naturelles transportées par routes, lacs, rivières et canaux."
       },
       "freeSet": null,
       "status": "published"
@@ -4940,25 +5090,31 @@
       "id": "q_52ef6b60b6",
       "chapter": "history",
       "prompt": {
-        "en": "Why did the United States invade Canada in 1812?"
+        "en": "Why did the United States invade Canada in 1812?",
+        "fr": "Pourquoi les États-Unis ont-ils envahi le Canada en 1812?"
       },
       "options": [
         {
-          "en": "To free Canadian slaves"
+          "en": "To free Canadian slaves",
+          "fr": "Pour libérer les esclaves canadiens"
         },
         {
-          "en": "Canada had attacked the United States"
+          "en": "Canada had attacked the United States",
+          "fr": "Le Canada avait attaqué les États-Unis"
         },
         {
-          "en": "To end the fur trade"
+          "en": "To end the fur trade",
+          "fr": "Pour mettre fin à la traite des fourrures"
         },
         {
-          "en": "Americans resented British interference with their shipping and believed Canada would be easy to conquer"
+          "en": "Americans resented British interference with their shipping and believed Canada would be easy to conquer",
+          "fr": "Les Américains reprochaient aux Britanniques d'entraver leur commerce maritime et croyaient le Canada facile à conquérir"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "After Trafalgar the Royal Navy ruled the seas; Americans resented British interference with their shipping and invaded in June 1812."
+        "en": "After Trafalgar the Royal Navy ruled the seas; Americans resented British interference with their shipping and invaded in June 1812.",
+        "fr": "Après Trafalgar, la Marine royale régnait sur les mers; les Américains, irrités, ont envahi le Canada en juin 1812, croyant la conquête facile."
       },
       "freeSet": null,
       "status": "published"
@@ -4967,25 +5123,31 @@
       "id": "q_0cbe4850d3",
       "chapter": "history",
       "prompt": {
-        "en": "Which Shawnee chief fought alongside Brock in the War of 1812?"
+        "en": "Which Shawnee chief fought alongside Brock in the War of 1812?",
+        "fr": "Quel chef shawnee a combattu aux côtés de Brock pendant la guerre de 1812?"
       },
       "options": [
         {
-          "en": "Big Bear"
+          "en": "Big Bear",
+          "fr": "Gros-Ours"
         },
         {
-          "en": "Crowfoot"
+          "en": "Crowfoot",
+          "fr": "Pied-de-Corbeau"
         },
         {
-          "en": "Joseph Brant"
+          "en": "Joseph Brant",
+          "fr": "Joseph Brant"
         },
         {
-          "en": "Tecumseh"
+          "en": "Tecumseh",
+          "fr": "Tecumseh"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Tecumseh led First Nations warriors in support of the British and Canadians."
+        "en": "Tecumseh led First Nations warriors in support of the British and Canadians.",
+        "fr": "Des volontaires canadiens et des Premières Nations, dont les Shawnees du chef Tecumseh, ont appuyé les soldats britanniques."
       },
       "freeSet": null,
       "status": "published"
@@ -4994,25 +5156,31 @@
       "id": "q_7a9a71b1b4",
       "chapter": "history",
       "prompt": {
-        "en": "Who led about 460 soldiers, mostly French Canadians, to turn back 4,000 American invaders at Châteauguay in 1813?"
+        "en": "Who led about 460 soldiers, mostly French Canadians, to turn back 4,000 American invaders at Châteauguay in 1813?",
+        "fr": "Qui, avec 460 soldats surtout canadiens-français, a repoussé 4 000 envahisseurs américains à Châteauguay en 1813?"
       },
       "options": [
         {
-          "en": "Sir Isaac Brock"
+          "en": "Sir Isaac Brock",
+          "fr": "Sir Isaac Brock"
         },
         {
-          "en": "George-Étienne Cartier"
+          "en": "George-Étienne Cartier",
+          "fr": "George-Étienne Cartier"
         },
         {
-          "en": "Charles de Salaberry"
+          "en": "Charles de Salaberry",
+          "fr": "Charles de Salaberry"
         },
         {
-          "en": "Louis-Joseph Papineau"
+          "en": "Louis-Joseph Papineau",
+          "fr": "Louis-Joseph Papineau"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Lieutenant-Colonel Charles de Salaberry won the Battle of Châteauguay."
+        "en": "Lieutenant-Colonel Charles de Salaberry won the Battle of Châteauguay.",
+        "fr": "Le lieutenant-colonel Charles de Salaberry a remporté la bataille de Châteauguay, au sud de Montréal."
       },
       "freeSet": null,
       "status": "published"
@@ -5021,25 +5189,31 @@
       "id": "q_2573f837ac",
       "chapter": "history",
       "prompt": {
-        "en": "In 1813 American forces burned Government House and the Parliament Buildings in which city?"
+        "en": "In 1813 American forces burned Government House and the Parliament Buildings in which city?",
+        "fr": "En 1813, dans quelle ville les Américains ont-ils incendié la résidence du gouverneur et les édifices du Parlement?"
       },
       "options": [
         {
-          "en": "Halifax"
+          "en": "Halifax",
+          "fr": "Halifax"
         },
         {
-          "en": "Quebec City"
+          "en": "Quebec City",
+          "fr": "Québec"
         },
         {
-          "en": "York (now Toronto)"
+          "en": "York (now Toronto)",
+          "fr": "York (aujourd'hui Toronto)"
         },
         {
-          "en": "Montreal"
+          "en": "Montreal",
+          "fr": "Montréal"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "American troops burned public buildings in York (Toronto) in 1813."
+        "en": "American troops burned public buildings in York (Toronto) in 1813.",
+        "fr": "En 1813, les Américains ont incendié la résidence du gouverneur et les édifices du Parlement à York (Toronto)."
       },
       "freeSet": null,
       "status": "published"
@@ -5048,25 +5222,31 @@
       "id": "q_b6c84b7441",
       "chapter": "history",
       "prompt": {
-        "en": "In 1814, what did the British do in retaliation for the burning of York?"
+        "en": "In 1814, what did the British do in retaliation for the burning of York?",
+        "fr": "En 1814, qu'ont fait les Britanniques en représailles à l'incendie de York?"
       },
       "options": [
         {
-          "en": "Burned the White House and other buildings in Washington, D.C."
+          "en": "Burned the White House and other buildings in Washington, D.C.",
+          "fr": "Ils ont incendié la Maison-Blanche et d'autres édifices à Washington"
         },
         {
-          "en": "Sank the American navy"
+          "en": "Sank the American navy",
+          "fr": "Ils ont coulé la marine américaine"
         },
         {
-          "en": "Captured New York City"
+          "en": "Captured New York City",
+          "fr": "Ils ont pris New York"
         },
         {
-          "en": "Took over Florida"
+          "en": "Took over Florida",
+          "fr": "Ils ont pris la Floride"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "In 1814 Major-General Robert Ross's troops burned the White House."
+        "en": "In 1814 Major-General Robert Ross's troops burned the White House.",
+        "fr": "En 1814, le major-général Robert Ross a mené une expédition qui a incendié la Maison-Blanche."
       },
       "freeSet": null,
       "status": "published"
@@ -5075,25 +5255,31 @@
       "id": "q_1cf594c50b",
       "chapter": "history",
       "prompt": {
-        "en": "Which canal was built after the War of 1812 as part of a chain of defences?"
+        "en": "Which canal was built after the War of 1812 as part of a chain of defences?",
+        "fr": "Quel canal a été construit après la guerre de 1812 dans le cadre d'un réseau de défense?"
       },
       "options": [
         {
-          "en": "The Lachine Canal"
+          "en": "The Lachine Canal",
+          "fr": "Le canal de Lachine"
         },
         {
-          "en": "The Rideau Canal"
+          "en": "The Rideau Canal",
+          "fr": "Le canal Rideau"
         },
         {
-          "en": "The Panama Canal"
+          "en": "The Panama Canal",
+          "fr": "Le canal de Panama"
         },
         {
-          "en": "The Welland Canal"
+          "en": "The Welland Canal",
+          "fr": "Le canal Welland"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "The Rideau Canal, linking Ottawa and Kingston, was built for defence after the war."
+        "en": "The Rideau Canal, linking Ottawa and Kingston, was built for defence after the war.",
+        "fr": "Le duc de Wellington a choisi Bytown (Ottawa) comme extrémité du canal Rideau, élément d'un réseau de forts pour empêcher une nouvelle invasion."
       },
       "freeSet": null,
       "status": "published"
@@ -5102,25 +5288,31 @@
       "id": "q_99d2aab950",
       "chapter": "history",
       "prompt": {
-        "en": "What did the War of 1812 help ensure?"
+        "en": "What did the War of 1812 help ensure?",
+        "fr": "Qu'a permis d'assurer la guerre de 1812?"
       },
       "options": [
         {
-          "en": "That slavery would continue"
+          "en": "That slavery would continue",
+          "fr": "Que l'esclavage continue"
         },
         {
-          "en": "That Canada would become part of the U.S."
+          "en": "That Canada would become part of the U.S.",
+          "fr": "Que le Canada devienne américain"
         },
         {
-          "en": "That Canada would remain independent of the United States"
+          "en": "That Canada would remain independent of the United States",
+          "fr": "Que le Canada demeure indépendant des États-Unis"
         },
         {
-          "en": "That France would regain Quebec"
+          "en": "That France would regain Quebec",
+          "fr": "Que la France reprenne le Québec"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The defence of Canada in 1812–1814 helped preserve Canada's independence from the U.S."
+        "en": "The defence of Canada in 1812–1814 helped preserve Canada's independence from the U.S.",
+        "fr": "La guerre de 1812 a garanti que le Canada resterait indépendant des États-Unis."
       },
       "freeSet": null,
       "status": "published"
@@ -5129,25 +5321,31 @@
       "id": "q_34c4f41844",
       "chapter": "history",
       "prompt": {
-        "en": "What did the reformers in the rebellions of 1837–38 want?"
+        "en": "What did the reformers in the rebellions of 1837–38 want?",
+        "fr": "Que voulaient les réformistes lors des rébellions de 1837-1838?"
       },
       "options": [
         {
-          "en": "Union with the United States"
+          "en": "Union with the United States",
+          "fr": "L'union avec les États-Unis"
         },
         {
-          "en": "Return to French rule"
+          "en": "Return to French rule",
+          "fr": "Le retour sous la France"
         },
         {
-          "en": "An end to the fur trade"
+          "en": "An end to the fur trade",
+          "fr": "La fin de la traite des fourrures"
         },
         {
-          "en": "Responsible democratic government"
+          "en": "Responsible democratic government",
+          "fr": "Un gouvernement démocratique et responsable"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Reformers in Upper and Lower Canada rebelled to gain responsible, democratic government."
+        "en": "Reformers in Upper and Lower Canada rebelled to gain responsible, democratic government.",
+        "fr": "Les réformistes du Haut et du Bas-Canada estimaient que les progrès vers une pleine démocratie étaient trop lents."
       },
       "freeSet": null,
       "status": "published"
@@ -5156,25 +5354,31 @@
       "id": "q_34002c36a6",
       "chapter": "history",
       "prompt": {
-        "en": "Which British official recommended uniting Upper and Lower Canada and granting responsible government?"
+        "en": "Which British official recommended uniting Upper and Lower Canada and granting responsible government?",
+        "fr": "Quel envoyé britannique a recommandé d'unir le Haut et le Bas-Canada et de leur accorder un gouvernement responsable?"
       },
       "options": [
         {
-          "en": "Lord Stanley"
+          "en": "Lord Stanley",
+          "fr": "Lord Stanley"
         },
         {
-          "en": "Lord Durham"
+          "en": "Lord Durham",
+          "fr": "Lord Durham"
         },
         {
-          "en": "Lord Simcoe"
+          "en": "Lord Simcoe",
+          "fr": "Lord Simcoe"
         },
         {
-          "en": "Lord Elgin"
+          "en": "Lord Elgin",
+          "fr": "Lord Elgin"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Lord Durham's report led to the union of the Canadas in 1840."
+        "en": "Lord Durham's report led to the union of the Canadas in 1840.",
+        "fr": "Lord Durham, un réformiste anglais, a recommandé la fusion des deux Canadas et un gouvernement responsable."
       },
       "freeSet": null,
       "status": "published"
@@ -5183,25 +5387,31 @@
       "id": "q_ab568d669a",
       "chapter": "history",
       "prompt": {
-        "en": "What was created in 1840 by uniting Upper and Lower Canada?"
+        "en": "What was created in 1840 by uniting Upper and Lower Canada?",
+        "fr": "Qu'est-ce qui a été créé en 1840 en unissant le Haut et le Bas-Canada?"
       },
       "options": [
         {
-          "en": "Rupert's Land"
+          "en": "Rupert's Land",
+          "fr": "La Terre de Rupert"
         },
         {
-          "en": "The Province of Quebec"
+          "en": "The Province of Quebec",
+          "fr": "La Province de Québec"
         },
         {
-          "en": "The Dominion of Canada"
+          "en": "The Dominion of Canada",
+          "fr": "Le Dominion du Canada"
         },
         {
-          "en": "The Province of Canada"
+          "en": "The Province of Canada",
+          "fr": "La Province du Canada"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Upper and Lower Canada were united as the Province of Canada in 1840."
+        "en": "Upper and Lower Canada were united as the Province of Canada in 1840.",
+        "fr": "En 1840, le Haut et le Bas-Canada ont été unis sous le nom de Province du Canada."
       },
       "freeSet": null,
       "status": "published"
@@ -5210,25 +5420,31 @@
       "id": "q_705dcf84ee",
       "chapter": "history",
       "prompt": {
-        "en": "Who was the first leader of a responsible government in the Canadas, in 1849, and a champion of French-language rights?"
+        "en": "Who was the first leader of a responsible government in the Canadas, in 1849, and a champion of French-language rights?",
+        "fr": "Qui, champion des droits du français, a été le premier chef d'un gouvernement responsable au Canada, en 1849?"
       },
       "options": [
         {
-          "en": "Louis-Joseph Papineau"
+          "en": "Louis-Joseph Papineau",
+          "fr": "Louis-Joseph Papineau"
         },
         {
-          "en": "Sir Wilfrid Laurier"
+          "en": "Sir Wilfrid Laurier",
+          "fr": "Sir Wilfrid Laurier"
         },
         {
-          "en": "Sir George-Étienne Cartier"
+          "en": "Sir George-Étienne Cartier",
+          "fr": "Sir George-Étienne Cartier"
         },
         {
-          "en": "Sir Louis-Hippolyte LaFontaine"
+          "en": "Sir Louis-Hippolyte LaFontaine",
+          "fr": "Sir Louis-Hippolyte La Fontaine"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "LaFontaine worked with Robert Baldwin to achieve responsible government."
+        "en": "LaFontaine worked with Robert Baldwin to achieve responsible government.",
+        "fr": "Sir Louis-Hippolyte La Fontaine, champion de la démocratie et des droits du français, a été le premier chef d'un gouvernement responsable."
       },
       "freeSet": null,
       "status": "published"
@@ -5237,25 +5453,31 @@
       "id": "q_ec5902086c",
       "chapter": "history",
       "prompt": {
-        "en": "Who worked with LaFontaine to bring responsible government to the Province of Canada?"
+        "en": "Who worked with LaFontaine to bring responsible government to the Province of Canada?",
+        "fr": "Qui a travaillé avec La Fontaine pour obtenir un gouvernement responsable dans la Province du Canada?"
       },
       "options": [
         {
-          "en": "John Graves Simcoe"
+          "en": "John Graves Simcoe",
+          "fr": "John Graves Simcoe"
         },
         {
-          "en": "William Lyon Mackenzie"
+          "en": "William Lyon Mackenzie",
+          "fr": "William Lyon Mackenzie"
         },
         {
-          "en": "Lord Durham"
+          "en": "Lord Durham",
+          "fr": "Lord Durham"
         },
         {
-          "en": "Robert Baldwin"
+          "en": "Robert Baldwin",
+          "fr": "Robert Baldwin"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Robert Baldwin and Louis-Hippolyte LaFontaine led the reform movement together."
+        "en": "Robert Baldwin and Louis-Hippolyte LaFontaine led the reform movement together.",
+        "fr": "Des réformistes comme La Fontaine et Robert Baldwin, ainsi que Joseph Howe en Nouvelle-Écosse, ont œuvré pour un gouvernement responsable."
       },
       "freeSet": null,
       "status": "published"
@@ -5264,25 +5486,31 @@
       "id": "q_9bf13cfd1e",
       "chapter": "history",
       "prompt": {
-        "en": "What is the name of the law that created the Dominion of Canada in 1867?"
+        "en": "What is the name of the law that created the Dominion of Canada in 1867?",
+        "fr": "Comment s'appelle la loi qui a créé le Dominion du Canada en 1867?"
       },
       "options": [
         {
-          "en": "The Canada Act, 1982"
+          "en": "The Canada Act, 1982",
+          "fr": "La Loi de 1982 sur le Canada"
         },
         {
-          "en": "The Quebec Act"
+          "en": "The Quebec Act",
+          "fr": "L'Acte de Québec"
         },
         {
-          "en": "The British North America Act (Constitution Act, 1867)"
+          "en": "The British North America Act (Constitution Act, 1867)",
+          "fr": "L'Acte de l'Amérique du Nord britannique (Loi constitutionnelle de 1867)"
         },
         {
-          "en": "The Statute of Westminster"
+          "en": "The Statute of Westminster",
+          "fr": "Le Statut de Westminster"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The BNA Act, now called the Constitution Act, 1867, created Canada."
+        "en": "The BNA Act, now called the Constitution Act, 1867, created Canada.",
+        "fr": "Le Parlement britannique a adopté l'Acte de l'Amérique du Nord britannique en 1867, aujourd'hui appelé Loi constitutionnelle de 1867."
       },
       "freeSet": null,
       "status": "published"
@@ -5291,25 +5519,31 @@
       "id": "q_6a5cbb8516",
       "chapter": "history",
       "prompt": {
-        "en": "Who are the 'Fathers of Confederation'?"
+        "en": "Who are the 'Fathers of Confederation'?",
+        "fr": "Qui sont les « Pères de la Confédération »?"
       },
       "options": [
         {
-          "en": "The first settlers of New France"
+          "en": "The first settlers of New France",
+          "fr": "Les premiers colons de la Nouvelle-France"
         },
         {
-          "en": "The first Senators"
+          "en": "The first Senators",
+          "fr": "Les premiers sénateurs"
         },
         {
-          "en": "Loyalists who came after 1776"
+          "en": "Loyalists who came after 1776",
+          "fr": "Les loyalistes arrivés après 1776"
         },
         {
-          "en": "The leaders who worked together to establish Canada in 1867"
+          "en": "The leaders who worked together to establish Canada in 1867",
+          "fr": "Les dirigeants qui ont collaboré pour créer le Canada en 1867"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The Fathers of Confederation created the Dominion of Canada."
+        "en": "The Fathers of Confederation created the Dominion of Canada.",
+        "fr": "De 1864 à 1867, des représentants de la Nouvelle-Écosse, du Nouveau-Brunswick et de la Province du Canada ont créé un nouveau pays."
       },
       "freeSet": null,
       "status": "published"
@@ -5318,25 +5552,31 @@
       "id": "q_acce03bad3",
       "chapter": "history",
       "prompt": {
-        "en": "Who was a key architect of Confederation from Quebec?"
+        "en": "Who was a key architect of Confederation from Quebec?",
+        "fr": "Qui a été l'architecte clé de la Confédération pour le Québec?"
       },
       "options": [
         {
-          "en": "Sir George-Étienne Cartier"
+          "en": "Sir George-Étienne Cartier",
+          "fr": "Sir George-Étienne Cartier"
         },
         {
-          "en": "Sir Wilfrid Laurier"
+          "en": "Sir Wilfrid Laurier",
+          "fr": "Sir Wilfrid Laurier"
         },
         {
-          "en": "Louis Riel"
+          "en": "Louis Riel",
+          "fr": "Louis Riel"
         },
         {
-          "en": "Louis-Joseph Papineau"
+          "en": "Louis-Joseph Papineau",
+          "fr": "Louis-Joseph Papineau"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Cartier led Quebec into Confederation and helped bring in the NWT, Manitoba and BC."
+        "en": "Cartier led Quebec into Confederation and helped bring in the NWT, Manitoba and BC.",
+        "fr": "Cartier a fait entrer le Québec dans la Confédération et a négocié l'entrée des T.N.-O., du Manitoba et de la C.-B."
       },
       "freeSet": null,
       "status": "published"
@@ -5345,25 +5585,31 @@
       "id": "q_dc23c0ef92",
       "chapter": "history",
       "prompt": {
-        "en": "What was July 1 called before it was renamed Canada Day in 1982?"
+        "en": "What was July 1 called before it was renamed Canada Day in 1982?",
+        "fr": "Comment appelait-on le 1er juillet avant qu'il devienne la fête du Canada en 1982?"
       },
       "options": [
         {
-          "en": "Founders' Day"
+          "en": "Founders' Day",
+          "fr": "Le jour des Fondateurs"
         },
         {
-          "en": "Confederation Day"
+          "en": "Confederation Day",
+          "fr": "Le jour de la Confédération"
         },
         {
-          "en": "Victoria Day"
+          "en": "Victoria Day",
+          "fr": "La fête de Victoria"
         },
         {
-          "en": "Dominion Day"
+          "en": "Dominion Day",
+          "fr": "La fête du Dominion"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "July 1 was celebrated as Dominion Day until 1982."
+        "en": "July 1 was celebrated as Dominion Day until 1982.",
+        "fr": "Jusqu'en 1982, le 1er juillet était célébré comme la « fête du Dominion »."
       },
       "freeSet": null,
       "status": "published"
@@ -5372,25 +5618,31 @@
       "id": "q_cf36d5d2d3",
       "chapter": "history",
       "prompt": {
-        "en": "Why was Confederation created as a federal system?"
+        "en": "Why was Confederation created as a federal system?",
+        "fr": "Pourquoi la Confédération a-t-elle été conçue comme un système fédéral?"
       },
       "options": [
         {
-          "en": "To abolish provincial governments"
+          "en": "To abolish provincial governments",
+          "fr": "Pour abolir les gouvernements provinciaux"
         },
         {
-          "en": "To join the United States"
+          "en": "To join the United States",
+          "fr": "Pour se joindre aux États-Unis"
         },
         {
-          "en": "So each province could have its own legislature while sharing a national government"
+          "en": "So each province could have its own legislature while sharing a national government",
+          "fr": "Pour que chaque province ait sa propre législature tout en partageant un gouvernement national"
         },
         {
-          "en": "To give the King direct control"
+          "en": "To give the King direct control",
+          "fr": "Pour donner au roi un contrôle direct"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Federalism let provinces keep their own legislatures for local matters while uniting under one country."
+        "en": "Federalism let provinces keep their own legislatures for local matters while uniting under one country.",
+        "fr": "Les Pères de la Confédération ont créé deux ordres de gouvernement; chaque province élit sa législature et gère l'éducation et la santé."
       },
       "freeSet": null,
       "status": "published"
@@ -5399,25 +5651,31 @@
       "id": "q_28645454d0",
       "chapter": "history",
       "prompt": {
-        "en": "What did the Fathers of Confederation call the new country?"
+        "en": "What did the Fathers of Confederation call the new country?",
+        "fr": "Quel nom les Pères de la Confédération ont-ils donné au nouveau pays?"
       },
       "options": [
         {
-          "en": "British North America"
+          "en": "British North America",
+          "fr": "L'Amérique du Nord britannique"
         },
         {
-          "en": "The Kingdom of Canada"
+          "en": "The Kingdom of Canada",
+          "fr": "Le Royaume du Canada"
         },
         {
-          "en": "The Republic of Canada"
+          "en": "The Republic of Canada",
+          "fr": "La République du Canada"
         },
         {
-          "en": "The Dominion of Canada"
+          "en": "The Dominion of Canada",
+          "fr": "Le Dominion du Canada"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The country was named the Dominion of Canada in 1867."
+        "en": "The country was named the Dominion of Canada in 1867.",
+        "fr": "Le nouveau pays s'appelait le Dominion du Canada."
       },
       "freeSet": null,
       "status": "published"
@@ -5426,25 +5684,31 @@
       "id": "q_444e8fb0cd",
       "chapter": "history",
       "prompt": {
-        "en": "In what year did British Columbia join Canada?"
+        "en": "In what year did British Columbia join Canada?",
+        "fr": "En quelle année la Colombie-Britannique s'est-elle jointe au Canada?"
       },
       "options": [
         {
-          "en": "1867"
+          "en": "1867",
+          "fr": "1867"
         },
         {
-          "en": "1871"
+          "en": "1871",
+          "fr": "1871"
         },
         {
-          "en": "1873"
+          "en": "1873",
+          "fr": "1873"
         },
         {
-          "en": "1905"
+          "en": "1905",
+          "fr": "1905"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "BC joined in 1871 after Ottawa promised to build a railway to the West Coast."
+        "en": "BC joined in 1871 after Ottawa promised to build a railway to the West Coast.",
+        "fr": "La C.-B. s'est jointe au Canada en 1871 après qu'Ottawa eut promis de construire un chemin de fer jusqu'à la côte Ouest."
       },
       "freeSet": null,
       "status": "published"
@@ -5453,25 +5717,31 @@
       "id": "q_fc14f43c77",
       "chapter": "history",
       "prompt": {
-        "en": "What promise convinced British Columbia to join Canada?"
+        "en": "What promise convinced British Columbia to join Canada?",
+        "fr": "Quelle promesse a convaincu la Colombie-Britannique de se joindre au Canada?"
       },
       "options": [
         {
-          "en": "Control of the fur trade"
+          "en": "Control of the fur trade",
+          "fr": "Le contrôle de la traite des fourrures"
         },
         {
-          "en": "Lower taxes"
+          "en": "Lower taxes",
+          "fr": "Des impôts moins élevés"
         },
         {
-          "en": "Its own army"
+          "en": "Its own army",
+          "fr": "Sa propre armée"
         },
         {
-          "en": "A railway to the West Coast"
+          "en": "A railway to the West Coast",
+          "fr": "Un chemin de fer jusqu'à la côte Ouest"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Ottawa promised a transcontinental railway, completed in 1885."
+        "en": "Ottawa promised a transcontinental railway, completed in 1885.",
+        "fr": "Ottawa a promis un chemin de fer transcontinental, achevé en 1885."
       },
       "freeSet": null,
       "status": "published"
@@ -5480,25 +5750,31 @@
       "id": "q_fa0f13fd8a",
       "chapter": "history",
       "prompt": {
-        "en": "In what year did Prince Edward Island join Canada?"
+        "en": "In what year did Prince Edward Island join Canada?",
+        "fr": "En quelle année l'Île-du-Prince-Édouard s'est-elle jointe au Canada?"
       },
       "options": [
         {
-          "en": "1871"
+          "en": "1871",
+          "fr": "1871"
         },
         {
-          "en": "1867"
+          "en": "1867",
+          "fr": "1867"
         },
         {
-          "en": "1949"
+          "en": "1949",
+          "fr": "1949"
         },
         {
-          "en": "1873"
+          "en": "1873",
+          "fr": "1873"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "PEI joined Confederation in 1873."
+        "en": "PEI joined Confederation in 1873.",
+        "fr": "L'Î.-P.-É. s'est jointe à la Confédération en 1873."
       },
       "freeSet": null,
       "status": "published"
@@ -5507,25 +5783,31 @@
       "id": "q_1c9b03667f",
       "chapter": "history",
       "prompt": {
-        "en": "In what year did Manitoba join Canada?"
+        "en": "In what year did Manitoba join Canada?",
+        "fr": "En quelle année le Manitoba s'est-il joint au Canada?"
       },
       "options": [
         {
-          "en": "1867"
+          "en": "1867",
+          "fr": "1867"
         },
         {
-          "en": "1885"
+          "en": "1885",
+          "fr": "1885"
         },
         {
-          "en": "1905"
+          "en": "1905",
+          "fr": "1905"
         },
         {
-          "en": "1870"
+          "en": "1870",
+          "fr": "1870"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Manitoba joined in 1870 after the Red River Resistance."
+        "en": "Manitoba joined in 1870 after the Red River Resistance.",
+        "fr": "Le Manitoba est devenu une province en 1870, après le soulèvement de la rivière Rouge."
       },
       "freeSet": null,
       "status": "published"
@@ -5534,25 +5816,31 @@
       "id": "q_4c786030ec",
       "chapter": "history",
       "prompt": {
-        "en": "Which territory joined Canada in 1898, during the Klondike Gold Rush?"
+        "en": "Which territory joined Canada in 1898, during the Klondike Gold Rush?",
+        "fr": "Quel territoire s'est joint au Canada en 1898, pendant la ruée vers l'or du Klondike?"
       },
       "options": [
         {
-          "en": "Yukon"
+          "en": "Yukon",
+          "fr": "Le Yukon"
         },
         {
-          "en": "Labrador"
+          "en": "Labrador",
+          "fr": "Le Labrador"
         },
         {
-          "en": "Nunavut"
+          "en": "Nunavut",
+          "fr": "Le Nunavut"
         },
         {
-          "en": "Northwest Territories"
+          "en": "Northwest Territories",
+          "fr": "Les Territoires du Nord-Ouest"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Yukon was created as a separate territory in 1898."
+        "en": "Yukon was created as a separate territory in 1898.",
+        "fr": "Le territoire du Yukon a été créé en 1898."
       },
       "freeSet": null,
       "status": "published"
@@ -5561,25 +5849,31 @@
       "id": "q_a1916cef17",
       "chapter": "history",
       "prompt": {
-        "en": "Which land did Canada take over from the Hudson's Bay Company in 1869?"
+        "en": "Which land did Canada take over from the Hudson's Bay Company in 1869?",
+        "fr": "Quelles terres le Canada a-t-il acquises de la Compagnie de la Baie d'Hudson en 1869?"
       },
       "options": [
         {
-          "en": "Vancouver Island"
+          "en": "Vancouver Island",
+          "fr": "L'île de Vancouver"
         },
         {
-          "en": "The vast North-West (Rupert's Land)"
+          "en": "The vast North-West (Rupert's Land)",
+          "fr": "Le vaste Nord-Ouest (Terre de Rupert)"
         },
         {
-          "en": "The Maritimes"
+          "en": "The Maritimes",
+          "fr": "Les Maritimes"
         },
         {
-          "en": "Newfoundland"
+          "en": "Newfoundland",
+          "fr": "Terre-Neuve"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Canada acquired Rupert's Land and the North-West from the HBC."
+        "en": "Canada acquired Rupert's Land and the North-West from the HBC.",
+        "fr": "En 1869, le Canada a pris possession du vaste Nord-Ouest détenu par la Compagnie de la Baie d'Hudson."
       },
       "freeSet": null,
       "status": "published"
@@ -5588,25 +5882,31 @@
       "id": "q_d039963365",
       "chapter": "history",
       "prompt": {
-        "en": "During the Red River Resistance of 1869, which fort did Louis Riel seize?"
+        "en": "During the Red River Resistance of 1869, which fort did Louis Riel seize?",
+        "fr": "Pendant le soulèvement de la rivière Rouge en 1869, de quel fort Louis Riel s'est-il emparé?"
       },
       "options": [
         {
-          "en": "Fort York"
+          "en": "Fort York",
+          "fr": "Fort York"
         },
         {
-          "en": "Fort Garry"
+          "en": "Fort Garry",
+          "fr": "Fort Garry"
         },
         {
-          "en": "Fort Henry"
+          "en": "Fort Henry",
+          "fr": "Fort Henry"
         },
         {
-          "en": "Fort Edmonton"
+          "en": "Fort Edmonton",
+          "fr": "Fort Edmonton"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Riel and the Métis seized Fort Garry, the territorial capital."
+        "en": "Riel and the Métis seized Fort Garry, the territorial capital.",
+        "fr": "Les 12 000 Métis de la rivière Rouge n'avaient pas été consultés; Riel s'est emparé de Fort Garry, la capitale territoriale."
       },
       "freeSet": null,
       "status": "published"
@@ -5615,25 +5915,31 @@
       "id": "q_e933671c0e",
       "chapter": "history",
       "prompt": {
-        "en": "What happened to Louis Riel after the 1885 North West Rebellion?"
+        "en": "What happened to Louis Riel after the 1885 North West Rebellion?",
+        "fr": "Qu'est-il arrivé à Louis Riel après la rébellion de 1885?"
       },
       "options": [
         {
-          "en": "He moved to France"
+          "en": "He moved to France",
+          "fr": "Il s'est installé en France"
         },
         {
-          "en": "He was tried and executed for high treason"
+          "en": "He was tried and executed for high treason",
+          "fr": "Il a été jugé et exécuté pour haute trahison"
         },
         {
-          "en": "He became Premier of Manitoba"
+          "en": "He became Premier of Manitoba",
+          "fr": "Il est devenu premier ministre du Manitoba"
         },
         {
-          "en": "He was elected Prime Minister"
+          "en": "He was elected Prime Minister",
+          "fr": "Il a été élu premier ministre du Canada"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Riel was convicted of high treason and executed in 1885."
+        "en": "Riel was convicted of high treason and executed in 1885.",
+        "fr": "La rébellion de 1885 a mené au procès et à l'exécution de Riel pour haute trahison, une décision vivement contestée au Québec."
       },
       "freeSet": null,
       "status": "published"
@@ -5642,25 +5948,31 @@
       "id": "q_b199d20783",
       "chapter": "history",
       "prompt": {
-        "en": "Who was the Métis military leader in the 1885 North West Rebellion?"
+        "en": "Who was the Métis military leader in the 1885 North West Rebellion?",
+        "fr": "Qui était le chef militaire des Métis lors de la rébellion de 1885?"
       },
       "options": [
         {
-          "en": "Sam Steele"
+          "en": "Sam Steele",
+          "fr": "Sam Steele"
         },
         {
-          "en": "Gabriel Dumont"
+          "en": "Gabriel Dumont",
+          "fr": "Gabriel Dumont"
         },
         {
-          "en": "Louis Riel"
+          "en": "Louis Riel",
+          "fr": "Louis Riel"
         },
         {
-          "en": "Poundmaker"
+          "en": "Poundmaker",
+          "fr": "Poundmaker"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Gabriel Dumont led the Métis forces in 1885."
+        "en": "Gabriel Dumont led the Métis forces in 1885.",
+        "fr": "Gabriel Dumont était le plus grand chef militaire des Métis."
       },
       "freeSet": null,
       "status": "published"
@@ -5669,25 +5981,31 @@
       "id": "q_09c03197dd",
       "chapter": "history",
       "prompt": {
-        "en": "Why was the North West Mounted Police created in 1873?"
+        "en": "Why was the North West Mounted Police created in 1873?",
+        "fr": "Pourquoi la Police à cheval du Nord-Ouest a-t-elle été créée en 1873?"
       },
       "options": [
         {
-          "en": "To guard the railway in Ontario"
+          "en": "To guard the railway in Ontario",
+          "fr": "Pour garder le chemin de fer en Ontario"
         },
         {
-          "en": "To pacify the West and assist in negotiations with First Nations"
+          "en": "To pacify the West and assist in negotiations with First Nations",
+          "fr": "Pour pacifier l'Ouest et faciliter les négociations avec les Indiens"
         },
         {
-          "en": "To collect taxes in Quebec"
+          "en": "To collect taxes in Quebec",
+          "fr": "Pour percevoir les impôts au Québec"
         },
         {
-          "en": "To fight the United States"
+          "en": "To fight the United States",
+          "fr": "Pour combattre les États-Unis"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "The NWMP brought law and order to the West and helped with treaty negotiations."
+        "en": "The NWMP brought law and order to the West and helped with treaty negotiations.",
+        "fr": "Le premier ministre Macdonald a créé la PCN-O pour pacifier l'Ouest et faciliter les négociations avec les Premières Nations."
       },
       "freeSet": null,
       "status": "published"
@@ -5696,25 +6014,31 @@
       "id": "q_b41f97081e",
       "chapter": "history",
       "prompt": {
-        "en": "Which great frontier hero, Mounted Policeman and soldier came from the ranks of the Mounties?"
+        "en": "Which great frontier hero, Mounted Policeman and soldier came from the ranks of the Mounties?",
+        "fr": "Quel grand héros de la frontière, membre de la police montée et soldat, est issu des rangs de la PCN-O?"
       },
       "options": [
         {
-          "en": "Major-General Sir Sam Steele"
+          "en": "Major-General Sir Sam Steele",
+          "fr": "Le major-général sir Sam Steele"
         },
         {
-          "en": "Sir Isaac Brock"
+          "en": "Sir Isaac Brock",
+          "fr": "Sir Isaac Brock"
         },
         {
-          "en": "Sir Arthur Currie"
+          "en": "Sir Arthur Currie",
+          "fr": "Sir Arthur Currie"
         },
         {
-          "en": "Gabriel Dumont"
+          "en": "Gabriel Dumont",
+          "fr": "Gabriel Dumont"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Sir Sam Steele is one of Canada's most colourful heroes from the ranks of the Mounties."
+        "en": "Sir Sam Steele is one of Canada's most colourful heroes from the ranks of the Mounties.",
+        "fr": "Sir Sam Steele compte parmi les héros les plus pittoresques issus des rangs de la police montée."
       },
       "freeSet": null,
       "status": "published"
@@ -5723,25 +6047,31 @@
       "id": "q_93ae5dae17",
       "chapter": "history",
       "prompt": {
-        "en": "The Canadian Pacific Railway was built by European and which other labourers, who later faced discrimination such as the Head Tax?"
+        "en": "The Canadian Pacific Railway was built by European and which other labourers, who later faced discrimination such as the Head Tax?",
+        "fr": "Le chemin de fer du Canadien Pacifique a été construit par des ouvriers européens et par quels autres ouvriers, qui ont ensuite subi de la discrimination comme la taxe d'entrée?"
       },
       "options": [
         {
-          "en": "Chinese"
+          "en": "Chinese",
+          "fr": "Chinois"
         },
         {
-          "en": "Indian"
+          "en": "Indian",
+          "fr": "Indiens"
         },
         {
-          "en": "Japanese"
+          "en": "Japanese",
+          "fr": "Japonais"
         },
         {
-          "en": "Irish only"
+          "en": "Irish only",
+          "fr": "Irlandais seulement"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "The CPR was built by both European and Chinese labour; afterwards the Chinese faced the race-based Head Tax."
+        "en": "The CPR was built by both European and Chinese labour; afterwards the Chinese faced the race-based Head Tax.",
+        "fr": "Le chemin de fer a été construit par des ouvriers européens et chinois; les Chinois ont ensuite dû payer une taxe d'entrée fondée sur la race."
       },
       "freeSet": null,
       "status": "published"
@@ -5750,25 +6080,31 @@
       "id": "q_85226d833a",
       "chapter": "history",
       "prompt": {
-        "en": "In 2006, the federal government apologized for which discriminatory policy?"
+        "en": "In 2006, the federal government apologized for which discriminatory policy?",
+        "fr": "En 2006, pour quelle politique discriminatoire le gouvernement fédéral a-t-il présenté des excuses?"
       },
       "options": [
         {
-          "en": "Residential schools"
+          "en": "Residential schools",
+          "fr": "Les pensionnats"
         },
         {
-          "en": "The deportation of the Acadians"
+          "en": "The deportation of the Acadians",
+          "fr": "La déportation des Acadiens"
         },
         {
-          "en": "Japanese-Canadian internment"
+          "en": "Japanese-Canadian internment",
+          "fr": "L'internement des Canadiens d'origine japonaise"
         },
         {
-          "en": "The Chinese Head Tax"
+          "en": "The Chinese Head Tax",
+          "fr": "La taxe d'entrée imposée aux Chinois"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Ottawa apologized in 2006 for the Head Tax charged to Chinese immigrants."
+        "en": "Ottawa apologized in 2006 for the Head Tax charged to Chinese immigrants.",
+        "fr": "Le gouvernement du Canada a présenté des excuses en 2006 pour la taxe d'entrée imposée aux immigrants chinois."
       },
       "freeSet": null,
       "status": "published"
@@ -5777,25 +6113,31 @@
       "id": "q_46b51ede32",
       "chapter": "history",
       "prompt": {
-        "en": "What did the completion of the railway in 1885 make possible?"
+        "en": "What did the completion of the railway in 1885 make possible?",
+        "fr": "Qu'a rendu possible l'achèvement du chemin de fer en 1885?"
       },
       "options": [
         {
-          "en": "Independence from Britain"
+          "en": "Independence from Britain",
+          "fr": "L'indépendance face à la Grande-Bretagne"
         },
         {
-          "en": "The end of the fur trade"
+          "en": "The end of the fur trade",
+          "fr": "La fin de la traite des fourrures"
         },
         {
-          "en": "Settlement of the West and unification of the country"
+          "en": "Settlement of the West and unification of the country",
+          "fr": "La colonisation de l'Ouest et l'unification du pays"
         },
         {
-          "en": "Union with the United States"
+          "en": "Union with the United States",
+          "fr": "L'union avec les États-Unis"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The railway linked East and West and opened the Prairies to settlement."
+        "en": "The railway linked East and West and opened the Prairies to settlement.",
+        "fr": "Les « rubans d'acier » du Canadien Pacifique ont réalisé un rêve national en reliant l'Est et l'Ouest."
       },
       "freeSet": null,
       "status": "published"
@@ -5804,25 +6146,31 @@
       "id": "q_507323f7ed",
       "chapter": "history",
       "prompt": {
-        "en": "Between 1890 and 1914, which groups settled the Prairies in large numbers?"
+        "en": "Between 1890 and 1914, which groups settled the Prairies in large numbers?",
+        "fr": "Entre 1890 et 1914, quels groupes se sont établis en grand nombre dans les Prairies?"
       },
       "options": [
         {
-          "en": "Only Americans"
+          "en": "Only Americans",
+          "fr": "Seulement des Américains"
         },
         {
-          "en": "Only French settlers"
+          "en": "Only French settlers",
+          "fr": "Seulement des colons français"
         },
         {
-          "en": "Only British settlers"
+          "en": "Only British settlers",
+          "fr": "Seulement des colons britanniques"
         },
         {
-          "en": "Immigrants from many countries, including Ukrainians, Poles, Germans and Scandinavians"
+          "en": "Immigrants from many countries, including Ukrainians, Poles, Germans and Scandinavians",
+          "fr": "Des immigrants de nombreux pays, dont des Ukrainiens, des Polonais, des Allemands et des Scandinaves"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Millions of immigrants, including many from Ukraine and Eastern Europe, farmed the Prairies."
+        "en": "The railway let immigrants, including 170,000 Ukrainians and 115,000 Poles, settle in the West before 1914.",
+        "fr": "Le chemin de fer a permis à des immigrants, dont 170 000 Ukrainiens et 115 000 Polonais, de s'établir dans l'Ouest avant 1914."
       },
       "freeSet": null,
       "status": "published"
@@ -5831,25 +6179,31 @@
       "id": "q_8f87b874eb",
       "chapter": "history",
       "prompt": {
-        "en": "Which group of people helped develop the Prairies through farming after 1890, among many others?"
+        "en": "Which group of people helped develop the Prairies through farming after 1890, among many others?",
+        "fr": "Quel groupe a contribué, parmi bien d'autres, au développement agricole des Prairies après 1890?"
       },
       "options": [
         {
-          "en": "Acadians"
+          "en": "Acadians",
+          "fr": "Les Acadiens"
         },
         {
-          "en": "Inuit"
+          "en": "Inuit",
+          "fr": "Les Inuits"
         },
         {
-          "en": "Loyalists"
+          "en": "Loyalists",
+          "fr": "Les loyalistes"
         },
         {
-          "en": "Ukrainians"
+          "en": "Ukrainians",
+          "fr": "Les Ukrainiens"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Ukrainian settlers played a major role in building Prairie agriculture."
+        "en": "Ukrainian settlers played a major role in building Prairie agriculture.",
+        "fr": "Quelque 170 000 Ukrainiens se sont établis dans l'Ouest avant 1914 et y ont développé l'agriculture."
       },
       "freeSet": null,
       "status": "published"
@@ -5858,25 +6212,31 @@
       "id": "q_e3864aa99d",
       "chapter": "history",
       "prompt": {
-        "en": "In which war did more than 7,000 Canadians serve between 1899 and 1902?"
+        "en": "In which war did more than 7,000 Canadians serve between 1899 and 1902?",
+        "fr": "Dans quelle guerre plus de 7 000 Canadiens ont-ils servi entre 1899 et 1902?"
       },
       "options": [
         {
-          "en": "The Korean War"
+          "en": "The Korean War",
+          "fr": "La guerre de Corée"
         },
         {
-          "en": "The South African (Boer) War"
+          "en": "The South African (Boer) War",
+          "fr": "La guerre d'Afrique du Sud (guerre des Boers)"
         },
         {
-          "en": "World War I"
+          "en": "World War I",
+          "fr": "La Première Guerre mondiale"
         },
         {
-          "en": "The War of 1812"
+          "en": "The War of 1812",
+          "fr": "La guerre de 1812"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Over 7,000 Canadians volunteered to fight in South Africa."
+        "en": "Over 7,000 Canadians volunteered to fight in South Africa.",
+        "fr": "Plus de 7 000 Canadiens se sont portés volontaires pour la guerre des Boers; plus de 260 y sont morts."
       },
       "freeSet": null,
       "status": "published"
@@ -5885,25 +6245,31 @@
       "id": "q_ed419521fd",
       "chapter": "history",
       "prompt": {
-        "en": "Which battles in the South African War are remembered for Canadian bravery?"
+        "en": "Which battles in the South African War are remembered for Canadian bravery?",
+        "fr": "Quelles batailles de la guerre d'Afrique du Sud sont associées à la bravoure canadienne?"
       },
       "options": [
         {
-          "en": "Juno and Dieppe"
+          "en": "Juno and Dieppe",
+          "fr": "Juno et Dieppe"
         },
         {
-          "en": "Paardeberg and Lillefontein"
+          "en": "Paardeberg and Lillefontein",
+          "fr": "Paardeberg et Lillefontein"
         },
         {
-          "en": "Vimy and Passchendaele"
+          "en": "Vimy and Passchendaele",
+          "fr": "Vimy et Passchendaele"
         },
         {
-          "en": "Châteauguay and Queenston Heights"
+          "en": "Châteauguay and Queenston Heights",
+          "fr": "Châteauguay et Queenston Heights"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Canadians fought at Paardeberg (1900) and Lillefontein (1900)."
+        "en": "Canadians fought at Paardeberg (1900) and Lillefontein (1900).",
+        "fr": "En 1900, les Canadiens ont pris part aux victoires de Paardeberg et de Lillefontein."
       },
       "freeSet": null,
       "status": "published"
@@ -5912,25 +6278,31 @@
       "id": "q_d470c9fb00",
       "chapter": "history",
       "prompt": {
-        "en": "How many Canadians served in the First World War?"
+        "en": "How many Canadians served in the First World War?",
+        "fr": "Combien de Canadiens ont servi pendant la Première Guerre mondiale?"
       },
       "options": [
         {
-          "en": "About 7,000"
+          "en": "About 7,000",
+          "fr": "Environ 7 000"
         },
         {
-          "en": "Over 2 million"
+          "en": "Over 2 million",
+          "fr": "Plus de 2 millions"
         },
         {
-          "en": "Over 600,000"
+          "en": "Over 600,000",
+          "fr": "Plus de 600 000"
         },
         {
-          "en": "About 60,000"
+          "en": "About 60,000",
+          "fr": "Environ 60 000"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "More than 600,000 Canadians served, out of a population of about 8 million."
+        "en": "More than 600,000 Canadians served, out of a population of about 8 million.",
+        "fr": "Plus de 600 000 Canadiens ont servi, la plupart volontaires, sur une population de huit millions."
       },
       "freeSet": null,
       "status": "published"
@@ -5939,25 +6311,31 @@
       "id": "q_00c2a2ba30",
       "chapter": "history",
       "prompt": {
-        "en": "About how many Canadians were killed in the First World War?"
+        "en": "About how many Canadians were killed in the First World War?",
+        "fr": "Environ combien de Canadiens ont été tués pendant la Première Guerre mondiale?"
       },
       "options": [
         {
-          "en": "About 60,000"
+          "en": "About 60,000",
+          "fr": "Environ 60 000"
         },
         {
-          "en": "About 600,000"
+          "en": "About 600,000",
+          "fr": "Environ 600 000"
         },
         {
-          "en": "About 6,000"
+          "en": "About 6,000",
+          "fr": "Environ 6 000"
         },
         {
-          "en": "About 1 million"
+          "en": "About 1 million",
+          "fr": "Environ 1 million"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "About 60,000 Canadians were killed and many more wounded."
+        "en": "About 60,000 Canadians were killed and many more wounded.",
+        "fr": "Au total, 60 000 Canadiens ont été tués et 170 000 blessés."
       },
       "freeSet": null,
       "status": "published"
@@ -5966,25 +6344,31 @@
       "id": "q_75055a9cfe",
       "chapter": "history",
       "prompt": {
-        "en": "Who was Canada's greatest soldier of the First World War?"
+        "en": "Who was Canada's greatest soldier of the First World War?",
+        "fr": "Qui a été le plus grand soldat canadien de la Première Guerre mondiale?"
       },
       "options": [
         {
-          "en": "Sam Steele"
+          "en": "Sam Steele",
+          "fr": "Sam Steele"
         },
         {
-          "en": "Sir Isaac Brock"
+          "en": "Sir Isaac Brock",
+          "fr": "Sir Isaac Brock"
         },
         {
-          "en": "General Sir Arthur Currie"
+          "en": "General Sir Arthur Currie",
+          "fr": "Le général sir Arthur Currie"
         },
         {
-          "en": "John McCrae"
+          "en": "John McCrae",
+          "fr": "John McCrae"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Sir Arthur Currie commanded the Canadian Corps."
+        "en": "Sir Arthur Currie commanded the Canadian Corps.",
+        "fr": "Sous le commandement de sir Arthur Currie, le Corps canadien a avancé pendant les cent derniers jours de la guerre."
       },
       "freeSet": null,
       "status": "published"
@@ -5993,25 +6377,31 @@
       "id": "q_6419aca5f0",
       "chapter": "history",
       "prompt": {
-        "en": "What was 'Canada's Hundred Days'?"
+        "en": "What was 'Canada's Hundred Days'?",
+        "fr": "Que sont les « cent jours du Canada »?"
       },
       "options": [
         {
-          "en": "A series of victories by Canadian troops at the end of the First World War in 1918"
+          "en": "A series of victories by Canadian troops at the end of the First World War in 1918",
+          "fr": "Une série de victoires des troupes canadiennes à la fin de la Première Guerre mondiale, en 1918"
         },
         {
-          "en": "The building of the railway"
+          "en": "The building of the railway",
+          "fr": "La construction du chemin de fer"
         },
         {
-          "en": "The first 100 days after Confederation"
+          "en": "The first 100 days after Confederation",
+          "fr": "Les 100 premiers jours après la Confédération"
         },
         {
-          "en": "The Quiet Revolution"
+          "en": "The Quiet Revolution",
+          "fr": "La Révolution tranquille"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "From August 1918, Canadians led a string of victories that helped end the war."
+        "en": "From August 1918, Canadians led a string of victories that helped end the war.",
+        "fr": "À partir de la bataille d'Amiens, le 8 août 1918, le Corps canadien a remporté une série de victoires jusqu'à l'armistice."
       },
       "freeSet": null,
       "status": "published"
@@ -6020,25 +6410,31 @@
       "id": "q_5984cdbb46",
       "chapter": "history",
       "prompt": {
-        "en": "During the First World War, thousands of former Austro-Hungarian subjects, mainly Ukrainian men, were:"
+        "en": "During the First World War, thousands of former Austro-Hungarian subjects, mainly Ukrainian men, were:",
+        "fr": "Pendant la Première Guerre mondiale, que s'est-il passé pour des milliers d'anciens sujets austro-hongrois, surtout des hommes ukrainiens?"
       },
       "options": [
         {
-          "en": "Made soldiers in the British army"
+          "en": "Made soldiers in the British army",
+          "fr": "Ils ont servi dans l'armée britannique"
         },
         {
-          "en": "Interned as 'enemy aliens'"
+          "en": "Interned as 'enemy aliens'",
+          "fr": "Ils ont été internés comme « étrangers ennemis »"
         },
         {
-          "en": "Given free farmland"
+          "en": "Given free farmland",
+          "fr": "Ils ont reçu des terres gratuites"
         },
         {
-          "en": "Sent back to Europe"
+          "en": "Sent back to Europe",
+          "fr": "Ils ont été renvoyés en Europe"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "About 8,000 people, mostly Ukrainian men, were interned in camps as enemy aliens."
+        "en": "About 8,000 people, mostly Ukrainian men, were interned in camps as enemy aliens.",
+        "fr": "De 1914 à 1920, Ottawa a interné plus de 8 000 anciens sujets austro-hongrois, surtout des Ukrainiens, dans 24 camps de travail."
       },
       "freeSet": null,
       "status": "published"
@@ -6047,25 +6443,31 @@
       "id": "q_8458e930e1",
       "chapter": "history",
       "prompt": {
-        "en": "Which women were among the first to vote in federal elections, in 1917?"
+        "en": "Which women were among the first to vote in federal elections, in 1917?",
+        "fr": "Quelles femmes ont été parmi les premières à voter aux élections fédérales, en 1917?"
       },
       "options": [
         {
-          "en": "Women who owned property"
+          "en": "Women who owned property",
+          "fr": "Les femmes propriétaires"
         },
         {
-          "en": "Nurses and women related to soldiers serving overseas"
+          "en": "Nurses and women related to soldiers serving overseas",
+          "fr": "Les infirmières et les femmes ayant un proche servant outre-mer"
         },
         {
-          "en": "All women over 18"
+          "en": "All women over 18",
+          "fr": "Toutes les femmes de plus de 18 ans"
         },
         {
-          "en": "Only women in Quebec"
+          "en": "Only women in Quebec",
+          "fr": "Seulement les femmes du Québec"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Military nurses ('Bluebirds') and soldiers' female relatives voted in 1917."
+        "en": "Military nurses ('Bluebirds') and soldiers' female relatives voted in 1917.",
+        "fr": "En 1917, le droit de vote a d'abord été accordé aux infirmières au front, puis aux femmes parentes d'hommes en service actif."
       },
       "freeSet": null,
       "status": "published"
@@ -6074,25 +6476,31 @@
       "id": "q_edce79c740",
       "chapter": "history",
       "prompt": {
-        "en": "In what year did most Canadian women over 21 gain the right to vote in federal elections?"
+        "en": "In what year did most Canadian women over 21 gain the right to vote in federal elections?",
+        "fr": "En quelle année la plupart des Canadiennes de 21 ans et plus ont-elles obtenu le droit de vote aux élections fédérales?"
       },
       "options": [
         {
-          "en": "1867"
+          "en": "1867",
+          "fr": "1867"
         },
         {
-          "en": "1918"
+          "en": "1918",
+          "fr": "1918"
         },
         {
-          "en": "1960"
+          "en": "1960",
+          "fr": "1960"
         },
         {
-          "en": "1940"
+          "en": "1940",
+          "fr": "1940"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Most women got the federal vote in 1918; Quebec granted the provincial vote in 1940."
+        "en": "Most women got the federal vote in 1918; Quebec granted the provincial vote in 1940.",
+        "fr": "En 1918, la plupart des citoyennes de 21 ans et plus ont obtenu le droit de vote aux élections fédérales."
       },
       "freeSet": null,
       "status": "published"
@@ -6101,25 +6509,31 @@
       "id": "q_f077071f3d",
       "chapter": "history",
       "prompt": {
-        "en": "Which province was the last to grant women the vote, in 1940?"
+        "en": "Which province was the last to grant women the vote, in 1940?",
+        "fr": "Quelle province a été la dernière à accorder le droit de vote aux femmes, en 1940?"
       },
       "options": [
         {
-          "en": "Quebec"
+          "en": "Quebec",
+          "fr": "Le Québec"
         },
         {
-          "en": "Newfoundland"
+          "en": "Newfoundland",
+          "fr": "Terre-Neuve"
         },
         {
-          "en": "Ontario"
+          "en": "Ontario",
+          "fr": "L'Ontario"
         },
         {
-          "en": "Nova Scotia"
+          "en": "Nova Scotia",
+          "fr": "La Nouvelle-Écosse"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Quebec granted women the provincial vote in 1940."
+        "en": "Quebec granted women the provincial vote in 1940.",
+        "fr": "Grâce notamment à Thérèse Casgrain, le Québec a accordé le droit de vote aux femmes en 1940."
       },
       "freeSet": null,
       "status": "published"
@@ -6128,25 +6542,31 @@
       "id": "q_2ed3b12239",
       "chapter": "history",
       "prompt": {
-        "en": "Who was the first woman to practise medicine in Canada and a champion of women's rights?"
+        "en": "Who was the first woman to practise medicine in Canada and a champion of women's rights?",
+        "fr": "Qui a été la première femme à pratiquer la médecine au Canada et une championne des droits des femmes?"
       },
       "options": [
         {
-          "en": "Laura Secord"
+          "en": "Laura Secord",
+          "fr": "Laura Secord"
         },
         {
-          "en": "Agnes Macphail"
+          "en": "Agnes Macphail",
+          "fr": "Agnes Macphail"
         },
         {
-          "en": "Mary Ann Shadd Cary"
+          "en": "Mary Ann Shadd Cary",
+          "fr": "Mary Ann Shadd Cary"
         },
         {
-          "en": "Dr. Emily Stowe"
+          "en": "Dr. Emily Stowe",
+          "fr": "La Dre Emily Stowe"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Dr. Emily Stowe practised medicine and founded the women's suffrage movement in Canada."
+        "en": "Dr. Emily Stowe practised medicine and founded the women's suffrage movement in Canada.",
+        "fr": "La Dre Emily Stowe, première femme médecin au Canada, a fondé le mouvement des suffragettes au pays."
       },
       "freeSet": null,
       "status": "published"
@@ -6155,25 +6575,31 @@
       "id": "q_3b395d1a60",
       "chapter": "history",
       "prompt": {
-        "en": "What happened on November 11, 1918?"
+        "en": "What happened on November 11, 1918?",
+        "fr": "Que s'est-il passé le 11 novembre 1918?"
       },
       "options": [
         {
-          "en": "Women got the vote"
+          "en": "Women got the vote",
+          "fr": "Les femmes ont obtenu le droit de vote"
         },
         {
-          "en": "Canada joined the war"
+          "en": "Canada joined the war",
+          "fr": "Le Canada est entré en guerre"
         },
         {
-          "en": "The Battle of Vimy Ridge began"
+          "en": "The Battle of Vimy Ridge began",
+          "fr": "La bataille de la crête de Vimy a commencé"
         },
         {
-          "en": "The First World War ended with an armistice"
+          "en": "The First World War ended with an armistice",
+          "fr": "La Première Guerre mondiale a pris fin avec l'armistice"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The armistice took effect at the 11th hour of the 11th day of the 11th month."
+        "en": "The armistice took effect at the 11th hour of the 11th day of the 11th month.",
+        "fr": "Avec la capitulation de l'Allemagne et de l'Autriche, la guerre a pris fin par l'armistice du 11 novembre 1918."
       },
       "freeSet": null,
       "status": "published"
@@ -6182,25 +6608,31 @@
       "id": "q_00889ebfc0",
       "chapter": "history",
       "prompt": {
-        "en": "Who wrote the poem 'In Flanders Fields'?"
+        "en": "Who wrote the poem 'In Flanders Fields'?",
+        "fr": "Qui a écrit le poème « Au champ d'honneur » (In Flanders Fields)?"
       },
       "options": [
         {
-          "en": "Lord Stanley"
+          "en": "Lord Stanley",
+          "fr": "Lord Stanley"
         },
         {
-          "en": "Stephen Leacock"
+          "en": "Stephen Leacock",
+          "fr": "Stephen Leacock"
         },
         {
-          "en": "Sir Arthur Currie"
+          "en": "Sir Arthur Currie",
+          "fr": "Sir Arthur Currie"
         },
         {
-          "en": "John McCrae"
+          "en": "John McCrae",
+          "fr": "John McCrae"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Lieutenant-Colonel John McCrae, a medical officer, wrote the poem in 1915."
+        "en": "Lieutenant-Colonel John McCrae, a medical officer, wrote the poem in 1915.",
+        "fr": "Le lieutenant-colonel John McCrae, médecin militaire, a écrit le poème en 1915."
       },
       "freeSet": null,
       "status": "published"
@@ -6209,25 +6641,31 @@
       "id": "q_d5dd82d3d4",
       "chapter": "history",
       "prompt": {
-        "en": "When was the Great Depression?"
+        "en": "When was the Great Depression?",
+        "fr": "Quand a eu lieu la Grande Crise?"
       },
       "options": [
         {
-          "en": "1914–1918"
+          "en": "1914–1918",
+          "fr": "De 1914 à 1918"
         },
         {
-          "en": "1870–1885"
+          "en": "1870–1885",
+          "fr": "De 1870 à 1885"
         },
         {
-          "en": "1929–1939"
+          "en": "1929–1939",
+          "fr": "De 1929 à 1939"
         },
         {
-          "en": "1945–1955"
+          "en": "1945–1955",
+          "fr": "De 1945 à 1955"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The Great Depression lasted from 1929 to 1939."
+        "en": "The Great Depression lasted from 1929 to 1939.",
+        "fr": "Le krach boursier de 1929 a déclenché la Grande Crise, ou « sales années trente »."
       },
       "freeSet": null,
       "status": "published"
@@ -6236,25 +6674,31 @@
       "id": "q_843ae916e3",
       "chapter": "history",
       "prompt": {
-        "en": "How high did unemployment rise in Canada in 1933 during the Great Depression?"
+        "en": "How high did unemployment rise in Canada in 1933 during the Great Depression?",
+        "fr": "Quel taux de chômage le Canada a-t-il atteint en 1933, pendant la Grande Crise?"
       },
       "options": [
         {
-          "en": "12%"
+          "en": "12%",
+          "fr": "12 %"
         },
         {
-          "en": "5%"
+          "en": "5%",
+          "fr": "5 %"
         },
         {
-          "en": "27%"
+          "en": "27%",
+          "fr": "27 %"
         },
         {
-          "en": "50%"
+          "en": "50%",
+          "fr": "50 %"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Unemployment reached 27% in 1933."
+        "en": "Unemployment reached 27% in 1933.",
+        "fr": "Le chômage a atteint 27 % en 1933 et de nombreuses entreprises ont disparu."
       },
       "freeSet": null,
       "status": "published"
@@ -6263,25 +6707,31 @@
       "id": "q_0a630d93f5",
       "chapter": "history",
       "prompt": {
-        "en": "When was the Bank of Canada created?"
+        "en": "When was the Bank of Canada created?",
+        "fr": "Quand la Banque du Canada a-t-elle été créée?"
       },
       "options": [
         {
-          "en": "1982"
+          "en": "1982",
+          "fr": "1982"
         },
         {
-          "en": "1867"
+          "en": "1867",
+          "fr": "1867"
         },
         {
-          "en": "1817"
+          "en": "1817",
+          "fr": "1817"
         },
         {
-          "en": "1934"
+          "en": "1934",
+          "fr": "1934"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The Bank of Canada was created in 1934 to manage the money supply and bring stability."
+        "en": "The Bank of Canada was created in 1934 to manage the money supply and bring stability.",
+        "fr": "La Banque du Canada, banque centrale, a été créée en 1934."
       },
       "freeSet": null,
       "status": "published"
@@ -6290,25 +6740,31 @@
       "id": "q_a4d1ce1358",
       "chapter": "history",
       "prompt": {
-        "en": "What was the purpose of creating the Bank of Canada?"
+        "en": "What was the purpose of creating the Bank of Canada?",
+        "fr": "Pourquoi la Banque du Canada a-t-elle été créée?"
       },
       "options": [
         {
-          "en": "To manage the money supply and bring stability to the financial system"
+          "en": "To manage the money supply and bring stability to the financial system",
+          "fr": "Pour gérer la masse monétaire et stabiliser le système financier"
         },
         {
-          "en": "To print stamps"
+          "en": "To print stamps",
+          "fr": "Pour imprimer des timbres"
         },
         {
-          "en": "To collect taxes"
+          "en": "To collect taxes",
+          "fr": "Pour percevoir les impôts"
         },
         {
-          "en": "To lend money to farmers only"
+          "en": "To lend money to farmers only",
+          "fr": "Pour prêter seulement aux agriculteurs"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Canada's central bank manages money and financial stability."
+        "en": "Canada's central bank manages money and financial stability.",
+        "fr": "La Banque du Canada gère la masse monétaire et assure la stabilité du système financier."
       },
       "freeSet": null,
       "status": "published"
@@ -6317,25 +6773,31 @@
       "id": "q_411026e8a5",
       "chapter": "history",
       "prompt": {
-        "en": "How many Canadians served in the Second World War?"
+        "en": "How many Canadians served in the Second World War?",
+        "fr": "Combien de Canadiens ont servi pendant la Seconde Guerre mondiale?"
       },
       "options": [
         {
-          "en": "About 60,000"
+          "en": "About 60,000",
+          "fr": "Environ 60 000"
         },
         {
-          "en": "About 600,000"
+          "en": "About 600,000",
+          "fr": "Environ 600 000"
         },
         {
-          "en": "More than one million"
+          "en": "More than one million",
+          "fr": "Plus d'un million"
         },
         {
-          "en": "About 100,000"
+          "en": "About 100,000",
+          "fr": "Environ 100 000"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Over one million Canadians served, out of a population of about 11.5 million."
+        "en": "Over one million Canadians served, out of a population of about 11.5 million.",
+        "fr": "Plus d'un million de Canadiens et de Terre-Neuviens ont servi, sur une population de 11,5 millions."
       },
       "freeSet": null,
       "status": "published"
@@ -6344,25 +6806,31 @@
       "id": "q_44ae4df97f",
       "chapter": "history",
       "prompt": {
-        "en": "About how many Canadians were killed in the Second World War?"
+        "en": "About how many Canadians were killed in the Second World War?",
+        "fr": "Environ combien de Canadiens ont été tués pendant la Seconde Guerre mondiale?"
       },
       "options": [
         {
-          "en": "About 440,000"
+          "en": "About 440,000",
+          "fr": "Environ 440 000"
         },
         {
-          "en": "About 4,000"
+          "en": "About 4,000",
+          "fr": "Environ 4 000"
         },
         {
-          "en": "About 60,000"
+          "en": "About 60,000",
+          "fr": "Environ 60 000"
         },
         {
-          "en": "About 44,000"
+          "en": "About 44,000",
+          "fr": "Environ 44 000"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Some 44,000 Canadians were killed in the Second World War."
+        "en": "Some 44,000 Canadians were killed in the Second World War.",
+        "fr": "Quelque 44 000 Canadiens ont été tués pendant la Seconde Guerre mondiale."
       },
       "freeSet": null,
       "status": "published"
@@ -6371,25 +6839,31 @@
       "id": "q_04466d3ca0",
       "chapter": "history",
       "prompt": {
-        "en": "In which battle in 1941 did Canadian soldiers fight in a losing defence against the Japanese?"
+        "en": "In which battle in 1941 did Canadian soldiers fight in a losing defence against the Japanese?",
+        "fr": "Dans quelle bataille de 1941 les soldats canadiens ont-ils participé à une défense infructueuse contre le Japon?"
       },
       "options": [
         {
-          "en": "The Battle of Ortona"
+          "en": "The Battle of Ortona",
+          "fr": "La bataille d'Ortona"
         },
         {
-          "en": "The Battle of the Atlantic"
+          "en": "The Battle of the Atlantic",
+          "fr": "La bataille de l'Atlantique"
         },
         {
-          "en": "The Battle of Dieppe"
+          "en": "The Battle of Dieppe",
+          "fr": "Le raid de Dieppe"
         },
         {
-          "en": "The Battle of Hong Kong"
+          "en": "The Battle of Hong Kong",
+          "fr": "La bataille de Hong Kong"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Canadians helped defend Hong Kong in 1941 and were defeated."
+        "en": "Canadians helped defend Hong Kong in 1941 and were defeated.",
+        "fr": "Les Canadiens ont combattu avec bravoure lors de la défense infructueuse de Hong Kong contre le Japon impérial en 1941."
       },
       "freeSet": null,
       "status": "published"
@@ -6398,25 +6872,31 @@
       "id": "q_64604f6c9e",
       "chapter": "history",
       "prompt": {
-        "en": "What was the 1942 raid on the French coast in which many Canadians were killed or captured?"
+        "en": "What was the 1942 raid on the French coast in which many Canadians were killed or captured?",
+        "fr": "Comment s'appelle le raid manqué de 1942 sur la côte française, où de nombreux Canadiens ont été tués ou capturés?"
       },
       "options": [
         {
-          "en": "Vimy"
+          "en": "Vimy",
+          "fr": "Vimy"
         },
         {
-          "en": "Normandy"
+          "en": "Normandy",
+          "fr": "La Normandie"
         },
         {
-          "en": "Dieppe"
+          "en": "Dieppe",
+          "fr": "Dieppe"
         },
         {
-          "en": "Juno Beach"
+          "en": "Juno Beach",
+          "fr": "La plage Juno"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The failed raid on Dieppe in 1942 cost many Canadian lives."
+        "en": "The failed raid on Dieppe in 1942 cost many Canadian lives.",
+        "fr": "Le raid de Dieppe (1942), sur la côte de France occupée, a échoué et causé de lourdes pertes."
       },
       "freeSet": null,
       "status": "published"
@@ -6425,25 +6905,31 @@
       "id": "q_f21d9b341c",
       "chapter": "history",
       "prompt": {
-        "en": "By the end of the Second World War, Canada's navy was:"
+        "en": "By the end of the Second World War, Canada's navy was:",
+        "fr": "À la fin de la Seconde Guerre mondiale, la marine canadienne était :"
       },
       "options": [
         {
-          "en": "Disbanded"
+          "en": "Disbanded",
+          "fr": "Dissoute"
         },
         {
-          "en": "The third-largest in the world"
+          "en": "The third-largest in the world",
+          "fr": "La troisième en importance au monde"
         },
         {
-          "en": "The largest in the world"
+          "en": "The largest in the world",
+          "fr": "La plus importante au monde"
         },
         {
-          "en": "The smallest in Europe"
+          "en": "The smallest in Europe",
+          "fr": "La plus petite d'Europe"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "The Royal Canadian Navy grew to be the third-largest navy in the world."
+        "en": "The Royal Canadian Navy grew to be the third-largest navy in the world.",
+        "fr": "À la fin de la guerre, le Canada possédait la troisième marine en importance au monde."
       },
       "freeSet": null,
       "status": "published"
@@ -6452,25 +6938,31 @@
       "id": "q_4932d1231d",
       "chapter": "history",
       "prompt": {
-        "en": "Which battle did the Royal Canadian Navy fight to protect convoys of merchant ships?"
+        "en": "Which battle did the Royal Canadian Navy fight to protect convoys of merchant ships?",
+        "fr": "Quelle bataille la Marine royale canadienne a-t-elle menée pour protéger les convois de navires marchands?"
       },
       "options": [
         {
-          "en": "The Battle of Vimy Ridge"
+          "en": "The Battle of Vimy Ridge",
+          "fr": "La bataille de la crête de Vimy"
         },
         {
-          "en": "The Battle of Hong Kong"
+          "en": "The Battle of Hong Kong",
+          "fr": "La bataille de Hong Kong"
         },
         {
-          "en": "The Battle of Britain"
+          "en": "The Battle of Britain",
+          "fr": "La bataille d'Angleterre"
         },
         {
-          "en": "The Battle of the Atlantic"
+          "en": "The Battle of the Atlantic",
+          "fr": "La bataille de l'Atlantique"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The RCN protected convoys crossing the Atlantic from German submarines."
+        "en": "The RCN protected convoys crossing the Atlantic from German submarines.",
+        "fr": "La MRC a connu son heure de gloire dans la bataille de l'Atlantique, protégeant les convois contre les sous-marins allemands."
       },
       "freeSet": null,
       "status": "published"
@@ -6479,25 +6971,31 @@
       "id": "q_4fbd1a5f71",
       "chapter": "history",
       "prompt": {
-        "en": "In which country did Canadians take part in a liberation campaign in 1943–44?"
+        "en": "In which country did Canadians take part in a liberation campaign in 1943–44?",
+        "fr": "Dans quel pays les Canadiens ont-ils participé à une campagne de libération en 1943-1944?"
       },
       "options": [
         {
-          "en": "Egypt"
+          "en": "Egypt",
+          "fr": "L'Égypte"
         },
         {
-          "en": "Greece"
+          "en": "Greece",
+          "fr": "La Grèce"
         },
         {
-          "en": "Italy"
+          "en": "Italy",
+          "fr": "L'Italie"
         },
         {
-          "en": "Norway"
+          "en": "Norway",
+          "fr": "La Norvège"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Canadians took part in the liberation of Italy in 1943–44."
+        "en": "Canadians took part in the liberation of Italy in 1943–44.",
+        "fr": "Les Canadiens ont participé à la libération de l'Italie en 1943-1944."
       },
       "freeSet": null,
       "status": "published"
@@ -6506,25 +7004,31 @@
       "id": "q_4e62559a31",
       "chapter": "history",
       "prompt": {
-        "en": "What happened to Japanese Canadians during the Second World War?"
+        "en": "What happened to Japanese Canadians during the Second World War?",
+        "fr": "Qu'est-il arrivé aux Canadiens d'origine japonaise pendant la Seconde Guerre mondiale?"
       },
       "options": [
         {
-          "en": "Nothing changed"
+          "en": "Nothing changed",
+          "fr": "Rien n'a changé"
         },
         {
-          "en": "They were given land in the Prairies"
+          "en": "They were given land in the Prairies",
+          "fr": "Ils ont reçu des terres dans les Prairies"
         },
         {
-          "en": "They were forcibly relocated and their property sold without compensation"
+          "en": "They were forcibly relocated and their property sold without compensation",
+          "fr": "Ils ont été déplacés de force et leurs biens vendus sans indemnisation"
         },
         {
-          "en": "They were made officers in the army"
+          "en": "They were made officers in the army",
+          "fr": "Ils sont devenus officiers dans l'armée"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Ottawa forcibly relocated Canadians of Japanese origin and sold their property; it apologized and compensated the victims in 1988."
+        "en": "Ottawa forcibly relocated Canadians of Japanese origin and sold their property; it apologized and compensated the victims in 1988.",
+        "fr": "Le gouvernement fédéral a déplacé de force les Canadiens d'origine japonaise et vendu leurs biens; il s'est excusé et a indemnisé les victimes en 1988."
       },
       "freeSet": null,
       "status": "published"
@@ -6533,25 +7037,31 @@
       "id": "q_aa88c6d0e0",
       "chapter": "history",
       "prompt": {
-        "en": "In which year did Ottawa apologize for the wartime treatment of Japanese Canadians?"
+        "en": "In which year did Ottawa apologize for the wartime treatment of Japanese Canadians?",
+        "fr": "En quelle année Ottawa a-t-il présenté des excuses pour le traitement des Canadiens d'origine japonaise pendant la guerre?"
       },
       "options": [
         {
-          "en": "1945"
+          "en": "1945",
+          "fr": "1945"
         },
         {
-          "en": "1967"
+          "en": "1967",
+          "fr": "1967"
         },
         {
-          "en": "2008"
+          "en": "2008",
+          "fr": "2008"
         },
         {
-          "en": "1988"
+          "en": "1988",
+          "fr": "1988"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "In 1988 the federal government apologized and paid compensation."
+        "en": "In 1988 the federal government apologized and paid compensation.",
+        "fr": "En 1988, le gouvernement du Canada a présenté des excuses et indemnisé les victimes."
       },
       "freeSet": null,
       "status": "published"
@@ -6560,25 +7070,31 @@
       "id": "q_a1e25fded2",
       "chapter": "history",
       "prompt": {
-        "en": "When did Canada's Indigenous peoples receive the right to vote in federal elections?"
+        "en": "When did Canada's Indigenous peoples receive the right to vote in federal elections?",
+        "fr": "Quand les Autochtones du Canada ont-ils obtenu le droit de vote aux élections fédérales?"
       },
       "options": [
         {
-          "en": "1960"
+          "en": "1960",
+          "fr": "1960"
         },
         {
-          "en": "1982"
+          "en": "1982",
+          "fr": "1982"
         },
         {
-          "en": "1918"
+          "en": "1918",
+          "fr": "1918"
         },
         {
-          "en": "1867"
+          "en": "1867",
+          "fr": "1867"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Aboriginal people gained the federal vote in 1960."
+        "en": "Aboriginal people gained the federal vote in 1960.",
+        "fr": "Les Autochtones ont obtenu le droit de vote en 1960."
       },
       "freeSet": null,
       "status": "published"
@@ -6587,25 +7103,31 @@
       "id": "q_36ac4fba87",
       "chapter": "history",
       "prompt": {
-        "en": "Which major resource discovery in Alberta in 1947 helped build Canada's modern economy?"
+        "en": "Which major resource discovery in Alberta in 1947 helped build Canada's modern economy?",
+        "fr": "Quelle grande découverte faite en Alberta en 1947 a marqué le début de l'industrie énergétique moderne?"
       },
       "options": [
         {
-          "en": "Gold"
+          "en": "Gold",
+          "fr": "L'or"
         },
         {
-          "en": "Diamonds"
+          "en": "Diamonds",
+          "fr": "Les diamants"
         },
         {
-          "en": "Oil"
+          "en": "Oil",
+          "fr": "Le pétrole"
         },
         {
-          "en": "Uranium"
+          "en": "Uranium",
+          "fr": "L'uranium"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The discovery of oil in Alberta in 1947 began a new era for the economy."
+        "en": "The discovery of oil in Alberta in 1947 began a new era for the economy.",
+        "fr": "La découverte de pétrole en Alberta en 1947 a marqué le début de l'industrie énergétique moderne du Canada."
       },
       "freeSet": null,
       "status": "published"
