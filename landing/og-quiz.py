@@ -50,16 +50,16 @@ CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1200px;height:630px;overflow:hidden}
 body{position:relative;color:#fff;font-family:Inter,sans-serif;
-  background:radial-gradient(ellipse 70% 90% at 78% 45%,#2A3448 0%,#161E2C 55%,#0E141E 100%)}
-body:after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(212,175,90,.45);border-radius:18px;pointer-events:none}
+  background:radial-gradient(ellipse 75% 95% at 80% 45%,#16305A 0%,#0B1C38 55%,#060F20 100%)}
+body:after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(255,255,255,.22);border-radius:18px;pointer-events:none}
 .map{position:absolute;left:478px;top:38px;width:700px;height:560px;fill:none;stroke-linejoin:round}
-.map .glow{stroke:rgba(212,175,90,.10);stroke-width:14}
-.map .c3{stroke:rgba(212,175,90,.10);stroke-width:1;transform:translate(-14px,10px)}
-.map .c2{stroke:rgba(212,175,90,.18);stroke-width:1;transform:translate(-7px,5px)}
-.map .c1{stroke:rgba(230,196,112,.75);stroke-width:1.8;fill:rgba(212,175,90,.06)}
+.map .glow{stroke:rgba(255,255,255,.05);stroke-width:14}
+.map .c3{stroke:rgba(255,255,255,.08);stroke-width:1;transform:translate(-14px,10px)}
+.map .c2{stroke:rgba(255,255,255,.16);stroke-width:1;transform:translate(-7px,5px)}
+.map .c1{stroke:rgba(255,255,255,.7);stroke-width:1.6;fill:rgba(255,255,255,.035)}
 .medal{position:absolute;left:850px;top:160px;width:270px;height:270px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#3A4560,#1A2232 70%);
-  box-shadow:0 0 0 6px #0E141E,0 0 0 9px #D4AF5A,0 0 0 16px rgba(212,175,90,.18),0 30px 60px rgba(0,0,0,.55);
+  background:radial-gradient(circle at 35% 30%,#24467E,#0E2244 70%);
+  box-shadow:0 0 0 6px #081830,0 0 0 9px #fff,0 0 0 16px rgba(255,255,255,.12),0 30px 60px rgba(0,0,0,.55);
   display:grid;place-items:center;font-family:'Noto Color Emoji';font-size:140px;line-height:1}
 .l{position:absolute;left:68px;top:52px;width:700px}
 .q{display:flex;align-items:center;gap:12px;font:700 26px/1 Inter;color:#E6C470}
@@ -67,12 +67,12 @@ body:after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(212,1
 .score{display:flex;align-items:baseline;gap:8px;font-family:Anton;line-height:.86;margin-top:22px}
 .score b{font-weight:400;font-size:250px;letter-spacing:-2px;
   background:linear-gradient(180deg,#F6DE97 0%,#D4AF5A 55%,#A9812F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.score i{font-style:normal;font-size:96px;color:rgba(230,196,112,.55)}
+.score i{font-style:normal;font-size:96px;color:rgba(255,255,255,.45)}
 .tier{font-family:'Archivo Black';font-size:50px;line-height:1.05;margin-top:16px;white-space:nowrap;max-width:720px}
 .leaves{display:flex;gap:10px;margin-top:22px}
 .leaves svg{width:46px;height:46px}
 .leaves .on{fill:#C8102E;filter:drop-shadow(0 0 6px rgba(200,16,46,.55))}
-.leaves .off{fill:none;stroke:rgba(230,196,112,.5);stroke-width:2.6;stroke-linejoin:round}
+.leaves .off{fill:none;stroke:rgba(255,255,255,.4);stroke-width:2.6;stroke-linejoin:round}
 .cta{position:absolute;left:68px;bottom:50px;display:flex;align-items:center;gap:18px}
 .cta span{background:#C8102E;color:#fff;font:800 24px/1 Inter;padding:15px 22px;border-radius:12px}
 .cta small{font:600 20px/1 Inter;color:rgba(255,255,255,.6)}
