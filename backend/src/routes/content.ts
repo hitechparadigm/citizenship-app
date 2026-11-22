@@ -36,7 +36,7 @@ export async function publish() {
   const full = { version, chapters: ch, lessons: ls, glossary: glossary.map(clean), questions: pub, freeTests: ft };
   const free = {
     version, chapters: ch,
-    lessons: ls.filter((l: any) => l.free),
+    lessons: ls.map((l: any) => (l.free ? l : { id: l.id, chapter: l.chapter, order: l.order, title: l.title, free: false, locked: true })),
     glossary: glossary.slice(0, 5).map(clean),
     questions: pub.filter((q: any) => freeIds.has(q.id)),
     freeTests: ft,

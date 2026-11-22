@@ -1,7 +1,7 @@
 import type { Localized } from "./i18n";
 
 export interface Chapter { id: string; order: number; icon?: string; title: Localized }
-export interface Lesson { id: string; chapter: string; order: number; free?: boolean; title: Localized; body: Localized; audioUrl?: string }
+export interface Lesson { id: string; chapter: string; order: number; free?: boolean; locked?: boolean; title: Localized; body?: Localized; audioUrl?: string }
 export interface Question {
   id: string; chapter: string; prompt: Localized; options: Localized[]; correct: number;
   explanation?: Localized; province?: string | null; freeSet?: number | null;

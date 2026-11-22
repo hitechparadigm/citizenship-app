@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T18:24:59.737Z",
+  "version": "2026-11-22T19:02:05.351Z",
   "chapters": [
     {
       "id": "rights",
@@ -104,6 +104,156 @@
       "body": {
         "en": "Canadian freedoms rest on centuries of tradition. Two big building blocks:\n\n- **Magna Carta (1215)** — the English charter that started the idea that even rulers must obey the law.\n- **The Charter of Rights and Freedoms (1982)** — added to the Constitution and begins by recognizing the supremacy of God and the rule of law.\n\nThe Constitution Act, 1867 describes the goal of **\"Peace, Order and Good Government\"**, a phrase worth remembering for the test."
       }
+    },
+    {
+      "id": "rights-2",
+      "chapter": "rights",
+      "order": 2,
+      "title": {
+        "en": "Freedoms protected by the Charter"
+      },
+      "free": false,
+      "locked": true
+    },
+    {
+      "id": "rights-3",
+      "chapter": "rights",
+      "order": 3,
+      "title": {
+        "en": "Responsibilities of citizens"
+      },
+      "free": false,
+      "locked": true
+    },
+    {
+      "id": "who-1",
+      "chapter": "who",
+      "order": 1,
+      "title": {
+        "en": "Indigenous peoples, French and English"
+      },
+      "free": false,
+      "locked": true
+    },
+    {
+      "id": "history-1",
+      "chapter": "history",
+      "order": 1,
+      "title": {
+        "en": "Explorers and New France"
+      },
+      "free": false,
+      "locked": true
+    },
+    {
+      "id": "history-2",
+      "chapter": "history",
+      "order": 2,
+      "title": {
+        "en": "From Loyalists to responsible government"
+      },
+      "free": false,
+      "locked": true
+    },
+    {
+      "id": "history-3",
+      "chapter": "history",
+      "order": 3,
+      "title": {
+        "en": "Confederation and expansion"
+      },
+      "free": false,
+      "locked": true
+    },
+    {
+      "id": "history-4",
+      "chapter": "history",
+      "order": 4,
+      "title": {
+        "en": "The World Wars"
+      },
+      "free": false,
+      "locked": true
+    },
+    {
+      "id": "modern-1",
+      "chapter": "modern",
+      "order": 1,
+      "title": {
+        "en": "Canada after 1945"
+      },
+      "free": false,
+      "locked": true
+    },
+    {
+      "id": "government-1",
+      "chapter": "government",
+      "order": 1,
+      "title": {
+        "en": "Parliament, the Crown and the PM"
+      },
+      "free": false,
+      "locked": true
+    },
+    {
+      "id": "government-2",
+      "chapter": "government",
+      "order": 2,
+      "title": {
+        "en": "Who does what"
+      },
+      "free": false,
+      "locked": true
+    },
+    {
+      "id": "elections-1",
+      "chapter": "elections",
+      "order": 1,
+      "title": {
+        "en": "Voting in federal elections"
+      },
+      "free": false,
+      "locked": true
+    },
+    {
+      "id": "justice-1",
+      "chapter": "justice",
+      "order": 1,
+      "title": {
+        "en": "Courts and police"
+      },
+      "free": false,
+      "locked": true
+    },
+    {
+      "id": "symbols-1",
+      "chapter": "symbols",
+      "order": 1,
+      "title": {
+        "en": "Symbols, holidays and sports"
+      },
+      "free": false,
+      "locked": true
+    },
+    {
+      "id": "economy-1",
+      "chapter": "economy",
+      "order": 1,
+      "title": {
+        "en": "How Canada earns its living"
+      },
+      "free": false,
+      "locked": true
+    },
+    {
+      "id": "regions-1",
+      "chapter": "regions",
+      "order": 1,
+      "title": {
+        "en": "Five regions, 13 capitals"
+      },
+      "free": false,
+      "locked": true
     }
   ],
   "glossary": [

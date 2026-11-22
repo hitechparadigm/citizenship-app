@@ -13,7 +13,7 @@ export default function TabsLayout() {
       headerShown: false,
       tabBarActiveTintColor: c.brand,
       tabBarInactiveTintColor: c.sub,
-      tabBarStyle: { backgroundColor: c.card, borderTopColor: c.border },
+      tabBarStyle: { backgroundColor: c.card, borderTopColor: c.border, height: 64, paddingTop: 6, paddingBottom: 8 },
       tabBarLabelStyle: { fontSize: 12, fontWeight: "600" },
     }}>
       <Tabs.Screen name="index" options={{ title: t("home"), tabBarIcon: icon("⌂") }} />

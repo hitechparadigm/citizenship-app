@@ -74,7 +74,8 @@ const full = { version, chapters, lessons, glossary, questions, freeTests };
 const free = {
   version,
   chapters,
-  lessons: lessons.filter((l) => l.free),
+  // locked lessons ship as title-only stubs so the Learn tab can show what Premium contains
+  lessons: lessons.map((l) => (l.free ? l : { id: l.id, chapter: l.chapter, order: l.order, title: l.title, free: false, locked: true })),
   glossary: glossary.slice(0, 5),
   questions: questions.filter((q) => q.freeSet),
   freeTests,

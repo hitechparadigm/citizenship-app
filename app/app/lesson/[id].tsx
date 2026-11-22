@@ -18,7 +18,7 @@ export default function LessonScreen() {
   useEffect(() => () => { Speech.stop(); }, []);
 
   if (!lesson) return <Screen><H1>404</H1><Button title={t("backHome")} onPress={() => router.back()} /></Screen>;
-  if (!premium && !lesson.free) return <Redirect href="/premium" />;
+  if ((!premium && !lesson.free) || lesson.locked) return <Redirect href="/premium" />;
 
   const body = L(lesson.body, settings.lang);
   const done = progress.lessonsDone.includes(lesson.id);

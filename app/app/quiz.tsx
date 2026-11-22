@@ -96,7 +96,7 @@ export default function Quiz() {
             <Button title={t("unlock")} onPress={() => router.push("/premium")} />
           </Card>
         )}
-        <Button kind="secondary" title={showReview ? "▲" : t("review")} onPress={() => setShowReview(!showReview)} />
+        <Button kind="secondary" title={showReview ? `▲ ${t("review")}` : `▼ ${t("review")}`} onPress={() => setShowReview(!showReview)} />
         {showReview && questions.map((qq, k) => {
           const ok = answers[k] === qq.correct;
           return (
