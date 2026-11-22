@@ -72,7 +72,7 @@ From the 1800s until the 1980s many Indigenous children were placed in **residen
 
 Joining dates to remember: Manitoba and NWT **1870**, BC **1871**, PEI **1873**, Yukon **1898**, Alberta and Saskatchewan **1905**, Newfoundland and Labrador **1949**, Nunavut **1999**.
 
-Louis Riel led the Métis and is seen as the founder of Manitoba. The NWMP (now RCMP) was created in **1873**. The CPR's last spike was driven at **Craigellachie, BC in 1885**.` } },
+Louis Riel led the Métis and is seen as the founder of Manitoba. The NWMP (now RCMP) was created in **1873**. BC joined in 1871 after Ottawa promised a railway; **Donald Smith (Lord Strathcona)** drove the CPR's last spike on **November 7, 1885**. The railway was built by European and Chinese labour.` } },
   { id: "history-4", chapter: "history", order: 4, title: { en: "The World Wars" }, body: { en:
 `- **Vimy Ridge (April 1917):** a defining Canadian victory; about 10,000 killed or wounded.
 - **Women's vote:** Manitoba first (1916); Agnes Macphail first woman MP (1921).
@@ -80,7 +80,7 @@ Louis Riel led the Métis and is seen as the founder of Manitoba. The NWMP (now 
 - Canadians helped liberate **the Netherlands**.
 - **Remembrance Day (November 11):** wear a poppy; John McCrae wrote *In Flanders Fields*.` } },
   { id: "modern-1", chapter: "modern", order: 1, title: { en: "Canada after 1945" }, body: { en:
-`Canada was a founding member of the **United Nations (1945)** and **NATO (1949)**, and fought in the **Korean War (1950–53)**. Quebec's **Quiet Revolution** in the 1960s brought rapid change. The Constitution was patriated with the Charter in **1982**. **Terry Fox** began his Marathon of Hope in 1980.` } },
+`During the Cold War Canada helped form **NATO** with other Western democracies and joined the U.S. in **NORAD**. Canada joined the **United Nations** and took part in the **Korean War (1950–53)**, with 500 dead and 1,000 wounded, and in many UN peacekeeping missions. Quebec's **Quiet Revolution** in the 1960s brought rapid change. The Constitution was patriated with the Charter in **1982**. **Terry Fox** began his Marathon of Hope in 1980.` } },
   { id: "government-1", chapter: "government", order: 1, title: { en: "Parliament, the Crown and the PM" }, body: { en:
 `Canada is a **federal state, a parliamentary democracy and a constitutional monarchy**.
 
@@ -116,7 +116,7 @@ A party with at least half the seats forms a **majority government**.` } },
 - **Beaver** — fur-trade emblem. **Victoria Cross** — highest military honour.
 - **Holidays:** Canada Day (July 1), Vimy Day (April 9), Remembrance Day (November 11).` } },
   { id: "economy-1", chapter: "economy", order: 1, title: { en: "How Canada earns its living" }, body: { en:
-`Three main industries: **service**, **manufacturing** and **natural resources**. Most Canadians (over 75%) work in services. Canada is a member of the **G7**, and the **United States** is its largest trading partner.` } },
+`Three main industries: **service**, **manufacturing** and **natural resources**. Most Canadians (over 75%) work in services. Canada has one of the **ten largest economies** in the world. Free trade with the U.S. began in **1988**; Mexico joined in **NAFTA** in **1994**. The **United States** is Canada's largest trading partner, buying over three-quarters of its exports.` } },
   { id: "regions-1", chapter: "regions", order: 1, title: { en: "Five regions, 13 capitals" }, body: { en:
 `Regions: **Atlantic, Central, Prairie, West Coast, North**. Capital of Canada: **Ottawa** (chosen 1857).
 

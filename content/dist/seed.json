@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T19:02:05.351Z",
+  "version": "2026-11-22T19:16:39.981Z",
   "chapters": [
     {
       "id": "rights",
@@ -168,7 +168,7 @@
         "en": "Confederation and expansion"
       },
       "body": {
-        "en": "On **July 1, 1867** Ontario, Quebec, Nova Scotia and New Brunswick formed the **Dominion of Canada**. Sir John A. Macdonald became the first Prime Minister; Sir Leonard Tilley suggested the word \"Dominion\".\n\nJoining dates to remember: Manitoba and NWT **1870**, BC **1871**, PEI **1873**, Yukon **1898**, Alberta and Saskatchewan **1905**, Newfoundland and Labrador **1949**, Nunavut **1999**.\n\nLouis Riel led the Métis and is seen as the founder of Manitoba. The NWMP (now RCMP) was created in **1873**. The CPR's last spike was driven at **Craigellachie, BC in 1885**."
+        "en": "On **July 1, 1867** Ontario, Quebec, Nova Scotia and New Brunswick formed the **Dominion of Canada**. Sir John A. Macdonald became the first Prime Minister; Sir Leonard Tilley suggested the word \"Dominion\".\n\nJoining dates to remember: Manitoba and NWT **1870**, BC **1871**, PEI **1873**, Yukon **1898**, Alberta and Saskatchewan **1905**, Newfoundland and Labrador **1949**, Nunavut **1999**.\n\nLouis Riel led the Métis and is seen as the founder of Manitoba. The NWMP (now RCMP) was created in **1873**. BC joined in 1871 after Ottawa promised a railway; **Donald Smith (Lord Strathcona)** drove the CPR's last spike on **November 7, 1885**. The railway was built by European and Chinese labour."
       }
     },
     {
@@ -190,7 +190,7 @@
         "en": "Canada after 1945"
       },
       "body": {
-        "en": "Canada was a founding member of the **United Nations (1945)** and **NATO (1949)**, and fought in the **Korean War (1950–53)**. Quebec's **Quiet Revolution** in the 1960s brought rapid change. The Constitution was patriated with the Charter in **1982**. **Terry Fox** began his Marathon of Hope in 1980."
+        "en": "During the Cold War Canada helped form **NATO** with other Western democracies and joined the U.S. in **NORAD**. Canada joined the **United Nations** and took part in the **Korean War (1950–53)**, with 500 dead and 1,000 wounded, and in many UN peacekeeping missions. Quebec's **Quiet Revolution** in the 1960s brought rapid change. The Constitution was patriated with the Charter in **1982**. **Terry Fox** began his Marathon of Hope in 1980."
       }
     },
     {
@@ -256,7 +256,7 @@
         "en": "How Canada earns its living"
       },
       "body": {
-        "en": "Three main industries: **service**, **manufacturing** and **natural resources**. Most Canadians (over 75%) work in services. Canada is a member of the **G7**, and the **United States** is its largest trading partner."
+        "en": "Three main industries: **service**, **manufacturing** and **natural resources**. Most Canadians (over 75%) work in services. Canada has one of the **ten largest economies** in the world. Free trade with the U.S. began in **1988**; Mexico joined in **NAFTA** in **1994**. The **United States** is Canada's largest trading partner, buying over three-quarters of its exports."
       }
     },
     {
@@ -676,7 +676,7 @@
       ],
       "correct": 3,
       "explanation": {
-        "en": "The Métis are a distinct people of mixed Indigenous and French or British ancestry; many speak Michif."
+        "en": "The Métis are a distinct people of mixed Aboriginal and European ancestry; most live in the Prairie provinces and speak Michif."
       },
       "freeSet": 1,
       "status": "published"
@@ -1243,7 +1243,7 @@
       ],
       "correct": 2,
       "explanation": {
-        "en": "Laura Secord warned Lieutenant James FitzGibbon, helping win the Battle of Beaver Dams."
+        "en": "Laura Secord walked 30 km to warn Lieutenant James FitzGibbon, contributing to victory at the Battle of Beaver Dams."
       },
       "freeSet": null,
       "status": "published"
@@ -1465,28 +1465,28 @@
       "status": "published"
     },
     {
-      "id": "q_05463def60",
+      "id": "q_dd5f0dc266",
       "chapter": "history",
       "prompt": {
-        "en": "Where was the 'last spike' of the Canadian Pacific Railway driven in 1885?"
+        "en": "Who drove the last spike of the Canadian Pacific Railway on November 7, 1885?"
       },
       "options": [
         {
-          "en": "Craigellachie, British Columbia"
+          "en": "Donald Smith (Lord Strathcona)"
         },
         {
-          "en": "Calgary, Alberta"
+          "en": "Sir John A. Macdonald"
         },
         {
-          "en": "Winnipeg, Manitoba"
+          "en": "Sir Sandford Fleming"
         },
         {
-          "en": "Halifax, Nova Scotia"
+          "en": "Louis Riel"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "The transcontinental railway was completed with the last spike at Craigellachie, BC, in 1885."
+        "en": "Donald Smith, the Scottish-born director of the CPR, drove the last spike — a powerful symbol of unity."
       },
       "freeSet": null,
       "status": "published"
@@ -1627,28 +1627,28 @@
       "status": "published"
     },
     {
-      "id": "q_015a9ab082",
+      "id": "q_03822d5edb",
       "chapter": "history",
       "prompt": {
-        "en": "Which country did Canadian soldiers help liberate in 1944–45 and still shares a special bond with Canada?"
+        "en": "Which country did the Canadian Army liberate in 1944–45?"
       },
       "options": [
         {
           "en": "Germany"
         },
         {
-          "en": "The Netherlands"
-        },
-        {
           "en": "Spain"
         },
         {
           "en": "Norway"
+        },
+        {
+          "en": "The Netherlands"
         }
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": {
-        "en": "Canadians liberated much of the Netherlands; the Dutch still send tulips to Ottawa every year."
+        "en": "The Canadian Army liberated the Netherlands in 1944–45 and helped force the German surrender of May 8, 1945."
       },
       "freeSet": null,
       "status": "published"
@@ -1681,55 +1681,55 @@
       "status": "published"
     },
     {
-      "id": "q_bb1e10da37",
+      "id": "q_79a9f2b92a",
       "chapter": "modern",
       "prompt": {
-        "en": "Which international military alliance did Canada help found in 1949?"
+        "en": "Which military alliance did Canada form with other democratic countries of the West during the Cold War?"
       },
       "options": [
         {
           "en": "The Warsaw Pact"
         },
         {
-          "en": "NATO"
+          "en": "La Francophonie"
         },
         {
           "en": "The Commonwealth"
         },
         {
-          "en": "The G7"
+          "en": "NATO (the North Atlantic Treaty Organization)"
         }
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": {
-        "en": "Canada was a founding member of the North Atlantic Treaty Organization (NATO) in 1949."
+        "en": "Canada joined with other Western democracies to form NATO, and with the U.S. in NORAD."
       },
       "freeSet": 1,
       "status": "published"
     },
     {
-      "id": "q_3039aded02",
+      "id": "q_a07859472f",
       "chapter": "modern",
       "prompt": {
-        "en": "Canada was a founding member of which organization established in 1945?"
+        "en": "Which international organization did Canada join, taking part in many peacekeeping missions?"
       },
       "options": [
-        {
-          "en": "The United Nations"
-        },
-        {
-          "en": "NAFTA"
-        },
         {
           "en": "The European Union"
         },
         {
-          "en": "La Francophonie"
+          "en": "The United Nations"
+        },
+        {
+          "en": "The Warsaw Pact"
+        },
+        {
+          "en": "OPEC"
         }
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": {
-        "en": "Canada joined the United Nations at its founding in 1945."
+        "en": "Canada joined the UN and has taken part in peacekeeping missions in places such as Egypt, Cyprus and Haiti."
       },
       "freeSet": 2,
       "status": "published"
@@ -1789,28 +1789,28 @@
       "status": "published"
     },
     {
-      "id": "q_1a8bd2d170",
+      "id": "q_2f2e5be024",
       "chapter": "modern",
       "prompt": {
-        "en": "Which war did more than 26,000 Canadians serve in between 1950 and 1953?"
+        "en": "In which UN operation (1950–53) did about 500 Canadians die defending South Korea?"
       },
       "options": [
         {
-          "en": "The Korean War"
+          "en": "The Boer War"
         },
         {
           "en": "The Vietnam War"
         },
         {
-          "en": "The Boer War"
+          "en": "The Korean War"
         },
         {
-          "en": "World War II"
+          "en": "The Second World War"
         }
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": {
-        "en": "Canada took part in the UN-sanctioned defence of South Korea; 516 Canadians died."
+        "en": "Canada took part in the UN operation defending South Korea in the Korean War (1950–53), with 500 dead and 1,000 wounded."
       },
       "freeSet": 2,
       "status": "published"
@@ -1972,7 +1972,7 @@
       ],
       "correct": 0,
       "explanation": {
-        "en": "Territories have Commissioners who represent the federal government."
+        "en": "In the territories, the Commissioner represents the federal government and plays a ceremonial role."
       },
       "freeSet": 3,
       "status": "published"
@@ -2950,33 +2950,6 @@
       "status": "published"
     },
     {
-      "id": "q_61e246832c",
-      "chapter": "economy",
-      "prompt": {
-        "en": "Canada is a member of which group of leading industrialized economies?"
-      },
-      "options": [
-        {
-          "en": "The G7"
-        },
-        {
-          "en": "The European Union"
-        },
-        {
-          "en": "OPEC"
-        },
-        {
-          "en": "ASEAN"
-        }
-      ],
-      "correct": 0,
-      "explanation": {
-        "en": "Canada is one of the world's top economies and a member of the G7."
-      },
-      "freeSet": 3,
-      "status": "published"
-    },
-    {
       "id": "q_6f782853a0",
       "chapter": "regions",
       "prompt": {
@@ -3287,7 +3260,7 @@
           "en": "The railway"
         },
         {
-          "en": "The Klondike Gold Rush"
+          "en": "The Gold Rush"
         },
         {
           "en": "Oil discoveries"
@@ -3295,7 +3268,7 @@
       ],
       "correct": 2,
       "explanation": {
-        "en": "Thousands of miners came to Yukon during the Gold Rush of the 1890s."
+        "en": "Thousands of miners came to the Yukon during the Gold Rush of the 1890s; mining remains significant today."
       },
       "freeSet": null,
       "status": "published"
@@ -3403,7 +3376,7 @@
       ],
       "correct": 3,
       "explanation": {
-        "en": "Winnipeg is the capital of Manitoba and home to a large Ukrainian community."
+        "en": "Winnipeg is Manitoba's most populous city; its Exchange District includes the famous corner of Portage and Main."
       },
       "freeSet": null,
       "status": "published"
@@ -3517,12 +3490,15 @@
       "status": "published"
     },
     {
-      "id": "q_1e46f72412",
+      "id": "q_cb89e1e0fa",
       "chapter": "history",
       "prompt": {
-        "en": "Which Indigenous peoples of the Great Lakes region were farmers and hunters?"
+        "en": "Which Indigenous peoples of the Great Lakes region, like the Iroquois, were farmers and hunters?"
       },
       "options": [
+        {
+          "en": "The Sioux"
+        },
         {
           "en": "The Dene"
         },
@@ -3530,15 +3506,12 @@
           "en": "The Inuit"
         },
         {
-          "en": "The Haida"
-        },
-        {
-          "en": "The Iroquoian peoples"
+          "en": "The Huron-Wendat"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The Iroquoian peoples of the Great Lakes grew crops such as corn and also hunted."
+        "en": "The Huron-Wendat of the Great Lakes region, like the Iroquois, were farmers and hunters."
       },
       "freeSet": null,
       "status": "published"
@@ -3787,28 +3760,28 @@
       "status": "published"
     },
     {
-      "id": "q_b11bf50e7b",
+      "id": "q_37a0d4ff69",
       "chapter": "history",
       "prompt": {
-        "en": "Which Montreal-based company competed with the Hudson's Bay Company in the fur trade?"
+        "en": "For about 100 years after 1670, who did the Hudson's Bay Company compete with in the fur trade?"
       },
       "options": [
         {
-          "en": "The East India Company"
+          "en": "The Royal Navy"
         },
         {
-          "en": "The North West Company"
+          "en": "The Dutch East India Company"
         },
         {
-          "en": "The Canada Company"
+          "en": "Montreal-based traders"
         },
         {
-          "en": "The Bank of Montreal"
+          "en": "American railway companies"
         }
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": {
-        "en": "The North West Company of Montreal competed with the HBC until they merged in 1821."
+        "en": "The HBC competed with Montreal-based traders; the canoe men were called voyageurs and coureurs des bois."
       },
       "freeSet": null,
       "status": "published"
@@ -4208,12 +4181,12 @@
           "en": "To end the fur trade"
         },
         {
-          "en": "It believed it could easily conquer Canada while Britain was at war with France"
+          "en": "Americans resented British interference with their shipping and believed Canada would be easy to conquer"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The U.S. invaded thinking Canada would be easy to conquer while Britain fought Napoleon."
+        "en": "After Trafalgar the Royal Navy ruled the seas; Americans resented British interference with their shipping and invaded in June 1812."
       },
       "freeSet": null,
       "status": "published"
@@ -4408,60 +4381,6 @@
       "status": "published"
     },
     {
-      "id": "q_9e3c24c842",
-      "chapter": "history",
-      "prompt": {
-        "en": "Who led the 1837 rebellion in Upper Canada?"
-      },
-      "options": [
-        {
-          "en": "Robert Baldwin"
-        },
-        {
-          "en": "Louis-Joseph Papineau"
-        },
-        {
-          "en": "Louis Riel"
-        },
-        {
-          "en": "William Lyon Mackenzie"
-        }
-      ],
-      "correct": 3,
-      "explanation": {
-        "en": "William Lyon Mackenzie led the Upper Canada rebellion; Papineau was a leader in Lower Canada."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
-      "id": "q_8250f4f34c",
-      "chapter": "history",
-      "prompt": {
-        "en": "Who was a leader of the 1837 rebellion in Lower Canada?"
-      },
-      "options": [
-        {
-          "en": "Joseph Howe"
-        },
-        {
-          "en": "William Lyon Mackenzie"
-        },
-        {
-          "en": "Louis-Joseph Papineau"
-        },
-        {
-          "en": "Sir John A. Macdonald"
-        }
-      ],
-      "correct": 2,
-      "explanation": {
-        "en": "Louis-Joseph Papineau was a leading Patriote in Lower Canada."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
       "id": "q_34002c36a6",
       "chapter": "history",
       "prompt": {
@@ -4565,33 +4484,6 @@
       "correct": 3,
       "explanation": {
         "en": "Robert Baldwin and Louis-Hippolyte LaFontaine led the reform movement together."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
-      "id": "q_e7853514d9",
-      "chapter": "history",
-      "prompt": {
-        "en": "Where were the conferences that led to Confederation held?"
-      },
-      "options": [
-        {
-          "en": "Ottawa, Toronto and Montreal"
-        },
-        {
-          "en": "Kingston, Winnipeg and Paris"
-        },
-        {
-          "en": "Charlottetown, Quebec City and London"
-        },
-        {
-          "en": "Halifax, Fredericton and Boston"
-        }
-      ],
-      "correct": 2,
-      "explanation": {
-        "en": "The Fathers of Confederation met in Charlottetown (1864), Quebec City (1864) and London (1866)."
       },
       "freeSet": null,
       "status": "published"
@@ -5029,55 +4921,55 @@
       "status": "published"
     },
     {
-      "id": "q_32340c6966",
+      "id": "q_b41f97081e",
       "chapter": "history",
       "prompt": {
-        "en": "Which NWMP officer became famous for keeping order during the Klondike Gold Rush?"
+        "en": "Which great frontier hero, Mounted Policeman and soldier came from the ranks of the Mounties?"
       },
       "options": [
         {
-          "en": "Sir Arthur Currie"
-        },
-        {
-          "en": "Gabriel Dumont"
+          "en": "Major-General Sir Sam Steele"
         },
         {
           "en": "Sir Isaac Brock"
         },
         {
-          "en": "Sam Steele"
+          "en": "Sir Arthur Currie"
+        },
+        {
+          "en": "Gabriel Dumont"
         }
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": {
-        "en": "Sam Steele was a NWMP hero who later served in the South African (Boer) War."
+        "en": "Sir Sam Steele is one of Canada's most colourful heroes from the ranks of the Mounties."
       },
       "freeSet": null,
       "status": "published"
     },
     {
-      "id": "q_f95b2a2d34",
+      "id": "q_93ae5dae17",
       "chapter": "history",
       "prompt": {
-        "en": "Who did much of the dangerous work building the railway through the mountains of British Columbia?"
+        "en": "The Canadian Pacific Railway was built by European and which other labourers, who later faced discrimination such as the Head Tax?"
       },
       "options": [
         {
-          "en": "British soldiers"
+          "en": "Chinese"
         },
         {
-          "en": "Chinese labourers"
+          "en": "Indian"
         },
         {
-          "en": "Loyalists"
+          "en": "Japanese"
         },
         {
-          "en": "French-Canadian voyageurs"
+          "en": "Irish only"
         }
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": {
-        "en": "Thousands of Chinese workers built the railway in BC; many died."
+        "en": "The CPR was built by both European and Chinese labour; afterwards the Chinese faced the race-based Head Tax."
       },
       "freeSet": null,
       "status": "published"
@@ -5812,28 +5704,28 @@
       "status": "published"
     },
     {
-      "id": "q_3075d58883",
+      "id": "q_4fbd1a5f71",
       "chapter": "history",
       "prompt": {
-        "en": "In which country did Canadians fight a long campaign in 1943–1944, including the Battle of Ortona?"
+        "en": "In which country did Canadians take part in a liberation campaign in 1943–44?"
       },
       "options": [
         {
-          "en": "Greece"
+          "en": "Egypt"
         },
         {
-          "en": "Norway"
+          "en": "Greece"
         },
         {
           "en": "Italy"
         },
         {
-          "en": "Egypt"
+          "en": "Norway"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Canadians fought through Italy in 1943–44."
+        "en": "Canadians took part in the liberation of Italy in 1943–44."
       },
       "freeSet": null,
       "status": "published"
@@ -5852,7 +5744,7 @@
           "en": "They were given land in the Prairies"
         },
         {
-          "en": "They were forcibly relocated and their property sold, an injustice for which Ottawa apologized in 1988"
+          "en": "They were forcibly relocated and their property sold without compensation"
         },
         {
           "en": "They were made officers in the army"
@@ -5860,7 +5752,7 @@
       ],
       "correct": 2,
       "explanation": {
-        "en": "Japanese Canadians were relocated from the West Coast; the government apologized in 1988."
+        "en": "Ottawa forcibly relocated Canadians of Japanese origin and sold their property; it apologized and compensated the victims in 1988."
       },
       "freeSet": null,
       "status": "published"
@@ -5974,33 +5866,6 @@
       "status": "published"
     },
     {
-      "id": "q_7d874d3943",
-      "chapter": "government",
-      "prompt": {
-        "en": "Who is the heir to the throne?"
-      },
-      "options": [
-        {
-          "en": "Prince Edward"
-        },
-        {
-          "en": "William, Prince of Wales"
-        },
-        {
-          "en": "Prince Harry"
-        },
-        {
-          "en": "Princess Anne"
-        }
-      ],
-      "correct": 1,
-      "explanation": {
-        "en": "Prince William, the King's elder son, is heir apparent."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
       "id": "q_7ef1906a5a",
       "chapter": "government",
       "prompt": {
@@ -6050,33 +5915,6 @@
       "correct": 0,
       "explanation": {
         "en": "Royal Assent is granted by the Governor General in the King's name."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
-      "id": "q_0a9d225668",
-      "chapter": "government",
-      "prompt": {
-        "en": "What is the Senate sometimes called?"
-      },
-      "options": [
-        {
-          "en": "The chamber of sober second thought"
-        },
-        {
-          "en": "The lower house"
-        },
-        {
-          "en": "The people's house"
-        },
-        {
-          "en": "The Crown's court"
-        }
-      ],
-      "correct": 0,
-      "explanation": {
-        "en": "The Senate reviews legislation passed by the House of Commons."
       },
       "freeSet": null,
       "status": "published"
@@ -6325,33 +6163,6 @@
       "status": "published"
     },
     {
-      "id": "q_6f7b34aeaf",
-      "chapter": "government",
-      "prompt": {
-        "en": "What are elected members of Newfoundland and Labrador's legislature called?"
-      },
-      "options": [
-        {
-          "en": "MNAs"
-        },
-        {
-          "en": "Members of the House of Assembly (MHAs)"
-        },
-        {
-          "en": "MPPs"
-        },
-        {
-          "en": "Senators"
-        }
-      ],
-      "correct": 1,
-      "explanation": {
-        "en": "Newfoundland and Labrador uses MHA."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
       "id": "q_848cecab71",
       "chapter": "government",
       "prompt": {
@@ -6400,7 +6211,7 @@
       ],
       "correct": 3,
       "explanation": {
-        "en": "Municipal councils pass by-laws on local matters."
+        "en": "Municipal councils pass laws called by-laws that affect only the local community."
       },
       "freeSet": null,
       "status": "published"
@@ -6427,7 +6238,7 @@
       ],
       "correct": 1,
       "explanation": {
-        "en": "Municipalities handle zoning, roads, snow removal, policing, firefighting, recreation and transit."
+        "en": "Municipalities handle planning, streets and roads, sanitation, snow removal, firefighting, emergency services, recreation and public transit."
       },
       "freeSet": null,
       "status": "published"
@@ -6919,33 +6730,6 @@
       "status": "published"
     },
     {
-      "id": "q_d5edbf9eae",
-      "chapter": "elections",
-      "prompt": {
-        "en": "What is a candidate who does not belong to a political party called?"
-      },
-      "options": [
-        {
-          "en": "A whip"
-        },
-        {
-          "en": "An independent"
-        },
-        {
-          "en": "A senator"
-        },
-        {
-          "en": "A lobbyist"
-        }
-      ],
-      "correct": 1,
-      "explanation": {
-        "en": "Independent candidates run without party affiliation."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
       "id": "q_ed241379ae",
       "chapter": "elections",
       "prompt": {
@@ -6968,33 +6752,6 @@
       "correct": 1,
       "explanation": {
         "en": "The secret ballot is protected by law."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
-      "id": "q_c5f32c4874",
-      "chapter": "elections",
-      "prompt": {
-        "en": "By law, what must employers give employees on federal election day?"
-      },
-      "options": [
-        {
-          "en": "Nothing"
-        },
-        {
-          "en": "The whole day off without pay"
-        },
-        {
-          "en": "A bonus"
-        },
-        {
-          "en": "Three consecutive hours to vote"
-        }
-      ],
-      "correct": 3,
-      "explanation": {
-        "en": "Employers must ensure employees have three consecutive hours to vote while polls are open."
       },
       "freeSet": null,
       "status": "published"
@@ -7270,28 +7027,28 @@
       "status": "published"
     },
     {
-      "id": "q_05fa6e31ff",
+      "id": "q_3a2ef959b2",
       "chapter": "justice",
       "prompt": {
-        "en": "What can you ask a police officer for if you have a concern about their conduct?"
+        "en": "In Canada, are you allowed to question the police about their service or conduct?"
       },
       "options": [
         {
-          "en": "Nothing"
+          "en": "Only if you are a citizen"
         },
         {
-          "en": "Their salary"
+          "en": "No, never"
         },
         {
-          "en": "Their name and badge number"
+          "en": "Only through a lawyer"
         },
         {
-          "en": "Their home address"
+          "en": "Yes — almost all police forces have a process to bring your concerns and seek action"
         }
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": {
-        "en": "You may ask for the officer's name and badge number and make a complaint."
+        "en": "You can question the police about their service or conduct if you feel you need to."
       },
       "freeSet": null,
       "status": "published"
@@ -7378,33 +7135,6 @@
       "status": "published"
     },
     {
-      "id": "q_572076b6ae",
-      "chapter": "justice",
-      "prompt": {
-        "en": "Where is the Supreme Court of Canada located?"
-      },
-      "options": [
-        {
-          "en": "Montreal"
-        },
-        {
-          "en": "Toronto"
-        },
-        {
-          "en": "Ottawa"
-        },
-        {
-          "en": "Quebec City"
-        }
-      ],
-      "correct": 2,
-      "explanation": {
-        "en": "The Supreme Court sits in Ottawa."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
       "id": "q_da6a646928",
       "chapter": "justice",
       "prompt": {
@@ -7427,33 +7157,6 @@
       "correct": 2,
       "explanation": {
         "en": "Independent courts resolve disputes and decide cases according to the law."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
-      "id": "q_036e28331b",
-      "chapter": "justice",
-      "prompt": {
-        "en": "Are judges in Canada independent?"
-      },
-      "options": [
-        {
-          "en": "No, they follow the Prime Minister's orders"
-        },
-        {
-          "en": "Only in the Supreme Court"
-        },
-        {
-          "en": "Only in Quebec"
-        },
-        {
-          "en": "Yes — judges are independent of the government"
-        }
-      ],
-      "correct": 3,
-      "explanation": {
-        "en": "Judicial independence protects fair and impartial decisions."
       },
       "freeSet": null,
       "status": "published"
@@ -7567,28 +7270,28 @@
       "status": "published"
     },
     {
-      "id": "q_57abe37af2",
+      "id": "q_18077a49e2",
       "chapter": "justice",
       "prompt": {
-        "en": "Which legal tradition is used for civil law in Quebec?"
+        "en": "Which of these is one of the sources of Canadian law?"
       },
       "options": [
         {
-          "en": "Indigenous law only"
+          "en": "The civil code of France"
         },
         {
-          "en": "American law"
+          "en": "Roman military law"
         },
         {
-          "en": "English common law"
+          "en": "The U.S. Constitution"
         },
         {
-          "en": "French civil law (the Civil Code)"
+          "en": "The Napoleonic army code"
         }
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": {
-        "en": "Quebec uses a civil code based on French law; the rest of Canada uses English common law."
+        "en": "Canadian law comes from laws passed by Parliament and the legislatures, English common law, the civil code of France and the unwritten British constitution."
       },
       "freeSet": null,
       "status": "published"
@@ -7891,28 +7594,28 @@
       "status": "published"
     },
     {
-      "id": "q_f34638e8f7",
+      "id": "q_c586da91ef",
       "chapter": "symbols",
       "prompt": {
-        "en": "Which Ukrainian-Canadian soldier won the Victoria Cross in the First World War?"
+        "en": "Which soldier, born in Ukraine, won the Victoria Cross at the Battle of Hill 70 in 1917?"
       },
       "options": [
-        {
-          "en": "Corporal Filip Konowal"
-        },
         {
           "en": "Lieutenant Robert Hampton Gray"
         },
         {
-          "en": "Sergeant Tommy Prince"
+          "en": "Captain Paul Triquet"
         },
         {
-          "en": "Captain Paul Triquet"
+          "en": "Corporal Filip Konowal"
+        },
+        {
+          "en": "Billy Bishop"
         }
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": {
-        "en": "Corporal Filip Konowal earned the VC in 1917 for bravery near Lens, France."
+        "en": "Konowal was the first member of the Canadian Corps not born in the British Empire to be awarded the V.C."
       },
       "freeSet": null,
       "status": "published"
@@ -8053,33 +7756,6 @@
       "status": "published"
     },
     {
-      "id": "q_8db0acc721",
-      "chapter": "symbols",
-      "prompt": {
-        "en": "What is February 15?"
-      },
-      "options": [
-        {
-          "en": "Canada Day"
-        },
-        {
-          "en": "Sir John A. Macdonald Day"
-        },
-        {
-          "en": "National Flag of Canada Day"
-        },
-        {
-          "en": "Vimy Ridge Day"
-        }
-      ],
-      "correct": 2,
-      "explanation": {
-        "en": "The flag was first raised on February 15, 1965."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
       "id": "q_0eedf7dc96",
       "chapter": "symbols",
       "prompt": {
@@ -8161,82 +7837,28 @@
       "status": "published"
     },
     {
-      "id": "q_cf27ba5411",
+      "id": "q_fddfd51919",
       "chapter": "symbols",
       "prompt": {
-        "en": "When is Acadian Day (Fête nationale de l'Acadie)?"
+        "en": "Where was 'O Canada' first sung, in 1880?"
       },
       "options": [
         {
-          "en": "March 17"
+          "en": "Ottawa"
         },
         {
-          "en": "June 24"
+          "en": "Halifax"
         },
         {
-          "en": "July 1"
+          "en": "Québec City"
         },
         {
-          "en": "August 15"
+          "en": "Toronto"
         }
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": {
-        "en": "Acadians celebrate their national day on August 15."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
-      "id": "q_d98b49b40f",
-      "chapter": "symbols",
-      "prompt": {
-        "en": "Which day, first observed in 2021, honours residential school survivors and their families?"
-      },
-      "options": [
-        {
-          "en": "The National Day for Truth and Reconciliation (September 30)"
-        },
-        {
-          "en": "Canada Day"
-        },
-        {
-          "en": "Victoria Day"
-        },
-        {
-          "en": "Remembrance Day"
-        }
-      ],
-      "correct": 0,
-      "explanation": {
-        "en": "September 30 became a federal day of remembrance in 2021."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
-      "id": "q_3d3ef7f72b",
-      "chapter": "symbols",
-      "prompt": {
-        "en": "Who composed the music for 'O Canada', first performed in Quebec City in 1880?"
-      },
-      "options": [
-        {
-          "en": "Glenn Gould"
-        },
-        {
-          "en": "Calixa Lavallée"
-        },
-        {
-          "en": "John McCrae"
-        },
-        {
-          "en": "Robert Stanley Weir"
-        }
-      ],
-      "correct": 1,
-      "explanation": {
-        "en": "Calixa Lavallée composed the music; it became the national anthem in 1980."
+        "en": "O Canada was first sung in Québec City in 1880 and proclaimed the national anthem in 1980."
       },
       "freeSet": null,
       "status": "published"
@@ -8425,7 +8047,7 @@
       ],
       "correct": 3,
       "explanation": {
-        "en": "Banting and Best discovered insulin in Toronto in 1921."
+        "en": "Sir Frederick Banting of Toronto and Charles Best discovered insulin, which has saved 16 million lives worldwide."
       },
       "freeSet": null,
       "status": "published"
@@ -8647,84 +8269,57 @@
       "status": "published"
     },
     {
-      "id": "q_c24042dc81",
+      "id": "q_d74e7e1013",
       "chapter": "symbols",
       "prompt": {
-        "en": "Who wheeled around the world to raise money for spinal cord research?"
+        "en": "Which British Columbian circled the globe in a wheelchair in 1985 to raise funds for spinal cord research?"
       },
       "options": [
         {
-          "en": "Rick Hansen"
+          "en": "Terry Fox"
         },
         {
           "en": "Donovan Bailey"
         },
         {
-          "en": "Chantal Petitclerc"
+          "en": "Rick Hansen"
         },
         {
-          "en": "Terry Fox"
+          "en": "Chantal Petitclerc"
         }
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": {
-        "en": "Rick Hansen's 'Man in Motion' tour covered 34 countries."
+        "en": "Rick Hansen's journey followed Terry Fox's Marathon of Hope."
       },
       "freeSet": null,
       "status": "published"
     },
     {
-      "id": "q_db990c7623",
+      "id": "q_5a99c40b1a",
       "chapter": "economy",
       "prompt": {
-        "en": "Which trade agreement among Canada, the United States and Mexico replaced NAFTA in 2020?"
+        "en": "In what year did Mexico join Canada and the U.S. in the North American Free Trade Agreement (NAFTA)?"
       },
       "options": [
         {
-          "en": "The Trans-Pacific Partnership"
+          "en": "1988"
         },
-        {
-          "en": "CUSMA (the Canada-United States-Mexico Agreement)"
-        },
-        {
-          "en": "The Free Trade Area of the Americas"
-        },
-        {
-          "en": "The Canada-EU Agreement"
-        }
-      ],
-      "correct": 1,
-      "explanation": {
-        "en": "CUSMA replaced NAFTA (1994), which followed the Canada–U.S. Free Trade Agreement of 1988."
-      },
-      "freeSet": 1,
-      "status": "published"
-    },
-    {
-      "id": "q_8c2530573b",
-      "chapter": "economy",
-      "prompt": {
-        "en": "When did the Canada–U.S. Free Trade Agreement come into force?"
-      },
-      "options": [
         {
           "en": "1867"
         },
         {
-          "en": "1945"
+          "en": "1994"
         },
         {
-          "en": "1988–1989"
-        },
-        {
-          "en": "2020"
+          "en": "2008"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The FTA was signed in 1988; NAFTA added Mexico in 1994."
+        "en": "Canada enacted free trade with the U.S. in 1988; Mexico joined in the broader NAFTA in 1994."
       },
-      "freeSet": 1,
+      "freeSet": 3,
       "status": "published"
     },
     {
@@ -8751,7 +8346,7 @@
       "explanation": {
         "en": "The U.S. buys well over three-quarters of Canada's exports."
       },
-      "freeSet": null,
+      "freeSet": 1,
       "status": "published"
     },
     {
@@ -8778,7 +8373,7 @@
       "explanation": {
         "en": "Service industries include transportation, education, health care, banking, retail, tourism and government."
       },
-      "freeSet": null,
+      "freeSet": 1,
       "status": "published"
     },
     {
@@ -8863,28 +8458,28 @@
       "status": "published"
     },
     {
-      "id": "q_0bfd6a1e06",
+      "id": "q_6229fe31da",
       "chapter": "economy",
       "prompt": {
-        "en": "Canada is one of the world's leading:"
+        "en": "Canada has one of the ___ largest economies in the world."
       },
       "options": [
         {
-          "en": "Oil importers"
+          "en": "hundred"
         },
         {
-          "en": "Desert countries"
+          "en": "fifty"
         },
         {
-          "en": "Trading nations"
+          "en": "ten"
         },
         {
-          "en": "Rice producers"
+          "en": "three"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Canada has always been a trading nation and is among the world's top ten."
+        "en": "Canada has one of the ten largest economies in the world and has always been a trading nation."
       },
       "freeSet": null,
       "status": "published"
@@ -9236,33 +8831,6 @@
       "correct": 1,
       "explanation": {
         "en": "The Bay of Fundy's tides are the highest on Earth."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
-      "id": "q_f5a898839c",
-      "chapter": "regions",
-      "prompt": {
-        "en": "Which Halifax landmark was the gateway for over a million immigrants between 1928 and 1971?"
-      },
-      "options": [
-        {
-          "en": "Peggy's Cove"
-        },
-        {
-          "en": "Province House"
-        },
-        {
-          "en": "The Citadel"
-        },
-        {
-          "en": "Pier 21"
-        }
-      ],
-      "correct": 3,
-      "explanation": {
-        "en": "Pier 21 is now the Canadian Museum of Immigration."
       },
       "freeSet": null,
       "status": "published"
@@ -9727,28 +9295,28 @@
       "status": "published"
     },
     {
-      "id": "q_46a49b3128",
+      "id": "q_8ecf6054ef",
       "chapter": "regions",
       "prompt": {
-        "en": "Which mineral is Saskatchewan the world's largest producer of?"
+        "en": "Saskatchewan has the world's richest deposits of which two minerals?"
       },
       "options": [
         {
-          "en": "Diamonds"
+          "en": "Diamonds and coal"
         },
         {
-          "en": "Gold"
+          "en": "Uranium and potash"
         },
         {
-          "en": "Potash"
+          "en": "Gold and silver"
         },
         {
-          "en": "Nickel"
+          "en": "Nickel and copper"
         }
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": {
-        "en": "Saskatchewan has the world's largest potash deposits; it also produces uranium and oil."
+        "en": "Saskatchewan has the world's richest deposits of uranium and potash (used in fertilizer) and also produces oil and gas."
       },
       "freeSet": null,
       "status": "published"
@@ -9970,55 +9538,28 @@
       "status": "published"
     },
     {
-      "id": "q_cf37ca533a",
+      "id": "q_1f4a379e0a",
       "chapter": "regions",
       "prompt": {
-        "en": "About how much of Canada's harvestable timber is in British Columbia?"
+        "en": "About how much of all the goods produced in British Columbia are forestry products?"
       },
       "options": [
         {
-          "en": "About 10%"
-        },
-        {
-          "en": "About half"
+          "en": "About one-half"
         },
         {
           "en": "Almost none"
         },
         {
           "en": "About 90%"
+        },
+        {
+          "en": "About one-tenth"
         }
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": {
-        "en": "BC's forests make forestry a major industry; the province has over 600 provincial parks."
-      },
-      "freeSet": null,
-      "status": "published"
-    },
-    {
-      "id": "q_9928346f53",
-      "chapter": "regions",
-      "prompt": {
-        "en": "Which mountain ranges are found in British Columbia?"
-      },
-      "options": [
-        {
-          "en": "The Laurentians"
-        },
-        {
-          "en": "The Appalachians"
-        },
-        {
-          "en": "The Rocky Mountains and the Coast Mountains"
-        },
-        {
-          "en": "The Andes"
-        }
-      ],
-      "correct": 2,
-      "explanation": {
-        "en": "BC is a land of mountains, forests and coastline."
+        "en": "About half of B.C.'s goods are forestry products — Canada's most valuable forestry industry. B.C. has about 600 provincial parks."
       },
       "freeSet": null,
       "status": "published"
@@ -10045,34 +9586,34 @@
       ],
       "correct": 0,
       "explanation": {
-        "en": "Mount Logan (5,959 m) is Canada's highest peak."
+        "en": "Mount Logan is named after Sir William Logan, founder of the Geological Survey of Canada."
       },
       "freeSet": null,
       "status": "published"
     },
     {
-      "id": "q_4fc799cee6",
+      "id": "q_1df2d3ec6b",
       "chapter": "regions",
       "prompt": {
-        "en": "Which river in the Northwest Territories is Canada's longest?"
+        "en": "Which river in the Northwest Territories is the second-longest river system in North America, after the Mississippi?"
       },
       "options": [
-        {
-          "en": "The Fraser River"
-        },
-        {
-          "en": "The St. Lawrence River"
-        },
         {
           "en": "The Mackenzie River"
         },
         {
+          "en": "The Fraser River"
+        },
+        {
           "en": "The Yukon River"
+        },
+        {
+          "en": "The St. Lawrence River"
         }
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": {
-        "en": "The Mackenzie, about 4,200 km long, is Canada's longest river."
+        "en": "The Mackenzie River is 4,200 km long and drains 1.8 million square kilometres."
       },
       "freeSet": null,
       "status": "published"
@@ -10139,7 +9680,7 @@
       },
       "options": [
         {
-          "en": "Members are elected as independents and decisions are made by consensus"
+          "en": "Its Legislative Assembly chooses a premier and ministers by consensus"
         },
         {
           "en": "It has no elected members"
@@ -10153,7 +9694,7 @@
       ],
       "correct": 0,
       "explanation": {
-        "en": "Nunavut's legislative assembly works by consensus, without political parties."
+        "en": "Nunavut's 19-member Legislative Assembly chooses a premier and ministers by consensus."
       },
       "freeSet": null,
       "status": "published"
@@ -10222,7 +9763,7 @@
       },
       "questionIds": [
         "q_343641f9aa",
-        "q_bb1e10da37",
+        "q_79a9f2b92a",
         "q_0c9daa7dd8",
         "q_6f782853a0",
         "q_d14dbff935",
@@ -10237,10 +9778,10 @@
         "q_6b4f1dfd0b",
         "q_8086ad30f9",
         "q_732ac5846c",
-        "q_db990c7623",
+        "q_e15b003d53",
         "q_bdf43ce0e0",
         "q_9d21fc2d14",
-        "q_8c2530573b"
+        "q_c4d400323b"
       ]
     },
     {
@@ -10254,7 +9795,7 @@
         "q_249abf4e66",
         "q_b02672d38b",
         "q_9af74ca8a2",
-        "q_3039aded02",
+        "q_a07859472f",
         "q_1b2ab5194f",
         "q_85e44f3c53",
         "q_64d9a37540",
@@ -10264,7 +9805,7 @@
         "q_43db6cf54e",
         "q_8b47d7a5be",
         "q_92b3c937b4",
-        "q_1a8bd2d170",
+        "q_2f2e5be024",
         "q_87aef670da",
         "q_376fb6597e",
         "q_dcbb1bdc12",
@@ -10291,7 +9832,7 @@
         "q_47941d6ffe",
         "q_ca8918bee0",
         "q_ba332e0584",
-        "q_61e246832c",
+        "q_5a99c40b1a",
         "q_dac8b1d3a0",
         "q_82b7ff729f",
         "q_278976c4c0",

@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T19:02:05.351Z",
+  "version": "2026-11-22T19:16:39.981Z",
   "chapters": [
     {
       "id": "rights",
@@ -544,7 +544,7 @@
       ],
       "correct": 3,
       "explanation": {
-        "en": "The Métis are a distinct people of mixed Indigenous and French or British ancestry; many speak Michif."
+        "en": "The Métis are a distinct people of mixed Aboriginal and European ancestry; most live in the Prairie provinces and speak Michif."
       },
       "freeSet": 1,
       "status": "published"
@@ -793,55 +793,55 @@
       "status": "published"
     },
     {
-      "id": "q_bb1e10da37",
+      "id": "q_79a9f2b92a",
       "chapter": "modern",
       "prompt": {
-        "en": "Which international military alliance did Canada help found in 1949?"
+        "en": "Which military alliance did Canada form with other democratic countries of the West during the Cold War?"
       },
       "options": [
         {
           "en": "The Warsaw Pact"
         },
         {
-          "en": "NATO"
+          "en": "La Francophonie"
         },
         {
           "en": "The Commonwealth"
         },
         {
-          "en": "The G7"
+          "en": "NATO (the North Atlantic Treaty Organization)"
         }
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": {
-        "en": "Canada was a founding member of the North Atlantic Treaty Organization (NATO) in 1949."
+        "en": "Canada joined with other Western democracies to form NATO, and with the U.S. in NORAD."
       },
       "freeSet": 1,
       "status": "published"
     },
     {
-      "id": "q_3039aded02",
+      "id": "q_a07859472f",
       "chapter": "modern",
       "prompt": {
-        "en": "Canada was a founding member of which organization established in 1945?"
+        "en": "Which international organization did Canada join, taking part in many peacekeeping missions?"
       },
       "options": [
-        {
-          "en": "The United Nations"
-        },
-        {
-          "en": "NAFTA"
-        },
         {
           "en": "The European Union"
         },
         {
-          "en": "La Francophonie"
+          "en": "The United Nations"
+        },
+        {
+          "en": "The Warsaw Pact"
+        },
+        {
+          "en": "OPEC"
         }
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": {
-        "en": "Canada joined the United Nations at its founding in 1945."
+        "en": "Canada joined the UN and has taken part in peacekeeping missions in places such as Egypt, Cyprus and Haiti."
       },
       "freeSet": 2,
       "status": "published"
@@ -901,28 +901,28 @@
       "status": "published"
     },
     {
-      "id": "q_1a8bd2d170",
+      "id": "q_2f2e5be024",
       "chapter": "modern",
       "prompt": {
-        "en": "Which war did more than 26,000 Canadians serve in between 1950 and 1953?"
+        "en": "In which UN operation (1950–53) did about 500 Canadians die defending South Korea?"
       },
       "options": [
         {
-          "en": "The Korean War"
+          "en": "The Boer War"
         },
         {
           "en": "The Vietnam War"
         },
         {
-          "en": "The Boer War"
+          "en": "The Korean War"
         },
         {
-          "en": "World War II"
+          "en": "The Second World War"
         }
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": {
-        "en": "Canada took part in the UN-sanctioned defence of South Korea; 516 Canadians died."
+        "en": "Canada took part in the UN operation defending South Korea in the Korean War (1950–53), with 500 dead and 1,000 wounded."
       },
       "freeSet": 2,
       "status": "published"
@@ -1084,7 +1084,7 @@
       ],
       "correct": 0,
       "explanation": {
-        "en": "Territories have Commissioners who represent the federal government."
+        "en": "In the territories, the Commissioner represents the federal government and plays a ceremonial role."
       },
       "freeSet": 3,
       "status": "published"
@@ -1657,33 +1657,6 @@
       "status": "published"
     },
     {
-      "id": "q_61e246832c",
-      "chapter": "economy",
-      "prompt": {
-        "en": "Canada is a member of which group of leading industrialized economies?"
-      },
-      "options": [
-        {
-          "en": "The G7"
-        },
-        {
-          "en": "The European Union"
-        },
-        {
-          "en": "OPEC"
-        },
-        {
-          "en": "ASEAN"
-        }
-      ],
-      "correct": 0,
-      "explanation": {
-        "en": "Canada is one of the world's top economies and a member of the G7."
-      },
-      "freeSet": 3,
-      "status": "published"
-    },
-    {
       "id": "q_6f782853a0",
       "chapter": "regions",
       "prompt": {
@@ -1846,55 +1819,82 @@
       "status": "published"
     },
     {
-      "id": "q_db990c7623",
+      "id": "q_5a99c40b1a",
       "chapter": "economy",
       "prompt": {
-        "en": "Which trade agreement among Canada, the United States and Mexico replaced NAFTA in 2020?"
+        "en": "In what year did Mexico join Canada and the U.S. in the North American Free Trade Agreement (NAFTA)?"
       },
       "options": [
         {
-          "en": "The Trans-Pacific Partnership"
+          "en": "1988"
         },
         {
-          "en": "CUSMA (the Canada-United States-Mexico Agreement)"
+          "en": "1867"
         },
         {
-          "en": "The Free Trade Area of the Americas"
+          "en": "1994"
         },
         {
-          "en": "The Canada-EU Agreement"
+          "en": "2008"
         }
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": {
-        "en": "CUSMA replaced NAFTA (1994), which followed the Canada–U.S. Free Trade Agreement of 1988."
+        "en": "Canada enacted free trade with the U.S. in 1988; Mexico joined in the broader NAFTA in 1994."
+      },
+      "freeSet": 3,
+      "status": "published"
+    },
+    {
+      "id": "q_e15b003d53",
+      "chapter": "economy",
+      "prompt": {
+        "en": "What share of Canada's exports go to the United States?"
+      },
+      "options": [
+        {
+          "en": "More than three-quarters"
+        },
+        {
+          "en": "About one-tenth"
+        },
+        {
+          "en": "About one-quarter"
+        },
+        {
+          "en": "About half"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "The U.S. buys well over three-quarters of Canada's exports."
       },
       "freeSet": 1,
       "status": "published"
     },
     {
-      "id": "q_8c2530573b",
+      "id": "q_c4d400323b",
       "chapter": "economy",
       "prompt": {
-        "en": "When did the Canada–U.S. Free Trade Agreement come into force?"
+        "en": "Which of these is a service industry?"
       },
       "options": [
         {
-          "en": "1867"
+          "en": "Logging"
         },
         {
-          "en": "1945"
+          "en": "Fishing"
         },
         {
-          "en": "1988–1989"
+          "en": "Banking"
         },
         {
-          "en": "2020"
+          "en": "Mining"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The FTA was signed in 1988; NAFTA added Mexico in 1994."
+        "en": "Service industries include transportation, education, health care, banking, retail, tourism and government."
       },
       "freeSet": 1,
       "status": "published"
@@ -1909,7 +1909,7 @@
       },
       "questionIds": [
         "q_343641f9aa",
-        "q_bb1e10da37",
+        "q_79a9f2b92a",
         "q_0c9daa7dd8",
         "q_6f782853a0",
         "q_d14dbff935",
@@ -1924,10 +1924,10 @@
         "q_6b4f1dfd0b",
         "q_8086ad30f9",
         "q_732ac5846c",
-        "q_db990c7623",
+        "q_e15b003d53",
         "q_bdf43ce0e0",
         "q_9d21fc2d14",
-        "q_8c2530573b"
+        "q_c4d400323b"
       ]
     },
     {
@@ -1941,7 +1941,7 @@
         "q_249abf4e66",
         "q_b02672d38b",
         "q_9af74ca8a2",
-        "q_3039aded02",
+        "q_a07859472f",
         "q_1b2ab5194f",
         "q_85e44f3c53",
         "q_64d9a37540",
@@ -1951,7 +1951,7 @@
         "q_43db6cf54e",
         "q_8b47d7a5be",
         "q_92b3c937b4",
-        "q_1a8bd2d170",
+        "q_2f2e5be024",
         "q_87aef670da",
         "q_376fb6597e",
         "q_dcbb1bdc12",
@@ -1978,7 +1978,7 @@
         "q_47941d6ffe",
         "q_ca8918bee0",
         "q_ba332e0584",
-        "q_61e246832c",
+        "q_5a99c40b1a",
         "q_dac8b1d3a0",
         "q_82b7ff729f",
         "q_278976c4c0",
@@ -1990,7 +1990,7 @@
     }
   ],
   "counts": {
-    "questions": 366,
+    "questions": 349,
     "lessons": 16,
     "glossary": 14
   }
