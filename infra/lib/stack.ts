@@ -159,7 +159,7 @@ export class CitizenshipStack extends cdk.Stack {
         APP_URL: appUrl,
         PRICE_AMOUNT: props.priceAmount ?? "14.99",
         PRICE_CURRENCY: props.priceCurrency ?? "CAD",
-        BEDROCK_MODEL_ID: this.node.tryGetContext("bedrockModel") ?? "anthropic.claude-3-haiku-20240307-v1:0",
+        BEDROCK_MODEL_ID: this.node.tryGetContext("bedrockModel") ?? "",
       },
     });
     table.grantReadWriteData(fn);

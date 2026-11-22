@@ -1,11 +1,13 @@
 // Admin helper: draft promo / pricing copy in English and French with Amazon Bedrock.
-// Model and region are configurable (BEDROCK_MODEL_ID, BEDROCK_REGION) — enable the model once in
-// the Bedrock console → Model access. Cost is a fraction of a cent per draft.
+// BEDROCK_MODEL_ID = the *inference profile ID* of the model (e.g. Claude Haiku 5.5, cross-region inference),
+// copied from Bedrock console → Model catalog → model → "Inference profile ID". Set at deploy:
+//   npm run deploy -- -c bedrockModel=<inference-profile-id>
+// Only the admin's brief and prices are sent — no user data. Cost: a fraction of a cent per draft.
 import { BedrockRuntimeClient, ConverseCommand } from "@aws-sdk/client-bedrock-runtime";
 import { Event, HttpError, body, json } from "../lib/http";
 
 const client = new BedrockRuntimeClient({ region: process.env.BEDROCK_REGION || process.env.AWS_REGION });
-const MODEL = process.env.BEDROCK_MODEL_ID || "anthropic.claude-3-haiku-20240307-v1:0";
+const MODEL = process.env.BEDROCK_MODEL_ID || "";
 
 const KINDS = {
   banner: "a short sale banner for the home screen: a title of at most 4 words and a message of at most 18 words",
@@ -15,6 +17,7 @@ const KINDS = {
 
 export async function write(ev: Event) {
   const { kind = "banner", brief = "", percentOff, basePrice, price, code, endsAt } = body<any>(ev);
+  if (!MODEL) throw new HttpError(503, "AI writing is not configured: deploy with -c bedrockModel=<inference profile ID> (see README)");
   if (!(kind in KINDS)) throw new HttpError(400, "kind must be banner, description or coupon");
   if (String(brief).length > 1000) throw new HttpError(400, "brief too long");
   const facts = [

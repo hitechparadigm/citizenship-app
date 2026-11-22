@@ -95,7 +95,7 @@ Put the real values into the **PaymentSecrets** secret in Secrets Manager (its A
 
 **Prices, sales and discount codes are set in Admin → Pricing.** The server calculates every Stripe and PayPal amount from those settings, so there's nothing to keep in sync. A live sale shows as a banner on the app's home screen.
 
-**"✨ Write with AI"** (Admin → Pricing) uses Amazon Bedrock. Enable the model once: Bedrock console (ca-central-1) → **Model access** → *Claude 3 Haiku*. To use another model, deploy with `-c bedrockModel=<model or inference-profile id>`.
+**"✨ Write with AI"** (Admin → Pricing) uses Amazon Bedrock with **Claude Haiku 5.5** through cross-region inference. Open Bedrock console (ca-central-1) → **Model catalog** → *Claude Haiku 5.5*, accept access if asked, and copy its **Inference profile ID**. Then deploy with `npm run deploy -- -c bedrockModel=<that ID>`. Only the admin's brief and prices are sent to the model, never user data.
 
 **Mobile in-app purchase:**
 1. Create a **non-consumable** product `premium_lifetime` in App Store Connect and Google Play Console.
