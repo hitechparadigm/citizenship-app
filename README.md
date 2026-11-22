@@ -146,3 +146,11 @@ Lambda, API Gateway, DynamoDB on-demand, S3 and CloudFront together cost about *
 ## Landing page
 
 `landing/build.mjs` generates a static bilingual landing page into `app/public/landing/` (English at `/`, French at `/fr/`), plus `robots.txt` and `sitemap.xml`. `deploy-frontends.mjs` runs it automatically with the live URLs. The CloudFront function in `infra/lib/stack.ts` shows the landing page at `/` to new visitors and search engines; anyone who has opened the app (cookie `app=1`, set by the app) goes straight to the app. The price and any sale banner come live from `/pricing` (Admin → Pricing). Social images: `python3 landing/og.py`.
+
+## Study features (Nov 2026)
+
+- **Story cards** — `content/source/stories.mjs`: 2–3 sentences of history per question (EN + FR from both guides), linked to a lesson. Free tests give instant feedback; a wrong answer opens its story. Free users get *N* stories per test, set in Admin → Pricing → Free tier (`freeStories`, default 4; -1 = all). Stories can also be edited per question in Admin → Questions.
+- **Who's who** — `content/source/officials.mjs` seeds the office-holders (Sovereign, Governor General, PM, party leaders, each province's Premier and Lieutenant Governor/Commissioner). Edit in Admin → Who's who after elections or appointments, then **Publish**. Re-imports don't overwrite your edits unless "Replace all content" is ticked.
+- **Onboarding** (language → province → test date/reminder), **question of the day** with a streak (on the device, free), **readiness vs the 75% pass line**, **Study this next**, **Smart test** (70% weakest chapters), **free 6-question chapter quizzes**, **Premium flashcards** (glossary + missed questions, Leitner boxes), glossary topic filter and read-aloud.
+- **AI study coach** — `POST /coach` (sign-in required). Answers only from published lessons, glossary and the question being reviewed, in the user's language, with the Bedrock model in `BEDROCK_MODEL_ID`. Free accounts: 3 questions total; Premium: 50/day. Usage per day is in Admin → Dashboard.
+- **Bilingual question batches** — `content/source/bi/*.mjs`: each item holds the English (Discover Canada) and French (Découvrir le Canada) versions side by side.

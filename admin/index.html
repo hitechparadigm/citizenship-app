@@ -109,6 +109,7 @@ const views = {
       const lDone = S.lessons.filter((x) => x.body?.[l]).length;
       return `<tr><td><b>${l.toUpperCase()}</b></td><td>Questions ${qDone}/${S.questions.length}</td><td>Lessons ${lDone}/${S.lessons.length}</td><td><button class="btn ghost" onclick="show('Questions');setTimeout(()=>{$('#qLang').value='${l}';renderQuestions()},50)">Show missing</button></td></tr>`;
     }).join("")}</table><p class="muted">Missing translations fall back to English in the app.</p></div>
+    ${s.coach30d ? `<div class="card"><h3>AI coach — last 30 days</h3><p>${s.coach30d.questions} questions answered (${s.coach30d.free} free · ${s.coach30d.premium} Premium) · ${(s.coach30d.inputTokens / 1000).toFixed(0)}k input / ${(s.coach30d.outputTokens / 1000).toFixed(0)}k output tokens</p><p class="muted">Free accounts get 3 questions in total; Premium up to 50 a day. Check the cost in AWS Billing → Bedrock.</p></div>` : ""}
     <div class="card muted">Edits are saved immediately to the database. Click <b>Publish content</b> to push them to the apps (users get the update on next launch).</div>`;
   },
 

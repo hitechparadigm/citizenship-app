@@ -5,7 +5,7 @@
 //   Users idx: pk = "USERS", sk = "<sub>" (admin listing)
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import {
-  DynamoDBDocumentClient, GetCommand, PutCommand, DeleteCommand, QueryCommand, BatchWriteCommand,
+  DynamoDBDocumentClient, GetCommand, PutCommand, DeleteCommand, QueryCommand, BatchWriteCommand, UpdateCommand,
 } from "@aws-sdk/lib-dynamodb";
 
 const TABLE = process.env.TABLE_NAME!;
@@ -61,6 +61,19 @@ export async function deletePartition(pk: string) {
       RequestItems: { [TABLE]: items.slice(i, i + 25).map((it) => ({ DeleteRequest: { Key: { pk: it.pk, sk: it.sk } } })) },
     }));
   }
+}
+
+/** Atomically add to numeric fields (creates the item if needed). Returns the updated item. */
+export async function increment(pk: string, sk: string, fields: Record<string, number>, set: Record<string, any> = {}) {
+  const names: Record<string, string> = {}, values: Record<string, any> = {};
+  const add = Object.entries(fields).map(([k, v], i) => { names[`#a${i}`] = k; values[`:a${i}`] = v; return `#a${i} :a${i}`; });
+  const sets = Object.entries(set).map(([k, v], i) => { names[`#s${i}`] = k; values[`:s${i}`] = v; return `#s${i} = :s${i}`; });
+  const r = await ddb.send(new UpdateCommand({
+    TableName: TABLE, Key: { pk, sk },
+    UpdateExpression: `ADD ${add.join(", ")}${sets.length ? ` SET ${sets.join(", ")}` : ""}`,
+    ExpressionAttributeNames: names, ExpressionAttributeValues: values, ReturnValues: "ALL_NEW",
+  }));
+  return r.Attributes as Record<string, any>;
 }
 
 /** Strip DynamoDB keys before returning items to clients. */

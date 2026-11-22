@@ -108,11 +108,16 @@ export async function setPremium(ev: Event, sub: string) {
 }
 
 export async function stats() {
-  const [q, l, u, p] = await Promise.all([queryAll("Q"), queryAll("LESSON"), queryAll("USERS"), queryAll("PURCHASES")]);
+  const [q, l, u, p, st] = await Promise.all([queryAll("Q"), queryAll("LESSON"), queryAll("USERS"), queryAll("PURCHASES"), queryAll("STATS")]);
   const revenue: Record<string, number> = {};
   p.forEach((x: any) => { if (x.amount) revenue[x.currency || "?"] = (revenue[x.currency || "?"] || 0) + Number(x.amount); });
+  // AI coach usage, last 30 days (rows STATS / COACH#<date>)
+  const since = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
+  const days = st.filter((x: any) => String(x.sk).startsWith("COACH#") && String(x.sk).slice(6) >= since);
+  const sum = (k: string) => days.reduce((n: number, x: any) => n + Number(x[k] ?? 0), 0);
   return json(200, {
     questions: q.length, published: q.filter((x: any) => x.status === "published").length,
     lessons: l.length, users: u.length, purchases: p.length, revenue,
+    coach30d: { questions: sum("questions"), free: sum("free"), premium: sum("premium"), inputTokens: sum("inputTokens"), outputTokens: sum("outputTokens") },
   });
 }

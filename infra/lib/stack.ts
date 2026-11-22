@@ -215,6 +215,7 @@ export class CitizenshipStack extends cdk.Stack {
     api.addRoutes({ path: "/pay/stripe/checkout", methods: [apigw.HttpMethod.POST], integration, authorizer });
     api.addRoutes({ path: "/pay/paypal/order", methods: [apigw.HttpMethod.POST], integration, authorizer });
     api.addRoutes({ path: "/pay/paypal/capture", methods: [apigw.HttpMethod.POST], integration, authorizer });
+    api.addRoutes({ path: "/coach", methods: [apigw.HttpMethod.GET, apigw.HttpMethod.POST], integration, authorizer });
     api.addRoutes({
       path: "/admin/{proxy+}",
       methods: [apigw.HttpMethod.GET, apigw.HttpMethod.POST, apigw.HttpMethod.PUT, apigw.HttpMethod.DELETE],

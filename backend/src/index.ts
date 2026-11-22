@@ -5,6 +5,7 @@ import * as me from "./routes/me";
 import * as pay from "./routes/payments";
 import * as admin from "./routes/admin";
 import * as ai from "./routes/ai";
+import * as coach from "./routes/coach";
 import { getPricing, savePricing } from "./lib/pricing";
 import { body, json as j } from "./lib/http";
 import { Event, HttpError, Result, json, requireAdmin } from "./lib/http";
@@ -18,6 +19,8 @@ const routes: [string, RegExp, Handler, boolean?][] = [
   ["DELETE", /^\/me$/, me.deleteMe],
   ["GET", /^\/me\/progress$/, me.getProgress],
   ["PUT", /^\/me\/progress$/, me.putProgress],
+  ["GET", /^\/coach$/, coach.status],
+  ["POST", /^\/coach$/, coach.ask],
   ["POST", /^\/pay\/stripe\/checkout$/, pay.stripeCheckout],
   ["POST", /^\/pay\/stripe\/webhook$/, pay.stripeWebhook],
   ["POST", /^\/pay\/paypal\/order$/, pay.paypalCreate],

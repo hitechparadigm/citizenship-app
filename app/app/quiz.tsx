@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Alert, Platform, Pressable, Text, View } from "react-native";
 import { Badge, Bar, Button, Card, H1, H2, P, Ring, Row, Screen } from "../src/components/ui";
 import { StoryCard, StoryLocked } from "../src/components/story";
-import { TEST } from "../src/config";
+import { TEST, demoMode } from "../src/config";
 import { L } from "../src/i18n";
 import { SMART_MIN_ANSWERS, answeredCount, buildQuiz, optionOrder } from "../src/lib/quiz";
 import { useApp } from "../src/store";
@@ -182,6 +182,11 @@ export default function Quiz() {
             {q.explanation && <P>{L(q.explanation, lang)}</P>}
           </Card>
           {storySlot(i, wrong)}
+          {wrong && !demoMode && (
+            <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/coach", params: { questionId: q.id } })} style={{ alignSelf: "flex-start", paddingVertical: space(1) }}>
+              <Text style={{ color: c.brand, fontWeight: "700" }}>💬 {t("askAboutThis")} ›</Text>
+            </Pressable>
+          )}
         </View>
       )}
 
