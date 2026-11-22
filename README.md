@@ -77,9 +77,11 @@ node scripts/deploy-frontends.mjs --profile citizenship-prod
 
 ## 4. Make yourself an admin and load the content
 
-1. Open the **Admin URL** from the output, click **Sign in → Sign up**, and confirm your email.
-2. Run `node scripts/make-admin.mjs you@example.com --profile citizenship-prod`.
-3. Sign out of the admin panel and sign back in.
+Admins sign in through their **own user pool with two-factor required** (an authenticator app). There is no sign-up on the admin page.
+
+1. Run `node scripts/make-admin.mjs you@example.com --profile citizenship-prod`. Cognito emails a temporary password.
+2. Open the **Admin URL**, sign in with it, choose a new password (12+ characters), and scan the QR code with an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password, Authy).
+3. Each sign-in then asks for the 6-digit code. Admin sessions last at most 12 hours.
 4. Go to **Import**, upload `content/dist/seed.json`, then click **Publish content**.
 
 ## 5. Payments

@@ -178,7 +178,26 @@ export class CitizenshipStack extends cdk.Stack {
       refreshTokenValidity: cdk.Duration.days(365),
     });
     idps.forEach((p) => appClient.node.addDependency(p));
-    const adminClient = userPool.addClient("AdminClient", {
+    // ── Admin sign-in: a separate user pool with REQUIRED two-factor (authenticator app) ──
+    // No self sign-up: admins are invited with scripts/make-admin.mjs. App users never touch this pool,
+    // and app-user tokens are rejected on /admin/* (different issuer).
+    const adminPool = new cognito.UserPool(this, "AdminUsers", {
+      selfSignUpEnabled: false,
+      signInAliases: { email: true },
+      autoVerify: { email: true },
+      standardAttributes: { email: { required: true, mutable: true } },
+      passwordPolicy: { minLength: 12, requireSymbols: false },
+      mfa: cognito.Mfa.REQUIRED,
+      mfaSecondFactor: { sms: false, otp: true },
+      accountRecovery: cognito.AccountRecovery.EMAIL_ONLY,
+      removalPolicy: keep,
+    });
+    new cognito.CfnUserPoolGroup(this, "AdminPoolGroup", { userPoolId: adminPool.userPoolId, groupName: "admin" });
+    const adminDomain = adminPool.addDomain("AdminDomain", {
+      cognitoDomain: { domainPrefix: `citizenship-admin-${this.account}` },
+      managedLoginVersion: cognito.ManagedLoginVersion.NEWER_MANAGED_LOGIN,
+    });
+    const adminClient = adminPool.addClient("AdminPanelClient", {
       generateSecret: false,
       oAuth: {
         flows: { authorizationCodeGrant: true },
@@ -186,12 +205,14 @@ export class CitizenshipStack extends cdk.Stack {
         callbackUrls: [`${adminUrl}/`, "http://localhost:5500/"],
         logoutUrls: [`${adminUrl}/`, "http://localhost:5500/"],
       },
+      idTokenValidity: cdk.Duration.hours(1),
+      refreshTokenValidity: cdk.Duration.hours(12),
     });
     new cognito.CfnManagedLoginBranding(this, "AppLoginBranding", {
       userPoolId: userPool.userPoolId, clientId: appClient.userPoolClientId, useCognitoProvidedValues: true,
     });
-    new cognito.CfnManagedLoginBranding(this, "AdminLoginBranding", {
-      userPoolId: userPool.userPoolId, clientId: adminClient.userPoolClientId, useCognitoProvidedValues: true,
+    new cognito.CfnManagedLoginBranding(this, "AdminPanelLoginBranding", {
+      userPoolId: adminPool.userPoolId, clientId: adminClient.userPoolClientId, useCognitoProvidedValues: true,
     });
 
     // ── Secrets (fill in after deploy: Stripe, PayPal, RevenueCat) ──
@@ -253,7 +274,11 @@ export class CitizenshipStack extends cdk.Stack {
 
     const integration = new HttpLambdaIntegration("ApiInt", fn);
     const authorizer = new HttpJwtAuthorizer("Jwt", `https://cognito-idp.${this.region}.amazonaws.com/${userPool.userPoolId}`, {
-      jwtAudience: [appClient.userPoolClientId, adminClient.userPoolClientId],
+      jwtAudience: [appClient.userPoolClientId],
+      identitySource: ["$request.header.Authorization"],
+    });
+    const adminAuthorizer = new HttpJwtAuthorizer("AdminJwt", `https://cognito-idp.${this.region}.amazonaws.com/${adminPool.userPoolId}`, {
+      jwtAudience: [adminClient.userPoolClientId],
       identitySource: ["$request.header.Authorization"],
     });
 
@@ -276,7 +301,7 @@ export class CitizenshipStack extends cdk.Stack {
     api.addRoutes({
       path: "/admin/{proxy+}",
       methods: [apigw.HttpMethod.GET, apigw.HttpMethod.POST, apigw.HttpMethod.PUT, apigw.HttpMethod.DELETE],
-      integration, authorizer,
+      integration, authorizer: adminAuthorizer,
     });
 
     // ── Cost alert (AWS Budgets is free for the first two budgets) ──
@@ -300,6 +325,8 @@ export class CitizenshipStack extends cdk.Stack {
     out("UserPoolId", userPool.userPoolId);
     out("AppClientId", appClient.userPoolClientId);
     out("AdminClientId", adminClient.userPoolClientId);
+    out("AdminPoolId", adminPool.userPoolId);
+    out("AdminAuthDomain", `https://${adminDomain.domainName}.auth.${this.region}.amazoncognito.com`);
     out("AuthDomain", `https://${domain.domainName}.auth.${this.region}.amazoncognito.com`);
     out("TableName", table.tableName);
     out("ContentBucketName", contentBucket.bucketName);

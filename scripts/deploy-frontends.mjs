@@ -25,7 +25,7 @@ writeFileSync(envPath, [
   ...keep, "",
 ].join("\n"));
 writeFileSync(join(root, "admin", "config.js"),
-  `window.ADMIN_CONFIG = { apiUrl: "${out.ApiUrl}", authDomain: "${out.AuthDomain}", clientId: "${out.AdminClientId}" };\n`);
+  `window.ADMIN_CONFIG = { apiUrl: "${out.ApiUrl}", authDomain: "${out.AdminAuthDomain}", clientId: "${out.AdminClientId}" };\n`);
 
 if (!args.includes("--skip-app")) {
   if (!existsSync(join(root, "app", "node_modules"))) run("npm install", join(root, "app"));
