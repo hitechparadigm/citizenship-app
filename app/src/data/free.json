@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T18:08:26.467Z",
+  "version": "2026-11-22T18:24:59.737Z",
   "chapters": [
     {
       "id": "rights",
@@ -130,7 +130,7 @@
   ],
   "questions": [
     {
-      "id": "q0001",
+      "id": "q_343641f9aa",
       "chapter": "rights",
       "prompt": {
         "en": "In what year was the Canadian Charter of Rights and Freedoms added to the Constitution?"
@@ -140,10 +140,10 @@
           "en": "1931"
         },
         {
-          "en": "1867"
+          "en": "1960"
         },
         {
-          "en": "1960"
+          "en": "1867"
         },
         {
           "en": "1982"
@@ -157,7 +157,7 @@
       "status": "published"
     },
     {
-      "id": "q0002",
+      "id": "q_9af74ca8a2",
       "chapter": "rights",
       "prompt": {
         "en": "Which document, signed in England in 1215, is the foundation of many Canadian freedoms?"
@@ -167,16 +167,16 @@
           "en": "The Quebec Act"
         },
         {
+          "en": "The Statute of Westminster"
+        },
+        {
           "en": "Magna Carta"
         },
         {
           "en": "The Royal Proclamation"
-        },
-        {
-          "en": "The Statute of Westminster"
         }
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": {
         "en": "Canadian law has roots in Magna Carta (the Great Charter of Freedoms), signed in 1215."
       },
@@ -184,7 +184,7 @@
       "status": "published"
     },
     {
-      "id": "q0003",
+      "id": "q_d43cd72cb2",
       "chapter": "rights",
       "prompt": {
         "en": "What does 'habeas corpus' protect?"
@@ -194,16 +194,16 @@
           "en": "The right to a free education"
         },
         {
-          "en": "The right to vote in secret"
+          "en": "The right to challenge unlawful detention by the state"
         },
         {
           "en": "The right to own property"
         },
         {
-          "en": "The right to challenge unlawful detention by the state"
+          "en": "The right to vote in secret"
         }
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": {
         "en": "Habeas corpus is the right of a detained person to challenge their detention before a court."
       },
@@ -211,15 +211,12 @@
       "status": "published"
     },
     {
-      "id": "q0004",
+      "id": "q_7ee943b254",
       "chapter": "rights",
       "prompt": {
         "en": "Which of these is a fundamental freedom protected by the Charter?"
       },
       "options": [
-        {
-          "en": "Freedom of peaceful assembly"
-        },
         {
           "en": "Freedom from jury duty"
         },
@@ -227,10 +224,13 @@
           "en": "Freedom from paying taxes"
         },
         {
+          "en": "Freedom of peaceful assembly"
+        },
+        {
           "en": "Freedom to drive without a licence"
         }
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": {
         "en": "Fundamental freedoms include conscience and religion; thought, belief, opinion and expression; peaceful assembly; and association."
       },
@@ -238,26 +238,26 @@
       "status": "published"
     },
     {
-      "id": "q0005",
+      "id": "q_92b3c937b4",
       "chapter": "rights",
       "prompt": {
         "en": "What do 'mobility rights' allow Canadians to do?"
       },
       "options": [
         {
-          "en": "Drive in any country"
+          "en": "Live and work anywhere in Canada, and enter and leave the country freely"
         },
         {
           "en": "Move to any country without a passport"
         },
         {
-          "en": "Change provinces only with permission"
+          "en": "Drive in any country"
         },
         {
-          "en": "Live and work anywhere in Canada, and enter and leave the country freely"
+          "en": "Change provinces only with permission"
         }
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": {
         "en": "Mobility rights let Canadians live and work anywhere in Canada, enter and leave Canada freely, and apply for a passport."
       },
@@ -265,71 +265,71 @@
       "status": "published"
     },
     {
-      "id": "q0006",
+      "id": "q_9fd54d0bac",
       "chapter": "rights",
       "prompt": {
         "en": "Which of the following is a responsibility of Canadian citizens?"
       },
       "options": [
         {
-          "en": "Joining the military"
-        },
-        {
           "en": "Owning a home"
         },
         {
-          "en": "Serving on a jury when called"
+          "en": "Joining the military"
         },
         {
           "en": "Belonging to a political party"
+        },
+        {
+          "en": "Serving on a jury when called"
         }
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": {
         "en": "Citizen responsibilities include obeying the law, serving on a jury, voting, helping others, and protecting heritage and the environment."
       },
-      "freeSet": 2,
+      "freeSet": 3,
       "status": "published"
     },
     {
-      "id": "q0007",
+      "id": "q_5f214dddb5",
       "chapter": "rights",
       "prompt": {
         "en": "Is military service compulsory in Canada?"
       },
       "options": [
         {
-          "en": "No, but serving in the Canadian Forces is a noble way to contribute"
+          "en": "Only during elections"
         },
         {
           "en": "Yes, for all men aged 18 to 25"
         },
         {
-          "en": "Yes, for all citizens for one year"
+          "en": "No, but serving in the Canadian Forces is a noble way to contribute"
         },
         {
-          "en": "Only during elections"
+          "en": "Yes, for all citizens for one year"
         }
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": {
         "en": "There is no compulsory military service in Canada; serving is voluntary and honourable."
       },
-      "freeSet": 1,
+      "freeSet": 3,
       "status": "published"
     },
     {
-      "id": "q0011",
+      "id": "q_161ebf009e",
       "chapter": "who",
       "prompt": {
         "en": "What are the three main groups of Aboriginal (Indigenous) peoples in Canada?"
       },
       "options": [
         {
-          "en": "Cree, Mohawk and Haida"
+          "en": "Inuit, Acadians and Métis"
         },
         {
-          "en": "Inuit, Acadians and Métis"
+          "en": "Cree, Mohawk and Haida"
         },
         {
           "en": "First Nations, Inuit and Métis"
@@ -346,20 +346,20 @@
       "status": "published"
     },
     {
-      "id": "q0012",
+      "id": "q_5be9ece9f2",
       "chapter": "who",
       "prompt": {
         "en": "What does the word 'Inuit' mean in Inuktitut?"
       },
       "options": [
         {
-          "en": "Northern lights"
+          "en": "Village"
         },
         {
           "en": "The people"
         },
         {
-          "en": "Village"
+          "en": "Northern lights"
         },
         {
           "en": "Our land"
@@ -373,26 +373,26 @@
       "status": "published"
     },
     {
-      "id": "q0013",
+      "id": "q_58e66a641e",
       "chapter": "who",
       "prompt": {
         "en": "Who are the Métis?"
       },
       "options": [
         {
-          "en": "A distinct people of mixed Indigenous and European ancestry"
+          "en": "Inuit living in Nunavut"
+        },
+        {
+          "en": "Loyalists who came from the United States"
         },
         {
           "en": "French settlers in the Maritimes"
         },
         {
-          "en": "Inuit living in Nunavut"
-        },
-        {
-          "en": "Loyalists who came from the United States"
+          "en": "A distinct people of mixed Indigenous and European ancestry"
         }
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": {
         "en": "The Métis are a distinct people of mixed Indigenous and French or British ancestry; many speak Michif."
       },
@@ -400,26 +400,26 @@
       "status": "published"
     },
     {
-      "id": "q0014",
+      "id": "q_66c1b968da",
       "chapter": "who",
       "prompt": {
         "en": "What are Canada's two official languages?"
       },
       "options": [
         {
-          "en": "English and French"
+          "en": "English and Inuktitut"
         },
         {
-          "en": "French and Cree"
+          "en": "English and French"
         },
         {
           "en": "English and Spanish"
         },
         {
-          "en": "English and Inuktitut"
+          "en": "French and Cree"
         }
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": {
         "en": "English and French are Canada's official languages, with equal status in Parliament and federal government."
       },
@@ -427,26 +427,26 @@
       "status": "published"
     },
     {
-      "id": "q0015",
+      "id": "q_dac8b1d3a0",
       "chapter": "who",
       "prompt": {
         "en": "Who are the Acadians?"
       },
       "options": [
         {
-          "en": "Descendants of Scottish settlers in Nova Scotia"
-        },
-        {
           "en": "Loyalists who settled in New Brunswick"
         },
         {
-          "en": "Descendants of French colonists who began settling in the Maritimes in 1604"
+          "en": "Descendants of Scottish settlers in Nova Scotia"
         },
         {
           "en": "Inuit of northern Quebec"
+        },
+        {
+          "en": "Descendants of French colonists who began settling in the Maritimes in 1604"
         }
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": {
         "en": "Acadians descend from French colonists who settled in what is now the Maritime provinces from 1604."
       },
@@ -454,14 +454,14 @@
       "status": "published"
     },
     {
-      "id": "q0016",
+      "id": "q_bdf43ce0e0",
       "chapter": "who",
       "prompt": {
         "en": "What was the 'Great Upheaval'?"
       },
       "options": [
         {
-          "en": "The construction of the railway"
+          "en": "The Klondike Gold Rush"
         },
         {
           "en": "The 1837 rebellions"
@@ -470,45 +470,18 @@
           "en": "The deportation of Acadians from their homeland between 1755 and 1763"
         },
         {
-          "en": "The Klondike Gold Rush"
+          "en": "The construction of the railway"
         }
       ],
       "correct": 2,
       "explanation": {
         "en": "During the Great Upheaval, more than two-thirds of Acadians were deported by the British."
       },
-      "freeSet": 3,
+      "freeSet": 1,
       "status": "published"
     },
     {
-      "id": "q0017",
-      "chapter": "who",
-      "prompt": {
-        "en": "In 2008, what did the federal government formally apologize for?"
-      },
-      "options": [
-        {
-          "en": "The residential school system for Indigenous children"
-        },
-        {
-          "en": "The deportation of the Acadians"
-        },
-        {
-          "en": "The War of 1812"
-        },
-        {
-          "en": "The Chinese head tax only"
-        }
-      ],
-      "correct": 0,
-      "explanation": {
-        "en": "In 2008 Ottawa formally apologized to former students of residential schools, which separated Indigenous children from their families."
-      },
-      "freeSet": 2,
-      "status": "published"
-    },
-    {
-      "id": "q0021",
+      "id": "q_e6389c1c01",
       "chapter": "history",
       "prompt": {
         "en": "Who were the first Europeans to reach Canada, about 1,000 years ago?"
@@ -518,16 +491,16 @@
           "en": "The French"
         },
         {
+          "en": "The Portuguese"
+        },
+        {
           "en": "The British"
         },
         {
           "en": "The Vikings"
-        },
-        {
-          "en": "The Portuguese"
         }
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": {
         "en": "Norse Vikings from Iceland and Greenland reached Labrador and Newfoundland; their settlement at L'Anse aux Meadows is a World Heritage Site."
       },
@@ -535,26 +508,26 @@
       "status": "published"
     },
     {
-      "id": "q0022",
+      "id": "q_d14dbff935",
       "chapter": "history",
       "prompt": {
         "en": "Who was the first explorer to map Canada's Atlantic shore, in 1497?"
       },
       "options": [
         {
-          "en": "Jacques Cartier"
+          "en": "Samuel de Champlain"
         },
         {
           "en": "Henry Hudson"
         },
         {
-          "en": "Samuel de Champlain"
+          "en": "John Cabot"
         },
         {
-          "en": "John Cabot"
+          "en": "Jacques Cartier"
         }
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": {
         "en": "John Cabot, an Italian sailing for England, mapped the Atlantic shore in 1497."
       },
@@ -562,12 +535,15 @@
       "status": "published"
     },
     {
-      "id": "q0023",
+      "id": "q_64d9a37540",
       "chapter": "history",
       "prompt": {
         "en": "Where does the name 'Canada' come from?"
       },
       "options": [
+        {
+          "en": "A Cree word for 'land of lakes'"
+        },
         {
           "en": "The Iroquoian word 'kanata', meaning village"
         },
@@ -576,12 +552,9 @@
         },
         {
           "en": "A French word for 'north'"
-        },
-        {
-          "en": "A Cree word for 'land of lakes'"
         }
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": {
         "en": "Jacques Cartier heard the Iroquoian word 'kanata' (village); by the 1550s 'Canada' appeared on maps."
       },
@@ -589,26 +562,26 @@
       "status": "published"
     },
     {
-      "id": "q0024",
+      "id": "q_ca8918bee0",
       "chapter": "history",
       "prompt": {
         "en": "Who explored the St. Lawrence River and claimed land for the King of France between 1534 and 1542?"
       },
       "options": [
         {
-          "en": "Pierre Radisson"
-        },
-        {
-          "en": "La Salle"
+          "en": "Jacques Cartier"
         },
         {
           "en": "John Cabot"
         },
         {
-          "en": "Jacques Cartier"
+          "en": "Pierre Radisson"
+        },
+        {
+          "en": "La Salle"
         }
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": {
         "en": "Jacques Cartier made three voyages and was the first European to explore the St. Lawrence River."
       },
@@ -616,26 +589,26 @@
       "status": "published"
     },
     {
-      "id": "q0025",
+      "id": "q_8086ad30f9",
       "chapter": "history",
       "prompt": {
         "en": "Who founded Quebec City in 1608?"
       },
       "options": [
         {
-          "en": "Jacques Cartier"
-        },
-        {
-          "en": "Louis Riel"
-        },
-        {
           "en": "Samuel de Champlain"
         },
         {
           "en": "Comte de Frontenac"
+        },
+        {
+          "en": "Jacques Cartier"
+        },
+        {
+          "en": "Louis Riel"
         }
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": {
         "en": "Samuel de Champlain founded the fortress of Quebec in 1608."
       },
@@ -643,61 +616,34 @@
       "status": "published"
     },
     {
-      "id": "q0026",
+      "id": "q_dcbb1bdc12",
       "chapter": "history",
       "prompt": {
         "en": "Which company was granted exclusive trading rights in the Hudson Bay region in 1670?"
       },
       "options": [
         {
-          "en": "The East India Company"
-        },
-        {
-          "en": "The North West Company"
-        },
-        {
           "en": "The Canadian Pacific Railway"
         },
         {
+          "en": "The East India Company"
+        },
+        {
           "en": "The Hudson's Bay Company"
+        },
+        {
+          "en": "The North West Company"
         }
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": {
         "en": "King Charles II granted the Hudson's Bay Company exclusive trading rights over the Hudson Bay watershed in 1670."
       },
-      "freeSet": 1,
+      "freeSet": 2,
       "status": "published"
     },
     {
-      "id": "q0027",
-      "chapter": "history",
-      "prompt": {
-        "en": "What happened at the Battle of the Plains of Abraham in 1759?"
-      },
-      "options": [
-        {
-          "en": "The British defeated the French at Quebec City"
-        },
-        {
-          "en": "The French defeated the British at Montreal"
-        },
-        {
-          "en": "The Métis defeated the Canadian militia"
-        },
-        {
-          "en": "Canada defeated the United States"
-        }
-      ],
-      "correct": 0,
-      "explanation": {
-        "en": "British forces under Wolfe defeated the French under Montcalm, ending France's empire in America."
-      },
-      "freeSet": 3,
-      "status": "published"
-    },
-    {
-      "id": "q0051",
+      "id": "q_bb1e10da37",
       "chapter": "modern",
       "prompt": {
         "en": "Which international military alliance did Canada help found in 1949?"
@@ -707,16 +653,16 @@
           "en": "The Warsaw Pact"
         },
         {
-          "en": "The G7"
+          "en": "NATO"
         },
         {
           "en": "The Commonwealth"
         },
         {
-          "en": "NATO"
+          "en": "The G7"
         }
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": {
         "en": "Canada was a founding member of the North Atlantic Treaty Organization (NATO) in 1949."
       },
@@ -724,7 +670,7 @@
       "status": "published"
     },
     {
-      "id": "q0052",
+      "id": "q_3039aded02",
       "chapter": "modern",
       "prompt": {
         "en": "Canada was a founding member of which organization established in 1945?"
@@ -734,13 +680,13 @@
           "en": "The United Nations"
         },
         {
+          "en": "NAFTA"
+        },
+        {
           "en": "The European Union"
         },
         {
           "en": "La Francophonie"
-        },
-        {
-          "en": "NAFTA"
         }
       ],
       "correct": 0,
@@ -751,7 +697,7 @@
       "status": "published"
     },
     {
-      "id": "q0053",
+      "id": "q_f97c052bae",
       "chapter": "modern",
       "prompt": {
         "en": "What was the 'Quiet Revolution'?"
@@ -761,10 +707,10 @@
           "en": "The patriation of the Constitution"
         },
         {
-          "en": "The creation of Nunavut"
+          "en": "The peaceful end of World War II"
         },
         {
-          "en": "The peaceful end of World War II"
+          "en": "The creation of Nunavut"
         },
         {
           "en": "A period of rapid change in Quebec in the 1960s"
@@ -778,23 +724,23 @@
       "status": "published"
     },
     {
-      "id": "q0054",
+      "id": "q_fb78fec7ee",
       "chapter": "modern",
       "prompt": {
         "en": "Who ran across Canada in 1980 to raise money for cancer research?"
       },
       "options": [
         {
-          "en": "Rick Hansen"
+          "en": "Marshall McLuhan"
         },
         {
-          "en": "Marshall McLuhan"
+          "en": "Wayne Gretzky"
         },
         {
           "en": "Terry Fox"
         },
         {
-          "en": "Wayne Gretzky"
+          "en": "Rick Hansen"
         }
       ],
       "correct": 2,
@@ -805,26 +751,26 @@
       "status": "published"
     },
     {
-      "id": "q0055",
+      "id": "q_1a8bd2d170",
       "chapter": "modern",
       "prompt": {
         "en": "Which war did more than 26,000 Canadians serve in between 1950 and 1953?"
       },
       "options": [
         {
-          "en": "The Boer War"
+          "en": "The Korean War"
         },
         {
           "en": "The Vietnam War"
         },
         {
-          "en": "World War II"
+          "en": "The Boer War"
         },
         {
-          "en": "The Korean War"
+          "en": "World War II"
         }
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": {
         "en": "Canada took part in the UN-sanctioned defence of South Korea; 516 Canadians died."
       },
@@ -832,12 +778,15 @@
       "status": "published"
     },
     {
-      "id": "q0056",
+      "id": "q_249abf4e66",
       "chapter": "government",
       "prompt": {
         "en": "What are the three branches of government in Canada?"
       },
       "options": [
+        {
+          "en": "Senate, House of Commons and Cabinet"
+        },
         {
           "en": "Executive, legislative and judicial"
         },
@@ -846,12 +795,9 @@
         },
         {
           "en": "Police, courts and prisons"
-        },
-        {
-          "en": "Senate, House of Commons and Cabinet"
         }
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": {
         "en": "Power is divided among the executive, legislative and judicial branches."
       },
@@ -859,12 +805,15 @@
       "status": "published"
     },
     {
-      "id": "q0057",
+      "id": "q_3277e5bd3a",
       "chapter": "government",
       "prompt": {
         "en": "What are the three parts of Parliament?"
       },
       "options": [
+        {
+          "en": "The Sovereign, the Senate and the House of Commons"
+        },
         {
           "en": "The Governor General, Premiers and Mayors"
         },
@@ -873,12 +822,9 @@
         },
         {
           "en": "The Prime Minister, Cabinet and Senate"
-        },
-        {
-          "en": "The Sovereign, the Senate and the House of Commons"
         }
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": {
         "en": "Parliament consists of the Sovereign (King), the Senate and the House of Commons."
       },
@@ -886,26 +832,26 @@
       "status": "published"
     },
     {
-      "id": "q0058",
+      "id": "q_3b3a80cbc0",
       "chapter": "government",
       "prompt": {
         "en": "Who is Canada's Head of State?"
       },
       "options": [
         {
-          "en": "The Sovereign (the King)"
-        },
-        {
-          "en": "The Speaker of the House"
+          "en": "The Chief Justice"
         },
         {
           "en": "The Prime Minister"
         },
         {
-          "en": "The Chief Justice"
+          "en": "The Sovereign (the King)"
+        },
+        {
+          "en": "The Speaker of the House"
         }
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": {
         "en": "The Sovereign is Head of State; the Prime Minister is Head of Government."
       },
@@ -913,26 +859,26 @@
       "status": "published"
     },
     {
-      "id": "q0059",
+      "id": "q_43db6cf54e",
       "chapter": "government",
       "prompt": {
         "en": "Who represents the Sovereign in Canada?"
       },
       "options": [
         {
-          "en": "The Premier"
-        },
-        {
-          "en": "The Prime Minister"
+          "en": "The Governor General"
         },
         {
           "en": "The Speaker of the Senate"
         },
         {
-          "en": "The Governor General"
+          "en": "The Premier"
+        },
+        {
+          "en": "The Prime Minister"
         }
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": {
         "en": "The Governor General represents the Sovereign federally; Lieutenant Governors do so in each province."
       },
@@ -940,7 +886,7 @@
       "status": "published"
     },
     {
-      "id": "q0060",
+      "id": "q_82b7ff729f",
       "chapter": "government",
       "prompt": {
         "en": "Who represents the Sovereign in each province?"
@@ -950,16 +896,16 @@
           "en": "The Premier"
         },
         {
-          "en": "The Commissioner"
+          "en": "The Lieutenant Governor"
         },
         {
-          "en": "The Lieutenant Governor"
+          "en": "The Commissioner"
         },
         {
           "en": "The Mayor"
         }
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": {
         "en": "Each province has a Lieutenant Governor appointed by the Governor General on the Prime Minister's advice."
       },
@@ -967,12 +913,15 @@
       "status": "published"
     },
     {
-      "id": "q0061",
+      "id": "q_3ede025ff7",
       "chapter": "government",
       "prompt": {
         "en": "Who represents the federal government in each of the three territories?"
       },
       "options": [
+        {
+          "en": "A Commissioner"
+        },
         {
           "en": "A Lieutenant Governor"
         },
@@ -981,25 +930,25 @@
         },
         {
           "en": "A Premier"
-        },
-        {
-          "en": "A Commissioner"
         }
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": {
         "en": "Territories have Commissioners who represent the federal government."
       },
-      "freeSet": 2,
+      "freeSet": 3,
       "status": "published"
     },
     {
-      "id": "q0072",
+      "id": "q_f4941e499a",
       "chapter": "elections",
       "prompt": {
         "en": "Who has the right to vote in federal elections?"
       },
       "options": [
+        {
+          "en": "All residents of Canada over 16"
+        },
         {
           "en": "Canadian citizens who are at least 18 years old on voting day and on the voters' list"
         },
@@ -1008,12 +957,9 @@
         },
         {
           "en": "Only property owners"
-        },
-        {
-          "en": "All residents of Canada over 16"
         }
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": {
         "en": "You must be a Canadian citizen, at least 18 on election day, and on the voters' list."
       },
@@ -1021,23 +967,23 @@
       "status": "published"
     },
     {
-      "id": "q0073",
+      "id": "q_0591471094",
       "chapter": "elections",
       "prompt": {
         "en": "What is an 'electoral district' commonly called?"
       },
       "options": [
         {
-          "en": "A township"
+          "en": "A county"
         },
         {
           "en": "A riding"
         },
         {
-          "en": "A county"
+          "en": "A ward"
         },
         {
-          "en": "A ward"
+          "en": "A township"
         }
       ],
       "correct": 1,
@@ -1048,26 +994,26 @@
       "status": "published"
     },
     {
-      "id": "q0074",
+      "id": "q_9cf07435c9",
       "chapter": "elections",
       "prompt": {
         "en": "How is the winner in a riding decided?"
       },
       "options": [
         {
-          "en": "The Governor General decides"
-        },
-        {
           "en": "The party leader chooses the winner"
         },
         {
-          "en": "The candidate with the most votes wins"
+          "en": "The candidate with over 50% of votes wins"
         },
         {
-          "en": "The candidate with over 50% of votes wins"
+          "en": "The Governor General decides"
+        },
+        {
+          "en": "The candidate with the most votes wins"
         }
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": {
         "en": "Canada uses a 'first-past-the-post' system: the candidate with the most votes wins."
       },
@@ -1075,7 +1021,7 @@
       "status": "published"
     },
     {
-      "id": "q0075",
+      "id": "q_ba332e0584",
       "chapter": "elections",
       "prompt": {
         "en": "When are federal elections normally held, according to the fixed-date law?"
@@ -1085,10 +1031,10 @@
           "en": "On the third Monday in October, every four years after the last general election"
         },
         {
-          "en": "Every five years on July 1"
+          "en": "Every two years in spring"
         },
         {
-          "en": "Every two years in spring"
+          "en": "Every five years on July 1"
         },
         {
           "en": "Whenever the Senate decides"
@@ -1102,26 +1048,26 @@
       "status": "published"
     },
     {
-      "id": "q0076",
+      "id": "q_732ac5846c",
       "chapter": "elections",
       "prompt": {
         "en": "What is the 'secret ballot'?"
       },
       "options": [
         {
-          "en": "Ballots are destroyed before counting"
-        },
-        {
-          "en": "No one can watch you vote or look at how you voted"
-        },
-        {
           "en": "Voting is done by mail only"
         },
         {
           "en": "Only the government knows your vote"
+        },
+        {
+          "en": "Ballots are destroyed before counting"
+        },
+        {
+          "en": "No one can watch you vote or look at how you voted"
         }
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": {
         "en": "Canadian law protects the right to vote in secret."
       },
@@ -1129,41 +1075,41 @@
       "status": "published"
     },
     {
-      "id": "q0077",
+      "id": "q_9d21fc2d14",
       "chapter": "elections",
       "prompt": {
         "en": "What document does Elections Canada mail to people on the voters' list?"
       },
       "options": [
         {
-          "en": "A citizenship certificate"
-        },
-        {
           "en": "A voter information card"
         },
         {
-          "en": "A passport application"
+          "en": "A citizenship certificate"
         },
         {
           "en": "A census form"
+        },
+        {
+          "en": "A passport application"
         }
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": {
         "en": "The voter information card tells you when and where to vote."
       },
-      "freeSet": 3,
+      "freeSet": 1,
       "status": "published"
     },
     {
-      "id": "q0079",
+      "id": "q_0c9daa7dd8",
       "chapter": "justice",
       "prompt": {
         "en": "What is the highest court in Canada?"
       },
       "options": [
         {
-          "en": "The Tax Court"
+          "en": "The Court of Appeal of Ontario"
         },
         {
           "en": "The Federal Court"
@@ -1172,7 +1118,7 @@
           "en": "The Supreme Court of Canada"
         },
         {
-          "en": "The Court of Appeal of Ontario"
+          "en": "The Tax Court"
         }
       ],
       "correct": 2,
@@ -1183,26 +1129,26 @@
       "status": "published"
     },
     {
-      "id": "q0080",
+      "id": "q_1b2ab5194f",
       "chapter": "justice",
       "prompt": {
         "en": "What does 'presumption of innocence' mean?"
       },
       "options": [
         {
-          "en": "The police decide who is innocent"
+          "en": "Everyone is considered innocent until proven guilty"
         },
         {
-          "en": "Judges must believe the accused"
+          "en": "The police decide who is innocent"
         },
         {
           "en": "Only citizens are innocent"
         },
         {
-          "en": "Everyone is considered innocent until proven guilty"
+          "en": "Judges must believe the accused"
         }
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": {
         "en": "The accused is presumed innocent until proven guilty in a court of law."
       },
@@ -1210,12 +1156,15 @@
       "status": "published"
     },
     {
-      "id": "q0081",
+      "id": "q_1074496404",
       "chapter": "justice",
       "prompt": {
         "en": "What is the 'rule of law'?"
       },
       "options": [
+        {
+          "en": "Laws apply only to citizens"
+        },
         {
           "en": "Everyone, including government and police, is subject to the law"
         },
@@ -1224,12 +1173,9 @@
         },
         {
           "en": "Courts can ignore the Constitution"
-        },
-        {
-          "en": "Laws apply only to citizens"
         }
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": {
         "en": "No one is above the law in Canada; government and individuals must follow the law."
       },
@@ -1237,14 +1183,14 @@
       "status": "published"
     },
     {
-      "id": "q0082",
+      "id": "q_2f7f46384f",
       "chapter": "justice",
       "prompt": {
         "en": "Which police force enforces federal laws throughout Canada?"
       },
       "options": [
         {
-          "en": "The Canadian Armed Forces"
+          "en": "The Royal Canadian Mounted Police (RCMP)"
         },
         {
           "en": "The Sûreté du Québec"
@@ -1253,10 +1199,10 @@
           "en": "The Ontario Provincial Police"
         },
         {
-          "en": "The Royal Canadian Mounted Police (RCMP)"
+          "en": "The Canadian Armed Forces"
         }
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": {
         "en": "The RCMP enforces federal laws and serves as provincial police in all provinces except Ontario and Quebec."
       },
@@ -1264,7 +1210,7 @@
       "status": "published"
     },
     {
-      "id": "q0083",
+      "id": "q_87aef670da",
       "chapter": "justice",
       "prompt": {
         "en": "Which two provinces have their own provincial police forces?"
@@ -1277,13 +1223,13 @@
           "en": "Nova Scotia and New Brunswick"
         },
         {
-          "en": "Ontario and Quebec"
+          "en": "Manitoba and Saskatchewan"
         },
         {
-          "en": "Manitoba and Saskatchewan"
+          "en": "Ontario and Quebec"
         }
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": {
         "en": "Ontario (OPP) and Quebec (Sûreté du Québec) have provincial police forces."
       },
@@ -1291,20 +1237,20 @@
       "status": "published"
     },
     {
-      "id": "q0084",
+      "id": "q_0d6ae2d3ec",
       "chapter": "justice",
       "prompt": {
         "en": "Where can people settle disputes involving small amounts of money?"
       },
       "options": [
         {
+          "en": "The House of Commons"
+        },
+        {
           "en": "Federal Court"
         },
         {
           "en": "The Supreme Court of Canada"
-        },
-        {
-          "en": "The House of Commons"
         },
         {
           "en": "Small claims court"
@@ -1314,11 +1260,11 @@
       "explanation": {
         "en": "Small claims courts handle civil disputes involving limited sums of money."
       },
-      "freeSet": 1,
+      "freeSet": 2,
       "status": "published"
     },
     {
-      "id": "q0085",
+      "id": "q_b02672d38b",
       "chapter": "symbols",
       "prompt": {
         "en": "In what year was the current Canadian flag first raised?"
@@ -1331,10 +1277,10 @@
           "en": "1867"
         },
         {
-          "en": "1982"
+          "en": "1945"
         },
         {
-          "en": "1945"
+          "en": "1982"
         }
       ],
       "correct": 0,
@@ -1345,26 +1291,26 @@
       "status": "published"
     },
     {
-      "id": "q0086",
+      "id": "q_2ae42060ae",
       "chapter": "symbols",
       "prompt": {
         "en": "What is Canada's national anthem?"
       },
       "options": [
         {
-          "en": "God Save the King"
+          "en": "The Maple Leaf Forever"
+        },
+        {
+          "en": "O Canada"
         },
         {
           "en": "Land of Hope and Glory"
         },
         {
-          "en": "The Maple Leaf Forever"
-        },
-        {
-          "en": "O Canada"
+          "en": "God Save the King"
         }
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": {
         "en": "'O Canada' was proclaimed the national anthem in 1980; 'God Save the King' is the royal anthem."
       },
@@ -1372,17 +1318,17 @@
       "status": "published"
     },
     {
-      "id": "q0087",
+      "id": "q_0f9621c46b",
       "chapter": "symbols",
       "prompt": {
         "en": "What is Canada's national motto, meaning 'From sea to sea'?"
       },
       "options": [
         {
-          "en": "Splendor sine occasu"
+          "en": "A Mari Usque ad Mare"
         },
         {
-          "en": "A Mari Usque ad Mare"
+          "en": "Splendor sine occasu"
         },
         {
           "en": "Je me souviens"
@@ -1391,7 +1337,7 @@
           "en": "Fortis et Liber"
         }
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": {
         "en": "'A mari usque ad mare' comes from Psalm 72 and appears on the Coat of Arms."
       },
@@ -1399,7 +1345,7 @@
       "status": "published"
     },
     {
-      "id": "q0088",
+      "id": "q_8b47d7a5be",
       "chapter": "symbols",
       "prompt": {
         "en": "What is Canada's official national winter sport?"
@@ -1412,13 +1358,13 @@
           "en": "Lacrosse"
         },
         {
-          "en": "Skiing"
+          "en": "Ice hockey"
         },
         {
-          "en": "Ice hockey"
+          "en": "Skiing"
         }
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": {
         "en": "Hockey is the national winter sport; lacrosse is the national summer sport."
       },
@@ -1426,26 +1372,26 @@
       "status": "published"
     },
     {
-      "id": "q0089",
+      "id": "q_278976c4c0",
       "chapter": "symbols",
       "prompt": {
         "en": "What is Canada's national summer sport?"
       },
       "options": [
         {
-          "en": "Baseball"
-        },
-        {
-          "en": "Canoeing"
+          "en": "Soccer"
         },
         {
           "en": "Lacrosse"
         },
         {
-          "en": "Soccer"
+          "en": "Canoeing"
+        },
+        {
+          "en": "Baseball"
         }
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": {
         "en": "Lacrosse, an ancient sport first played by Indigenous peoples, is the official summer sport."
       },
@@ -1453,17 +1399,17 @@
       "status": "published"
     },
     {
-      "id": "q0090",
+      "id": "q_f9855f8f3c",
       "chapter": "symbols",
       "prompt": {
         "en": "Who donated the Stanley Cup in 1892?"
       },
       "options": [
         {
-          "en": "Sir John A. Macdonald"
+          "en": "Queen Victoria"
         },
         {
-          "en": "Queen Victoria"
+          "en": "Sir John A. Macdonald"
         },
         {
           "en": "The Hudson's Bay Company"
@@ -1476,30 +1422,30 @@
       "explanation": {
         "en": "Governor General Lord Stanley donated the Stanley Cup in 1892."
       },
-      "freeSet": 2,
+      "freeSet": 3,
       "status": "published"
     },
     {
-      "id": "q0095",
+      "id": "q_e215cb3b30",
       "chapter": "economy",
       "prompt": {
         "en": "What are the three main types of industries in Canada?"
       },
       "options": [
         {
-          "en": "Service, manufacturing and natural resources"
-        },
-        {
           "en": "Oil, forestry and hockey"
         },
         {
-          "en": "Banking, retail and tourism"
+          "en": "Service, manufacturing and natural resources"
         },
         {
           "en": "Fishing, farming and mining"
+        },
+        {
+          "en": "Banking, retail and tourism"
         }
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": {
         "en": "Canada's economy is built on service, manufacturing and natural resource industries."
       },
@@ -1507,26 +1453,26 @@
       "status": "published"
     },
     {
-      "id": "q0096",
+      "id": "q_7827bb5895",
       "chapter": "economy",
       "prompt": {
         "en": "Which type of industry employs most Canadians?"
       },
       "options": [
         {
-          "en": "Natural resources"
+          "en": "Service industries"
         },
         {
-          "en": "Service industries"
+          "en": "Agriculture"
         },
         {
           "en": "Manufacturing"
         },
         {
-          "en": "Agriculture"
+          "en": "Natural resources"
         }
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": {
         "en": "More than 75% of working Canadians work in service industries."
       },
@@ -1534,7 +1480,7 @@
       "status": "published"
     },
     {
-      "id": "q0097",
+      "id": "q_73145c18dc",
       "chapter": "economy",
       "prompt": {
         "en": "Which country is Canada's largest trading partner?"
@@ -1544,10 +1490,10 @@
           "en": "The United States"
         },
         {
-          "en": "The United Kingdom"
+          "en": "Mexico"
         },
         {
-          "en": "Mexico"
+          "en": "The United Kingdom"
         },
         {
           "en": "China"
@@ -1561,12 +1507,15 @@
       "status": "published"
     },
     {
-      "id": "q0098",
+      "id": "q_61e246832c",
       "chapter": "economy",
       "prompt": {
         "en": "Canada is a member of which group of leading industrialized economies?"
       },
       "options": [
+        {
+          "en": "The G7"
+        },
         {
           "en": "The European Union"
         },
@@ -1574,13 +1523,10 @@
           "en": "OPEC"
         },
         {
-          "en": "The G7"
-        },
-        {
           "en": "ASEAN"
         }
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": {
         "en": "Canada is one of the world's top economies and a member of the G7."
       },
@@ -1588,26 +1534,26 @@
       "status": "published"
     },
     {
-      "id": "q0099",
+      "id": "q_6f782853a0",
       "chapter": "regions",
       "prompt": {
         "en": "What are the five regions of Canada?"
       },
       "options": [
         {
-          "en": "Atlantic, Pacific, Arctic, Prairie and Shield"
-        },
-        {
-          "en": "Maritimes, Quebec, Ontario, West and Arctic"
+          "en": "East, West, North, South and Central"
         },
         {
           "en": "Atlantic, Central, Prairie, West Coast and North"
         },
         {
-          "en": "East, West, North, South and Central"
+          "en": "Maritimes, Quebec, Ontario, West and Arctic"
+        },
+        {
+          "en": "Atlantic, Pacific, Arctic, Prairie and Shield"
         }
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": {
         "en": "Canada is often described as having five regions."
       },
@@ -1615,7 +1561,7 @@
       "status": "published"
     },
     {
-      "id": "q0100",
+      "id": "q_85e44f3c53",
       "chapter": "regions",
       "prompt": {
         "en": "What is the capital of Canada?"
@@ -1628,10 +1574,10 @@
           "en": "Ottawa"
         },
         {
-          "en": "Montreal"
+          "en": "Quebec City"
         },
         {
-          "en": "Quebec City"
+          "en": "Montreal"
         }
       ],
       "correct": 1,
@@ -1642,12 +1588,15 @@
       "status": "published"
     },
     {
-      "id": "q0101",
+      "id": "q_47941d6ffe",
       "chapter": "regions",
       "prompt": {
         "en": "Which is the only officially bilingual province?"
       },
       "options": [
+        {
+          "en": "Quebec"
+        },
         {
           "en": "New Brunswick"
         },
@@ -1656,12 +1605,9 @@
         },
         {
           "en": "Manitoba"
-        },
-        {
-          "en": "Quebec"
         }
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": {
         "en": "New Brunswick is Canada's only officially bilingual province."
       },
@@ -1669,26 +1615,26 @@
       "status": "published"
     },
     {
-      "id": "q0102",
+      "id": "q_6b4f1dfd0b",
       "chapter": "regions",
       "prompt": {
         "en": "Which is the smallest province?"
       },
       "options": [
         {
-          "en": "New Brunswick"
-        },
-        {
           "en": "Prince Edward Island"
         },
         {
-          "en": "Nova Scotia"
+          "en": "New Brunswick"
         },
         {
           "en": "Newfoundland and Labrador"
+        },
+        {
+          "en": "Nova Scotia"
         }
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": {
         "en": "PEI is the smallest province, known for its beaches, red soil and agriculture."
       },
@@ -1696,57 +1642,111 @@
       "status": "published"
     },
     {
-      "id": "q0103",
+      "id": "q_376fb6597e",
       "chapter": "regions",
       "prompt": {
         "en": "Which bridge links Prince Edward Island to mainland New Brunswick?"
       },
       "options": [
         {
-          "en": "The Jacques Cartier Bridge"
+          "en": "The Confederation Bridge"
         },
         {
           "en": "The Lions Gate Bridge"
         },
         {
-          "en": "The Confederation Bridge"
+          "en": "The Ambassador Bridge"
         },
         {
-          "en": "The Ambassador Bridge"
+          "en": "The Jacques Cartier Bridge"
         }
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": {
         "en": "The 13-km Confederation Bridge links PEI with New Brunswick."
       },
-      "freeSet": 1,
+      "freeSet": 2,
       "status": "published"
     },
     {
-      "id": "q0104",
+      "id": "q_0b5fd7ec76",
       "chapter": "regions",
       "prompt": {
         "en": "Which province is home to more than one-third of Canadians?"
       },
       "options": [
         {
-          "en": "Ontario"
+          "en": "Quebec"
         },
         {
-          "en": "Quebec"
+          "en": "Alberta"
         },
         {
           "en": "British Columbia"
         },
         {
-          "en": "Alberta"
+          "en": "Ontario"
         }
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": {
         "en": "Ontario has the largest population of any province."
       },
-      "freeSet": 3,
+      "freeSet": 2,
+      "status": "published"
+    },
+    {
+      "id": "q_db990c7623",
+      "chapter": "economy",
+      "prompt": {
+        "en": "Which trade agreement among Canada, the United States and Mexico replaced NAFTA in 2020?"
+      },
+      "options": [
+        {
+          "en": "The Trans-Pacific Partnership"
+        },
+        {
+          "en": "CUSMA (the Canada-United States-Mexico Agreement)"
+        },
+        {
+          "en": "The Free Trade Area of the Americas"
+        },
+        {
+          "en": "The Canada-EU Agreement"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "CUSMA replaced NAFTA (1994), which followed the Canada–U.S. Free Trade Agreement of 1988."
+      },
+      "freeSet": 1,
+      "status": "published"
+    },
+    {
+      "id": "q_8c2530573b",
+      "chapter": "economy",
+      "prompt": {
+        "en": "When did the Canada–U.S. Free Trade Agreement come into force?"
+      },
+      "options": [
+        {
+          "en": "1867"
+        },
+        {
+          "en": "1945"
+        },
+        {
+          "en": "1988–1989"
+        },
+        {
+          "en": "2020"
+        }
+      ],
+      "correct": 2,
+      "explanation": {
+        "en": "The FTA was signed in 1988; NAFTA added Mexico in 1994."
+      },
+      "freeSet": 1,
       "status": "published"
     }
   ],
@@ -1758,26 +1758,26 @@
         "fr": "Test gratuit 1"
       },
       "questionIds": [
-        "q0001",
-        "q0051",
-        "q0079",
-        "q0099",
-        "q0022",
-        "q0073",
-        "q0096",
-        "q0013",
-        "q0058",
-        "q0087",
-        "q0004",
-        "q0054",
-        "q0082",
-        "q0102",
-        "q0025",
-        "q0076",
-        "q0103",
-        "q0026",
-        "q0084",
-        "q0007"
+        "q_343641f9aa",
+        "q_bb1e10da37",
+        "q_0c9daa7dd8",
+        "q_6f782853a0",
+        "q_d14dbff935",
+        "q_0591471094",
+        "q_7827bb5895",
+        "q_58e66a641e",
+        "q_3b3a80cbc0",
+        "q_0f9621c46b",
+        "q_7ee943b254",
+        "q_fb78fec7ee",
+        "q_2f7f46384f",
+        "q_6b4f1dfd0b",
+        "q_8086ad30f9",
+        "q_732ac5846c",
+        "q_db990c7623",
+        "q_bdf43ce0e0",
+        "q_9d21fc2d14",
+        "q_8c2530573b"
       ]
     },
     {
@@ -1787,26 +1787,26 @@
         "fr": "Test gratuit 2"
       },
       "questionIds": [
-        "q0011",
-        "q0056",
-        "q0085",
-        "q0002",
-        "q0052",
-        "q0080",
-        "q0100",
-        "q0023",
-        "q0074",
-        "q0097",
-        "q0014",
-        "q0059",
-        "q0088",
-        "q0005",
-        "q0055",
-        "q0083",
-        "q0006",
-        "q0061",
-        "q0090",
-        "q0017"
+        "q_161ebf009e",
+        "q_249abf4e66",
+        "q_b02672d38b",
+        "q_9af74ca8a2",
+        "q_3039aded02",
+        "q_1b2ab5194f",
+        "q_85e44f3c53",
+        "q_64d9a37540",
+        "q_9cf07435c9",
+        "q_73145c18dc",
+        "q_66c1b968da",
+        "q_43db6cf54e",
+        "q_8b47d7a5be",
+        "q_92b3c937b4",
+        "q_1a8bd2d170",
+        "q_87aef670da",
+        "q_376fb6597e",
+        "q_dcbb1bdc12",
+        "q_0d6ae2d3ec",
+        "q_0b5fd7ec76"
       ]
     },
     {
@@ -1816,31 +1816,31 @@
         "fr": "Test gratuit 3"
       },
       "questionIds": [
-        "q0021",
-        "q0072",
-        "q0095",
-        "q0012",
-        "q0057",
-        "q0086",
-        "q0003",
-        "q0053",
-        "q0081",
-        "q0101",
-        "q0024",
-        "q0075",
-        "q0098",
-        "q0015",
-        "q0060",
-        "q0089",
-        "q0016",
-        "q0077",
-        "q0104",
-        "q0027"
+        "q_e6389c1c01",
+        "q_f4941e499a",
+        "q_e215cb3b30",
+        "q_5be9ece9f2",
+        "q_3277e5bd3a",
+        "q_2ae42060ae",
+        "q_d43cd72cb2",
+        "q_f97c052bae",
+        "q_1074496404",
+        "q_47941d6ffe",
+        "q_ca8918bee0",
+        "q_ba332e0584",
+        "q_61e246832c",
+        "q_dac8b1d3a0",
+        "q_82b7ff729f",
+        "q_278976c4c0",
+        "q_9fd54d0bac",
+        "q_3ede025ff7",
+        "q_f9855f8f3c",
+        "q_5f214dddb5"
       ]
     }
   ],
   "counts": {
-    "questions": 118,
+    "questions": 366,
     "lessons": 16,
     "glossary": 14
   }

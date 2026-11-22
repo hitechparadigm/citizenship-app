@@ -3,13 +3,20 @@
 // Outputs:
 //   content/dist/seed.json        full content (for DynamoDB seeding via scripts/seed.mjs)
 //   app/src/data/free.json        free bundle shipped inside the app (3 free tests + chapter list + 1 free lesson)
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { questions as raw } from "./source/questions.mjs";
+import { createHash } from "node:crypto";
+import { questions as base } from "./source/questions.mjs";
 import { chapters, lessons, glossary } from "./source/lessons.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
+// Extra question batches: content/source/questions/*.mjs, each exporting `questions` in the same format.
+const extraDir = join(here, "source", "questions");
+let raw = [...base];
+for (const f of readdirSync(extraDir).filter((f) => f.endsWith(".mjs")).sort()) {
+  raw = raw.concat((await import(join(extraDir, f))).questions);
+}
 const FREE_SETS = 3, PER_SET = 20;
 
 // deterministic PRNG so option order is stable between builds
@@ -23,12 +30,13 @@ const questions = raw.map(([chapter, prompt, opts, explanation], i) => {
   if (new Set(opts).size !== 4) throw new Error(`Q${i}: duplicate options`);
   if (seenPrompts.has(prompt)) throw new Error(`Q${i}: duplicate prompt`);
   seenPrompts.add(prompt);
-  const r = rng((i + 1) * 2654435761);
+  const h = createHash("sha1").update(prompt).digest("hex");
+  const r = rng(parseInt(h.slice(0, 8), 16));
   for (let k = 0; k < 5; k++) r();
   const order = [0, 1, 2, 3];
   for (let k = 3; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
   return {
-    id: `q${String(i + 1).padStart(4, "0")}`,
+    id: `q_${h.slice(0, 10)}`, // stable: derived from the English prompt
     chapter,
     prompt: { en: prompt },
     options: order.map((k) => ({ en: opts[k] })),
