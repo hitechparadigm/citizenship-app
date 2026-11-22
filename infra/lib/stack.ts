@@ -143,6 +143,9 @@ export class CitizenshipStack extends cdk.Stack {
     // ── API ────────────────────────────────────────────────
     const fn = new nodejs.NodejsFunction(this, "Api", {
       entry: path.join(__dirname, "../../backend/src/index.ts"),
+      // backend/ lives next to infra/, so the project root is the repo root; esbuild comes from infra/node_modules.
+      projectRoot: path.join(__dirname, "../.."),
+      depsLockFilePath: path.join(__dirname, "../package-lock.json"),
       runtime: lambda.Runtime.NODEJS_22_X,
       architecture: lambda.Architecture.ARM_64,
       memorySize: 512,
