@@ -6,6 +6,8 @@ export const config = {
   rcIosKey: process.env.EXPO_PUBLIC_RC_IOS_KEY ?? "",
   rcAndroidKey: process.env.EXPO_PUBLIC_RC_ANDROID_KEY ?? "",
   priceLabel: process.env.EXPO_PUBLIC_PRICE_LABEL ?? "$14.99 CAD",
+  /** Public website (landing, legal pages). Defaults to where free.json is served. */
+  webUrl: process.env.EXPO_PUBLIC_WEB_URL ?? (process.env.EXPO_PUBLIC_CONTENT_URL ?? "").replace(/\/free\.json$/, ""),
 };
 
 /** Real test rules (IRCC): 20 questions, 15 correct to pass. Online test: 45 minutes. */

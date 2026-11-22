@@ -163,6 +163,10 @@ Lambda, API Gateway, DynamoDB on-demand, S3 and CloudFront together cost about *
 
 `landing/build.mjs` generates a static bilingual landing page into `app/public/landing/` (English at `/`, French at `/fr/`), plus `robots.txt` and `sitemap.xml`. `deploy-frontends.mjs` runs it automatically with the live URLs. The CloudFront function in `infra/lib/stack.ts` shows the landing page at `/` to new visitors and search engines; anyone who has opened the app (cookie `app=1`, set by the app) goes straight to the app. The price and any sale banner come live from `/pricing` (Admin → Pricing). Social images: `python3 landing/og.py`.
 
+## Privacy policy, terms, data deletion
+
+`landing/legal.mjs` writes the privacy policy, terms of use (with the refund policy) and data-deletion instructions in English and French: `/privacy/`, `/terms/`, `/data-deletion/`, `/fr/confidentialite/`, `/fr/conditions/`, `/fr/suppression-des-donnees/`. Fill in **`landing/legal.config.json`** (operator name, contact email, province whose law applies, refund days); the pages are published only once those are set, and then linked from the website footers and the app's Settings. Use these URLs for Stripe, Google, Facebook and the app stores. Update the privacy policy whenever the app starts collecting something new.
+
 ## Sign in with Google and Facebook
 
 The sign-in page (Cognito managed login) shows **Continue with Google** and **Continue with Facebook** once they are set up. Whatever button people use, they get **one account per email**: a pre sign-up trigger links Google/Facebook to the email account (creating it if needed), so Premium and progress follow the person.

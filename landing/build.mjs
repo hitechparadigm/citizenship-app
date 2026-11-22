@@ -6,6 +6,7 @@
 // are fetched in the browser so the page never shows a stale price.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { QUIZ, quizPages } from "./quiz.mjs";
+import { LEGAL, legalPages, legalReady } from "./legal.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -461,7 +462,7 @@ ${CSS}</style>
 <footer>
   <div class="wrap">
     <p>© ${new Date().getFullYear()} ${t.brand}. ${t.foot}</p>
-    <nav><a href="${t.qaPath}">${t.qaNav}</a><a href="${QUIZ[lang].path}">${QUIZ[lang].nav}</a><a href="${otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a><a href="${GUIDE[lang]}" rel="noopener">${t.guide}</a></nav>
+    <nav><a href="${t.qaPath}">${t.qaNav}</a><a href="${QUIZ[lang].path}">${QUIZ[lang].nav}</a>${legalReady ? `<a href="${LEGAL[lang].privacy}">${LEGAL[lang].privacyNav}</a><a href="${LEGAL[lang].terms}">${LEGAL[lang].termsNav}</a>` : ""}<a href="${otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a><a href="${GUIDE[lang]}" rel="noopener">${t.guide}</a></nav>
   </div>
 </footer>
 
@@ -573,7 +574,7 @@ function qaPage(lang) {
   <div class="qa-more"><p>${esc(t.qaMore)}</p><a class="btn" href="${appHref}">${t.cta}</a></div>
 </div></main>
 <footer><div class="wrap"><p>© ${new Date().getFullYear()} ${t.brand}. ${t.foot}</p>
-  <nav><a href="${t.path}">${t.home}</a><a href="${QUIZ[lang].path}">${QUIZ[lang].nav}</a><a href="${GUIDE[lang]}" rel="noopener">${t.guide}</a></nav></div></footer>
+  <nav><a href="${t.path}">${t.home}</a><a href="${QUIZ[lang].path}">${QUIZ[lang].nav}</a>${legalReady ? `<a href="${LEGAL[lang].privacy}">${LEGAL[lang].privacyNav}</a><a href="${LEGAL[lang].terms}">${LEGAL[lang].termsNav}</a>` : ""}<a href="${GUIDE[lang]}" rel="noopener">${t.guide}</a></nav></div></footer>
 </body>
 </html>
 `;
@@ -586,7 +587,8 @@ writeFileSync(join(outDir, "fr/index.html"), page("fr"));
 mkdirSync(join(outDir, "practice-questions"), { recursive: true }); mkdirSync(join(outDir, "fr/questions-pratique"), { recursive: true });
 writeFileSync(join(outDir, "practice-questions/index.html"), qaPage("en"));
 writeFileSync(join(outDir, "fr/questions-pratique/index.html"), qaPage("fr"));
-for (const [p, html] of quizPages({ S, CSS, esc, leaf, appUrl, free, GUIDE })) {
+if (!legalReady) console.warn("⚠ Legal pages skipped: fill in landing/legal.config.json (operator, contactEmail, province).");
+for (const [p, html] of [...quizPages({ S, CSS, esc, leaf, appUrl, free, GUIDE }), ...legalPages({ S, CSS, esc, leaf, appUrl })]) {
   mkdirSync(join(outDir, p), { recursive: true });
   writeFileSync(join(outDir, p, "index.html"), html);
 }

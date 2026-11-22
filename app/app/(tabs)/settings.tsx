@@ -1,8 +1,8 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { Alert, Platform, Pressable, Text, TextInput, View } from "react-native";
+import { Alert, Linking, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Button, Card, H1, H2, P, Row, Screen } from "../../src/components/ui";
-import { demoMode } from "../../src/config";
+import { config, demoMode } from "../../src/config";
 import { languages, localeTag } from "../../src/i18n";
 import { restore } from "../../src/lib/purchases";
 import { remindersSupported, setDailyReminder } from "../../src/lib/reminders";
@@ -89,6 +89,12 @@ export default function SettingsScreen() {
       <View style={{ gap: space(1) }}>
         <P sub style={{ fontSize: 12, textAlign: "center" }}>{t("disclaimer")}</P>
         <P sub style={{ fontSize: 12, textAlign: "center" }}>{t("originalWork")}</P>
+        {!!config.webUrl && (
+          <Row style={{ justifyContent: "center", gap: space(4) }}>
+            <Text style={{ color: c.brand, fontSize: 13 }} accessibilityRole="link" onPress={() => Linking.openURL(`${config.webUrl}${lang === "fr" ? "/fr/confidentialite/" : "/privacy/"}`)}>{t("privacy")}</Text>
+            <Text style={{ color: c.brand, fontSize: 13 }} accessibilityRole="link" onPress={() => Linking.openURL(`${config.webUrl}${lang === "fr" ? "/fr/conditions/" : "/terms/"}`)}>{t("terms")}</Text>
+          </Row>
+        )}
       </View>
     </Screen>
   );
