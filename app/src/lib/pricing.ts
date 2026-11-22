@@ -10,6 +10,8 @@ export interface Offer {
   freeStories?: number;
   /** Missed questions a free user can retry after each free test. */
   freeMistakes?: number;
+  /** Web checkouts that are set up on the server (missing = assume both, for older servers). */
+  methods?: { card: boolean; paypal: boolean };
 }
 
 const fallback = (): Offer => {

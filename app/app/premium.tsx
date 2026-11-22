@@ -99,9 +99,11 @@ export default function Premium() {
               style={{ flex: 1, borderWidth: 1, borderColor: c.border, borderRadius: radius.sm, padding: 12, fontSize: 16, color: c.text, backgroundColor: c.card }} />
             <Button kind="secondary" title={t("apply")} loading={busy === "code"} onPress={applyCode} />
           </Row>
-          <Button title={`💳 ${t("payCard")}`} loading={busy === "stripe"} onPress={() => run("stripe", () => pay("stripe"))} />
-          <Button kind="secondary" title={t("payPaypal")} loading={busy === "paypal"} onPress={() => run("paypal", () => pay("paypal"))} />
-          <P sub style={{ textAlign: "center", fontSize: 12 }}>{t("secureCheckout")}</P>
+          {(offer?.methods?.card ?? true) && <Button title={`💳 ${t("payCard")}`} loading={busy === "stripe"} onPress={() => run("stripe", () => pay("stripe"))} />}
+          {(offer?.methods?.paypal ?? true) && <Button kind={(offer?.methods?.card ?? true) ? "secondary" : "primary"} title={t("payPaypal")} loading={busy === "paypal"} onPress={() => run("paypal", () => pay("paypal"))} />}
+          {offer?.methods && !offer.methods.card && !offer.methods.paypal
+            ? <P sub style={{ textAlign: "center" }}>{t("payComingSoon")}</P>
+            : <P sub style={{ textAlign: "center", fontSize: 12 }}>{t("secureCheckout")}</P>}
         </>
       ) : (
         <>

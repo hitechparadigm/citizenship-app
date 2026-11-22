@@ -13,7 +13,17 @@ const PRODUCT = { en: "Citizenship Test Prep — Premium (lifetime)", fr: "Prép
 /** Public: current price, live sale and (optionally) a discount code check. */
 export async function pricing(ev: Event) {
   const code = ev.queryStringParameters?.code;
-  return { ...json(200, computeOffer(await getPricing(), code)), headers: { "content-type": "application/json", "cache-control": code ? "no-store" : "public, max-age=60" } };
+  return { ...json(200, { ...computeOffer(await getPricing(), code), methods: await payMethods() }), headers: { "content-type": "application/json", "cache-control": code ? "no-store" : "public, max-age=60" } };
+}
+
+/** Which web checkouts are set up. Placeholder keys count as "not set up", so the app hides that button. */
+const real = (v?: string) => !!v && !/replace|xxx|change/i.test(v);
+async function payMethods() {
+  try {
+    const s = await secrets();
+    return { card: real(s.STRIPE_SECRET_KEY) && /^(sk|rk)_(test|live)_/.test(s.STRIPE_SECRET_KEY!) && real(s.STRIPE_WEBHOOK_SECRET),
+             paypal: real(s.PAYPAL_CLIENT_ID) && real(s.PAYPAL_SECRET) };
+  } catch { return { card: false, paypal: false }; }
 }
 
 /** 100%-off codes: grant immediately without a payment page. */
