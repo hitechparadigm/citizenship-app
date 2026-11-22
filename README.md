@@ -72,13 +72,13 @@ AWS_PROFILE=citizenship-prod npm run deploy      # writes ../cdk-outputs.json
 
 ```bash
 cd app && npm install && npx expo install --fix && cd ..
-AWS_PROFILE=citizenship-prod ./scripts/deploy-frontends.sh
+node scripts/deploy-frontends.mjs --profile citizenship-prod
 ```
 
 ## 4. Make yourself an admin and load the content
 
 1. Open the **Admin URL** from the output, click **Sign in → Sign up**, and confirm your email.
-2. Run `AWS_PROFILE=citizenship-prod ./scripts/make-admin.sh you@example.com`.
+2. Run `node scripts/make-admin.mjs you@example.com --profile citizenship-prod`.
 3. Sign out of the admin panel and sign back in.
 4. Go to **Import**, upload `content/dist/seed.json`, then click **Publish content**.
 
