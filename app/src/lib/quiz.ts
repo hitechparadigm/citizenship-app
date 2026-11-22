@@ -103,6 +103,7 @@ export function nextCard(box: number, knew: boolean, now = new Date()) {
 
 /** Shuffle answer order per attempt (so people learn facts, not positions). Returns display order → original index. */
 export function optionOrder(q: Question): number[] {
+  if (q.type === "tf" || q.options.length === 2) return [0, 1]; // true / false: always in that order
   return shuffle(q.options.map((_, i) => i));
 }
 

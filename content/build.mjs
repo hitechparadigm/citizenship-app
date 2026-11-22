@@ -32,6 +32,17 @@ for (const f of readdirSync(frDir).filter((f) => f.endsWith(".mjs")).sort()) {
 const biDir = join(here, "source", "bi");
 for (const f of readdirSync(biDir).filter((f) => f.endsWith(".mjs")).sort()) {
   for (const it of (await import(join(biDir, f))).items) {
+    if (it.tf) {
+      // True/false item (the real test uses these too): { ch, tf: true, en: [statement, isTrue, expl], fr: [statement, expl] }
+      const [stmt, isTrue, expl] = it.en, [stmtFr, explFr] = it.fr;
+      if (typeof isTrue !== "boolean" || !stmtFr || !explFr) throw new Error(`${f}: bad true/false item "${stmt}"`);
+      const prompt = `True or false: ${stmt}`;
+      raw.push([it.ch, prompt, ["True", "False"], expl, { tf: true, answer: isTrue }]);
+      // French typography: after the colon the sentence continues in lowercase, unless it starts with a proper noun.
+      const keep = /^(Agnes|Alexander|Jacques|Sir|Terry|Montréal|Toronto|Ottawa|Terre-Neuve|Ô Canada|Québec|Nunavut|Canada)\b/u.test(stmtFr);
+      FR[prompt] = [`Vrai ou faux : ${keep ? stmtFr : stmtFr[0].toLocaleLowerCase("fr") + stmtFr.slice(1)}`, ["Vrai", "Faux"], explFr];
+      continue;
+    }
     if (it.en[1].length !== it.fr[1].length) throw new Error(`${f}: option count differs EN/FR for "${it.en[0]}"`);
     raw.push([it.ch, ...it.en]);
     FR[it.en[0]] = it.fr;
@@ -45,17 +56,18 @@ function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 10139
 
 const chapterIds = new Set(chapters.map((c) => c.id));
 const seenPrompts = new Set();
-const questions = raw.map(([chapter, prompt, opts, explanation], i) => {
+const questions = raw.map(([chapter, prompt, opts, explanation, meta], i) => {
   if (!chapterIds.has(chapter)) throw new Error(`Q${i}: unknown chapter ${chapter}`);
-  if (opts.length !== 4) throw new Error(`Q${i}: needs 4 options`);
-  if (new Set(opts).size !== 4) throw new Error(`Q${i}: duplicate options`);
+  const tf = meta?.tf === true;
+  if (opts.length !== (tf ? 2 : 4)) throw new Error(`Q${i}: needs ${tf ? 2 : 4} options`);
+  if (new Set(opts).size !== opts.length) throw new Error(`Q${i}: duplicate options`);
   if (seenPrompts.has(prompt)) throw new Error(`Q${i}: duplicate prompt`);
   seenPrompts.add(prompt);
   const h = createHash("sha1").update(prompt).digest("hex");
   const r = rng(parseInt(h.slice(0, 8), 16));
   for (let k = 0; k < 5; k++) r();
-  const order = [0, 1, 2, 3];
-  for (let k = 3; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+  const order = tf ? [0, 1] : [0, 1, 2, 3]; // true/false keeps "True" first; the correct index is set below
+  if (!tf) for (let k = 3; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
   const fr = FR[prompt];
   if (!fr) missingFr.push(prompt);
   else if (fr[1].length !== opts.length) throw new Error(`FR option count mismatch: ${prompt}`);
@@ -64,7 +76,8 @@ const questions = raw.map(([chapter, prompt, opts, explanation], i) => {
     chapter,
     prompt: fr ? { en: prompt, fr: fr[0] } : { en: prompt },
     options: order.map((k) => (fr ? { en: opts[k], fr: fr[1][k] } : { en: opts[k] })),
-    correct: order.indexOf(0),
+    correct: tf ? (meta.answer ? 0 : 1) : order.indexOf(0),
+    ...(tf ? { type: "tf" } : {}),
     explanation: fr ? { en: explanation, fr: fr[2] } : { en: explanation },
     freeSet: null,
     status: "published",

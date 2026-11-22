@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T21:07:34.151Z",
+  "version": "2026-11-22T21:10:20.851Z",
   "chapters": [
     {
       "id": "rights",
@@ -19418,6 +19418,2294 @@
       },
       "freeSet": null,
       "status": "published"
+    },
+    {
+      "id": "q_0037af7da2",
+      "chapter": "rights",
+      "prompt": {
+        "en": "True or false: Military service is compulsory for Canadian citizens.",
+        "fr": "Vrai ou faux : le service militaire est obligatoire pour les citoyens canadiens."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "There is no compulsory military service in Canada, although serving in the Canadian Forces is a noble way to contribute.",
+        "fr": "Le Canada n’impose pas le service militaire obligatoire, même si servir dans les Forces canadiennes est une noble façon de contribuer."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_476127c896",
+      "chapter": "rights",
+      "prompt": {
+        "en": "True or false: In Canada, no person or group is above the law.",
+        "fr": "Vrai ou faux : au Canada, aucune personne ni aucun groupe n’est au-dessus des lois."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The rule of law is one of Canada’s founding principles: individuals and governments are regulated by laws, not arbitrary actions.",
+        "fr": "La primauté du droit est l’un des principes fondateurs du Canada : les individus et les gouvernements sont régis par des lois et non par des mesures arbitraires."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_62d3012f3b",
+      "chapter": "rights",
+      "prompt": {
+        "en": "True or false: Habeas corpus comes from the civil code of France.",
+        "fr": "Vrai ou faux : l’habeas corpus vient du code civil de la France."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Habeas corpus, the right to challenge unlawful detention by the state, comes from English common law.",
+        "fr": "L’habeas corpus, le droit de contester une détention illégale par l’État, vient de la common law anglaise."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_dd3d658e08",
+      "chapter": "rights",
+      "prompt": {
+        "en": "True or false: Voting in elections is both a right and a responsibility.",
+        "fr": "Vrai ou faux : voter est à la fois un droit et une responsabilité."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The right to vote comes with a responsibility to vote in federal, provincial or territorial and local elections.",
+        "fr": "Voter est non seulement un droit, mais aussi une responsabilité que l’on exerce aux élections fédérales, provinciales ou territoriales et locales."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_5b75a9bf1d",
+      "chapter": "rights",
+      "prompt": {
+        "en": "True or false: Serving on a jury is voluntary, even when you are called.",
+        "fr": "Vrai ou faux : faire partie d’un jury est volontaire, même lorsqu’on est convoqué."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "When called to do so, you are legally required to serve on a jury.",
+        "fr": "Lorsqu’on vous le demande, la loi vous oblige à faire partie d’un jury."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_79c04adad8",
+      "chapter": "rights",
+      "prompt": {
+        "en": "True or false: Mobility rights let Canadians live and work anywhere in Canada.",
+        "fr": "Vrai ou faux : la liberté de circulation et d’établissement permet aux Canadiens de vivre et de travailler n’importe où au Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Mobility rights: Canadians can live and work anywhere in Canada, enter and leave the country freely, and apply for a passport.",
+        "fr": "Les Canadiens peuvent vivre et travailler n’importe où au Canada, entrer au pays et en sortir librement, et demander un passeport."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c545287751",
+      "chapter": "rights",
+      "prompt": {
+        "en": "True or false: The Canadian Charter of Rights and Freedoms became part of the Constitution in 1867.",
+        "fr": "Vrai ou faux : la Charte canadienne des droits et libertés fait partie de la Constitution depuis 1867."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The Constitution was amended in 1982 to entrench the Canadian Charter of Rights and Freedoms.",
+        "fr": "La Constitution a été modifiée en 1982 pour y inclure la Charte canadienne des droits et libertés."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_6731b8a95d",
+      "chapter": "rights",
+      "prompt": {
+        "en": "True or false: Volunteering is one way citizens help others in their community.",
+        "fr": "Vrai ou faux : le bénévolat est une façon pour les citoyens d’aider les membres de leur communauté."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Millions of volunteers freely donate their time to help others without pay — at food banks, schools, charities or helping newcomers integrate.",
+        "fr": "Des millions de bénévoles donnent de leur temps sans être payés — dans les banques d’alimentation, les écoles, les organismes de bienfaisance ou auprès des nouveaux arrivants."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_82dda1b88a",
+      "chapter": "rights",
+      "prompt": {
+        "en": "True or false: In Canada, men and women are equal under the law.",
+        "fr": "Vrai ou faux : au Canada, les hommes et les femmes sont égaux devant la loi."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "In Canada, men and women are equal under the law. Canada’s openness does not extend to barbaric cultural practices such as forced marriage.",
+        "fr": "Au Canada, les hommes et les femmes sont égaux devant la loi. L’ouverture du Canada exclut les pratiques culturelles barbares comme le mariage forcé."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_7e1578d4a9",
+      "chapter": "rights",
+      "prompt": {
+        "en": "True or false: Protecting the environment is the government’s job only, not a citizen’s.",
+        "fr": "Vrai ou faux : protéger l’environnement est seulement le rôle du gouvernement, pas des citoyens."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Every citizen has a role in avoiding waste and pollution and protecting Canada’s natural, cultural and architectural heritage.",
+        "fr": "Tous les citoyens ont la responsabilité d’éviter le gaspillage et la pollution et de protéger le patrimoine naturel, culturel et architectural du pays."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e082df49ab",
+      "chapter": "who",
+      "prompt": {
+        "en": "True or false: Canada’s three founding peoples are Aboriginal, French and British.",
+        "fr": "Vrai ou faux : les trois peuples fondateurs du Canada sont les Autochtones, les Français et les Britanniques."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "To understand what it means to be Canadian, it is important to know about our three founding peoples — Aboriginal, French and British.",
+        "fr": "Pour comprendre ce que signifie être Canadien, il faut connaître nos trois peuples fondateurs : les Autochtones, les Français et les Britanniques."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_39fe8b455b",
+      "chapter": "who",
+      "prompt": {
+        "en": "True or false: The Métis speak their own dialect, called Michif.",
+        "fr": "Vrai ou faux : les Métis parlent leur propre dialecte, le michif."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The Métis come from both French- and English-speaking backgrounds and speak their own dialect, Michif.",
+        "fr": "Les Métis viennent de milieux à la fois francophones et anglophones et parlent leur propre dialecte, le michif."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_dd75e912b6",
+      "chapter": "who",
+      "prompt": {
+        "en": "True or false: Most Métis live in the Atlantic provinces.",
+        "fr": "Vrai ou faux : la plupart des Métis vivent dans les provinces de l’Atlantique."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The majority of Métis live in the Prairie provinces.",
+        "fr": "La majorité des Métis vivent dans les provinces des Prairies."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_cb97c19952",
+      "chapter": "who",
+      "prompt": {
+        "en": "True or false: Quebec is the only officially bilingual province.",
+        "fr": "Vrai ou faux : le Québec est la seule province officiellement bilingue."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "New Brunswick is the only officially bilingual province.",
+        "fr": "Le Nouveau-Brunswick est la seule province officiellement bilingue."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_da1e0f6014",
+      "chapter": "who",
+      "prompt": {
+        "en": "True or false: The federal government is required by law to provide services in English and French throughout Canada.",
+        "fr": "Vrai ou faux : le gouvernement fédéral est tenu par la loi d’offrir ses services en français et en anglais partout au Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "English and French are Canada’s official languages, and the federal government must by law provide services in both throughout Canada.",
+        "fr": "Le français et l’anglais sont les langues officielles du Canada, et le gouvernement fédéral doit, selon la loi, offrir ses services dans les deux langues partout au pays."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_81c5328778",
+      "chapter": "who",
+      "prompt": {
+        "en": "True or false: Most Canadians today were born outside Canada.",
+        "fr": "Vrai ou faux : aujourd’hui, la plupart des Canadiens sont nés à l’étranger."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The majority of Canadians were born in this country, and this has been true since the 1800s.",
+        "fr": "Depuis les années 1800, la majorité des Canadiens sont nés au Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_70a76535ad",
+      "chapter": "who",
+      "prompt": {
+        "en": "True or false: In 2008, Ottawa formally apologized to former students of residential schools.",
+        "fr": "Vrai ou faux : en 2008, Ottawa a présenté des excuses officielles aux anciens élèves des pensionnats indiens."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Aboriginal children were placed in residential schools from the 1800s until the 1980s; in 2008, Ottawa formally apologized to the former students.",
+        "fr": "Des enfants autochtones ont été placés dans des pensionnats des années 1800 aux années 1980; en 2008, Ottawa a présenté des excuses officielles aux anciens élèves."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_ca7365386e",
+      "chapter": "who",
+      "prompt": {
+        "en": "True or false: The Acadians began settling in today’s Maritime provinces in 1604.",
+        "fr": "Vrai ou faux : les Acadiens ont commencé à s’établir dans les Maritimes actuelles en 1604."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The Acadians are the descendants of French colonists who began settling in what are now the Maritime provinces in 1604.",
+        "fr": "Les Acadiens descendent des colons français établis dès 1604 dans ce qu’on appelle aujourd’hui les Maritimes."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_7d47cb0c97",
+      "chapter": "who",
+      "prompt": {
+        "en": "True or false: The term “First Nations” refers to the Inuit and the Métis.",
+        "fr": "Vrai ou faux : le terme « Premières Nations » désigne les Inuits et les Métis."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "“Indian” refers to all Aboriginal people who are not Inuit or Métis; since the 1970s the term First Nations has also been used for them.",
+        "fr": "Le mot « Indien » désigne les Autochtones autres que les Inuits et les Métis; depuis les années 1970, on les appelle aussi Premières Nations."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_abb7d7c933",
+      "chapter": "who",
+      "prompt": {
+        "en": "True or false: Aboriginal and treaty rights are in the Canadian Constitution.",
+        "fr": "Vrai ou faux : les droits autochtones et les droits issus de traités figurent dans la Constitution canadienne."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Aboriginal and treaty rights are in the Canadian Constitution. Territorial rights were first guaranteed by the Royal Proclamation of 1763.",
+        "fr": "Les droits autochtones et les droits issus de traités sont énoncés dans la Constitution canadienne. Les droits territoriaux ont d’abord été garantis par la Proclamation royale de 1763."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_0bc7064801",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The Vikings reached Labrador and Newfoundland about 1,000 years ago.",
+        "fr": "Vrai ou faux : les Vikings ont atteint le Labrador et Terre-Neuve il y a environ 1 000 ans."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The Vikings from Iceland who colonized Greenland 1,000 years ago also reached Labrador and Newfoundland, at L’Anse aux Meadows.",
+        "fr": "Les Vikings d’Islande qui avaient colonisé le Groenland il y a 1 000 ans ont aussi atteint le Labrador et Terre-Neuve, à L’Anse aux Meadows."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c6fdfc9e32",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Jacques Cartier founded Quebec City in 1608.",
+        "fr": "Vrai ou faux : Jacques Cartier a fondé la ville de Québec en 1608."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Samuel de Champlain built a fortress at what is now Quebec City in 1608. Jacques Cartier made his voyages between 1534 and 1542.",
+        "fr": "C’est Samuel de Champlain qui a construit une forteresse à l’emplacement de Québec en 1608. Jacques Cartier a fait ses voyages entre 1534 et 1542."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_f7a9d55496",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The British defeated the French at the Battle of the Plains of Abraham in 1759.",
+        "fr": "Vrai ou faux : les Britanniques ont vaincu les Français à la bataille des plaines d’Abraham en 1759."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "In 1759 the British defeated the French at the Plains of Abraham at Québec City, marking the end of France’s empire in America.",
+        "fr": "En 1759, les Britanniques ont vaincu les Français sur les plaines d’Abraham, à Québec, ce qui a marqué la fin de l’empire français en Amérique."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_91d909d9ec",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Upper Canada was the first province in the British Empire to move toward abolishing slavery.",
+        "fr": "Vrai ou faux : le Haut-Canada a été la première province de l’Empire britannique à prendre des mesures pour abolir l’esclavage."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "In 1793, under Lieutenant Governor John Graves Simcoe, Upper Canada became the first province in the Empire to move toward abolishing slavery.",
+        "fr": "En 1793, sous le lieutenant-gouverneur John Graves Simcoe, le Haut-Canada est devenu la première province de l’Empire à prendre des mesures pour abolir l’esclavage."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c613b9d906",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: In the War of 1812, the United States conquered Canada.",
+        "fr": "Vrai ou faux : pendant la guerre de 1812, les États-Unis ont conquis le Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The Americans invaded in 1812 but were repelled. The war ensured that Canada would remain independent of the United States.",
+        "fr": "Les Américains ont envahi le Canada en 1812, mais ont été repoussés. La guerre a assuré l’indépendance du Canada par rapport aux États-Unis."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_fdda57d0b2",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Nova Scotia was the first British North American colony to achieve full responsible government.",
+        "fr": "Vrai ou faux : la Nouvelle-Écosse a été la première colonie de l’Amérique du Nord britannique à obtenir un gouvernement pleinement responsable."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "In 1847–48, Nova Scotia became the first British North American colony to attain full responsible government.",
+        "fr": "En 1847-1848, la Nouvelle-Écosse est devenue la première colonie de l’Amérique du Nord britannique à obtenir un gouvernement pleinement responsable."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_2236bc47b8",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: At Confederation in 1867, the Dominion of Canada had ten provinces.",
+        "fr": "Vrai ou faux : à la Confédération, en 1867, le Dominion du Canada comptait dix provinces."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "At Confederation in 1867 there were four provinces: Ontario, Quebec, Nova Scotia and New Brunswick.",
+        "fr": "À la Confédération, en 1867, il y avait quatre provinces : l’Ontario, le Québec, la Nouvelle-Écosse et le Nouveau-Brunswick."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_401987beb4",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Sir John A. Macdonald was Canada’s first Prime Minister.",
+        "fr": "Vrai ou faux : Sir John A. Macdonald a été le premier premier ministre du Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Sir John A. Macdonald, a Father of Confederation, was Canada’s first Prime Minister.",
+        "fr": "Sir John A. Macdonald, Père de la Confédération, a été le premier premier ministre du Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e1b62a2622",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The Canadian Pacific Railway was completed in 1885.",
+        "fr": "Vrai ou faux : le chemin de fer Canadien Pacifique a été achevé en 1885."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The railway to British Columbia was completed in 1885, when the “last spike” was driven.",
+        "fr": "Le chemin de fer jusqu’en Colombie-Britannique a été achevé en 1885, avec la pose du « dernier crampon »."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_21b0ce2347",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Newfoundland and Labrador joined Canada in 1867.",
+        "fr": "Vrai ou faux : Terre-Neuve-et-Labrador s’est jointe au Canada en 1867."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Newfoundland and Labrador joined Canada in 1949; it was the last province to join.",
+        "fr": "Terre-Neuve-et-Labrador s’est jointe au Canada en 1949; c’est la dernière province à l’avoir fait."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_53fafe2aa1",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The Armistice ending the First World War came on November 11, 1918.",
+        "fr": "Vrai ou faux : l’armistice qui a mis fin à la Première Guerre mondiale a été signé le 11 novembre 1918."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "With Germany and Austria’s surrender, the war ended in the Armistice on November 11, 1918 — the day Canadians mark as Remembrance Day.",
+        "fr": "Avec la capitulation de l’Allemagne et de l’Autriche, la guerre a pris fin par l’armistice du 11 novembre 1918 — jour que les Canadiens soulignent comme jour du Souvenir."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_95e51444da",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Agnes Macphail became the first woman MP in 1921.",
+        "fr": "Vrai ou faux : Agnes Macphail est devenue la première députée en 1921."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "In 1921 Agnes Macphail, a farmer and teacher, became the first woman MP.",
+        "fr": "En 1921, Agnes Macphail, agricultrice et enseignante, est devenue la première députée."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_5d172ea559",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: During the Great Depression, unemployment reached 27% in 1933.",
+        "fr": "Vrai ou faux : pendant la Grande Dépression, le chômage a atteint 27 pour 100 en 1933."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The stock market crash of 1929 led to the Great Depression; unemployment reached 27% in 1933.",
+        "fr": "Le krach boursier de 1929 a mené à la Grande Dépression; le chômage a atteint 27 pour 100 en 1933."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_0429fd38db",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The Canadian Army liberated Belgium’s capital on D-Day.",
+        "fr": "Vrai ou faux : le jour J, l’Armée canadienne a libéré la capitale de la Belgique."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "On D-Day, June 6, 1944, Canadians captured Juno Beach in Normandy, France. The Canadian Army later liberated the Netherlands in 1944–45.",
+        "fr": "Le jour J, le 6 juin 1944, les Canadiens se sont emparés de la plage Juno, en Normandie (France). L’Armée canadienne a ensuite libéré les Pays-Bas en 1944-1945."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_eb8284a5e4",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: By the end of the Second World War, the Royal Canadian Navy was the third-largest navy in the world.",
+        "fr": "Vrai ou faux : à la fin de la Seconde Guerre mondiale, la Marine royale du Canada était la troisième marine du monde."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The Royal Canadian Navy reached its peak in the Battle of the Atlantic, and by the end of the war it was the third-largest navy in the world.",
+        "fr": "La Marine royale du Canada a connu son apogée pendant la bataille de l’Atlantique et, à la fin de la guerre, elle était la troisième marine du monde."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c761382911",
+      "chapter": "modern",
+      "prompt": {
+        "en": "True or false: Canada helped found NATO, a military alliance of Western democracies.",
+        "fr": "Vrai ou faux : le Canada a aidé à fonder l’OTAN, une alliance militaire de démocraties occidentales."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "During the Cold War, Canada joined with other Western democracies to form NATO, and with the United States in NORAD.",
+        "fr": "Pendant la guerre froide, le Canada s’est uni à d’autres démocraties occidentales pour former l’OTAN, et aux États-Unis pour créer le NORAD."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_5af3f460c8",
+      "chapter": "modern",
+      "prompt": {
+        "en": "True or false: Quebec voted for sovereignty in the 1980 referendum.",
+        "fr": "Vrai ou faux : le Québec a voté pour la souveraineté lors du référendum de 1980."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The movement for Quebec sovereignty was defeated in referendums in 1980 and again in 1995.",
+        "fr": "Le mouvement souverainiste a été défait lors des référendums de 1980 et de 1995."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_0cfb61d701",
+      "chapter": "modern",
+      "prompt": {
+        "en": "True or false: Aboriginal people were granted the right to vote in 1960.",
+        "fr": "Vrai ou faux : les Autochtones ont obtenu le droit de vote en 1960."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Aboriginal people were granted the vote in 1960. Today every citizen over the age of 18 may vote.",
+        "fr": "Les Autochtones ont acquis le droit de vote en 1960. Aujourd’hui, tous les citoyens de 18 ans ou plus peuvent voter."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d58bdc2f3e",
+      "chapter": "modern",
+      "prompt": {
+        "en": "True or false: Unemployment insurance (now employment insurance) was introduced in 1940.",
+        "fr": "Vrai ou faux : l’assurance-chômage (aujourd’hui l’assurance-emploi) a été créée en 1940."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Unemployment insurance, now called employment insurance, was introduced by the federal government in 1940.",
+        "fr": "Le gouvernement fédéral a créé l’assurance-chômage, aujourd’hui appelée assurance-emploi, en 1940."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e4e0592814",
+      "chapter": "modern",
+      "prompt": {
+        "en": "True or false: Terry Fox completed his Marathon of Hope across Canada in 1980.",
+        "fr": "Vrai ou faux : Terry Fox a terminé son marathon de l’espoir à travers le Canada en 1980."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Terry Fox began his cross-country Marathon of Hope in 1980 but did not finish; he lost his battle with cancer. Yearly fundraising runs continue in his name.",
+        "fr": "Terry Fox a commencé son marathon de l’espoir en 1980, mais il n’a pas pu le terminer et a perdu son combat contre le cancer. Des courses annuelles se poursuivent en son nom."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_76a5a23636",
+      "chapter": "modern",
+      "prompt": {
+        "en": "True or false: Canada helped found La Francophonie in 1970.",
+        "fr": "Vrai ou faux : le Canada a participé à la création de la Francophonie en 1970."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "In 1970, Canada helped found La Francophonie, an international association of French-speaking countries.",
+        "fr": "En 1970, le Canada a participé à la création de la Francophonie, association internationale de pays francophones."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_43b9377640",
+      "chapter": "modern",
+      "prompt": {
+        "en": "True or false: Sir Frederick Banting and Charles Best discovered insulin.",
+        "fr": "Vrai ou faux : Sir Frederick Banting et Charles Best ont découvert l’insuline."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Sir Frederick Banting of Toronto and Charles Best discovered insulin, a hormone to treat diabetes that has saved 16 million lives worldwide.",
+        "fr": "Sir Frederick Banting, de Toronto, et Charles Best ont découvert l’insuline, une hormone qui traite le diabète et a sauvé 16 millions de personnes dans le monde."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_8da95b6429",
+      "chapter": "modern",
+      "prompt": {
+        "en": "True or false: Alexander Graham Bell invented the snowmobile.",
+        "fr": "Vrai ou faux : Alexander Graham Bell a inventé la motoneige."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Joseph-Armand Bombardier invented the snowmobile. Alexander Graham Bell hit on the idea of the telephone at his summer house in Canada.",
+        "fr": "C’est Joseph-Armand Bombardier qui a inventé la motoneige. Alexander Graham Bell a eu l’idée du téléphone dans sa maison d’été au Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c4c2022249",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Canada’s Head of State is the Prime Minister.",
+        "fr": "Vrai ou faux : le chef de l’État canadien est le premier ministre."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Canada’s Head of State is the Sovereign (the King). The Prime Minister is the Head of Government.",
+        "fr": "Le chef de l’État canadien est le souverain (le roi). Le premier ministre est le chef du gouvernement."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d4edf45572",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Senators are appointed and can serve until age 75.",
+        "fr": "Vrai ou faux : les sénateurs sont nommés et peuvent siéger jusqu’à 75 ans."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Senators are appointed by the Governor General on the advice of the Prime Minister and serve until age 75.",
+        "fr": "Les sénateurs sont nommés par le gouverneur général sur l’avis du premier ministre et siègent jusqu’à 75 ans."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_412e3a5414",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Senators are elected by voters in each province.",
+        "fr": "Vrai ou faux : les sénateurs sont élus par les électeurs de chaque province."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Senators are not elected: they are appointed by the Governor General on the advice of the Prime Minister.",
+        "fr": "Les sénateurs ne sont pas élus : ils sont nommés par le gouverneur général sur l’avis du premier ministre."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e9b4bac17a",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: A bill can become law after passing only the House of Commons.",
+        "fr": "Vrai ou faux : un projet de loi peut devenir loi après avoir été adopté seulement par la Chambre des communes."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "No bill can become law until it has been passed by both the House of Commons and the Senate and has received Royal Assent.",
+        "fr": "Aucun projet de loi ne peut devenir loi avant d’avoir été adopté par la Chambre des communes et le Sénat et d’avoir reçu la sanction royale."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_da230c6535",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Criminal law is a federal responsibility.",
+        "fr": "Vrai ou faux : le droit criminel relève du gouvernement fédéral."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The federal government is responsible for criminal law, along with defence, foreign policy, currency, navigation and citizenship.",
+        "fr": "Le gouvernement fédéral est responsable du droit criminel, ainsi que de la défense, de la politique étrangère, de la monnaie, de la navigation et de la citoyenneté."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_b2479c1102",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Education is a federal responsibility.",
+        "fr": "Vrai ou faux : l’éducation relève du gouvernement fédéral."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Education is a provincial responsibility, like health, natural resources, property and civil rights, and highways.",
+        "fr": "L’éducation relève des provinces, tout comme la santé, les ressources naturelles, la propriété et les droits civils, et les autoroutes."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_681564ff36",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Agriculture and immigration are shared between the federal government and the provinces.",
+        "fr": "Vrai ou faux : l’agriculture et l’immigration sont partagées entre le gouvernement fédéral et les provinces."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The federal government and the provinces share jurisdiction over agriculture and immigration.",
+        "fr": "Le gouvernement fédéral et les provinces partagent la compétence en matière d’agriculture et d’immigration."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_858ae14bc8",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: In each territory, a Lieutenant Governor represents the Sovereign.",
+        "fr": "Vrai ou faux : dans chaque territoire, un lieutenant-gouverneur représente le souverain."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Lieutenant Governors represent the Sovereign in the ten provinces. In the three territories, a Commissioner represents the federal government.",
+        "fr": "Les lieutenants-gouverneurs représentent le souverain dans les dix provinces. Dans les trois territoires, c’est un commissaire qui représente le gouvernement fédéral."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_6eaf3c3c8f",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: The Prime Minister chooses the Cabinet ministers.",
+        "fr": "Vrai ou faux : le premier ministre choisit les ministres du Cabinet."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The Prime Minister selects the Cabinet ministers and is responsible for the operations and policy of the government.",
+        "fr": "Le premier ministre choisit les ministres du Cabinet et est responsable du fonctionnement et des politiques du gouvernement."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e131f05627",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Canada is the only constitutional monarchy in North America.",
+        "fr": "Vrai ou faux : le Canada est la seule monarchie constitutionnelle d’Amérique du Nord."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Canada is the only constitutional monarchy in North America, with the oldest continuous constitutional tradition in the world.",
+        "fr": "Le Canada est la seule monarchie constitutionnelle d’Amérique du Nord et a hérité de la plus ancienne tradition constitutionnelle continue du monde."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_bf600d9dfd",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Members of Quebec’s legislature are called Members of the National Assembly (MNAs).",
+        "fr": "Vrai ou faux : les membres de l’assemblée législative du Québec sont appelés députés de l’Assemblée nationale."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Depending on the province, members are called MLAs, MNAs (Quebec), MPPs (Ontario) or MHAs (Newfoundland and Labrador).",
+        "fr": "Selon la province, les élus portent différents titres; au Québec, ce sont les députés de l’Assemblée nationale."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_1dd5ae8929",
+      "chapter": "elections",
+      "prompt": {
+        "en": "True or false: Permanent residents can vote in federal elections.",
+        "fr": "Vrai ou faux : les résidents permanents peuvent voter aux élections fédérales."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "To vote in a federal election you must be a Canadian citizen, at least 18 years old on voting day, and on the voters’ list.",
+        "fr": "Pour voter à une élection fédérale, il faut être citoyen canadien, âgé d’au moins 18 ans le jour du vote et inscrit sur la liste électorale."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_f363835891",
+      "chapter": "elections",
+      "prompt": {
+        "en": "True or false: Your employer has the right to know how you voted.",
+        "fr": "Vrai ou faux : votre employeur a le droit de savoir pour qui vous avez voté."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Canadian law secures the right to a secret ballot. No one, including family members, your employer or union representative, has the right to insist that you tell them how you voted.",
+        "fr": "La loi garantit le vote secret. Personne, y compris votre famille, votre employeur ou votre syndicat, n’a le droit d’exiger que vous disiez pour qui vous avez voté."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_38f055f652",
+      "chapter": "elections",
+      "prompt": {
+        "en": "True or false: If you can’t vote on election day, you can vote at an advance poll or by special ballot.",
+        "fr": "Vrai ou faux : si vous ne pouvez pas voter le jour de l’élection, vous pouvez voter par anticipation ou par bulletin de vote spécial."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "If you cannot or do not wish to vote on election day, you can vote at the advance polls or by special ballot.",
+        "fr": "Si vous ne pouvez pas ou ne voulez pas voter le jour de l’élection, vous pouvez voter par anticipation ou par bulletin de vote spécial."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_1cfecbbdff",
+      "chapter": "elections",
+      "prompt": {
+        "en": "True or false: To mark your ballot, you write the candidate’s name on it.",
+        "fr": "Vrai ou faux : pour remplir votre bulletin, vous y écrivez le nom du candidat."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "You mark an “X” in the circle next to the name of the candidate of your choice, behind the screen.",
+        "fr": "Vous inscrivez un « X » dans le cercle à côté du nom du candidat de votre choix, derrière l’isoloir."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_a807218c73",
+      "chapter": "elections",
+      "prompt": {
+        "en": "True or false: A minority government holds less than half of the seats in the House of Commons.",
+        "fr": "Vrai ou faux : un gouvernement minoritaire détient moins de la moitié des sièges à la Chambre des communes."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "If the party in power holds less than half of the seats, it is a minority government; at least half is a majority government.",
+        "fr": "Si le parti au pouvoir détient moins de la moitié des sièges, il forme un gouvernement minoritaire; au moins la moitié, un gouvernement majoritaire."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_442d1da2db",
+      "chapter": "elections",
+      "prompt": {
+        "en": "True or false: Each electoral district elects one Member of Parliament.",
+        "fr": "Vrai ou faux : chaque circonscription élit un député."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The citizens in each electoral district elect one MP, who sits in the House of Commons.",
+        "fr": "Les citoyens de chaque circonscription élisent un député, qui siège à la Chambre des communes."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_24f109f43e",
+      "chapter": "elections",
+      "prompt": {
+        "en": "True or false: You must bring proof of your identity and address to the polling station.",
+        "fr": "Vrai ou faux : il faut apporter une preuve d’identité et d’adresse au bureau de vote."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "On election day, bring your voter information card and proof of your identity and address to the polling station.",
+        "fr": "Le jour de l’élection, apportez votre carte d’information de l’électeur ainsi qu’une preuve d’identité et d’adresse au bureau de vote."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e5296cb2ad",
+      "chapter": "justice",
+      "prompt": {
+        "en": "True or false: In criminal cases, a person is presumed innocent until proven guilty.",
+        "fr": "Vrai ou faux : dans les affaires criminelles, une personne est présumée innocente jusqu’à preuve du contraire."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Canada’s judicial system is founded on the presumption of innocence in criminal matters.",
+        "fr": "Le système judiciaire canadien est fondé sur la présomption d’innocence en matière criminelle."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c0a4e19a55",
+      "chapter": "justice",
+      "prompt": {
+        "en": "True or false: Judges and police officers are above the law.",
+        "fr": "Vrai ou faux : les juges et les policiers sont au-dessus des lois."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The law in Canada applies to everyone, including judges, politicians and the police.",
+        "fr": "Au Canada, la loi s’applique à tous, y compris aux juges, aux politiciens et aux policiers."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_6471c4ee7d",
+      "chapter": "justice",
+      "prompt": {
+        "en": "True or false: The RCMP is the provincial police force in Ontario.",
+        "fr": "Vrai ou faux : la GRC est la police provinciale de l’Ontario."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Ontario and Quebec have their own provincial police forces. The RCMP serves as provincial police in the other provinces and the territories.",
+        "fr": "L’Ontario et le Québec ont leur propre police provinciale. La GRC sert de police provinciale dans les autres provinces et les territoires."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_b5c3681303",
+      "chapter": "justice",
+      "prompt": {
+        "en": "True or false: You can question the police about their service or conduct.",
+        "fr": "Vrai ou faux : vous pouvez remettre en question le service ou la conduite de la police."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Almost all police forces in Canada have a process for bringing your concerns about their service or conduct and seeking action.",
+        "fr": "Presque tous les services de police au Canada ont un processus permettant de faire part de vos préoccupations au sujet de leur service ou de leur conduite."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_538bdae999",
+      "chapter": "justice",
+      "prompt": {
+        "en": "True or false: Legal aid services are available free or at low cost in most communities.",
+        "fr": "Vrai ou faux : des services d’aide juridique gratuits ou à faible coût sont offerts dans la plupart des collectivités."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "If you cannot pay for a lawyer, in most communities there are legal aid services available free of charge or at a low cost.",
+        "fr": "Si vous ne pouvez pas payer un avocat, la plupart des collectivités offrent des services d’aide juridique gratuitement ou à faible coût."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_096ed313b9",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: The current Canadian flag was first raised in 1965.",
+        "fr": "Vrai ou faux : le drapeau canadien actuel a été hissé pour la première fois en 1965."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "A new Canadian flag was raised for the first time in 1965. Its red-white-red pattern comes from the flag of the Royal Military College in Kingston.",
+        "fr": "Le nouveau drapeau canadien a été hissé pour la première fois en 1965. Son motif rouge-blanc-rouge vient du drapeau du Collège militaire royal de Kingston."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_21f9a875ef",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: Lacrosse is Canada’s official winter sport.",
+        "fr": "Vrai ou faux : la crosse est le sport d’hiver officiel du Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Lacrosse, an ancient sport first played by Aboriginals, is the official summer sport. Hockey is the national winter sport.",
+        "fr": "La crosse, sport ancien d’abord pratiqué par les Autochtones, est le sport d’été officiel. Le hockey est le sport d’hiver national."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_607946f67b",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: O Canada was proclaimed the national anthem in 1980.",
+        "fr": "Vrai ou faux : Ô Canada a été proclamé hymne national en 1980."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "O Canada was proclaimed the national anthem in 1980. It was first sung in Québec City in 1880.",
+        "fr": "Ô Canada a été proclamé hymne national en 1980. Il a été chanté pour la première fois à Québec en 1880."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_f721f69318",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: English and French Canadians sing the same words to the national anthem.",
+        "fr": "Vrai ou faux : les Canadiens anglais et français chantent les mêmes paroles de l’hymne national."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "French and English Canadians sing different words to the national anthem.",
+        "fr": "Les Canadiens français et anglais chantent l’hymne national avec des paroles différentes."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_6bc9a1f7ee",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: The Union Jack is Canada’s official Royal Flag.",
+        "fr": "Vrai ou faux : l’Union Jack est le drapeau royal officiel du Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The Union Jack is our official Royal Flag. The Canadian Red Ensign served as the Canadian flag for about 100 years.",
+        "fr": "L’Union Jack est notre drapeau royal officiel. Le Red Ensign canadien a été le drapeau canadien pendant environ 100 ans."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_230eb4fdfd",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: The Victoria Cross is awarded for outstanding achievements in science.",
+        "fr": "Vrai ou faux : la Croix de Victoria récompense des réalisations exceptionnelles en science."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The Victoria Cross is the highest honour available to Canadians, awarded for the most conspicuous bravery in the presence of the enemy.",
+        "fr": "La Croix de Victoria est la plus haute distinction offerte aux Canadiens; elle récompense un acte de bravoure remarquable en présence de l’ennemi."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_aa7571ba37",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: Canada Day is celebrated on July 1.",
+        "fr": "Vrai ou faux : la fête du Canada est célébrée le 1er juillet."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Canada Day, July 1, marks the anniversary of Confederation in 1867. It was called Dominion Day until 1982.",
+        "fr": "La fête du Canada, le 1er juillet, marque l’anniversaire de la Confédération de 1867. Elle s’appelait fête du Dominion jusqu’en 1982."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_77ced5e016",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: Soccer has the most registered players of any game in Canada.",
+        "fr": "Vrai ou faux : le soccer est le sport qui compte le plus de joueurs inscrits au Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Soccer has the most registered players of any game in Canada; hockey is the most popular spectator sport.",
+        "fr": "Le soccer compte le plus grand nombre de joueurs inscrits au Canada; le hockey est le sport-spectacle le plus populaire."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_7799764042",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: The Peace Tower was completed in memory of the Second World War.",
+        "fr": "Vrai ou faux : la tour de la Paix a été achevée à la mémoire de la Seconde Guerre mondiale."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The Peace Tower was completed in 1927 in memory of the First World War.",
+        "fr": "La tour de la Paix a été achevée en 1927 à la mémoire de la Première Guerre mondiale."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_ffdd83c484",
+      "chapter": "economy",
+      "prompt": {
+        "en": "True or false: The United States is Canada’s largest trading partner.",
+        "fr": "Vrai ou faux : les États-Unis sont le principal partenaire commercial du Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Canada and the U.S. are each other’s largest trading partner; over three-quarters of Canadian exports go to the U.S.",
+        "fr": "Le Canada et les États-Unis sont mutuellement leur plus important partenaire commercial; plus des trois quarts des exportations canadiennes vont aux États-Unis."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_253d656e5b",
+      "chapter": "economy",
+      "prompt": {
+        "en": "True or false: Most working Canadians have jobs in manufacturing.",
+        "fr": "Vrai ou faux : la plupart des travailleurs canadiens occupent un emploi dans le secteur manufacturier."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "More than 75% of working Canadians have jobs in service industries.",
+        "fr": "Plus de 75 pour 100 des travailleurs canadiens occupent un emploi dans le secteur des services."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d683dbb2f7",
+      "chapter": "economy",
+      "prompt": {
+        "en": "True or false: Canada has one of the ten largest economies in the world.",
+        "fr": "Vrai ou faux : le Canada compte parmi les dix économies les plus importantes du monde."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Canada has one of the ten largest economies in the world and is part of the G8 group of leading industrialized countries.",
+        "fr": "Le Canada compte parmi les dix économies les plus importantes de la planète et fait partie du G8."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_bc720cd750",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Canada is bordered by three oceans.",
+        "fr": "Vrai ou faux : le Canada est bordé par trois océans."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Three oceans line Canada’s frontiers: the Pacific in the west, the Atlantic in the east and the Arctic to the north.",
+        "fr": "Trois océans bordent le Canada : le Pacifique à l’ouest, l’Atlantique à l’est et l’Arctique au nord."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_a393c8ee9a",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Toronto is the capital of Canada.",
+        "fr": "Vrai ou faux : Toronto est la capitale du Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Ottawa, on the Ottawa River, is the capital of Canada; it was chosen in 1857 by Queen Victoria. Toronto is the capital of Ontario.",
+        "fr": "Ottawa, sur la rivière des Outaouais, est la capitale du Canada; elle a été choisie en 1857 par la reine Victoria. Toronto est la capitale de l’Ontario."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_da0899fdf5",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Canada has ten provinces and three territories.",
+        "fr": "Vrai ou faux : le Canada compte dix provinces et trois territoires."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Canada has ten provinces and three territories, each with its own capital city.",
+        "fr": "Le Canada compte dix provinces et trois territoires, chacun avec sa propre capitale."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_cd592bb506",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Lake Superior is the largest freshwater lake in the world.",
+        "fr": "Vrai ou faux : le lac Supérieur est le plus grand lac d’eau douce du monde."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Of the five Great Lakes, Lake Superior is the largest freshwater lake in the world.",
+        "fr": "Des cinq Grands Lacs, le lac Supérieur est le plus grand lac d’eau douce du monde."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_8573648dbe",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: The Bay of Fundy is known for the world’s highest tides.",
+        "fr": "Vrai ou faux : la baie de Fundy est connue pour les plus hautes marées du monde."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Nova Scotia is known for the world’s highest tides in the Bay of Fundy.",
+        "fr": "La Nouvelle-Écosse est connue pour les plus hautes marées du monde, dans la baie de Fundy."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d5f4facacc",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Alberta is the largest producer of oil and gas in Canada.",
+        "fr": "Vrai ou faux : l’Alberta est le plus grand producteur de pétrole et de gaz au Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Alberta is the largest producer of oil and gas, and the oil sands in the north are being developed as a major energy source.",
+        "fr": "L’Alberta est le plus grand producteur de pétrole et de gaz, et les sables bitumineux du nord sont mis en valeur comme source d’énergie importante."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_17c1e79f41",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Nunavut was created in 1999 from the eastern part of the Northwest Territories.",
+        "fr": "Vrai ou faux : le Nunavut a été créé en 1999 à partir de la partie est des Territoires du Nord-Ouest."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Nunavut, meaning “our land” in Inuktitut, was established in 1999 from the eastern part of the Northwest Territories.",
+        "fr": "Le Nunavut, qui signifie « notre terre » en inuktitut, a été créé en 1999 à partir de la partie est des Territoires du Nord-Ouest."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e01ae6ed57",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Montreal is Canada’s largest city.",
+        "fr": "Vrai ou faux : Montréal est la plus grande ville du Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Toronto is the largest city in Canada. Montreal is the second-largest city and the second-largest mainly French-speaking city in the world, after Paris.",
+        "fr": "Toronto est la plus grande ville du Canada. Montréal est la deuxième ville du pays et la deuxième ville francophone du monde, après Paris."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_a086da8005",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Saskatchewan has the world’s richest deposits of uranium and potash.",
+        "fr": "Vrai ou faux : la Saskatchewan possède les plus riches gisements d’uranium et de potasse du monde."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Saskatchewan boasts the world’s richest deposits of uranium and potash, used in fertilizer.",
+        "fr": "La Saskatchewan possède les plus riches gisements d’uranium et de potasse du monde; la potasse sert à fabriquer des engrais."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_fe4d6a336d",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: The Port of Vancouver is Canada’s gateway to the Asia-Pacific.",
+        "fr": "Vrai ou faux : le port de Vancouver est la porte d’entrée du Canada vers l’Asie-Pacifique."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The Port of Vancouver, Canada’s largest and busiest, is our gateway to the Asia-Pacific.",
+        "fr": "Le port de Vancouver, le plus grand et le plus achalandé du Canada, est notre porte d’entrée vers l’Asie-Pacifique."
+      },
+      "freeSet": null,
+      "status": "published"
     }
   ],
   "freeTests": [
@@ -19635,20 +21923,20 @@
     }
   },
   "counts": {
-    "questions": 533,
+    "questions": 621,
     "lessons": 16,
     "glossary": 102,
     "byChapter": {
-      "rights": 27,
-      "who": 31,
-      "history": 138,
-      "modern": 32,
-      "government": 63,
-      "elections": 33,
-      "justice": 27,
-      "symbols": 68,
-      "economy": 21,
-      "regions": 93
+      "rights": 37,
+      "who": 41,
+      "history": 153,
+      "modern": 40,
+      "government": 74,
+      "elections": 40,
+      "justice": 32,
+      "symbols": 77,
+      "economy": 24,
+      "regions": 103
     }
   }
 }

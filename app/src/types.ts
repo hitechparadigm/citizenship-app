@@ -7,6 +7,8 @@ export interface Question {
   explanation?: Localized; province?: string | null; freeSet?: number | null;
   /** Short history behind the answer, shown after answering (always on a wrong answer). */
   story?: Localized; lesson?: string;
+  /** "tf" = true/false question (options are True, False). */
+  type?: "tf";
 }
 export interface GlossaryItem { id?: string; tag?: string | null; term: Localized | string; def: Localized | string }
 export interface FreeTest { id: string; title: Localized; questionIds: string[] }
