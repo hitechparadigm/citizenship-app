@@ -13,12 +13,17 @@ import { HttpLambdaIntegration } from "aws-cdk-lib/aws-apigatewayv2-integrations
 import { HttpJwtAuthorizer } from "aws-cdk-lib/aws-apigatewayv2-authorizers";
 import * as secretsmanager from "aws-cdk-lib/aws-secretsmanager";
 import * as logs from "aws-cdk-lib/aws-logs";
+import * as budgets from "aws-cdk-lib/aws-budgets";
 
 export interface CitizenshipStackProps extends cdk.StackProps {
   /** Public URL of the web app (custom domain later). Defaults to the CloudFront URL after first deploy. */
   appUrl?: string;
   priceAmount?: string;   // e.g. "14.99"
   priceCurrency?: string; // e.g. "CAD"
+  /** Email for the monthly cost alert (AWS Budgets, free). */
+  alertEmail?: string;
+  /** Monthly budget in USD before you get an email. */
+  monthlyBudgetUsd?: number;
 }
 
 export class CitizenshipStack extends cdk.Stack {
@@ -142,7 +147,8 @@ export class CitizenshipStack extends cdk.Stack {
       architecture: lambda.Architecture.ARM_64,
       memorySize: 512,
       timeout: cdk.Duration.seconds(20),
-      logRetention: logs.RetentionDays.ONE_MONTH,
+      // Explicit log group (avoids the extra log-retention helper Lambda); 1 month keeps storage near zero.
+      logGroup: new logs.LogGroup(this, "ApiLogs", { retention: logs.RetentionDays.ONE_MONTH, removalPolicy: cdk.RemovalPolicy.DESTROY }),
       bundling: { format: nodejs.OutputFormat.ESM, minify: true, externalModules: ["@aws-sdk/*"] },
       environment: {
         TABLE_NAME: table.tableName,
@@ -167,6 +173,10 @@ export class CitizenshipStack extends cdk.Stack {
         maxAge: cdk.Duration.days(1),
       },
     });
+    // Rate limit every route: protects the bill from abuse or a runaway client.
+    const stage = api.defaultStage!.node.defaultChild as apigw.CfnStage;
+    stage.defaultRouteSettings = { throttlingRateLimit: 50, throttlingBurstLimit: 100 };
+
     const integration = new HttpLambdaIntegration("ApiInt", fn);
     const authorizer = new HttpJwtAuthorizer("Jwt", `https://cognito-idp.${this.region}.amazonaws.com/${userPool.userPoolId}`, {
       jwtAudience: [appClient.userPoolClientId, adminClient.userPoolClientId],
@@ -192,6 +202,17 @@ export class CitizenshipStack extends cdk.Stack {
       methods: [apigw.HttpMethod.GET, apigw.HttpMethod.POST, apigw.HttpMethod.PUT, apigw.HttpMethod.DELETE],
       integration, authorizer,
     });
+
+    // ── Cost alert (AWS Budgets is free for the first two budgets) ──
+    if (props.alertEmail) {
+      new budgets.CfnBudget(this, "MonthlyBudget", {
+        budget: { budgetType: "COST", timeUnit: "MONTHLY", budgetLimit: { amount: props.monthlyBudgetUsd ?? 20, unit: "USD" } },
+        notificationsWithSubscribers: [50, 100].map((threshold) => ({
+          notification: { notificationType: threshold === 100 ? "FORECASTED" : "ACTUAL", comparisonOperator: "GREATER_THAN", threshold, thresholdType: "PERCENTAGE" },
+          subscribers: [{ subscriptionType: "EMAIL", address: props.alertEmail! }],
+        })),
+      });
+    }
 
     // ── Outputs (copy these into app/.env and admin/config.js) ──
     const out = (k: string, v: string) => new cdk.CfnOutput(this, k, { value: v });

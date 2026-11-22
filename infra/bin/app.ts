@@ -11,4 +11,6 @@ new CitizenshipStack(app, "CitizenshipApp", {
   appUrl: app.node.tryGetContext("appUrl"),
   priceAmount: app.node.tryGetContext("priceAmount") ?? "14.99",
   priceCurrency: "CAD",
+  alertEmail: app.node.tryGetContext("alertEmail") ?? "dmytro.malyk@hitechparadigm.com",
+  monthlyBudgetUsd: Number(app.node.tryGetContext("budget") ?? 20),
 });
