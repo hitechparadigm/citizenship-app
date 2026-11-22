@@ -49,4 +49,5 @@ export async function logOutPurchases() {
   if (configuredFor) { try { await Purchases.logOut(); } catch {} configuredFor = null; }
 }
 
-export const webCheckout = null;
+// Web checkout lives in purchases.web.ts; native builds have none. Typed so shared screens type-check.
+export const webCheckout: typeof import("./purchases.web").webCheckout | null = null;
