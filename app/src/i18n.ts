@@ -58,7 +58,7 @@ const strings = {
     coachPlaceholder: "Ask a question…", send: "Send", coachThinking: "Thinking…", coachUnavailable: "The coach isn’t available right now. Please try again later.",
     coachDisclaimer: "The coach can make mistakes. Check important facts in the official guide. For your own application, see canada.ca (IRCC).",
     askAboutThis: "Ask the coach about this question", coachAboutQ: "Why is this the right answer? Help me remember it.",
-    coachS1: "What are the three parts of Parliament?", coachS2: "Explain responsible government in simple words.", coachS3: "Give me a trick to remember the provinces and capitals.",
+    coachS1: "What are the three parts of Parliament?", coachS2: "Explain responsible government in simple words.", coachS3: "Give me a trick to remember the provinces and capitals.", retryMistakes: "Review my mistakes", retryFreeNote: "Free: retry up to", retryFreeNote2: "of the questions you missed. Premium reviews every mistake across all your tests.",
   },
   fr: {
     home: "Accueil", learn: "Étudier", tests: "Tests", progress: "Progrès", settings: "Réglages",
@@ -106,7 +106,7 @@ const strings = {
     coachPlaceholder: "Posez une question…", send: "Envoyer", coachThinking: "Réflexion…", coachUnavailable: "L’assistant n’est pas disponible pour le moment. Réessayez plus tard.",
     coachDisclaimer: "L’assistant peut se tromper. Vérifiez les faits importants dans le guide officiel. Pour votre propre demande, consultez canada.ca (IRCC).",
     askAboutThis: "Demander à l’assistant", coachAboutQ: "Pourquoi est-ce la bonne réponse? Aidez-moi à la retenir.",
-    coachS1: "Quelles sont les trois composantes du Parlement?", coachS2: "Expliquez le gouvernement responsable en mots simples.", coachS3: "Donnez-moi un truc pour retenir les provinces et leurs capitales.",
+    coachS1: "Quelles sont les trois composantes du Parlement?", coachS2: "Expliquez le gouvernement responsable en mots simples.", coachS3: "Donnez-moi un truc pour retenir les provinces et leurs capitales.", retryMistakes: "Revoir mes erreurs", retryFreeNote: "Gratuit : reprenez jusqu’à", retryFreeNote2: "des questions manquées. Premium révise toutes vos erreurs, dans tous vos tests.",
   },
   uk: {
     home: "Головна", learn: "Навчання", tests: "Тести", progress: "Прогрес", settings: "Налаштування",

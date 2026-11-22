@@ -256,7 +256,7 @@ footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
       <thead><tr><td></td>
         <th scope="col"><span class="plan-name">Free</span><span class="plan-price">$0</span></th>
         <th scope="col" class="col-p"><span class="plan-name">Premium</span><span class="plan-price" id="pp"><span data-price>$14.99</span><small>one-time</small></span></th></tr></thead>
-      <tbody><tr><th scope="row">Practice tests</th><td>3 tests of 20 questions</td><td class="col-p">All 660 questions, with explanations</td></tr><tr><th scope="row">Exam simulator</th><td><span class="no" aria-label="Not included">—</span></td><td class="col-p">Unlimited: 20 random questions, 45 minutes</td></tr><tr><th scope="row">Lessons</th><td>Lesson titles</td><td class="col-p">16 lessons across every chapter, with audio</td></tr><tr><th scope="row">Progress</th><td>Not saved</td><td class="col-p">Every attempt saved, with your weak chapters</td></tr><tr><th scope="row">Review of mistakes</th><td><span class="no" aria-label="Not included">—</span></td><td class="col-p">Tests built from the questions you missed</td></tr><tr><th scope="row">English and French</th><td><span class="yes" aria-label="Included">✓</span></td><td class="col-p"><span class="yes" aria-label="Included">✓</span></td></tr></tbody>
+      <tbody><tr><th scope="row">Practice tests</th><td>3 tests of 20 questions</td><td class="col-p">All 660 questions, with explanations</td></tr><tr><th scope="row">Exam simulator</th><td><span class="no" aria-label="Not included">—</span></td><td class="col-p">Unlimited: 20 random questions, 45 minutes</td></tr><tr><th scope="row">Lessons</th><td>Lesson titles</td><td class="col-p">16 lessons across every chapter, with audio</td></tr><tr><th scope="row">Progress</th><td>Not saved</td><td class="col-p">Every attempt saved, with your weak chapters</td></tr><tr><th scope="row">Review of mistakes</th><td>Retry up to <span data-free-mistakes>5</span> missed questions after each test</td><td class="col-p">Every mistake, across all your tests</td></tr><tr><th scope="row">English and French</th><td><span class="yes" aria-label="Included">✓</span></td><td class="col-p"><span class="yes" aria-label="Included">✓</span></td></tr></tbody>
     </table>
     <div class="plans-cta"><a class="btn" href="/?app=1&lang=en">Start a free test</a><a class="btn quiet" href="/premium?app=1&lang=en">See Premium in the app</a></div>
   </div>
@@ -331,6 +331,7 @@ footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
     if(!p)return;
     var now=money(p.price,p.currency), was=money(p.basePrice,p.currency);
     [].forEach.call(document.querySelectorAll("[data-price]"),function(e){e.textContent=now});
+    if(typeof p.freeMistakes==="number")[].forEach.call(document.querySelectorAll("[data-free-mistakes]"),function(e){e.textContent=p.freeMistakes});
     if(p.sale&&p.price<p.basePrice){
       $("pp").innerHTML=esc(now)+"<s>"+esc(was)+"</s><small>"+esc(T.once)+"</small>";
       var end=p.sale.endsAt?" "+T.saleEnds+" "+new Date(p.sale.endsAt).toLocaleDateString(LANG+"-CA",{month:"long",day:"numeric"})+".":"";

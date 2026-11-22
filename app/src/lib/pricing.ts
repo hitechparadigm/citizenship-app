@@ -8,11 +8,13 @@ export interface Offer {
   description: Localized | null;
   /** Story cards a free user can open per free test (-1 = all). Set in Admin → Pricing. */
   freeStories?: number;
+  /** Missed questions a free user can retry after each free test. */
+  freeMistakes?: number;
 }
 
 const fallback = (): Offer => {
   const base = Number((config.priceLabel.match(/[\d.]+/) ?? ["14.99"])[0]);
-  return { currency: "CAD", basePrice: base, price: base, percentOff: 0, source: null, code: null, codeStatus: null, sale: null, description: null, freeStories: 4 };
+  return { currency: "CAD", basePrice: base, price: base, percentOff: 0, source: null, code: null, codeStatus: null, sale: null, description: null, freeStories: 4, freeMistakes: 5 };
 };
 
 /** Current price and live sale; pass a code to validate it. Public endpoint, no sign-in needed. */

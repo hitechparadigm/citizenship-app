@@ -56,7 +56,7 @@ const S = {
       ["Exam simulator", false, "Unlimited: 20 random questions, 45 minutes"],
       ["Lessons", "Lesson titles", `${nL} lessons across every chapter, with audio`],
       ["Progress", "Not saved", "Every attempt saved, with your weak chapters"],
-      ["Review of mistakes", false, "Tests built from the questions you missed"],
+      ["Review of mistakes", "Retry up to __N__ missed questions after each test", "Every mistake, across all your tests"],
       ["English and French", true, true],
     ],
     yes: "Included", no: "Not included",
@@ -109,7 +109,7 @@ const S = {
       ["Simulateur d’examen", false, "Illimité : 20 questions au hasard, 45 minutes"],
       ["Leçons", "Titres des leçons", `${nL} leçons couvrant tous les chapitres, avec audio`],
       ["Progrès", "Non enregistrés", "Chaque tentative enregistrée, avec vos chapitres faibles"],
-      ["Révision des erreurs", false, "Des tests créés à partir de vos erreurs"],
+      ["Révision des erreurs", "Reprenez jusqu’à __N__ questions manquées après chaque test", "Toutes vos erreurs, dans tous vos tests"],
       ["Français et anglais", true, true],
     ],
     yes: "Inclus", no: "Non inclus",
@@ -326,7 +326,7 @@ function page(lang) {
   const otherHref = S[t.other].path;
   const canonical = appUrl + t.path;
   const priceSpan = `<span data-price>${lang === "fr" ? "14,99 $" : "$14.99"}</span>`;
-  const cell = (v) => v === true ? `<span class="yes" aria-label="${t.yes}">✓</span>` : v === false ? `<span class="no" aria-label="${t.no}">—</span>` : esc(v);
+  const cell = (v) => v === true ? `<span class="yes" aria-label="${t.yes}">✓</span>` : v === false ? `<span class="no" aria-label="${t.no}">—</span>` : esc(v).replace("__N__", '<span data-free-mistakes>5</span>');
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: t.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace("__PRICE__", "$14.99 CAD") } })) };
   const appLd = { "@context": "https://schema.org", "@type": "WebApplication", name: t.brand, url: canonical, inLanguage: ["en-CA", "fr-CA"], applicationCategory: "EducationalApplication", operatingSystem: "Web", description: t.desc };
 
@@ -498,6 +498,7 @@ ${CSS}</style>
     if(!p)return;
     var now=money(p.price,p.currency), was=money(p.basePrice,p.currency);
     [].forEach.call(document.querySelectorAll("[data-price]"),function(e){e.textContent=now});
+    if(typeof p.freeMistakes==="number")[].forEach.call(document.querySelectorAll("[data-free-mistakes]"),function(e){e.textContent=p.freeMistakes});
     if(p.sale&&p.price<p.basePrice){
       $("pp").innerHTML=esc(now)+"<s>"+esc(was)+"</s><small>"+esc(T.once)+"</small>";
       var end=p.sale.endsAt?" "+T.saleEnds+" "+new Date(p.sale.endsAt).toLocaleDateString(LANG+"-CA",{month:"long",day:"numeric"})+".":"";

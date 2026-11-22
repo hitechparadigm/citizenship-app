@@ -44,6 +44,8 @@ export function buildQuiz(c: Content, mode: QuizMode, arg: string | undefined, p
       return weightedPick(c.questions.filter((q) => q.chapter === arg), 15, p);
     case "smart":
       return smartTest(c, p);
+    case "retry": // the questions just missed in a test (ids passed by the results screen)
+      return (arg ?? "").split(",").map((id) => byId.get(id)!).filter(Boolean);
     case "mistakes": {
       const wrong = c.questions.filter((q) => { const s = p?.stats[q.id]; return s && s.lastWrongAt && (!s.lastRightAt || s.lastWrongAt > s.lastRightAt); });
       return shuffle(wrong).slice(0, 20);

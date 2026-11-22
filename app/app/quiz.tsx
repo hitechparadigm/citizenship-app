@@ -11,10 +11,15 @@ import { useColors, radius, space } from "../src/theme";
 import type { QuizMode } from "../src/types";
 
 // Modes free users can open: the 3 free tests and the short chapter quizzes (built from the free questions they have).
-const FREE_MODES: QuizMode[] = ["free", "chapter"];
+const FREE_MODES: QuizMode[] = ["free", "chapter", "retry"];
 
-export default function Quiz() {
+/** A fresh quiz per set of params (e.g. "Review my mistakes" replaces a finished test with a new one). */
+export default function QuizRoute() {
   const { mode = "free", id, chapter } = useLocalSearchParams<{ mode?: QuizMode; id?: string; chapter?: string }>();
+  return <Quiz key={`${mode}|${id ?? ""}|${chapter ?? ""}`} mode={mode} id={id} chapter={chapter} />;
+}
+
+function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: string }) {
   const { content, progress, premium, lang, t, recordAttempt, offer } = useApp();
   const c = useColors();
 
@@ -120,6 +125,18 @@ export default function Quiz() {
             <Button title={t("unlock")} onPress={() => router.push("/premium")} />
           </Card>
         )}
+        {(() => {
+          // Retry the questions just missed: free users get `freeMistakes` of them, Premium gets all.
+          const missed = questions.filter((qq, k) => answers[k] !== qq.correct).map((qq) => qq.id);
+          const limit = premium ? missed.length : Math.min(missed.length, offer?.freeMistakes ?? 5);
+          if (!missed.length || limit <= 0) return null;
+          return (
+            <Card style={{ gap: space(2) }}>
+              <Button title={`🎯 ${t("retryMistakes")} (${limit})`} onPress={() => router.replace({ pathname: "/quiz", params: { mode: "retry", id: missed.slice(0, limit).join(",") } })} />
+              {!premium && missed.length > 0 && <P sub style={{ fontSize: 13 }}>{t("retryFreeNote")} {limit} {t("retryFreeNote2")}</P>}
+            </Card>
+          );
+        })()}
         <Button kind="secondary" title={showReview ? `▲ ${t("review")}` : `▼ ${t("review")}`} onPress={() => setShowReview(!showReview)} />
         {showReview && questions.map((qq, k) => {
           const ok = answers[k] === qq.correct;
