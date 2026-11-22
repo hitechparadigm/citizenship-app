@@ -10,12 +10,12 @@ export async function storeHasPremium(): Promise<boolean> { return false; }
 export async function logOutPurchases() {}
 
 export const webCheckout = {
-  async stripe() {
-    const { url } = await api<{ url: string }>("/pay/stripe/checkout", { method: "POST", auth: true });
+  async stripe(lang: string) {
+    const { url } = await api<{ url: string }>("/pay/stripe/checkout", { method: "POST", auth: true, body: { lang } });
     window.location.assign(url);
   },
-  async paypal() {
-    const { url } = await api<{ url: string }>("/pay/paypal/order", { method: "POST", auth: true });
+  async paypal(lang: string) {
+    const { url } = await api<{ url: string }>("/pay/paypal/order", { method: "POST", auth: true, body: { lang } });
     window.location.assign(url);
   },
   async capturePaypal(orderId: string) {

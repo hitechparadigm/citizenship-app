@@ -1,5 +1,14 @@
-// UI strings. Content (questions/lessons) is stored as { en, fr, uk, ... } and edited in the admin panel.
+// UI strings. Content (questions/lessons) is stored as { en, fr, ... } and edited in the admin panel.
+//
+// Language selection (best → fallback):
+//   1. the user's explicit choice in Settings (stored on the device)
+//   2. the phone / browser language list (expo-localization → iOS/Android settings, navigator.languages on web)
+//   3. English
+// Adding a language = add its strings below + add the code to ENABLED_LANGS + translate content in the admin panel.
+import { getLocales } from "expo-localization";
+
 export type Lang = "en" | "fr" | "uk";
+export const ENABLED_LANGS: Lang[] = ["en", "fr"];   // "uk" strings exist but are not offered yet
 export type Localized = Partial<Record<Lang, string>>;
 
 const strings = {
@@ -17,7 +26,7 @@ const strings = {
     lessons: "lessons", listen: "Listen", stop: "Stop", markDone: "Mark as done", done: "Done", practiceChapter: "Practice this chapter",
     progressLocked: "Track your progress with Premium", progressLockedDesc: "Your free test results aren't saved. Premium saves every attempt, shows your weak chapters and builds tests from your mistakes.",
     readiness: "Test readiness", attempts: "Attempts", avgScore: "Average score", passedTests: "Passed",
-    language: "Language", theme: "Appearance", system: "System", light: "Light", dark: "Dark",
+    language: "Language", auto: "Automatic", theme: "Appearance", system: "System", light: "Light", dark: "Dark",
     testDate: "Test date", reminders: "Daily study reminder", account: "Account", signIn: "Sign in / create account", signOut: "Sign out",
     restore: "Restore purchases", deleteAccount: "Delete account", glossary: "Glossary", officialGuide: "Official Discover Canada guide",
     disclaimer: "Independent study app. Not affiliated with or endorsed by the Government of Canada.",
@@ -39,7 +48,7 @@ const strings = {
     lessons: "leçons", listen: "Écouter", stop: "Arrêter", markDone: "Marquer comme lu", done: "Lu", practiceChapter: "Pratiquer ce chapitre",
     progressLocked: "Suivez vos progrès avec Premium", progressLockedDesc: "Les résultats des tests gratuits ne sont pas enregistrés. Premium enregistre chaque tentative et cible vos points faibles.",
     readiness: "Préparation", attempts: "Tentatives", avgScore: "Score moyen", passedTests: "Réussis",
-    language: "Langue", theme: "Apparence", system: "Système", light: "Clair", dark: "Sombre",
+    language: "Langue", auto: "Automatique", theme: "Apparence", system: "Système", light: "Clair", dark: "Sombre",
     testDate: "Date de l'examen", reminders: "Rappel quotidien", account: "Compte", signIn: "Se connecter / créer un compte", signOut: "Se déconnecter",
     restore: "Restaurer les achats", deleteAccount: "Supprimer le compte", glossary: "Glossaire", officialGuide: "Guide officiel Découvrir le Canada",
     disclaimer: "Application d'étude indépendante, non affiliée au gouvernement du Canada.",
@@ -61,7 +70,7 @@ const strings = {
     lessons: "уроків", listen: "Слухати", stop: "Стоп", markDone: "Позначити як прочитане", done: "Прочитано", practiceChapter: "Практикувати цей розділ",
     progressLocked: "Відстежуйте прогрес із Преміум", progressLockedDesc: "Результати безкоштовних тестів не зберігаються. Преміум зберігає кожну спробу, показує слабкі розділи та створює тести з ваших помилок.",
     readiness: "Готовність", attempts: "Спроби", avgScore: "Середній бал", passedTests: "Складено",
-    language: "Мова", theme: "Вигляд", system: "Системний", light: "Світлий", dark: "Темний",
+    language: "Мова", auto: "Автоматично", theme: "Вигляд", system: "Системний", light: "Світлий", dark: "Темний",
     testDate: "Дата тесту", reminders: "Щоденне нагадування", account: "Обліковий запис", signIn: "Увійти / зареєструватися", signOut: "Вийти",
     restore: "Відновити покупки", deleteAccount: "Видалити обліковий запис", glossary: "Словник", officialGuide: "Офіційний посібник Discover Canada",
     disclaimer: "Незалежний навчальний застосунок. Не пов'язаний з урядом Канади.",
@@ -83,8 +92,18 @@ export function L(v: Localized | undefined, lang: Lang): string {
   return v[lang] || v.en || "";
 }
 
-export const languages: { code: Lang; label: string }[] = [
-  { code: "en", label: "English" },
-  { code: "fr", label: "Français" },
-  { code: "uk", label: "Українська" },
-];
+const LABELS: Record<Lang, string> = { en: "English", fr: "Français", uk: "Українська" };
+export const languages = ENABLED_LANGS.map((code) => ({ code, label: LABELS[code] }));
+
+/** First device language we support (device order = user's preference order), else English. */
+export function detectLang(locales = safeLocales()): Lang {
+  for (const l of locales) {
+    const code = (l.languageCode ?? l.languageTag?.split("-")[0] ?? "").toLowerCase() as Lang;
+    if (ENABLED_LANGS.includes(code)) return code;
+  }
+  return "en";
+}
+function safeLocales() { try { return getLocales(); } catch { return []; } }
+
+/** BCP-47 tag for dates, numbers, speech and payment pages — Canadian variants. */
+export const localeTag = (lang: Lang) => `${lang}-CA`;

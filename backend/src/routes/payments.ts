@@ -27,6 +27,7 @@ export async function stripeCheckout(ev: Event) {
   });
   const email = claims(ev)?.email;
   if (email) form.set("customer_email", String(email));
+  form.set("locale", body<{ lang?: string }>(ev).lang === "fr" ? "fr-CA" : "en");
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
     headers: { Authorization: `Bearer ${s.STRIPE_SECRET_KEY}`, "content-type": "application/x-www-form-urlencoded" },
@@ -94,6 +95,7 @@ export async function paypalCreate(ev: Event) {
       purchase_units: [{ custom_id: sub, description: "Citizenship Test Prep — Premium (lifetime)", amount: { currency_code: CURRENCY, value: PRICE } }],
       payment_source: { paypal: { experience_context: {
         brand_name: "Citizenship Test Prep", user_action: "PAY_NOW", shipping_preference: "NO_SHIPPING",
+        locale: body<{ lang?: string }>(ev).lang === "fr" ? "fr-CA" : "en-CA",
         return_url: `${APP_URL}/purchase/success?provider=paypal`, cancel_url: `${APP_URL}/premium?cancelled=1`,
       } } },
     }),

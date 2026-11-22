@@ -1,7 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Platform } from "react-native";
 import type { Attempt, Content, Me, Progress, Settings } from "./types";
-import { Key, translate } from "./i18n";
+import { Key, Lang, detectLang, localeTag, translate } from "./i18n";
+import { useLocales } from "expo-localization";
 import { bundledContent, cachedContent, clearPremiumContent, refreshContent } from "./lib/content";
 import { load, save } from "./lib/storage";
 import * as auth from "./lib/auth";
@@ -15,6 +16,8 @@ interface AppState {
   ready: boolean;
   content: Content;
   settings: Settings;
+  /** Effective UI/content language (user choice, or device language when set to Automatic). */
+  lang: Lang;
   me: Me | null;
   premium: boolean;
   progress: Progress;
@@ -38,14 +41,19 @@ export const useApp = () => {
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [content, setContent] = useState<Content>(bundledContent);
-  const [settings, setSettingsState] = useState<Settings>({ lang: "en", theme: "system" });
+  const [settings, setSettingsState] = useState<Settings>({ lang: "auto", theme: "system" });
+  const deviceLocales = useLocales(); // re-renders when the user changes the phone/browser language
+  const lang: Lang = settings.lang === "auto" ? detectLang(deviceLocales) : settings.lang;
   const [me, setMe] = useState<Me | null>(null);
   const [storePremium, setStorePremium] = useState(false);
   const [progress, setProgress] = useState<Progress>(emptyProgress());
   const premium = !!me?.premium || storePremium;
   const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const t = useCallback((k: Key) => translate(settings.lang, k), [settings.lang]);
+  const t = useCallback((k: Key) => translate(lang, k), [lang]);
+
+  // Web: keep <html lang> in sync (screen readers, browser translation prompts, SEO).
+  useEffect(() => { if (Platform.OS === "web" && typeof document !== "undefined") document.documentElement.lang = localeTag(lang); }, [lang]);
 
   const refreshMe = useCallback(async (): Promise<Me | null> => {
     if (demoMode) return null;
@@ -62,7 +70,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   // Boot: settings → cached content → session → premium content + progress
   useEffect(() => {
     (async () => {
-      const s = await load<Settings>("settings", { lang: "en", theme: "system" });
+      const s = await load<Settings>("settings", { lang: "auto", theme: "system" });
       setSettingsState(s);
       const local = await load<Progress | null>("progress", null);
       setContent(await cachedContent(false));
@@ -123,11 +131,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [premium, persistProgress]);
 
   const signIn = useCallback(async () => {
-    const tokens = await auth.signIn();
+    const tokens = await auth.signIn(lang);
     if (!tokens) return false;
     await refreshMe();
     return true;
-  }, [refreshMe]);
+  }, [refreshMe, lang]);
 
   const signOut = useCallback(async () => {
     await auth.signOut();
@@ -144,9 +152,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [signOut]);
 
   const value = useMemo<AppState>(() => ({
-    ready, content, settings, me, premium, progress, t,
+    ready, content, settings, lang, me, premium, progress, t,
     setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount,
-  }), [ready, content, settings, me, premium, progress, t, setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount]);
+  }), [ready, content, settings, lang, me, premium, progress, t, setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

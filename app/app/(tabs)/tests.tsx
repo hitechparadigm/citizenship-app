@@ -7,7 +7,7 @@ import { useApp } from "../../src/store";
 import { useColors, space } from "../../src/theme";
 
 export default function Tests() {
-  const { content, settings, premium, progress, t } = useApp();
+  const { content, settings, premium, progress, t, lang } = useApp();
   const c = useColors();
   const go = (params: Record<string, string>) => router.push(premium ? { pathname: "/quiz", params } : "/premium");
 
@@ -30,7 +30,7 @@ export default function Tests() {
       <H2>{t("freeTests")}</H2>
       {content.freeTests.map((ft) => (
         <Card key={ft.id} onPress={() => router.push({ pathname: "/quiz", params: { mode: "free", id: ft.id } })}>
-          <Row><Text style={{ fontSize: 22 }}>📝</Text><Text style={{ flex: 1, fontSize: 17, fontWeight: "600", color: c.text }}>{L(ft.title, settings.lang)}</Text><Badge text="FREE" tone="good" /></Row>
+          <Row><Text style={{ fontSize: 22 }}>📝</Text><Text style={{ flex: 1, fontSize: 17, fontWeight: "600", color: c.text }}>{L(ft.title, lang)}</Text><Badge text="FREE" tone="good" /></Row>
         </Card>
       ))}
 
@@ -46,7 +46,7 @@ export default function Tests() {
           <Card key={ch.id} onPress={() => go({ mode: "chapter", chapter: ch.id })}>
             <Row>
               <Text style={{ fontSize: 22 }}>{ch.icon}</Text>
-              <Text style={{ flex: 1, fontSize: 16, color: c.text }}>{L(ch.title, settings.lang)}</Text>
+              <Text style={{ flex: 1, fontSize: 16, color: c.text }}>{L(ch.title, lang)}</Text>
               {premium ? <Text style={{ color: c.sub, fontSize: 13 }}>{m.mastered}/{m.total}</Text> : <Badge text="🔒" />}
             </Row>
           </Card>

@@ -11,9 +11,8 @@ import type { QuizMode } from "../src/types";
 
 export default function Quiz() {
   const { mode = "free", id, chapter } = useLocalSearchParams<{ mode?: QuizMode; id?: string; chapter?: string }>();
-  const { content, progress, premium, settings, t, recordAttempt } = useApp();
+  const { content, progress, premium, lang, t, recordAttempt } = useApp();
   const c = useColors();
-  const lang = settings.lang;
 
   const isPremiumMode = mode !== "free";
   const exam = mode === "free" || mode === "mock";          // feedback at the end, timer on

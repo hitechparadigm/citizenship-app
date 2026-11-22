@@ -8,7 +8,7 @@ import { useApp } from "../src/store";
 import { useColors, space } from "../src/theme";
 
 export default function Premium() {
-  const { t, me, premium, content, signIn, refreshMe } = useApp();
+  const { t, me, premium, content, signIn, refreshMe, lang } = useApp();
   const { cancelled } = useLocalSearchParams<{ cancelled?: string }>();
   const c = useColors();
   const [price, setPrice] = useState(config.priceLabel);
@@ -62,8 +62,8 @@ export default function Premium() {
         </>
       ) : Platform.OS === "web" ? (
         <>
-          <Button title={`💳 ${t("payCard")}`} loading={busy === "stripe"} onPress={() => run("stripe", webCheckout!.stripe)} />
-          <Button kind="secondary" title={t("payPaypal")} loading={busy === "paypal"} onPress={() => run("paypal", webCheckout!.paypal)} />
+          <Button title={`💳 ${t("payCard")}`} loading={busy === "stripe"} onPress={() => run("stripe", () => webCheckout!.stripe(lang))} />
+          <Button kind="secondary" title={t("payPaypal")} loading={busy === "paypal"} onPress={() => run("paypal", () => webCheckout!.paypal(lang))} />
           <P sub style={{ textAlign: "center", fontSize: 12 }}>Secure checkout by Stripe or PayPal. Apple Pay and Google Pay available at checkout.</P>
         </>
       ) : (

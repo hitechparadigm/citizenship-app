@@ -2,13 +2,13 @@ import { router } from "expo-router";
 import { Text, View } from "react-native";
 import { Bar, Button, Card, H1, H2, P, Ring, Row, Screen } from "../../src/components/ui";
 import { TEST } from "../../src/config";
-import { L } from "../../src/i18n";
+import { L, localeTag } from "../../src/i18n";
 import { chapterMastery, readiness } from "../../src/lib/quiz";
 import { useApp } from "../../src/store";
 import { useColors, space } from "../../src/theme";
 
 export default function ProgressScreen() {
-  const { content, progress, premium, settings, t } = useApp();
+  const { content, progress, premium, settings, t, lang } = useApp();
   const c = useColors();
 
   if (!premium) {
@@ -51,7 +51,7 @@ export default function ProgressScreen() {
         const pct = m.total ? m.mastered / m.total : 0;
         return (
           <Card key={ch.id} style={{ gap: space(2) }} onPress={() => router.push({ pathname: "/quiz", params: { mode: "chapter", chapter: ch.id } })}>
-            <Row><Text>{ch.icon}</Text><Text style={{ flex: 1, color: c.text, fontWeight: "600" }}>{L(ch.title, settings.lang)}</Text><Text style={{ color: c.sub }}>{Math.round(pct * 100)}%</Text></Row>
+            <Row><Text>{ch.icon}</Text><Text style={{ flex: 1, color: c.text, fontWeight: "600" }}>{L(ch.title, lang)}</Text><Text style={{ color: c.sub }}>{Math.round(pct * 100)}%</Text></Row>
             <Bar value={pct} tone={pct >= 0.75 ? c.good : c.brand} />
           </Card>
         );
@@ -62,7 +62,7 @@ export default function ProgressScreen() {
         <Card key={a.id}>
           <Row>
             <Text style={{ fontSize: 18 }}>{a.score >= TEST.passMark ? "✅" : "⭕"}</Text>
-            <Text style={{ flex: 1, color: c.text }}>{new Date(a.at).toLocaleDateString()} · {a.mode === "mock" ? t("mockTest") : t("freeTests")}</Text>
+            <Text style={{ flex: 1, color: c.text }}>{new Date(a.at).toLocaleDateString(localeTag(lang))} · {a.mode === "mock" ? t("mockTest") : t("freeTests")}</Text>
             <Text style={{ fontWeight: "800", color: c.text }}>{a.score}/{a.total}</Text>
           </Row>
         </Card>

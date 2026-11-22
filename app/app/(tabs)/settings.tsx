@@ -40,7 +40,7 @@ export default function SettingsScreen() {
 
       <Card style={{ gap: space(3) }}>
         <H2>{t("language")}</H2>
-        <Segmented value={settings.lang} options={languages.map((l) => ({ v: l.code, label: l.label }))} onChange={(lang) => setSettings({ lang })} />
+        <Segmented value={settings.lang} options={[{ v: "auto" as const, label: t("auto") }, ...languages.map((l) => ({ v: l.code, label: l.label }))]} onChange={(lang) => setSettings({ lang })} />
         <H2>{t("theme")}</H2>
         <Segmented value={settings.theme} options={[{ v: "system", label: t("system") }, { v: "light", label: t("light") }, { v: "dark", label: t("dark") }]} onChange={(theme) => setSettings({ theme })} />
       </Card>

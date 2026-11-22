@@ -27,12 +27,13 @@ function fromResponse(r: AuthSession.TokenResponse, prevRefresh?: string): Token
   };
 }
 
-export async function signIn(): Promise<Tokens | null> {
+export async function signIn(lang: string = "en"): Promise<Tokens | null> {
   const request = new AuthSession.AuthRequest({
     clientId: config.clientId,
     scopes: ["openid", "email", "profile"],
     redirectUri,
     usePKCE: true,
+    extraParams: { lang },          // Cognito managed login supports en, fr, …
   });
   const result = await request.promptAsync(discovery);
   if (result.type !== "success") return null;

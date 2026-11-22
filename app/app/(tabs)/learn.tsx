@@ -6,7 +6,7 @@ import { useApp } from "../../src/store";
 import { useColors, space } from "../../src/theme";
 
 export default function Learn() {
-  const { content, settings, premium, progress, t } = useApp();
+  const { content, settings, premium, progress, t, lang } = useApp();
   const c = useColors();
   const chapters = [...content.chapters].sort((a, b) => a.order - b.order);
 
@@ -22,7 +22,7 @@ export default function Learn() {
               <Text style={{ fontSize: 28 }}>{ch.icon ?? "📘"}</Text>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontSize: 13, color: c.sub, fontWeight: "600" }}>{ch.order}</Text>
-                <Text style={{ fontSize: 18, fontWeight: "700", color: c.text }}>{L(ch.title, settings.lang)}</Text>
+                <Text style={{ fontSize: 18, fontWeight: "700", color: c.text }}>{L(ch.title, lang)}</Text>
               </View>
             </Row>
             {premium && lessons.length > 0 && <Bar value={done / lessons.length} tone={c.good} />}
@@ -31,7 +31,7 @@ export default function Learn() {
                 style={{ backgroundColor: c.bg, padding: space(3) }}>
                 <Row>
                   <Text style={{ color: progress.lessonsDone.includes(l.id) ? c.good : c.sub }}>{progress.lessonsDone.includes(l.id) ? "✓" : "○"}</Text>
-                  <Text style={{ flex: 1, fontSize: 16, color: c.text }}>{L(l.title, settings.lang)}</Text>
+                  <Text style={{ flex: 1, fontSize: 16, color: c.text }}>{L(l.title, lang)}</Text>
                   {!premium && !l.free && <Badge text={`🔒 ${t("locked")}`} />}
                 </Row>
               </Card>

@@ -37,8 +37,8 @@
   dialog { border:0; border-radius:16px; padding:0; width:min(860px,95vw); max-height:92vh; }
   dialog::backdrop { background:rgba(0,0,0,.4); }
   dialog form { padding:20px; overflow:auto; max-height:92vh; }
-  .opts { display:grid; grid-template-columns:28px 1fr 1fr 1fr; gap:6px; align-items:center; }
-  .row2 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .opts { display:grid; grid-template-columns:28px repeat(var(--langs,2),1fr); gap:6px; align-items:center; }
+  .row2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
   .muted { color:var(--sub); } .err { color:var(--bad); }
   #login { text-align:center; padding:80px 20px; }
   #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#222; color:#fff; padding:10px 18px; border-radius:10px; display:none; z-index:20; }
@@ -56,7 +56,7 @@ const C = window.ADMIN_CONFIG || {};
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const toast = (m) => { const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => (t.style.display = "none"), 2500); };
-const LANGS = ["en", "fr", "uk"];
+const LANGS = (window.ADMIN_CONFIG && window.ADMIN_CONFIG.langs) || ["en", "fr"]; // add "uk" here to edit Ukrainian
 
 // ── Auth: Cognito managed login, code flow + PKCE ──────────────────────
 const redirectUri = location.origin + location.pathname;
@@ -104,6 +104,11 @@ const views = {
       ${[["Questions", s.questions], ["Published", s.published], ["Lessons", s.lessons], ["Users", s.users], ["Purchases", s.purchases], ["Revenue", rev]].map(([l, v]) => `<div class="card stat"><b>${esc(v)}</b><span>${l}</span></div>`).join("")}
     </div>
     <div class="card"><h3>Questions per chapter</h3><table>${S.chapters.map((c) => { const n = S.questions.filter((q) => q.chapter === c.id).length; return `<tr><td>${esc(c.title.en)}</td><td style="width:60%"><div style="background:#fbe7ea;border-radius:6px"><div style="width:${Math.min(100, n)}%;background:var(--brand);height:10px;border-radius:6px"></div></div></td><td>${n}</td></tr>`; }).join("")}</table></div>
+    <div class="card"><h3>Translation progress</h3><table>${LANGS.filter((l) => l !== "en").map((l) => {
+      const qDone = S.questions.filter((q) => q.prompt[l] && q.options.every((o) => o[l])).length;
+      const lDone = S.lessons.filter((x) => x.body?.[l]).length;
+      return `<tr><td><b>${l.toUpperCase()}</b></td><td>Questions ${qDone}/${S.questions.length}</td><td>Lessons ${lDone}/${S.lessons.length}</td><td><button class="btn ghost" onclick="show('Questions');setTimeout(()=>{$('#qLang').value='${l}';renderQuestions()},50)">Show missing</button></td></tr>`;
+    }).join("")}</table><p class="muted">Missing translations fall back to English in the app.</p></div>
     <div class="card muted">Edits are saved immediately to the database. Click <b>Publish content</b> to push them to the apps (users get the update on next launch).</div>`;
   },
 
@@ -112,6 +117,7 @@ const views = {
       <input id="qSearch" placeholder="Search questions…" />
       <select id="qChapter"><option value="">All chapters</option>${S.chapters.map((c) => `<option value="${c.id}">${esc(c.title.en)}</option>`).join("")}</select>
       <select id="qStatus"><option value="">Any status</option><option>published</option><option>draft</option></select>
+      <select id="qLang"><option value="">All translations</option>${LANGS.filter((l) => l !== "en").map((l) => `<option value="${l}">Missing ${l.toUpperCase()}</option>`).join("")}</select>
       <button class="btn" onclick="editQuestion()">+ New question</button>
       <span class="muted" id="qCount"></span>
     </div><div class="card" style="padding:0"><table><thead><tr><th>Question</th><th>Chapter</th><th>Status</th><th>Langs</th></tr></thead><tbody id="qBody"></tbody></table></div>`;
@@ -164,12 +170,13 @@ async function show(name) {
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.textContent === name));
   $("#main").innerHTML = '<p class="muted">Loading…</p>';
   try { $("#main").innerHTML = await views[name](); } catch (e) { $("#main").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
-  if (name === "Questions") { ["qSearch", "qChapter", "qStatus"].forEach((id) => $("#" + id).addEventListener("input", renderQuestions)); renderQuestions(); }
+  if (name === "Questions") { ["qSearch", "qChapter", "qStatus", "qLang"].forEach((id) => $("#" + id).addEventListener("input", renderQuestions)); renderQuestions(); }
 }
 
 function renderQuestions() {
-  const s = $("#qSearch").value.toLowerCase(), ch = $("#qChapter").value, st = $("#qStatus").value;
-  const rows = S.questions.filter((q) => (!ch || q.chapter === ch) && (!st || q.status === st) && (!s || JSON.stringify(q).toLowerCase().includes(s)))
+  const s = $("#qSearch").value.toLowerCase(), ch = $("#qChapter").value, st = $("#qStatus").value, ml = $("#qLang").value;
+  const missing = (q, l) => !q.prompt[l] || q.options.some((o) => !o[l]) || (q.explanation?.en && !q.explanation[l]);
+  const rows = S.questions.filter((q) => (!ch || q.chapter === ch) && (!st || q.status === st) && (!ml || missing(q, ml)) && (!s || JSON.stringify(q).toLowerCase().includes(s)))
     .sort((a, b) => a.id.localeCompare(b.id));
   $("#qCount").textContent = `${rows.length} of ${S.questions.length}`;
   $("#qBody").innerHTML = rows.slice(0, 500).map((q) => `<tr class="click" onclick="editQuestion('${esc(q.id)}')">
@@ -208,7 +215,7 @@ window.editQuestion = (id) => {
   openDialog(`<h2>${id ? "Edit question " + esc(id) : "New question"}</h2>
     ${langInputs("prompt", q.prompt)}
     <label>Options — select the correct one</label>
-    <div class="opts"><span></span>${LANGS.map((l) => `<b class="muted" style="font-size:12px">${l}</b>`).join("")}
+    <div class="opts" style="--langs:${LANGS.length}"><span></span>${LANGS.map((l) => `<b class="muted" style="font-size:12px">${l}</b>`).join("")}
       ${q.options.map((o, i) => `<input type="radio" name="correct" value="${i}" ${q.correct === i ? "checked" : ""} style="width:auto" />${LANGS.map((l) => `<input name="opt${i}.${l}" value="${esc(o[l])}" />`).join("")}`).join("")}</div>
     ${langInputs("explanation", q.explanation, true)}
     <div class="row2"><div><label>Chapter</label>${chapterSelect(q.chapter)}</div>

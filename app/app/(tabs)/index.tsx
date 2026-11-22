@@ -7,7 +7,7 @@ import { useApp } from "../../src/store";
 import { useColors, space } from "../../src/theme";
 
 export default function Home() {
-  const { t, content, settings, premium, progress } = useApp();
+  const { t, content, settings, premium, progress, lang } = useApp();
   const c = useColors();
   const days = settings.testDate ? Math.ceil((new Date(settings.testDate).getTime() - Date.now()) / 86_400_000) : null;
   const total = content.counts?.questions ?? content.questions.length;
@@ -40,7 +40,7 @@ export default function Home() {
             <Card style={{ flex: 1 }} onPress={() => router.push(`/lesson/${lastLesson.id}`)}>
               <Text style={{ fontSize: 24 }}>📖</Text>
               <H2>{t("continue")}</H2>
-              <P sub style={{ fontSize: 14 }} >{L(lastLesson.title, settings.lang)}</P>
+              <P sub style={{ fontSize: 14 }} >{L(lastLesson.title, lang)}</P>
             </Card>
           )}
         </Row>
@@ -51,13 +51,13 @@ export default function Home() {
         <P sub>{t("freeNote")}</P>
       </View>
       {content.freeTests.map((ft, i) => (
-        <Card key={ft.id} onPress={() => router.push({ pathname: "/quiz", params: { mode: "free", id: ft.id } })} accessibilityLabel={L(ft.title, settings.lang)}>
+        <Card key={ft.id} onPress={() => router.push({ pathname: "/quiz", params: { mode: "free", id: ft.id } })} accessibilityLabel={L(ft.title, lang)}>
           <Row>
             <View style={{ width: 48, height: 48, borderRadius: 14, backgroundColor: c.brandSoft, alignItems: "center", justifyContent: "center" }}>
               <Text style={{ color: c.brand, fontSize: 20, fontWeight: "800" }}>{i + 1}</Text>
             </View>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={{ fontSize: 17, fontWeight: "700", color: c.text }}>{L(ft.title, settings.lang)}</Text>
+              <Text style={{ fontSize: 17, fontWeight: "700", color: c.text }}>{L(ft.title, lang)}</Text>
               <P sub style={{ fontSize: 14 }}>{ft.questionIds.length} {t("question").toLowerCase()}s</P>
             </View>
             <Text style={{ color: c.brand, fontSize: 22 }}>›</Text>

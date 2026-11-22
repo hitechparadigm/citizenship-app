@@ -34,7 +34,7 @@ export interface Progress {
 }
 
 export interface Settings {
-  lang: "en" | "fr" | "uk";
+  lang: "auto" | "en" | "fr" | "uk";   // "auto" = follow the phone/browser language
   theme: "system" | "light" | "dark";
   testDate?: string;      // ISO date
   reminderHour?: number;  // 0-23, undefined = off
