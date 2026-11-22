@@ -20,11 +20,11 @@ export const QUIZ = {
     shareText: (n, tier) => `I scored ${n}/10 on “How Canadian are you?” — ${tier} 🍁`,
     ogDesc: "Take the free 10-question quiz and share your score.",
     tiers: [
-      [10, "True North Legend", "A perfect score. You could teach this."],
-      [8, "Maple Leaf All-Star", "You know your Canada, eh."],
-      [6, "Honorary Canuck", "Solid. Grab a double-double, you’ve earned it."],
-      [4, "Double-Double in Training", "Halfway there. One more try?"],
-      [0, "Rookie Season", "Every Canadian starts somewhere."],
+      [10, "True North Legend", "A perfect score. You could teach this.", "🫎"],
+      [8, "Maple Leaf All-Star", "You know your Canada, eh.", "🏒"],
+      [6, "Honorary Canuck", "Solid. Grab a double-double, you’ve earned it.", "🦫"],
+      [4, "Double-Double in Training", "Halfway there. One more try?", "☕"],
+      [0, "Rookie Season", "Every Canadian starts somewhere.", "⛸️"],
     ],
   },
   fr: {
@@ -43,11 +43,11 @@ export const QUIZ = {
     shareText: (n, tier) => `J’ai obtenu ${n}/10 au quiz « À quel point êtes-vous canadien ? » : ${tier} 🍁`,
     ogDesc: "Faites le quiz gratuit de 10 questions et partagez votre résultat.",
     tiers: [
-      [10, "Légende du Grand Nord", "Un sans-faute. Vous pourriez donner le cours."],
-      [8, "Étoile de la feuille d’érable", "Vous connaissez votre Canada sur le bout des doigts."],
-      [6, "Cœur d’érable", "Solide ! Vous méritez bien un double-double."],
-      [4, "Double-double en formation", "À mi-chemin. On réessaie ?"],
-      [0, "Saison recrue", "Tout le monde commence quelque part."],
+      [10, "Légende du Grand Nord", "Un sans-faute. Vous pourriez donner le cours.", "🫎"],
+      [8, "Étoile de la feuille d’érable", "Vous connaissez votre Canada sur le bout des doigts.", "🏒"],
+      [6, "Cœur d’érable", "Solide ! Vous méritez bien un double-double.", "🦫"],
+      [4, "Double-double en formation", "À mi-chemin. On réessaie ?", "☕"],
+      [0, "Saison recrue", "Tout le monde commence quelque part.", "⛸️"],
     ],
   },
 };
@@ -192,7 +192,7 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
   function finish(){
     var n=right, tier=T.tiers.filter(function(t){return n>=t[0]})[0], url=T.base+n+"/";
     $("play").hidden=true;$("done").hidden=false;
-    $("score").innerHTML=n+"<small>/10</small>";$("tier").textContent=tier[1];$("blurb").textContent=tier[2];
+    $("score").innerHTML=n+"<small>/10</small>";$("tier").textContent=tier[3]+" "+tier[1];$("blurb").textContent=tier[2];
     $("fbShare").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url);
     if(navigator.share){$("nativeShare").hidden=false;$("nativeShare").onclick=function(){navigator.share({title:T.h1,text:SHARE[n],url:url}).catch(function(){})}}
     $("copy").onclick=function(){var s=SHARE[n]+" "+url;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){$("copy").textContent=T.copied}).catch(function(){prompt("",s)})};

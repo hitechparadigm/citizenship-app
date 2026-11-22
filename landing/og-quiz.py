@@ -1,80 +1,115 @@
 # Share images for the "How Canadian are you?" quiz: og-quiz-{en,fr}-{0..10,x}.png (1200x630).
-# Each card is laid out in HTML and screenshotted with headless Chrome (fonts: Anton, Archivo Black, Inter).
+# Each card is laid out in HTML and screenshotted with headless Chrome (fonts: Anton, Archivo Black, Inter,
+# Noto Color Emoji). Design: deep night-blue with gold, a gold contour map of Canada, a medallion with the
+# rank's mascot, and the score drawn as 10 maple leaves.
 #   python3 landing/og-quiz.py
-# The score is drawn as a row of 10 maple leaves, filled for each right answer.
-import html, os, subprocess, tempfile
+# canada.geo.json: Natural Earth (public domain), via github.com/johan/world.geo.json.
+import html, json, math, os, subprocess, tempfile
 
-root = os.path.join(os.path.dirname(__file__), "..")
-out = os.path.join(root, "app/public/landing")
+here = os.path.dirname(__file__)
+out = os.path.join(here, "..", "app/public/landing")
 CHROME = os.environ.get("CHROME", "google-chrome")
+
+# ── Canada outline → SVG path (Lambert conformal conic, like Statistics Canada maps) ──
+def canada_path(w, h):
+    polys = json.load(open(os.path.join(here, "canada.geo.json")))["features"][0]["geometry"]["coordinates"]
+    p1, p2, l0, f0 = map(math.radians, (49, 77, -96, 49))
+    n = math.log(math.cos(p1) / math.cos(p2)) / math.log(math.tan(math.pi/4 + p2/2) / math.tan(math.pi/4 + p1/2))
+    F = math.cos(p1) * math.tan(math.pi/4 + p1/2) ** n / n
+    rho = lambda p: F / math.tan(math.pi/4 + p/2) ** n
+    r0 = rho(f0)
+    rings = []
+    for poly in polys:
+        ring = []
+        for lon, lat in poly[0]:
+            r = rho(math.radians(lat)); t = n * (math.radians(lon) - l0)
+            ring.append((r * math.sin(t), -(r0 - r * math.cos(t))))
+        rings.append(ring)
+    xs = [x for r in rings for x, _ in r]; ys = [y for r in rings for _, y in r]
+    s = min(w / (max(xs) - min(xs)), h / (max(ys) - min(ys)))
+    return " ".join("M" + " L".join(f"{(x - min(xs)) * s:.1f},{(y - min(ys)) * s:.1f}" for x, y in r) + "Z" for r in rings)
+
+MAP = canada_path(700, 560)
 
 right = [(35,10),(40,8),(38,21),(46,13),(48,17),(57,15),(53,26),(60,29),(46,39),(48,44),(34,41.5),(33.3,58)]
 pts = [(32,2)] + right + [(64-x,y) for x,y in reversed(right)]
 LEAF = " ".join(f"{x},{y}" for x, y in pts)
 leaf = lambda cls: f'<svg class="{cls}" viewBox="0 0 64 64"><polygon points="{LEAF}"/></svg>'
 
+# min score, title, mascot (emoji)
 TIERS = {
-  "en": [(10, "True North Legend"), (8, "Maple Leaf All-Star"), (6, "Honorary Canuck"), (4, "Double-Double in Training"), (0, "Rookie Season")],
-  "fr": [(10, "Légende du Grand Nord"), (8, "Étoile de la feuille d’érable"), (6, "Cœur d’érable"), (4, "Double-double en formation"), (0, "Saison recrue")],
+  "en": [(10, "True North Legend", "🫎"), (8, "Maple Leaf All-Star", "🏒"), (6, "Honorary Canuck", "🦫"), (4, "Double-Double in Training", "☕"), (0, "Rookie Season", "⛸️")],
+  "fr": [(10, "Légende du Grand Nord", "🫎"), (8, "Étoile de la feuille d’érable", "🏒"), (6, "Cœur d’érable", "🦫"), (4, "Double-double en formation", "☕"), (0, "Saison recrue", "⛸️")],
 }
 T = {
-  "en": dict(title=("How Canadian", "are you?"), beat="Can you beat my score?", meta="10 questions · 2 minutes · free",
-             cta="Take the quiz", brand="Citizenship Test Prep", scored="My score"),
-  "fr": dict(title=("À quel point", "êtes-vous canadien ?"), beat="Pouvez-vous faire mieux ?", meta="10 questions · 2 minutes · gratuit",
-             cta="Faites le quiz", brand="Citizenship Test Prep", scored="Mon résultat"),
+  "en": dict(q="How Canadian are you?", head=("How Canadian", "are you?"), beat="Can you beat my score?", meta="10 questions · 2 minutes · free", cta="Take the quiz"),
+  "fr": dict(q="À quel point êtes-vous canadien ?", head=("À quel point êtes-", "vous canadien ?"), beat="Pouvez-vous faire mieux ?", meta="10 questions · 2 minutes · gratuit", cta="Faites le quiz"),
 }
 
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{background:#F3F5F6;color:#18212F;font-family:Inter,sans-serif;display:grid;grid-template-columns:1fr 420px}
-.l{position:relative;padding:58px 0 0 72px}
-.r{position:relative;background:#C8102E;overflow:hidden;padding:56px 44px}
-.r .big{position:absolute;width:560px;height:560px;right:-150px;bottom:-170px;fill:#fff;transform:rotate(-12deg)}
-.r .t{position:relative;font-family:'Archivo Black';color:#fff;font-size:46px;line-height:1.02;letter-spacing:-.01em}
-.r .cta{position:absolute;left:44px;bottom:48px;background:#18212F;color:#fff;font:800 24px/1 Inter;padding:16px 22px;border-radius:12px}
-.score{display:flex;align-items:baseline;gap:6px;font-family:Anton;line-height:.86}
-.score b{font-weight:400;font-size:300px;color:#18212F;letter-spacing:-2px}
-.score i{font-style:normal;font-size:116px;color:#8A93A0}
-.tier{font-family:'Archivo Black';color:#C8102E;font-size:54px;line-height:1.05;margin-top:18px;white-space:nowrap;max-width:660px}
-.leaves{display:flex;gap:10px;margin-top:26px}
-.leaves svg{width:54px;height:54px}
-.leaves .on{fill:#C8102E}
-.leaves .off{fill:none;stroke:#B9C1CB;stroke-width:2.6;stroke-linejoin:round}
-.foot{position:absolute;left:72px;bottom:44px;display:flex;align-items:center;gap:10px;font:600 22px/1 Inter;color:#566070}
-.foot svg{width:24px;height:24px;fill:#C8102E}
-.head{font-family:'Archivo Black';font-size:92px;line-height:.98;letter-spacing:-.02em;margin-top:20px;max-width:660px}
-.meta{font:600 28px/1 Inter;color:#566070;margin-top:30px}
-.label{font:700 26px/1 Inter;color:#566070;margin-bottom:6px}
+body{position:relative;color:#fff;font-family:Inter,sans-serif;
+  background:radial-gradient(ellipse 70% 90% at 78% 45%,#2A3448 0%,#161E2C 55%,#0E141E 100%)}
+body:after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(212,175,90,.45);border-radius:18px;pointer-events:none}
+.map{position:absolute;left:478px;top:38px;width:700px;height:560px;fill:none;stroke-linejoin:round}
+.map .glow{stroke:rgba(212,175,90,.10);stroke-width:14}
+.map .c3{stroke:rgba(212,175,90,.10);stroke-width:1;transform:translate(-14px,10px)}
+.map .c2{stroke:rgba(212,175,90,.18);stroke-width:1;transform:translate(-7px,5px)}
+.map .c1{stroke:rgba(230,196,112,.75);stroke-width:1.8;fill:rgba(212,175,90,.06)}
+.medal{position:absolute;left:850px;top:160px;width:270px;height:270px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#3A4560,#1A2232 70%);
+  box-shadow:0 0 0 6px #0E141E,0 0 0 9px #D4AF5A,0 0 0 16px rgba(212,175,90,.18),0 30px 60px rgba(0,0,0,.55);
+  display:grid;place-items:center;font-family:'Noto Color Emoji';font-size:140px;line-height:1}
+.l{position:absolute;left:68px;top:52px;width:700px}
+.q{display:flex;align-items:center;gap:12px;font:700 26px/1 Inter;color:#E6C470}
+.q svg{width:30px;height:30px;fill:#C8102E}
+.score{display:flex;align-items:baseline;gap:8px;font-family:Anton;line-height:.86;margin-top:22px}
+.score b{font-weight:400;font-size:250px;letter-spacing:-2px;
+  background:linear-gradient(180deg,#F6DE97 0%,#D4AF5A 55%,#A9812F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score i{font-style:normal;font-size:96px;color:rgba(230,196,112,.55)}
+.tier{font-family:'Archivo Black';font-size:50px;line-height:1.05;margin-top:16px;white-space:nowrap;max-width:720px}
+.leaves{display:flex;gap:10px;margin-top:22px}
+.leaves svg{width:46px;height:46px}
+.leaves .on{fill:#C8102E;filter:drop-shadow(0 0 6px rgba(200,16,46,.55))}
+.leaves .off{fill:none;stroke:rgba(230,196,112,.5);stroke-width:2.6;stroke-linejoin:round}
+.cta{position:absolute;left:68px;bottom:50px;display:flex;align-items:center;gap:18px}
+.cta span{background:#C8102E;color:#fff;font:800 24px/1 Inter;padding:15px 22px;border-radius:12px}
+.cta small{font:600 20px/1 Inter;color:rgba(255,255,255,.6)}
+.head{font-family:'Archivo Black';font-size:72px;line-height:1.02;letter-spacing:-.01em;margin-top:34px;max-width:720px}
+.meta{font:600 26px/1 Inter;color:#E6C470;margin-top:26px}
 """
 
 def card(lang, n):
     t = T[lang]
     if n == "x":
-        left = f'''<div class="head">{html.escape(t["title"][0])}<br>{html.escape(t["title"][1])}</div>
-          <div class="leaves" style="margin-top:34px">{"".join(leaf("off") for _ in range(10))}</div>
-'''
-        cta = t["cta"]
-        right_text = "<br>".join(html.escape(x) for x in t["meta"].split(" · "))
+        left = f'''<div class="q">{leaf("")}Citizenship Test Prep</div>
+          <div class="head">{html.escape(t["head"][0])}<br>{html.escape(t["head"][1])}</div>
+          <div class="leaves" style="margin-top:30px">{"".join(leaf("off") for _ in range(10))}</div>
+          <div class="meta">{html.escape(t["meta"])}</div>'''
+        mascot, cta, sub = "🍁", t["cta"], ""
     else:
-        tier = next(name for m, name in TIERS[lang] if n >= m)
-        left = f'''<div class="score"><b>{n}</b><i>/10</i></div>
+        _, tier, mascot = next(x for x in TIERS[lang] if n >= x[0])
+        left = f'''<div class="q">{leaf("")}{html.escape(t["q"])}</div>
+          <div class="score"><b>{n}</b><i>/10</i></div>
           <div class="tier" id="tier">{html.escape(tier)}</div>
           <div class="leaves">{"".join(leaf("on" if i < n else "off") for i in range(10))}</div>'''
-        cta = t["beat"]
-        right_text = f'{html.escape(t["title"][0])}<br>{html.escape(t["title"][1])}'
+        cta, sub = t["beat"], "Citizenship Test Prep"
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
-      <div class="l">{left}<div class="foot">{leaf("")}{html.escape(t["brand"])}</div></div>
-      <div class="r">{leaf("big")}<div class="t">{right_text}</div><div class="cta">{html.escape(cta)}</div></div>
-      <script>var e=document.getElementById("tier");if(e){{var s=54;while(e.scrollWidth>660&&s>30){{s-=2;e.style.fontSize=s+"px"}}}}</script>
+      <svg class="map" viewBox="0 0 700 560"><path class="glow" d="{MAP}"/><path class="c3" d="{MAP}"/><path class="c2" d="{MAP}"/><path class="c1" d="{MAP}"/></svg>
+      <div class="medal">{mascot}</div>
+      <div class="l">{left}</div>
+      <div class="cta"><span>{html.escape(cta)}</span><small>{html.escape(sub)}</small></div>
+      <script>var e=document.getElementById("tier");if(e){{var s=50;while(e.scrollWidth>720&&s>30){{s-=2;e.style.fontSize=s+"px"}}}}</script>
       </body></html>'''
 
-with tempfile.TemporaryDirectory() as tmp:
-    for lang in T:
-        for n in list(range(11)) + ["x"]:
-            src = os.path.join(tmp, f"{lang}-{n}.html")
-            open(src, "w").write(card(lang, n))
-            dst = os.path.join(out, f"og-quiz-{lang}-{n}.png")
-            subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--force-device-scale-factor=1",
-                            "--window-size=1200,630", f"--screenshot={dst}", "file://" + src], check=True, capture_output=True)
-print("ok")
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as tmp:
+        for lang in T:
+            for n in list(range(11)) + ["x"]:
+                src = os.path.join(tmp, f"{lang}-{n}.html")
+                open(src, "w").write(card(lang, n))
+                dst = os.path.join(out, f"og-quiz-{lang}-{n}.png")
+                subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--force-device-scale-factor=1",
+                                "--window-size=1200,630", f"--screenshot={dst}", "file://" + src], check=True, capture_output=True)
+    print("ok")
