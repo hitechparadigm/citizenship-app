@@ -37,7 +37,8 @@ export function userId(ev: Event): string {
 
 export function requireAdmin(ev: Event): string {
   const sub = userId(ev);
-  const groups = String(claims(ev)?.["cognito:groups"] ?? "");
+  // The claim arrives as "[admin other]" or "admin,other": match the exact group name, not a substring.
+  const groups = String(claims(ev)?.["cognito:groups"] ?? "").replace(/[\[\]]/g, "").split(/[\s,]+/);
   if (!groups.includes("admin")) throw new HttpError(403, "Admins only");
   return sub;
 }

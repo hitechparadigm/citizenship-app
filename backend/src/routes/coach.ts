@@ -64,7 +64,10 @@ export async function ask(ev: Event) {
   if (!MODEL) throw new HttpError(503, "The coach is not available right now.");
   const { messages = [], lang: rawLang = "en", questionId } = body<{ messages: { role: string; text: string }[]; lang?: string; questionId?: string }>(ev);
   const lang = rawLang === "fr" ? "fr" : "en";
-  const history = messages.filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.text === "string").slice(-MAX_TURNS);
+  if (!Array.isArray(messages)) throw new HttpError(400, "Ask a question");
+  // Every message is capped (earlier turns too), so a client can't send a huge history to run up the bill.
+  const history = messages.filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.text === "string")
+    .slice(-MAX_TURNS).map((m) => ({ role: m.role, text: m.text.slice(0, 1500) }));
   const last = history[history.length - 1];
   if (!last || last.role !== "user" || !last.text.trim()) throw new HttpError(400, "Ask a question");
   if (last.text.length > MAX_INPUT) throw new HttpError(400, `Please keep questions under ${MAX_INPUT} characters`);

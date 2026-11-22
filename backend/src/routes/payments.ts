@@ -171,7 +171,8 @@ export async function paypalCapture(ev: Event) {
 // The app calls Purchases.logIn(cognitoSub) so app_user_id === Cognito sub.
 export async function revenuecatWebhook(ev: Event) {
   const s = await secrets();
-  if ((ev.headers.authorization ?? "") !== s.REVENUECAT_WEBHOOK_AUTH) throw new HttpError(401, "Unauthorized");
+  const want = s.REVENUECAT_WEBHOOK_AUTH ?? "", got = ev.headers.authorization ?? "";
+  if (!real(want) || want.length < 24 || got.length !== want.length || !timingSafeEqual(Buffer.from(got), Buffer.from(want))) throw new HttpError(401, "Unauthorized");
   const { event } = body<any>(ev);
   const sub: string | undefined = event?.app_user_id;
   if (!sub || sub.startsWith("$RCAnonymousID")) return json(200, { ignored: true });

@@ -53,6 +53,18 @@ export class CitizenshipStack extends cdk.Stack {
     const webBucket = new s3.Bucket(this, "WebBucket", { blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL, enforceSSL: true });
     const adminBucket = new s3.Bucket(this, "AdminBucket", { blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL, enforceSSL: true });
 
+    // Security headers for the web app, landing pages and admin: HTTPS only (HSTS), no sniffing,
+    // no framing (clickjacking), no plugins, strict referrer.
+    const securityHeaders = new cloudfront.ResponseHeadersPolicy(this, "SecurityHeaders", {
+      securityHeadersBehavior: {
+        strictTransportSecurity: { accessControlMaxAge: cdk.Duration.days(730), includeSubdomains: true, override: true },
+        contentTypeOptions: { override: true },
+        frameOptions: { frameOption: cloudfront.HeadersFrameOption.DENY, override: true },
+        referrerPolicy: { referrerPolicy: cloudfront.HeadersReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN, override: true },
+        contentSecurityPolicy: { contentSecurityPolicy: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'", override: true },
+      },
+    });
+
     const spaRewrite = new cloudfront.Function(this, "SpaRewrite", {
       // "/" shows the landing page to new visitors (and search engines); people who have opened the app
       // (cookie app=1, or ?app=1 from a landing-page button) get the app. "/fr" is the French landing page.
@@ -73,6 +85,7 @@ export class CitizenshipStack extends cdk.Stack {
         origin: origins.S3BucketOrigin.withOriginAccessControl(webBucket),
         viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
         functionAssociations: [{ function: spaRewrite, eventType: cloudfront.FunctionEventType.VIEWER_REQUEST }],
+        responseHeadersPolicy: securityHeaders,
       },
       additionalBehaviors: {
         // Only free.json is public. full.json is reached through signed URLs from the API.
@@ -88,6 +101,7 @@ export class CitizenshipStack extends cdk.Stack {
       defaultBehavior: {
         origin: origins.S3BucketOrigin.withOriginAccessControl(adminBucket),
         viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+        responseHeadersPolicy: securityHeaders,
       },
     });
     const appUrl = props.appUrl ?? `https://${webDist.distributionDomainName}`;

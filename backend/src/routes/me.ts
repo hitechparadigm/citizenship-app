@@ -16,7 +16,7 @@ export async function getMe(ev: Event) {
   }
   const p = await premiumHere(ev, sub);
   return json(200, {
-    sub, email: c.email, admin: String(c["cognito:groups"] ?? "").includes("admin"),
+    sub, email: c.email, admin: String(c["cognito:groups"] ?? "").replace(/[\[\]]/g, "").split(/[\s,]+/).includes("admin"),
     premium: p.premium, entitled: p.entitled, premiumUntil: p.expiresAt, deviceLimit: p.deviceLimit, devices: p.devices,
   });
 }
@@ -52,6 +52,7 @@ export async function deleteMe(ev: Event) {
   const username = String(claims(ev)?.username ?? claims(ev)?.["cognito:username"] ?? sub);
   await deletePartition(`USER#${sub}`);
   await del("USERS", sub);
+  await del("FLAGS", sub);
   await cognito.send(new AdminDeleteUserCommand({ UserPoolId: process.env.USER_POOL_ID!, Username: username }));
   return json(200, { deleted: true });
 }
