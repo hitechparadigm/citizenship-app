@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Citizenship Test Prep","url":"https://d31t6jtzgsj844.cloudfront.net/","inLanguage":["en-CA","fr-CA"],"applicationCategory":"EducationalApplication","operatingSystem":"Web","description":"Practise for the Canadian citizenship test with 349 questions based on Discover Canada. Three free 20-question tests, no sign-up. Study in English or French."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this the official test?","acceptedAnswer":{"@type":"Answer","text":"No. This is an independent study app. It isn’t affiliated with Immigration, Refugees and Citizenship Canada (IRCC) or the Government of Canada. The only official study guide is Discover Canada, which is free on canada.ca."}},{"@type":"Question","name":"Where do the questions come from?","acceptedAnswer":{"@type":"Answer","text":"Every question is written from Discover Canada. The French questions are written from Découvrir le Canada, the guide’s official French edition, using its own wording. They aren’t machine translations."}},{"@type":"Question","name":"Can I switch between English and French?","acceptedAnswer":{"@type":"Answer","text":"Yes, at any time. The app starts in your phone or browser language, and one tap switches it."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Not for the free tests. Premium needs an account so your purchase and progress follow you to other devices."}},{"@type":"Question","name":"What does Premium cost?","acceptedAnswer":{"@type":"Answer","text":"$14.99 CAD, paid once. There is no subscription."}},{"@type":"Question","name":"Does it work on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs in any phone or computer browser today. iPhone and Android apps are on the way."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this the official test?","acceptedAnswer":{"@type":"Answer","text":"No. This is an independent study app. It isn’t affiliated with Immigration, Refugees and Citizenship Canada (IRCC) or the Government of Canada. The only official study guide is Discover Canada, which is free on canada.ca."}},{"@type":"Question","name":"Where do the questions come from?","acceptedAnswer":{"@type":"Answer","text":"Every question is written from Discover Canada. The French questions are written from Découvrir le Canada, the guide’s official French edition, using its own wording. They aren’t machine translations."}},{"@type":"Question","name":"Can I switch between English and French?","acceptedAnswer":{"@type":"Answer","text":"Yes, at any time. The app starts in your phone or browser language, and one tap switches it."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Not for the free tests. Premium needs an account so your purchase and progress follow you to other devices."}},{"@type":"Question","name":"What does Premium cost?","acceptedAnswer":{"@type":"Answer","text":"$14.99 CAD, paid once. There is no subscription."}},{"@type":"Question","name":"What if I don’t pass the test?","acceptedAnswer":{"@type":"Answer","text":"You get 3 chances to pass. Use the exam simulator to find your weak chapters before you try again."}},{"@type":"Question","name":"Does it work on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs in any phone or computer browser today. iPhone and Android apps are on the way."}}]}</script>
 <style>
 :root{
   --snow:#F3F5F6; --paper:#FFFFFF; --ink:#18212F; --slate:#566070; --frost:#DCE1E6;
@@ -108,6 +108,15 @@ h2{font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spac
 .gridcap{margin:14px 0 0;font-weight:700}
 .src{display:inline-block;margin-top:28px;font-size:15px;color:var(--slate)}
 
+/* how to prepare: a real sequence, so it's numbered */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:40px 0 0;padding:0;list-style:none;counter-reset:st}
+.steps li{position:relative;padding-top:64px}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;background:var(--maple);color:#fff;font-weight:800;font-size:20px}
+.steps li:not(:last-child):after{content:"";position:absolute;top:22px;left:56px;right:-20px;height:2px;background:var(--frost)}
+.steps h3{margin:0 0 8px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.steps p{margin:0;color:var(--slate)}
+
 /* plans */
 .plans{width:100%;border-collapse:collapse;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--frost)}
 .plans th,.plans td{padding:18px 22px;text-align:left;vertical-align:top;border-bottom:1px solid var(--frost)}
@@ -117,6 +126,7 @@ h2{font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spac
 .plans tbody th{font-weight:700}
 .plans tbody tr:last-child>*{border-bottom:0}
 .plans .col-p{background:#FDF5F6}
+.band .plans{box-shadow:inset 0 0 0 1px var(--frost)}
 .plan-name{font-weight:800;font-size:20px}
 .plan-price{display:block;margin-top:4px;font-weight:900;font-size:32px;letter-spacing:-.02em;line-height:1.1}
 .plan-price s{font-size:18px;font-weight:500;color:var(--slate);margin-left:6px}
@@ -147,18 +157,21 @@ h2{font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spac
 footer{padding:40px 0 56px;font-size:15px;color:var(--slate)}
 footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:baseline}
 footer p{margin:0;max-width:52em}
-footer nav{margin-left:auto;display:flex;gap:18px}
+footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
 
 @media (max-width:900px){
   .hero{padding:20px 0 64px}
   .hero .wrap,.test{grid-template-columns:1fr;gap:40px}
   section{padding:64px 0}
   .chapters{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .steps li{padding:0 0 0 64px}
+  .steps li:after{display:none}
 }
 @media (max-width:640px){
   body{font-size:16px}
   .lede{font-size:18px}
-  header .open{display:none}
+  header .open,header .qa{display:none}
   .q{font-size:20px}
   .facts dt{font-size:36px}
   /* the comparison table becomes stacked rows */
@@ -183,6 +196,7 @@ footer nav{margin-left:auto;display:flex;gap:18px}
   <div class="wrap">
     <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon fill="currentColor" points="32,2 35,10 40,8 38,21 46,13 48,17 57,15 53,26 60,29 46,39 48,44 34,41.5 33.3,58 30.700000000000003,58 30,41.5 16,44 18,39 4,29 11,26 7,15 16,17 18,13 26,21 24,8 29,10"/></svg><span>Citizenship Test Prep</span></a>
     <nav>
+      <a class="lang qa" href="/practice-questions/">Practice questions</a>
       <a class="lang" href="/fr/" hreflang="fr" lang="fr">Français</a>
       <a class="btn small open" href="/?app=1&lang=en">Open the app</a>
     </nav>
@@ -225,7 +239,14 @@ footer nav{margin-left:auto;display:flex;gap:18px}
   </div>
 </section>
 
-<section aria-labelledby="h-plans">
+<section aria-labelledby="h-steps">
+  <div class="wrap">
+    <h2 id="h-steps">How to prepare</h2>
+    <ol class="steps"><li><h3>Learn the guide</h3><p>Short lessons cover each chapter of Discover Canada. You can listen to them on the go.</p></li><li><h3>Practise by chapter</h3><p>Answer questions chapter by chapter. Every answer comes with an explanation from the guide.</p></li><li><h3>Take the exam simulator</h3><p>20 questions in 45 minutes, like the real test. When you pass it again and again, you’re ready.</p></li></ol>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-plans">
   <div class="wrap">
     <h2 id="h-plans">Start free. Unlock everything when you’re ready.</h2>
     <p class="sub">No subscription. Pay once and keep Premium.</p>
@@ -239,7 +260,7 @@ footer nav{margin-left:auto;display:flex;gap:18px}
   </div>
 </section>
 
-<section class="band" aria-labelledby="h-cov">
+<section aria-labelledby="h-cov">
   <div class="wrap">
     <h2 id="h-cov">Covers the whole guide</h2>
     <p class="sub">Questions and lessons follow the chapters of Discover Canada.</p>
@@ -248,10 +269,10 @@ footer nav{margin-left:auto;display:flex;gap:18px}
   </div>
 </section>
 
-<section aria-labelledby="h-faq">
+<section class="band" aria-labelledby="h-faq">
   <div class="wrap">
     <h2 id="h-faq">Questions</h2>
-    <div class="faq"><details><summary>Is this the official test?</summary><p>No. This is an independent study app. It isn’t affiliated with Immigration, Refugees and Citizenship Canada (IRCC) or the Government of Canada. The only official study guide is Discover Canada, which is free on canada.ca.</p></details><details><summary>Where do the questions come from?</summary><p>Every question is written from Discover Canada. The French questions are written from Découvrir le Canada, the guide’s official French edition, using its own wording. They aren’t machine translations.</p></details><details><summary>Can I switch between English and French?</summary><p>Yes, at any time. The app starts in your phone or browser language, and one tap switches it.</p></details><details><summary>Do I need an account?</summary><p>Not for the free tests. Premium needs an account so your purchase and progress follow you to other devices.</p></details><details><summary>What does Premium cost?</summary><p><span data-price>$14.99</span>, paid once. There is no subscription.</p></details><details><summary>Does it work on my phone?</summary><p>Yes. It runs in any phone or computer browser today. iPhone and Android apps are on the way.</p></details></div>
+    <div class="faq"><details><summary>Is this the official test?</summary><p>No. This is an independent study app. It isn’t affiliated with Immigration, Refugees and Citizenship Canada (IRCC) or the Government of Canada. The only official study guide is Discover Canada, which is free on canada.ca.</p></details><details><summary>Where do the questions come from?</summary><p>Every question is written from Discover Canada. The French questions are written from Découvrir le Canada, the guide’s official French edition, using its own wording. They aren’t machine translations.</p></details><details><summary>Can I switch between English and French?</summary><p>Yes, at any time. The app starts in your phone or browser language, and one tap switches it.</p></details><details><summary>Do I need an account?</summary><p>Not for the free tests. Premium needs an account so your purchase and progress follow you to other devices.</p></details><details><summary>What does Premium cost?</summary><p><span data-price>$14.99</span>, paid once. There is no subscription.</p></details><details><summary>What if I don’t pass the test?</summary><p>You get 3 chances to pass. Use the exam simulator to find your weak chapters before you try again.</p></details><details><summary>Does it work on my phone?</summary><p>Yes. It runs in any phone or computer browser today. iPhone and Android apps are on the way.</p></details></div>
   </div>
 </section>
 
@@ -267,7 +288,7 @@ footer nav{margin-left:auto;display:flex;gap:18px}
 <footer>
   <div class="wrap">
     <p>© 2026 Citizenship Test Prep. Independent study app. Not affiliated with the Government of Canada. Study notes and questions are original works based on Discover Canada (IRCC).</p>
-    <nav><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada.html" rel="noopener">Read Discover Canada</a></nav>
+    <nav><a href="/practice-questions/">Practice questions</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada.html" rel="noopener">Read Discover Canada</a></nav>
   </div>
 </footer>
 

@@ -15,6 +15,14 @@ const free = JSON.parse(readFileSync(join(root, "app/src/data/free.json"), "utf8
 const chapters = [...free.chapters].sort((a, b) => a.order - b.order);
 const nQ = free.counts?.questions ?? free.questions.length;
 const nL = free.counts?.lessons ?? 16;
+const seed = JSON.parse(readFileSync(join(root, "content/dist/seed.json"), "utf8"));
+const QA = (() => {
+  const pool = seed.questions.filter((q) => !q.freeSet && q.status !== "draft" && q.prompt.fr && q.options.every((o) => o.fr));
+  const by = {}; pool.sort((a, b) => a.id.localeCompare(b.id)).forEach((q) => (by[q.chapter] ??= []).push(q));
+  const out = []; let i = 0;
+  while (out.length < 50 && chapters.some((c) => by[c.id]?.[i])) { for (const c of chapters) if (by[c.id]?.[i] && out.length < 50) out.push(by[c.id][i]); i++; }
+  return out;
+})();
 const sample = free.questions.find((q) => q.chapter === "symbols") ?? free.questions[0];
 
 const GUIDE = {
@@ -62,12 +70,23 @@ const S = {
       ["Can I switch between English and French?", "Yes, at any time. The app starts in your phone or browser language, and one tap switches it."],
       ["Do I need an account?", "Not for the free tests. Premium needs an account so your purchase and progress follow you to other devices."],
       ["What does Premium cost?", "__PRICE__, paid once. There is no subscription."],
+      ["What if I don’t pass the test?", "You get 3 chances to pass. Use the exam simulator to find your weak chapters before you try again."],
       ["Does it work on my phone?", "Yes. It runs in any phone or computer browser today. iPhone and Android apps are on the way."],
     ],
     finalH: "Take your first practice test",
     finalP: "Twenty questions, then a full review of every answer.",
     foot: "Independent study app. Not affiliated with the Government of Canada. Study notes and questions are original works based on Discover Canada (IRCC).",
     guide: "Read Discover Canada", saleEnds: "Ends",
+    stepsH: "How to prepare",
+    steps: [["Learn the guide", "Short lessons cover each chapter of Discover Canada. You can listen to them on the go."],
+      ["Practise by chapter", "Answer questions chapter by chapter. Every answer comes with an explanation from the guide."],
+      ["Take the exam simulator", "20 questions in 45 minutes, like the real test. When you pass it again and again, you’re ready."]],
+    qaNav: "Practice questions", qaPath: "/practice-questions/",
+    qaH1: "Canadian citizenship test practice questions with answers",
+    qaIntro: "These questions are written from Discover Canada, the official study guide, in the same style as the real test. Pick an answer, then open it to check. The full bank and timed exam simulator are in the app.",
+    qaDesc: "Free Canadian citizenship test practice questions with answers and explanations, based on Discover Canada. Updated for the current test: 20 questions, 45 minutes, 15 to pass.",
+    show: "Show answer", answer: "Answer", qaMore: "Want more? The app has every question, lessons with audio and a timed exam simulator.",
+    home: "Home",
   },
   fr: {
     locale: "fr-CA", other: "en", otherName: "English", path: "/fr/",
@@ -104,12 +123,23 @@ const S = {
       ["Puis-je passer du français à l’anglais?", "Oui, en tout temps. L’application s’ouvre dans la langue de votre téléphone ou de votre navigateur, et un seul geste suffit pour changer."],
       ["Faut-il créer un compte?", "Pas pour les tests gratuits. Premium demande un compte pour que votre achat et vos progrès vous suivent sur vos autres appareils."],
       ["Combien coûte Premium?", "__PRICE__, en un seul paiement. Il n’y a pas d’abonnement."],
+      ["Que se passe-t-il si j’échoue à l’examen?", "Vous avez 3 chances de réussir. Le simulateur d’examen vous aide à repérer vos chapitres faibles avant de réessayer."],
       ["Est-ce que ça fonctionne sur mon téléphone?", "Oui. L’application fonctionne dès maintenant dans le navigateur de tout téléphone ou ordinateur. Les applications iPhone et Android s’en viennent."],
     ],
     finalH: "Faites votre premier test d’entraînement",
     finalP: "Vingt questions, puis la révision complète de chaque réponse.",
     foot: "Application d’étude indépendante, sans lien avec le gouvernement du Canada. Les notes d’étude et les questions sont des œuvres originales fondées sur Découvrir le Canada (IRCC).",
     guide: "Lire Découvrir le Canada", saleEnds: "Se termine le",
+    stepsH: "Comment se préparer",
+    steps: [["Apprenez le guide", "De courtes leçons couvrent chaque chapitre de Découvrir le Canada. Vous pouvez les écouter partout."],
+      ["Pratiquez par chapitre", "Répondez aux questions chapitre par chapitre. Chaque réponse est accompagnée d’une explication tirée du guide."],
+      ["Passez le simulateur d’examen", "20 questions en 45 minutes, comme le vrai examen. Quand vous le réussissez régulièrement, vous êtes prêt."]],
+    qaNav: "Questions d’entraînement", qaPath: "/fr/questions-pratique/",
+    qaH1: "Questions d’entraînement pour l’examen de citoyenneté canadienne, avec réponses",
+    qaIntro: "Ces questions sont rédigées à partir de Découvrir le Canada, le guide d’étude officiel, dans le même style que le vrai examen. Choisissez une réponse, puis ouvrez-la pour vérifier. Toutes les questions et le simulateur d’examen chronométré se trouvent dans l’application.",
+    qaDesc: "Questions d’entraînement gratuites pour l’examen de citoyenneté canadienne, avec réponses et explications, fondées sur Découvrir le Canada. Examen actuel : 20 questions, 45 minutes, 15 bonnes réponses pour réussir.",
+    show: "Voir la réponse", answer: "Réponse", qaMore: "Vous en voulez plus? L’application offre toutes les questions, des leçons audio et un simulateur d’examen chronométré.",
+    home: "Accueil",
   },
 };
 
@@ -123,43 +153,7 @@ const leafPts = (() => {
 })();
 const leaf = `<svg viewBox="0 0 64 64" aria-hidden="true"><polygon fill="currentColor" points="${leafPts}"/></svg>`;
 
-function page(lang) {
-  const t = S[lang];
-  const appHref = `/?app=1&lang=${lang}`;
-  const otherHref = S[t.other].path;
-  const canonical = appUrl + t.path;
-  const priceSpan = `<span data-price>${lang === "fr" ? "14,99 $" : "$14.99"}</span>`;
-  const cell = (v) => v === true ? `<span class="yes" aria-label="${t.yes}">✓</span>` : v === false ? `<span class="no" aria-label="${t.no}">—</span>` : esc(v);
-  const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: t.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace("__PRICE__", "$14.99 CAD") } })) };
-  const appLd = { "@context": "https://schema.org", "@type": "WebApplication", name: t.brand, url: canonical, inLanguage: ["en-CA", "fr-CA"], applicationCategory: "EducationalApplication", operatingSystem: "Web", description: t.desc };
-
-  return `<!doctype html>
-<html lang="${t.locale}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(t.title)}</title>
-<meta name="description" content="${esc(t.desc)}">
-<link rel="canonical" href="${canonical}">
-<link rel="alternate" hreflang="en-CA" href="${appUrl}/">
-<link rel="alternate" hreflang="fr-CA" href="${appUrl}/fr/">
-<link rel="alternate" hreflang="x-default" href="${appUrl}/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="${esc(t.h1)}">
-<meta property="og:description" content="${esc(t.desc)}">
-<meta property="og:url" content="${canonical}">
-<meta property="og:locale" content="${t.locale.replace("-", "_")}">
-<meta property="og:image" content="${appUrl}/landing/og-${lang}.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#C8102E">
-<link rel="icon" href="/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<script type="application/ld+json">${JSON.stringify(appLd)}</script>
-<script type="application/ld+json">${JSON.stringify(faqLd)}</script>
-<style>
-:root{
+const CSS = `:root{
   --snow:#F3F5F6; --paper:#FFFFFF; --ink:#18212F; --slate:#566070; --frost:#DCE1E6;
   --maple:#C8102E; --maple-deep:#A10C24; --maple-soft:#FBE7EA; --pass:#1E7F52; --pass-soft:#E3F2EA;
   --f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -243,6 +237,15 @@ h2{font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spac
 .gridcap{margin:14px 0 0;font-weight:700}
 .src{display:inline-block;margin-top:28px;font-size:15px;color:var(--slate)}
 
+/* how to prepare: a real sequence, so it's numbered */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:40px 0 0;padding:0;list-style:none;counter-reset:st}
+.steps li{position:relative;padding-top:64px}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;background:var(--maple);color:#fff;font-weight:800;font-size:20px}
+.steps li:not(:last-child):after{content:"";position:absolute;top:22px;left:56px;right:-20px;height:2px;background:var(--frost)}
+.steps h3{margin:0 0 8px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.steps p{margin:0;color:var(--slate)}
+
 /* plans */
 .plans{width:100%;border-collapse:collapse;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--frost)}
 .plans th,.plans td{padding:18px 22px;text-align:left;vertical-align:top;border-bottom:1px solid var(--frost)}
@@ -252,6 +255,7 @@ h2{font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spac
 .plans tbody th{font-weight:700}
 .plans tbody tr:last-child>*{border-bottom:0}
 .plans .col-p{background:#FDF5F6}
+.band .plans{box-shadow:inset 0 0 0 1px var(--frost)}
 .plan-name{font-weight:800;font-size:20px}
 .plan-price{display:block;margin-top:4px;font-weight:900;font-size:32px;letter-spacing:-.02em;line-height:1.1}
 .plan-price s{font-size:18px;font-weight:500;color:var(--slate);margin-left:6px}
@@ -282,18 +286,21 @@ h2{font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spac
 footer{padding:40px 0 56px;font-size:15px;color:var(--slate)}
 footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:baseline}
 footer p{margin:0;max-width:52em}
-footer nav{margin-left:auto;display:flex;gap:18px}
+footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
 
 @media (max-width:900px){
   .hero{padding:20px 0 64px}
   .hero .wrap,.test{grid-template-columns:1fr;gap:40px}
   section{padding:64px 0}
   .chapters{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .steps li{padding:0 0 0 64px}
+  .steps li:after{display:none}
 }
 @media (max-width:640px){
   body{font-size:16px}
   .lede{font-size:18px}
-  header .open{display:none}
+  header .open,header .qa{display:none}
   .q{font-size:20px}
   .facts dt{font-size:36px}
   /* the comparison table becomes stacked rows */
@@ -309,7 +316,45 @@ footer nav{margin-left:auto;display:flex;gap:18px}
   .slip{animation:rise .6s cubic-bezier(.2,.7,.2,1) .1s both}
   @keyframes rise{from{opacity:0;transform:translateY(16px) rotate(-.6deg)}to{opacity:1;transform:none}}
 }
-</style>
+`;
+
+function page(lang) {
+  const t = S[lang];
+  const appHref = `/?app=1&lang=${lang}`;
+  const otherHref = S[t.other].path;
+  const canonical = appUrl + t.path;
+  const priceSpan = `<span data-price>${lang === "fr" ? "14,99 $" : "$14.99"}</span>`;
+  const cell = (v) => v === true ? `<span class="yes" aria-label="${t.yes}">✓</span>` : v === false ? `<span class="no" aria-label="${t.no}">—</span>` : esc(v);
+  const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: t.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace("__PRICE__", "$14.99 CAD") } })) };
+  const appLd = { "@context": "https://schema.org", "@type": "WebApplication", name: t.brand, url: canonical, inLanguage: ["en-CA", "fr-CA"], applicationCategory: "EducationalApplication", operatingSystem: "Web", description: t.desc };
+
+  return `<!doctype html>
+<html lang="${t.locale}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(t.title)}</title>
+<meta name="description" content="${esc(t.desc)}">
+<link rel="canonical" href="${canonical}">
+<link rel="alternate" hreflang="en-CA" href="${appUrl}/">
+<link rel="alternate" hreflang="fr-CA" href="${appUrl}/fr/">
+<link rel="alternate" hreflang="x-default" href="${appUrl}/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(t.h1)}">
+<meta property="og:description" content="${esc(t.desc)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:locale" content="${t.locale.replace("-", "_")}">
+<meta property="og:image" content="${appUrl}/landing/og-${lang}.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">${JSON.stringify(appLd)}</script>
+<script type="application/ld+json">${JSON.stringify(faqLd)}</script>
+<style>
+${CSS}</style>
 </head>
 <body>
 <a class="skip" href="#main">${lang === "fr" ? "Aller au contenu" : "Skip to content"}</a>
@@ -318,6 +363,7 @@ footer nav{margin-left:auto;display:flex;gap:18px}
   <div class="wrap">
     <a class="brand" href="${t.path}">${leaf}<span>${t.brand}</span></a>
     <nav>
+      <a class="lang qa" href="${t.qaPath}">${t.qaNav}</a>
       <a class="lang" href="${otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a>
       <a class="btn small open" href="${appHref}">${t.open}</a>
     </nav>
@@ -360,7 +406,14 @@ footer nav{margin-left:auto;display:flex;gap:18px}
   </div>
 </section>
 
-<section aria-labelledby="h-plans">
+<section aria-labelledby="h-steps">
+  <div class="wrap">
+    <h2 id="h-steps">${t.stepsH}</h2>
+    <ol class="steps">${t.steps.map(([h, d]) => `<li><h3>${h}</h3><p>${d}</p></li>`).join("")}</ol>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-plans">
   <div class="wrap">
     <h2 id="h-plans">${t.plansH}</h2>
     <p class="sub">${t.plansP}</p>
@@ -374,7 +427,7 @@ footer nav{margin-left:auto;display:flex;gap:18px}
   </div>
 </section>
 
-<section class="band" aria-labelledby="h-cov">
+<section aria-labelledby="h-cov">
   <div class="wrap">
     <h2 id="h-cov">${t.covH}</h2>
     <p class="sub">${t.covP}</p>
@@ -383,7 +436,7 @@ footer nav{margin-left:auto;display:flex;gap:18px}
   </div>
 </section>
 
-<section aria-labelledby="h-faq">
+<section class="band" aria-labelledby="h-faq">
   <div class="wrap">
     <h2 id="h-faq">${t.faqH}</h2>
     <div class="faq">${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a).replace("__PRICE__", priceSpan)}</p></details>`).join("")}</div>
@@ -402,7 +455,7 @@ footer nav{margin-left:auto;display:flex;gap:18px}
 <footer>
   <div class="wrap">
     <p>© ${new Date().getFullYear()} ${t.brand}. ${t.foot}</p>
-    <nav><a href="${otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a><a href="${GUIDE[lang]}" rel="noopener">${t.guide}</a></nav>
+    <nav><a href="${t.qaPath}">${t.qaNav}</a><a href="${otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a><a href="${GUIDE[lang]}" rel="noopener">${t.guide}</a></nav>
   </div>
 </footer>
 
@@ -457,13 +510,79 @@ footer nav{margin-left:auto;display:flex;gap:18px}
 `;
 }
 
+function qaPage(lang) {
+  const t = S[lang], other = S[t.other];
+  const canonical = appUrl + t.qaPath;
+  const appHref = `/?app=1&lang=${lang}`;
+  const ld = { "@context": "https://schema.org", "@type": "Quiz", name: t.qaH1, inLanguage: t.locale, about: "Canadian citizenship test",
+    hasPart: QA.map((q) => ({ "@type": "Question", name: q.prompt[lang], acceptedAnswer: { "@type": "Answer", text: q.options[q.correct][lang] } })) };
+  const byCh = chapters.map((c) => [c, QA.filter((q) => q.chapter === c.id)]).filter(([, qs]) => qs.length);
+  let n = 0;
+  return `<!doctype html>
+<html lang="${t.locale}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(`${QA.length} ${t.qaH1.charAt(0).toLowerCase() + t.qaH1.slice(1)}`.replace(/^./, (c) => c.toUpperCase()))} | ${t.brand}</title>
+<meta name="description" content="${esc(t.qaDesc)}">
+<link rel="canonical" href="${canonical}">
+<link rel="alternate" hreflang="en-CA" href="${appUrl}${S.en.qaPath}">
+<link rel="alternate" hreflang="fr-CA" href="${appUrl}${S.fr.qaPath}">
+<meta property="og:title" content="${esc(t.qaH1)}">
+<meta property="og:description" content="${esc(t.qaDesc)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${appUrl}/landing/og-${lang}.png">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<style>${CSS}
+.qa-h1{font-size:clamp(34px,5vw,56px);line-height:1.02;margin-bottom:20px}
+.qa-list{list-style:none;margin:0;padding:0;max-width:760px}
+.qa-ch{font-size:26px;font-weight:800;margin:56px 0 8px;letter-spacing:-.015em}
+.qa-item{padding:24px 0;border-bottom:1px solid var(--frost)}
+.qa-item h3{margin:0 0 12px;font-size:20px;line-height:1.35;font-weight:700}
+.qa-item h3 span{color:var(--maple);margin-right:8px;font-variant-numeric:tabular-nums}
+.qa-item ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.qa-item ol li{display:flex;gap:10px}
+.qa-item ol li b{flex:none;width:22px;color:var(--slate)}
+.qa-item details summary{cursor:pointer;font-weight:700;color:var(--maple);width:max-content}
+.qa-item details p{margin:8px 0 0;padding:12px 14px;background:var(--pass-soft);border-radius:10px}
+.qa-more{margin:56px 0 0;max-width:760px;padding:28px;background:var(--paper);border-radius:20px;box-shadow:0 1px 0 var(--frost)}
+.qa-more p{margin:0 0 18px;font-size:19px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="${t.path}">${leaf}<span>${t.brand}</span></a>
+  <nav><a class="lang" href="${other.qaPath}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a><a class="btn small open" href="${appHref}">${t.open}</a></nav>
+</div></header>
+<main id="main"><div class="wrap" style="padding:32px 0 88px">
+  <h1 class="qa-h1">${esc(t.qaH1)}</h1>
+  <p class="sub" style="margin-bottom:0">${esc(t.qaIntro)}</p>
+  ${byCh.map(([c, qs]) => `<h2 class="qa-ch">${esc(c.title[lang])}</h2><ol class="qa-list">${qs.map((q) => { n++; return `<li class="qa-item"><h3><span>${n}.</span>${esc(q.prompt[lang])}</h3><ol>${q.options.map((o, i) => `<li><b>${L[i]}</b>${esc(o[lang])}</li>`).join("")}</ol><details><summary>${t.show}</summary><p><strong>${t.answer}: ${L[q.correct]}. ${esc(q.options[q.correct][lang])}</strong><br>${esc(q.explanation[lang])}</p></details></li>`; }).join("")}</ol>`).join("")}
+  <div class="qa-more"><p>${esc(t.qaMore)}</p><a class="btn" href="${appHref}">${t.cta}</a></div>
+</div></main>
+<footer><div class="wrap"><p>© ${new Date().getFullYear()} ${t.brand}. ${t.foot}</p>
+  <nav><a href="${t.path}">${t.home}</a><a href="${GUIDE[lang]}" rel="noopener">${t.guide}</a></nav></div></footer>
+</body>
+</html>
+`;
+}
+
 const outDir = join(root, "app/public/landing");
 mkdirSync(join(outDir, "fr"), { recursive: true });
 writeFileSync(join(outDir, "index.html"), page("en"));
 writeFileSync(join(outDir, "fr/index.html"), page("fr"));
+mkdirSync(join(outDir, "practice-questions"), { recursive: true }); mkdirSync(join(outDir, "fr/questions-pratique"), { recursive: true });
+writeFileSync(join(outDir, "practice-questions/index.html"), qaPage("en"));
+writeFileSync(join(outDir, "fr/questions-pratique/index.html"), qaPage("fr"));
 writeFileSync(join(root, "app/public/robots.txt"), `User-agent: *\nAllow: /\nDisallow: /purchase/\nDisallow: /auth\nSitemap: ${appUrl}/sitemap.xml\n`);
 writeFileSync(join(root, "app/public/sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
-  ["/", "/fr/"].map((p) => `  <url><loc>${appUrl}${p}</loc><xhtml:link rel="alternate" hreflang="en-CA" href="${appUrl}/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="${appUrl}/fr/"/></url>`).join("\n") +
+  [["/", "/", "/fr/"], ["/fr/", "/", "/fr/"], [S.en.qaPath, S.en.qaPath, S.fr.qaPath], [S.fr.qaPath, S.en.qaPath, S.fr.qaPath]]
+    .map(([p, en, fr]) => `  <url><loc>${appUrl}${p}</loc><xhtml:link rel="alternate" hreflang="en-CA" href="${appUrl}${en}"/><xhtml:link rel="alternate" hreflang="fr-CA" href="${appUrl}${fr}"/></url>`).join("\n") +
   `\n</urlset>\n`);
-console.log(`Landing page built for ${appUrl} (${nQ} questions, ${chapters.length} chapters)${apiUrl ? "" : " — no API URL, price will show the default"}`);
+console.log(`Landing page built for ${appUrl} (${nQ} questions, ${chapters.length} chapters, ${QA.length} on the practice page)${apiUrl ? "" : " — no API URL, price will show the default"}`);

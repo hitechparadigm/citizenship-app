@@ -62,6 +62,8 @@ export class CitizenshipStack extends cdk.Stack {
         `if(u==='/'||u==='/index.html'){r.uri=(c.app||q.app)?'/index.html':'/landing/index.html';return r;}` +
         `if(u==='/fr'||u==='/fr/'){r.uri='/landing/fr/index.html';return r;}` +
         `if(u==='/en'||u==='/en/'){r.uri='/landing/index.html';return r;}` +
+        `if(u==='/practice-questions'||u==='/practice-questions/'){r.uri='/landing/practice-questions/index.html';return r;}` +
+        `if(u==='/fr/questions-pratique'||u==='/fr/questions-pratique/'){r.uri='/landing/fr/questions-pratique/index.html';return r;}` +
         `if(u.indexOf('.')===-1){r.uri='/index.html';}return r;}`),
     });
     const webDist = new cloudfront.Distribution(this, "WebDist", {

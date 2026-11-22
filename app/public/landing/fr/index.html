@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Citizenship Test Prep","url":"https://d31t6jtzgsj844.cloudfront.net/fr/","inLanguage":["en-CA","fr-CA"],"applicationCategory":"EducationalApplication","operatingSystem":"Web","description":"Préparez l’examen de citoyenneté canadienne avec 349 questions fondées sur Découvrir le Canada. Trois tests gratuits de 20 questions, sans inscription. En français ou en anglais."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Est-ce l’examen officiel?","acceptedAnswer":{"@type":"Answer","text":"Non. Il s’agit d’une application d’étude indépendante, sans lien avec Immigration, Réfugiés et Citoyenneté Canada (IRCC) ni avec le gouvernement du Canada. Le seul guide d’étude officiel est Découvrir le Canada, offert gratuitement sur canada.ca."}},{"@type":"Question","name":"D’où viennent les questions?","acceptedAnswer":{"@type":"Answer","text":"Chaque question est rédigée à partir de Découvrir le Canada, l’édition française officielle du guide, avec ses propres termes. Ce ne sont pas des traductions automatiques."}},{"@type":"Question","name":"Puis-je passer du français à l’anglais?","acceptedAnswer":{"@type":"Answer","text":"Oui, en tout temps. L’application s’ouvre dans la langue de votre téléphone ou de votre navigateur, et un seul geste suffit pour changer."}},{"@type":"Question","name":"Faut-il créer un compte?","acceptedAnswer":{"@type":"Answer","text":"Pas pour les tests gratuits. Premium demande un compte pour que votre achat et vos progrès vous suivent sur vos autres appareils."}},{"@type":"Question","name":"Combien coûte Premium?","acceptedAnswer":{"@type":"Answer","text":"$14.99 CAD, en un seul paiement. Il n’y a pas d’abonnement."}},{"@type":"Question","name":"Est-ce que ça fonctionne sur mon téléphone?","acceptedAnswer":{"@type":"Answer","text":"Oui. L’application fonctionne dès maintenant dans le navigateur de tout téléphone ou ordinateur. Les applications iPhone et Android s’en viennent."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Est-ce l’examen officiel?","acceptedAnswer":{"@type":"Answer","text":"Non. Il s’agit d’une application d’étude indépendante, sans lien avec Immigration, Réfugiés et Citoyenneté Canada (IRCC) ni avec le gouvernement du Canada. Le seul guide d’étude officiel est Découvrir le Canada, offert gratuitement sur canada.ca."}},{"@type":"Question","name":"D’où viennent les questions?","acceptedAnswer":{"@type":"Answer","text":"Chaque question est rédigée à partir de Découvrir le Canada, l’édition française officielle du guide, avec ses propres termes. Ce ne sont pas des traductions automatiques."}},{"@type":"Question","name":"Puis-je passer du français à l’anglais?","acceptedAnswer":{"@type":"Answer","text":"Oui, en tout temps. L’application s’ouvre dans la langue de votre téléphone ou de votre navigateur, et un seul geste suffit pour changer."}},{"@type":"Question","name":"Faut-il créer un compte?","acceptedAnswer":{"@type":"Answer","text":"Pas pour les tests gratuits. Premium demande un compte pour que votre achat et vos progrès vous suivent sur vos autres appareils."}},{"@type":"Question","name":"Combien coûte Premium?","acceptedAnswer":{"@type":"Answer","text":"$14.99 CAD, en un seul paiement. Il n’y a pas d’abonnement."}},{"@type":"Question","name":"Que se passe-t-il si j’échoue à l’examen?","acceptedAnswer":{"@type":"Answer","text":"Vous avez 3 chances de réussir. Le simulateur d’examen vous aide à repérer vos chapitres faibles avant de réessayer."}},{"@type":"Question","name":"Est-ce que ça fonctionne sur mon téléphone?","acceptedAnswer":{"@type":"Answer","text":"Oui. L’application fonctionne dès maintenant dans le navigateur de tout téléphone ou ordinateur. Les applications iPhone et Android s’en viennent."}}]}</script>
 <style>
 :root{
   --snow:#F3F5F6; --paper:#FFFFFF; --ink:#18212F; --slate:#566070; --frost:#DCE1E6;
@@ -108,6 +108,15 @@ h2{font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spac
 .gridcap{margin:14px 0 0;font-weight:700}
 .src{display:inline-block;margin-top:28px;font-size:15px;color:var(--slate)}
 
+/* how to prepare: a real sequence, so it's numbered */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:40px 0 0;padding:0;list-style:none;counter-reset:st}
+.steps li{position:relative;padding-top:64px}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;background:var(--maple);color:#fff;font-weight:800;font-size:20px}
+.steps li:not(:last-child):after{content:"";position:absolute;top:22px;left:56px;right:-20px;height:2px;background:var(--frost)}
+.steps h3{margin:0 0 8px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.steps p{margin:0;color:var(--slate)}
+
 /* plans */
 .plans{width:100%;border-collapse:collapse;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--frost)}
 .plans th,.plans td{padding:18px 22px;text-align:left;vertical-align:top;border-bottom:1px solid var(--frost)}
@@ -117,6 +126,7 @@ h2{font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spac
 .plans tbody th{font-weight:700}
 .plans tbody tr:last-child>*{border-bottom:0}
 .plans .col-p{background:#FDF5F6}
+.band .plans{box-shadow:inset 0 0 0 1px var(--frost)}
 .plan-name{font-weight:800;font-size:20px}
 .plan-price{display:block;margin-top:4px;font-weight:900;font-size:32px;letter-spacing:-.02em;line-height:1.1}
 .plan-price s{font-size:18px;font-weight:500;color:var(--slate);margin-left:6px}
@@ -147,18 +157,21 @@ h2{font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spac
 footer{padding:40px 0 56px;font-size:15px;color:var(--slate)}
 footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:baseline}
 footer p{margin:0;max-width:52em}
-footer nav{margin-left:auto;display:flex;gap:18px}
+footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
 
 @media (max-width:900px){
   .hero{padding:20px 0 64px}
   .hero .wrap,.test{grid-template-columns:1fr;gap:40px}
   section{padding:64px 0}
   .chapters{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .steps li{padding:0 0 0 64px}
+  .steps li:after{display:none}
 }
 @media (max-width:640px){
   body{font-size:16px}
   .lede{font-size:18px}
-  header .open{display:none}
+  header .open,header .qa{display:none}
   .q{font-size:20px}
   .facts dt{font-size:36px}
   /* the comparison table becomes stacked rows */
@@ -183,6 +196,7 @@ footer nav{margin-left:auto;display:flex;gap:18px}
   <div class="wrap">
     <a class="brand" href="/fr/"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon fill="currentColor" points="32,2 35,10 40,8 38,21 46,13 48,17 57,15 53,26 60,29 46,39 48,44 34,41.5 33.3,58 30.700000000000003,58 30,41.5 16,44 18,39 4,29 11,26 7,15 16,17 18,13 26,21 24,8 29,10"/></svg><span>Citizenship Test Prep</span></a>
     <nav>
+      <a class="lang qa" href="/fr/questions-pratique/">Questions d’entraînement</a>
       <a class="lang" href="/" hreflang="en" lang="en">English</a>
       <a class="btn small open" href="/?app=1&lang=fr">Ouvrir l’application</a>
     </nav>
@@ -225,7 +239,14 @@ footer nav{margin-left:auto;display:flex;gap:18px}
   </div>
 </section>
 
-<section aria-labelledby="h-plans">
+<section aria-labelledby="h-steps">
+  <div class="wrap">
+    <h2 id="h-steps">Comment se préparer</h2>
+    <ol class="steps"><li><h3>Apprenez le guide</h3><p>De courtes leçons couvrent chaque chapitre de Découvrir le Canada. Vous pouvez les écouter partout.</p></li><li><h3>Pratiquez par chapitre</h3><p>Répondez aux questions chapitre par chapitre. Chaque réponse est accompagnée d’une explication tirée du guide.</p></li><li><h3>Passez le simulateur d’examen</h3><p>20 questions en 45 minutes, comme le vrai examen. Quand vous le réussissez régulièrement, vous êtes prêt.</p></li></ol>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-plans">
   <div class="wrap">
     <h2 id="h-plans">Commencez gratuitement. Débloquez tout quand vous êtes prêt.</h2>
     <p class="sub">Aucun abonnement. Un seul paiement et Premium est à vous.</p>
@@ -239,7 +260,7 @@ footer nav{margin-left:auto;display:flex;gap:18px}
   </div>
 </section>
 
-<section class="band" aria-labelledby="h-cov">
+<section aria-labelledby="h-cov">
   <div class="wrap">
     <h2 id="h-cov">Tout le guide, chapitre par chapitre</h2>
     <p class="sub">Les questions et les leçons suivent les chapitres de Découvrir le Canada.</p>
@@ -248,10 +269,10 @@ footer nav{margin-left:auto;display:flex;gap:18px}
   </div>
 </section>
 
-<section aria-labelledby="h-faq">
+<section class="band" aria-labelledby="h-faq">
   <div class="wrap">
     <h2 id="h-faq">Questions fréquentes</h2>
-    <div class="faq"><details><summary>Est-ce l’examen officiel?</summary><p>Non. Il s’agit d’une application d’étude indépendante, sans lien avec Immigration, Réfugiés et Citoyenneté Canada (IRCC) ni avec le gouvernement du Canada. Le seul guide d’étude officiel est Découvrir le Canada, offert gratuitement sur canada.ca.</p></details><details><summary>D’où viennent les questions?</summary><p>Chaque question est rédigée à partir de Découvrir le Canada, l’édition française officielle du guide, avec ses propres termes. Ce ne sont pas des traductions automatiques.</p></details><details><summary>Puis-je passer du français à l’anglais?</summary><p>Oui, en tout temps. L’application s’ouvre dans la langue de votre téléphone ou de votre navigateur, et un seul geste suffit pour changer.</p></details><details><summary>Faut-il créer un compte?</summary><p>Pas pour les tests gratuits. Premium demande un compte pour que votre achat et vos progrès vous suivent sur vos autres appareils.</p></details><details><summary>Combien coûte Premium?</summary><p><span data-price>14,99 $</span>, en un seul paiement. Il n’y a pas d’abonnement.</p></details><details><summary>Est-ce que ça fonctionne sur mon téléphone?</summary><p>Oui. L’application fonctionne dès maintenant dans le navigateur de tout téléphone ou ordinateur. Les applications iPhone et Android s’en viennent.</p></details></div>
+    <div class="faq"><details><summary>Est-ce l’examen officiel?</summary><p>Non. Il s’agit d’une application d’étude indépendante, sans lien avec Immigration, Réfugiés et Citoyenneté Canada (IRCC) ni avec le gouvernement du Canada. Le seul guide d’étude officiel est Découvrir le Canada, offert gratuitement sur canada.ca.</p></details><details><summary>D’où viennent les questions?</summary><p>Chaque question est rédigée à partir de Découvrir le Canada, l’édition française officielle du guide, avec ses propres termes. Ce ne sont pas des traductions automatiques.</p></details><details><summary>Puis-je passer du français à l’anglais?</summary><p>Oui, en tout temps. L’application s’ouvre dans la langue de votre téléphone ou de votre navigateur, et un seul geste suffit pour changer.</p></details><details><summary>Faut-il créer un compte?</summary><p>Pas pour les tests gratuits. Premium demande un compte pour que votre achat et vos progrès vous suivent sur vos autres appareils.</p></details><details><summary>Combien coûte Premium?</summary><p><span data-price>14,99 $</span>, en un seul paiement. Il n’y a pas d’abonnement.</p></details><details><summary>Que se passe-t-il si j’échoue à l’examen?</summary><p>Vous avez 3 chances de réussir. Le simulateur d’examen vous aide à repérer vos chapitres faibles avant de réessayer.</p></details><details><summary>Est-ce que ça fonctionne sur mon téléphone?</summary><p>Oui. L’application fonctionne dès maintenant dans le navigateur de tout téléphone ou ordinateur. Les applications iPhone et Android s’en viennent.</p></details></div>
   </div>
 </section>
 
@@ -267,7 +288,7 @@ footer nav{margin-left:auto;display:flex;gap:18px}
 <footer>
   <div class="wrap">
     <p>© 2026 Citizenship Test Prep. Application d’étude indépendante, sans lien avec le gouvernement du Canada. Les notes d’étude et les questions sont des œuvres originales fondées sur Découvrir le Canada (IRCC).</p>
-    <nav><a href="/" hreflang="en" lang="en">English</a><a href="https://www.canada.ca/fr/immigration-refugies-citoyennete/organisation/publications-guides/decouvrir-canada.html" rel="noopener">Lire Découvrir le Canada</a></nav>
+    <nav><a href="/fr/questions-pratique/">Questions d’entraînement</a><a href="/" hreflang="en" lang="en">English</a><a href="https://www.canada.ca/fr/immigration-refugies-citoyennete/organisation/publications-guides/decouvrir-canada.html" rel="noopener">Lire Découvrir le Canada</a></nav>
   </div>
 </footer>
 
