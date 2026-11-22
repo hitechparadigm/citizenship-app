@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T19:19:09.004Z",
+  "version": "2026-11-22T19:28:18.528Z",
   "chapters": [
     {
       "id": "rights",
@@ -404,25 +404,31 @@
       "id": "q_343641f9aa",
       "chapter": "rights",
       "prompt": {
-        "en": "In what year was the Canadian Charter of Rights and Freedoms added to the Constitution?"
+        "en": "In what year was the Canadian Charter of Rights and Freedoms added to the Constitution?",
+        "fr": "En quelle année la Charte canadienne des droits et libertés a-t-elle été ajoutée à la Constitution?"
       },
       "options": [
         {
-          "en": "1931"
+          "en": "1931",
+          "fr": "1931"
         },
         {
-          "en": "1960"
+          "en": "1960",
+          "fr": "1960"
         },
         {
-          "en": "1867"
+          "en": "1867",
+          "fr": "1867"
         },
         {
-          "en": "1982"
+          "en": "1982",
+          "fr": "1982"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The Charter was entrenched in the Constitution of Canada in 1982."
+        "en": "The Charter was entrenched in the Constitution of Canada in 1982.",
+        "fr": "La Charte a été enchâssée dans la Constitution du Canada en 1982."
       },
       "freeSet": 1,
       "status": "published"
@@ -431,25 +437,31 @@
       "id": "q_9af74ca8a2",
       "chapter": "rights",
       "prompt": {
-        "en": "Which document, signed in England in 1215, is the foundation of many Canadian freedoms?"
+        "en": "Which document, signed in England in 1215, is the foundation of many Canadian freedoms?",
+        "fr": "Quel document, signé en Angleterre en 1215, est à l'origine de nombreuses libertés canadiennes?"
       },
       "options": [
         {
-          "en": "The Quebec Act"
+          "en": "The Quebec Act",
+          "fr": "L'Acte de Québec"
         },
         {
-          "en": "The Statute of Westminster"
+          "en": "The Statute of Westminster",
+          "fr": "Le Statut de Westminster"
         },
         {
-          "en": "Magna Carta"
+          "en": "Magna Carta",
+          "fr": "La Magna Carta (Grande Charte des libertés)"
         },
         {
-          "en": "The Royal Proclamation"
+          "en": "The Royal Proclamation",
+          "fr": "La Proclamation royale"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Canadian law has roots in Magna Carta (the Great Charter of Freedoms), signed in 1215."
+        "en": "Canadian law has roots in Magna Carta (the Great Charter of Freedoms), signed in 1215.",
+        "fr": "Le droit canadien s'inspire de la Magna Carta, aussi appelée Grande Charte des libertés, signée en 1215."
       },
       "freeSet": 2,
       "status": "published"
@@ -458,25 +470,31 @@
       "id": "q_d43cd72cb2",
       "chapter": "rights",
       "prompt": {
-        "en": "What does 'habeas corpus' protect?"
+        "en": "What does 'habeas corpus' protect?",
+        "fr": "Que protège l'habeas corpus?"
       },
       "options": [
         {
-          "en": "The right to a free education"
+          "en": "The right to a free education",
+          "fr": "Le droit à l'éducation gratuite"
         },
         {
-          "en": "The right to challenge unlawful detention by the state"
+          "en": "The right to challenge unlawful detention by the state",
+          "fr": "Le droit de contester la légalité d'une détention par l'État"
         },
         {
-          "en": "The right to own property"
+          "en": "The right to own property",
+          "fr": "Le droit d'être propriétaire"
         },
         {
-          "en": "The right to vote in secret"
+          "en": "The right to vote in secret",
+          "fr": "Le droit de voter en secret"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Habeas corpus is the right of a detained person to challenge their detention before a court."
+        "en": "Habeas corpus is the right of a detained person to challenge their detention before a court.",
+        "fr": "L'habeas corpus est le droit de contester la légalité d'une détention par l'État; il vient de la common law anglaise."
       },
       "freeSet": 3,
       "status": "published"
@@ -485,25 +503,31 @@
       "id": "q_7ee943b254",
       "chapter": "rights",
       "prompt": {
-        "en": "Which of these is a fundamental freedom protected by the Charter?"
+        "en": "Which of these is a fundamental freedom protected by the Charter?",
+        "fr": "Laquelle de ces libertés est une liberté fondamentale protégée par la Charte?"
       },
       "options": [
         {
-          "en": "Freedom from jury duty"
+          "en": "Freedom from jury duty",
+          "fr": "Le droit de refuser de faire partie d'un jury"
         },
         {
-          "en": "Freedom from paying taxes"
+          "en": "Freedom from paying taxes",
+          "fr": "Le droit de ne pas payer d'impôts"
         },
         {
-          "en": "Freedom of peaceful assembly"
+          "en": "Freedom of peaceful assembly",
+          "fr": "La liberté de réunion pacifique"
         },
         {
-          "en": "Freedom to drive without a licence"
+          "en": "Freedom to drive without a licence",
+          "fr": "Le droit de conduire sans permis"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Fundamental freedoms include conscience and religion; thought, belief, opinion and expression; peaceful assembly; and association."
+        "en": "Fundamental freedoms include conscience and religion; thought, belief, opinion and expression; peaceful assembly; and association.",
+        "fr": "Les libertés fondamentales comprennent la liberté de conscience et de religion; de pensée, de croyance, d'opinion et d'expression; de réunion pacifique; et d'association."
       },
       "freeSet": 1,
       "status": "published"
@@ -512,25 +536,31 @@
       "id": "q_92b3c937b4",
       "chapter": "rights",
       "prompt": {
-        "en": "What do 'mobility rights' allow Canadians to do?"
+        "en": "What do 'mobility rights' allow Canadians to do?",
+        "fr": "Que permet la liberté de circulation et d'établissement?"
       },
       "options": [
         {
-          "en": "Live and work anywhere in Canada, and enter and leave the country freely"
+          "en": "Live and work anywhere in Canada, and enter and leave the country freely",
+          "fr": "Vivre et travailler n'importe où au Canada, entrer au pays et en sortir librement"
         },
         {
-          "en": "Move to any country without a passport"
+          "en": "Move to any country without a passport",
+          "fr": "S'installer dans n'importe quel pays sans passeport"
         },
         {
-          "en": "Drive in any country"
+          "en": "Drive in any country",
+          "fr": "Conduire dans n'importe quel pays"
         },
         {
-          "en": "Change provinces only with permission"
+          "en": "Change provinces only with permission",
+          "fr": "Changer de province seulement avec une permission"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Mobility rights let Canadians live and work anywhere in Canada, enter and leave Canada freely, and apply for a passport."
+        "en": "Mobility rights let Canadians live and work anywhere in Canada, enter and leave Canada freely, and apply for a passport.",
+        "fr": "Les Canadiens peuvent vivre et travailler où ils veulent au Canada, entrer au pays et en sortir librement et demander un passeport."
       },
       "freeSet": 2,
       "status": "published"
@@ -539,25 +569,31 @@
       "id": "q_9fd54d0bac",
       "chapter": "rights",
       "prompt": {
-        "en": "Which of the following is a responsibility of Canadian citizens?"
+        "en": "Which of the following is a responsibility of Canadian citizens?",
+        "fr": "Laquelle de ces responsabilités incombe aux citoyens canadiens?"
       },
       "options": [
         {
-          "en": "Owning a home"
+          "en": "Owning a home",
+          "fr": "Être propriétaire d'une maison"
         },
         {
-          "en": "Joining the military"
+          "en": "Joining the military",
+          "fr": "S'enrôler dans l'armée"
         },
         {
-          "en": "Belonging to a political party"
+          "en": "Belonging to a political party",
+          "fr": "Être membre d'un parti politique"
         },
         {
-          "en": "Serving on a jury when called"
+          "en": "Serving on a jury when called",
+          "fr": "Faire partie d'un jury lorsqu'on y est appelé"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Citizen responsibilities include obeying the law, serving on a jury, voting, helping others, and protecting heritage and the environment."
+        "en": "Citizen responsibilities include obeying the law, serving on a jury, voting, helping others, and protecting heritage and the environment.",
+        "fr": "Les responsabilités des citoyens comprennent le respect des lois, la participation à un jury, le vote, l'aide aux autres et la protection du patrimoine et de l'environnement."
       },
       "freeSet": 3,
       "status": "published"
@@ -566,25 +602,31 @@
       "id": "q_5f214dddb5",
       "chapter": "rights",
       "prompt": {
-        "en": "Is military service compulsory in Canada?"
+        "en": "Is military service compulsory in Canada?",
+        "fr": "Le service militaire est-il obligatoire au Canada?"
       },
       "options": [
         {
-          "en": "Only during elections"
+          "en": "Only during elections",
+          "fr": "Seulement pendant les élections"
         },
         {
-          "en": "Yes, for all men aged 18 to 25"
+          "en": "Yes, for all men aged 18 to 25",
+          "fr": "Oui, pour tous les hommes de 18 à 25 ans"
         },
         {
-          "en": "No, but serving in the Canadian Forces is a noble way to contribute"
+          "en": "No, but serving in the Canadian Forces is a noble way to contribute",
+          "fr": "Non, mais servir dans les Forces canadiennes est une noble façon de contribuer"
         },
         {
-          "en": "Yes, for all citizens for one year"
+          "en": "Yes, for all citizens for one year",
+          "fr": "Oui, pour tous les citoyens pendant un an"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "There is no compulsory military service in Canada; serving is voluntary and honourable."
+        "en": "There is no compulsory military service in Canada; serving is voluntary and honourable.",
+        "fr": "Il n'y a pas de service militaire obligatoire au Canada; servir dans les Forces canadiennes est un choix noble et une excellente carrière."
       },
       "freeSet": 3,
       "status": "published"
@@ -593,25 +635,31 @@
       "id": "q_e329920c66",
       "chapter": "rights",
       "prompt": {
-        "en": "Who must Canadians swear or affirm allegiance to in the Oath of Citizenship?"
+        "en": "Who must Canadians swear or affirm allegiance to in the Oath of Citizenship?",
+        "fr": "À qui les Canadiens jurent-ils ou affirment-ils allégeance dans le serment de citoyenneté?"
       },
       "options": [
         {
-          "en": "The Prime Minister"
+          "en": "The Prime Minister",
+          "fr": "Au premier ministre"
         },
         {
-          "en": "The Chief Justice"
+          "en": "The Chief Justice",
+          "fr": "Au juge en chef"
         },
         {
-          "en": "The Governor General"
+          "en": "The Governor General",
+          "fr": "Au gouverneur général"
         },
         {
-          "en": "The King of Canada, His Majesty King Charles the Third"
+          "en": "The King of Canada, His Majesty King Charles the Third",
+          "fr": "Au roi du Canada, Sa Majesté le roi Charles Trois"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "New citizens swear or affirm faithful allegiance to the Sovereign, King Charles III, King of Canada."
+        "en": "New citizens swear or affirm faithful allegiance to the Sovereign, King Charles III, King of Canada.",
+        "fr": "Les nouveaux citoyens jurent ou affirment solennellement fidélité et allégeance au souverain, le roi Charles III, roi du Canada."
       },
       "freeSet": null,
       "status": "published"
@@ -620,25 +668,31 @@
       "id": "q_c5176705f6",
       "chapter": "rights",
       "prompt": {
-        "en": "In Canada, are men and women equal under the law?"
+        "en": "In Canada, are men and women equal under the law?",
+        "fr": "Au Canada, les hommes et les femmes sont-ils égaux devant la loi?"
       },
       "options": [
         {
-          "en": "Yes"
+          "en": "Yes",
+          "fr": "Oui"
         },
         {
-          "en": "Only in some provinces"
+          "en": "Only in some provinces",
+          "fr": "Seulement dans certaines provinces"
         },
         {
-          "en": "Only in federal matters"
+          "en": "Only in federal matters",
+          "fr": "Seulement dans les affaires fédérales"
         },
         {
-          "en": "No"
+          "en": "No",
+          "fr": "Non"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Men and women are equal under the law in Canada."
+        "en": "Men and women are equal under the law in Canada.",
+        "fr": "Au Canada, les hommes et les femmes sont égaux devant la loi."
       },
       "freeSet": null,
       "status": "published"
@@ -647,25 +701,31 @@
       "id": "q_cabfd357bb",
       "chapter": "rights",
       "prompt": {
-        "en": "What do 'Peace, Order and Good Government' refer to?"
+        "en": "What do 'Peace, Order and Good Government' refer to?",
+        "fr": "À quoi les mots « paix, ordre et bon gouvernement » font-ils référence?"
       },
       "options": [
         {
-          "en": "The motto on the Canadian flag"
+          "en": "The motto on the Canadian flag",
+          "fr": "À la devise inscrite sur le drapeau canadien"
         },
         {
-          "en": "The title of the national anthem"
+          "en": "The title of the national anthem",
+          "fr": "Au titre de l'hymne national"
         },
         {
-          "en": "The oath taken by police officers"
+          "en": "The oath taken by police officers",
+          "fr": "Au serment des policiers"
         },
         {
-          "en": "Key words in the Constitution Act, 1867, describing Canada's commitment to orderly government"
+          "en": "Key words in the Constitution Act, 1867, describing Canada's commitment to orderly government",
+          "fr": "À des mots clés de l'Acte de l'Amérique du Nord britannique de 1867 exprimant l'engagement du Canada envers un gouvernement ordonné"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The phrase comes from the Constitution Act, 1867 and expresses Canadians' commitment to orderly, good government."
+        "en": "The phrase comes from the Constitution Act, 1867 and expresses Canadians' commitment to orderly, good government.",
+        "fr": "Nos institutions maintiennent un engagement envers la paix, l'ordre et le bon gouvernement, énoncés en 1867 dans l'Acte de l'Amérique du Nord britannique."
       },
       "freeSet": null,
       "status": "published"
@@ -674,25 +734,31 @@
       "id": "q_161ebf009e",
       "chapter": "who",
       "prompt": {
-        "en": "What are the three main groups of Aboriginal (Indigenous) peoples in Canada?"
+        "en": "What are the three main groups of Aboriginal (Indigenous) peoples in Canada?",
+        "fr": "Quels sont les trois principaux groupes de peuples autochtones au Canada?"
       },
       "options": [
         {
-          "en": "Inuit, Acadians and Métis"
+          "en": "Inuit, Acadians and Métis",
+          "fr": "Les Inuits, les Acadiens et les Métis"
         },
         {
-          "en": "Cree, Mohawk and Haida"
+          "en": "Cree, Mohawk and Haida",
+          "fr": "Les Cris, les Mohawks et les Haïdas"
         },
         {
-          "en": "First Nations, Inuit and Métis"
+          "en": "First Nations, Inuit and Métis",
+          "fr": "Les Premières Nations, les Inuits et les Métis"
         },
         {
-          "en": "First Nations, Acadians and Loyalists"
+          "en": "First Nations, Acadians and Loyalists",
+          "fr": "Les Premières Nations, les Acadiens et les loyalistes"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The Constitution recognizes three groups: First Nations (formerly 'Indians'), Inuit and Métis."
+        "en": "The Constitution recognizes three groups: First Nations (formerly 'Indians'), Inuit and Métis.",
+        "fr": "Le terme « peuples autochtones » désigne trois groupes distincts : les Premières Nations (autrefois appelés « Indiens »), les Inuits et les Métis."
       },
       "freeSet": 2,
       "status": "published"
@@ -701,25 +767,31 @@
       "id": "q_5be9ece9f2",
       "chapter": "who",
       "prompt": {
-        "en": "What does the word 'Inuit' mean in Inuktitut?"
+        "en": "What does the word 'Inuit' mean in Inuktitut?",
+        "fr": "Que signifie le mot « Inuit » en inuktitut?"
       },
       "options": [
         {
-          "en": "Village"
+          "en": "Village",
+          "fr": "Village"
         },
         {
-          "en": "The people"
+          "en": "The people",
+          "fr": "Le peuple"
         },
         {
-          "en": "Northern lights"
+          "en": "Northern lights",
+          "fr": "Aurores boréales"
         },
         {
-          "en": "Our land"
+          "en": "Our land",
+          "fr": "Notre terre"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Inuit means 'the people' in the Inuktitut language."
+        "en": "Inuit means 'the people' in the Inuktitut language.",
+        "fr": "« Inuit » signifie « le peuple » en inuktitut."
       },
       "freeSet": 3,
       "status": "published"
@@ -728,25 +800,31 @@
       "id": "q_58e66a641e",
       "chapter": "who",
       "prompt": {
-        "en": "Who are the Métis?"
+        "en": "Who are the Métis?",
+        "fr": "Qui sont les Métis?"
       },
       "options": [
         {
-          "en": "Inuit living in Nunavut"
+          "en": "Inuit living in Nunavut",
+          "fr": "Des Inuits du Nunavut"
         },
         {
-          "en": "Loyalists who came from the United States"
+          "en": "Loyalists who came from the United States",
+          "fr": "Des loyalistes venus des États-Unis"
         },
         {
-          "en": "French settlers in the Maritimes"
+          "en": "French settlers in the Maritimes",
+          "fr": "Des colons français des Maritimes"
         },
         {
-          "en": "A distinct people of mixed Indigenous and European ancestry"
+          "en": "A distinct people of mixed Indigenous and European ancestry",
+          "fr": "Un peuple distinct d'ascendance mixte autochtone et européenne"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The Métis are a distinct people of mixed Aboriginal and European ancestry; most live in the Prairie provinces and speak Michif."
+        "en": "The Métis are a distinct people of mixed Aboriginal and European ancestry; most live in the Prairie provinces and speak Michif.",
+        "fr": "Les Métis sont un peuple distinct d'ascendance mixte autochtone et européenne; la majorité vit dans les Prairies et parle le michif."
       },
       "freeSet": 1,
       "status": "published"
@@ -755,25 +833,31 @@
       "id": "q_66c1b968da",
       "chapter": "who",
       "prompt": {
-        "en": "What are Canada's two official languages?"
+        "en": "What are Canada's two official languages?",
+        "fr": "Quelles sont les deux langues officielles du Canada?"
       },
       "options": [
         {
-          "en": "English and Inuktitut"
+          "en": "English and Inuktitut",
+          "fr": "L'anglais et l'inuktitut"
         },
         {
-          "en": "English and French"
+          "en": "English and French",
+          "fr": "L'anglais et le français"
         },
         {
-          "en": "English and Spanish"
+          "en": "English and Spanish",
+          "fr": "L'anglais et l'espagnol"
         },
         {
-          "en": "French and Cree"
+          "en": "French and Cree",
+          "fr": "Le français et le cri"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "English and French are Canada's official languages, with equal status in Parliament and federal government."
+        "en": "English and French are Canada's official languages, with equal status in Parliament and federal government.",
+        "fr": "L'anglais et le français sont les langues officielles du Canada et ont un statut égal au Parlement et dans l'ensemble du gouvernement fédéral."
       },
       "freeSet": 2,
       "status": "published"
@@ -782,25 +866,31 @@
       "id": "q_dac8b1d3a0",
       "chapter": "who",
       "prompt": {
-        "en": "Who are the Acadians?"
+        "en": "Who are the Acadians?",
+        "fr": "Qui sont les Acadiens?"
       },
       "options": [
         {
-          "en": "Loyalists who settled in New Brunswick"
+          "en": "Loyalists who settled in New Brunswick",
+          "fr": "Des loyalistes établis au Nouveau-Brunswick"
         },
         {
-          "en": "Descendants of Scottish settlers in Nova Scotia"
+          "en": "Descendants of Scottish settlers in Nova Scotia",
+          "fr": "Les descendants de colons écossais de la Nouvelle-Écosse"
         },
         {
-          "en": "Inuit of northern Quebec"
+          "en": "Inuit of northern Quebec",
+          "fr": "Des Inuits du nord du Québec"
         },
         {
-          "en": "Descendants of French colonists who began settling in the Maritimes in 1604"
+          "en": "Descendants of French colonists who began settling in the Maritimes in 1604",
+          "fr": "Les descendants des colons français établis dans les Maritimes à partir de 1604"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Acadians descend from French colonists who settled in what is now the Maritime provinces from 1604."
+        "en": "Acadians descend from French colonists who settled in what is now the Maritime provinces from 1604.",
+        "fr": "Les Acadiens descendent des colons français qui ont commencé à s'établir dans les provinces maritimes actuelles en 1604."
       },
       "freeSet": 3,
       "status": "published"
@@ -809,25 +899,31 @@
       "id": "q_bdf43ce0e0",
       "chapter": "who",
       "prompt": {
-        "en": "What was the 'Great Upheaval'?"
+        "en": "What was the 'Great Upheaval'?",
+        "fr": "Qu'est-ce que le « Grand Dérangement »?"
       },
       "options": [
         {
-          "en": "The Klondike Gold Rush"
+          "en": "The Klondike Gold Rush",
+          "fr": "La ruée vers l'or du Klondike"
         },
         {
-          "en": "The 1837 rebellions"
+          "en": "The 1837 rebellions",
+          "fr": "Les rébellions de 1837"
         },
         {
-          "en": "The deportation of Acadians from their homeland between 1755 and 1763"
+          "en": "The deportation of Acadians from their homeland between 1755 and 1763",
+          "fr": "La déportation des Acadiens de leur terre natale entre 1755 et 1763"
         },
         {
-          "en": "The construction of the railway"
+          "en": "The construction of the railway",
+          "fr": "La construction du chemin de fer"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "During the Great Upheaval, more than two-thirds of Acadians were deported by the British."
+        "en": "During the Great Upheaval, more than two-thirds of Acadians were deported by the British.",
+        "fr": "Pendant le Grand Dérangement, plus des deux tiers des Acadiens ont été déportés de leur terre natale."
       },
       "freeSet": 1,
       "status": "published"
@@ -836,25 +932,31 @@
       "id": "q_1a318dd2b8",
       "chapter": "who",
       "prompt": {
-        "en": "In 2008, what did the federal government formally apologize for?"
+        "en": "In 2008, what did the federal government formally apologize for?",
+        "fr": "En 2008, pour quoi le gouvernement fédéral a-t-il présenté des excuses officielles?"
       },
       "options": [
         {
-          "en": "The residential school system for Indigenous children"
+          "en": "The residential school system for Indigenous children",
+          "fr": "Le système des pensionnats pour enfants autochtones"
         },
         {
-          "en": "The War of 1812"
+          "en": "The War of 1812",
+          "fr": "La guerre de 1812"
         },
         {
-          "en": "The deportation of the Acadians"
+          "en": "The deportation of the Acadians",
+          "fr": "La déportation des Acadiens"
         },
         {
-          "en": "The Chinese head tax only"
+          "en": "The Chinese head tax only",
+          "fr": "Seulement la taxe d'entrée imposée aux Chinois"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "In 2008 Ottawa formally apologized to former students of residential schools, which separated Indigenous children from their families."
+        "en": "In 2008 Ottawa formally apologized to former students of residential schools, which separated Indigenous children from their families.",
+        "fr": "En 2008, Ottawa a présenté des excuses officielles aux anciens élèves des pensionnats, qui ont imposé des souffrances aux enfants autochtones."
       },
       "freeSet": null,
       "status": "published"
@@ -863,25 +965,31 @@
       "id": "q_aa35e1a849",
       "chapter": "who",
       "prompt": {
-        "en": "Which law, passed in 1969, made English and French Canada's official languages?"
+        "en": "Which law, passed in 1969, made English and French Canada's official languages?",
+        "fr": "Quelle loi, adoptée en 1969, garantit les services en français et en anglais au gouvernement fédéral?"
       },
       "options": [
         {
-          "en": "The Quebec Act"
+          "en": "The Quebec Act",
+          "fr": "L'Acte de Québec"
         },
         {
-          "en": "The Constitution Act, 1867"
+          "en": "The Constitution Act, 1867",
+          "fr": "La Loi constitutionnelle de 1867"
         },
         {
-          "en": "The Multiculturalism Act"
+          "en": "The Multiculturalism Act",
+          "fr": "La Loi sur le multiculturalisme"
         },
         {
-          "en": "The Official Languages Act"
+          "en": "The Official Languages Act",
+          "fr": "La Loi sur les langues officielles"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The Official Languages Act (1969) gave English and French equal status in the federal government."
+        "en": "The Official Languages Act (1969) gave English and French equal status in the federal government.",
+        "fr": "La Loi sur les langues officielles (1969) établit l'égalité du français et de l'anglais au Parlement et au gouvernement du Canada."
       },
       "freeSet": null,
       "status": "published"
@@ -890,25 +998,31 @@
       "id": "q_88181b6692",
       "chapter": "who",
       "prompt": {
-        "en": "What did the House of Commons recognize about Quebecers in 2006?"
+        "en": "What did the House of Commons recognize about Quebecers in 2006?",
+        "fr": "Qu'a reconnu la Chambre des communes au sujet des Québécois en 2006?"
       },
       "options": [
         {
-          "en": "That Quebec is an independent country"
+          "en": "That Quebec is an independent country",
+          "fr": "Que le Québec est un pays indépendant"
         },
         {
-          "en": "That they form a nation within a united Canada"
+          "en": "That they form a nation within a united Canada",
+          "fr": "Qu'ils forment une nation au sein d'un Canada uni"
         },
         {
-          "en": "That French is the only official language"
+          "en": "That French is the only official language",
+          "fr": "Que le français est la seule langue officielle"
         },
         {
-          "en": "That Quebec has its own army"
+          "en": "That Quebec has its own army",
+          "fr": "Que le Québec a sa propre armée"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "In 2006 the House of Commons recognized that the Québécois form a nation within a united Canada."
+        "en": "In 2006 the House of Commons recognized that the Québécois form a nation within a united Canada.",
+        "fr": "En 2006, la Chambre des communes a reconnu que les Québécois forment une nation au sein d'un Canada uni."
       },
       "freeSet": null,
       "status": "published"
@@ -917,25 +1031,31 @@
       "id": "q_d191a9bbb8",
       "chapter": "who",
       "prompt": {
-        "en": "Which three founding peoples are described in Canada's history?"
+        "en": "Which three founding peoples are described in Canada's history?",
+        "fr": "Quels sont les trois peuples fondateurs du Canada?"
       },
       "options": [
         {
-          "en": "British, American and French"
+          "en": "British, American and French",
+          "fr": "Les Britanniques, les Américains et les Français"
         },
         {
-          "en": "Aboriginal, Dutch and French"
+          "en": "Aboriginal, Dutch and French",
+          "fr": "Les Autochtones, les Néerlandais et les Français"
         },
         {
-          "en": "Aboriginal, French and British"
+          "en": "Aboriginal, French and British",
+          "fr": "Les Autochtones, les Français et les Britanniques"
         },
         {
-          "en": "French, Spanish and British"
+          "en": "French, Spanish and British",
+          "fr": "Les Français, les Espagnols et les Britanniques"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Canada's three founding peoples are Aboriginal, French and British."
+        "en": "Canada's three founding peoples are Aboriginal, French and British.",
+        "fr": "Pour comprendre ce que signifie être Canadien, il faut connaître nos trois peuples fondateurs : autochtone, français et britannique."
       },
       "freeSet": null,
       "status": "published"
@@ -944,25 +1064,31 @@
       "id": "q_e6389c1c01",
       "chapter": "history",
       "prompt": {
-        "en": "Who were the first Europeans to reach Canada, about 1,000 years ago?"
+        "en": "Who were the first Europeans to reach Canada, about 1,000 years ago?",
+        "fr": "Qui sont les premiers Européens arrivés au Canada, il y a environ 1 000 ans?"
       },
       "options": [
         {
-          "en": "The French"
+          "en": "The French",
+          "fr": "Les Français"
         },
         {
-          "en": "The Portuguese"
+          "en": "The Portuguese",
+          "fr": "Les Portugais"
         },
         {
-          "en": "The British"
+          "en": "The British",
+          "fr": "Les Britanniques"
         },
         {
-          "en": "The Vikings"
+          "en": "The Vikings",
+          "fr": "Les Vikings"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Norse Vikings from Iceland and Greenland reached Labrador and Newfoundland; their settlement at L'Anse aux Meadows is a World Heritage Site."
+        "en": "Norse Vikings from Iceland and Greenland reached Labrador and Newfoundland; their settlement at L'Anse aux Meadows is a World Heritage Site.",
+        "fr": "Les Vikings venus d'Islande ont atteint le Labrador et Terre-Neuve; les vestiges de leur établissement, l'Anse aux Meadows, sont un site du patrimoine mondial."
       },
       "freeSet": 3,
       "status": "published"
@@ -971,25 +1097,31 @@
       "id": "q_d14dbff935",
       "chapter": "history",
       "prompt": {
-        "en": "Who was the first explorer to map Canada's Atlantic shore, in 1497?"
+        "en": "Who was the first explorer to map Canada's Atlantic shore, in 1497?",
+        "fr": "Quel explorateur a été le premier à cartographier la côte atlantique du Canada, en 1497?"
       },
       "options": [
         {
-          "en": "Samuel de Champlain"
+          "en": "Samuel de Champlain",
+          "fr": "Samuel de Champlain"
         },
         {
-          "en": "Henry Hudson"
+          "en": "Henry Hudson",
+          "fr": "Henry Hudson"
         },
         {
-          "en": "John Cabot"
+          "en": "John Cabot",
+          "fr": "Jean Cabot"
         },
         {
-          "en": "Jacques Cartier"
+          "en": "Jacques Cartier",
+          "fr": "Jacques Cartier"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "John Cabot, an Italian sailing for England, mapped the Atlantic shore in 1497."
+        "en": "John Cabot, an Italian sailing for England, mapped the Atlantic shore in 1497.",
+        "fr": "Jean Cabot, un Italien immigré en Angleterre, a été le premier à dresser la carte de la côte Est du Canada en 1497."
       },
       "freeSet": 1,
       "status": "published"
@@ -998,25 +1130,31 @@
       "id": "q_64d9a37540",
       "chapter": "history",
       "prompt": {
-        "en": "Where does the name 'Canada' come from?"
+        "en": "Where does the name 'Canada' come from?",
+        "fr": "D'où vient le nom « Canada »?"
       },
       "options": [
         {
-          "en": "A Cree word for 'land of lakes'"
+          "en": "A Cree word for 'land of lakes'",
+          "fr": "D'un mot cri qui signifie « pays des lacs »"
         },
         {
-          "en": "The Iroquoian word 'kanata', meaning village"
+          "en": "The Iroquoian word 'kanata', meaning village",
+          "fr": "Du mot iroquoien « kanata », qui signifie village"
         },
         {
-          "en": "The name of a British king"
+          "en": "The name of a British king",
+          "fr": "Du nom d'un roi britannique"
         },
         {
-          "en": "A French word for 'north'"
+          "en": "A French word for 'north'",
+          "fr": "D'un mot français qui signifie « nord »"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Jacques Cartier heard the Iroquoian word 'kanata' (village); by the 1550s 'Canada' appeared on maps."
+        "en": "Jacques Cartier heard the Iroquoian word 'kanata' (village); by the 1550s 'Canada' appeared on maps.",
+        "fr": "Jacques Cartier a entendu le mot iroquoien « kanata » (village); dans les années 1550, le nom « Canada » apparaissait sur les cartes."
       },
       "freeSet": 2,
       "status": "published"
@@ -1025,25 +1163,31 @@
       "id": "q_ca8918bee0",
       "chapter": "history",
       "prompt": {
-        "en": "Who explored the St. Lawrence River and claimed land for the King of France between 1534 and 1542?"
+        "en": "Who explored the St. Lawrence River and claimed land for the King of France between 1534 and 1542?",
+        "fr": "Qui a exploré le fleuve Saint-Laurent et revendiqué des terres pour le roi de France entre 1534 et 1542?"
       },
       "options": [
         {
-          "en": "Jacques Cartier"
+          "en": "Jacques Cartier",
+          "fr": "Jacques Cartier"
         },
         {
-          "en": "John Cabot"
+          "en": "John Cabot",
+          "fr": "Jean Cabot"
         },
         {
-          "en": "Pierre Radisson"
+          "en": "Pierre Radisson",
+          "fr": "Pierre Radisson"
         },
         {
-          "en": "La Salle"
+          "en": "La Salle",
+          "fr": "Cavelier de La Salle"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Jacques Cartier made three voyages and was the first European to explore the St. Lawrence River."
+        "en": "Jacques Cartier made three voyages and was the first European to explore the St. Lawrence River.",
+        "fr": "Jacques Cartier a fait trois voyages et a été le premier Européen à explorer le fleuve Saint-Laurent."
       },
       "freeSet": 3,
       "status": "published"
@@ -1052,25 +1196,31 @@
       "id": "q_8086ad30f9",
       "chapter": "history",
       "prompt": {
-        "en": "Who founded Quebec City in 1608?"
+        "en": "Who founded Quebec City in 1608?",
+        "fr": "Qui a fondé la ville de Québec en 1608?"
       },
       "options": [
         {
-          "en": "Samuel de Champlain"
+          "en": "Samuel de Champlain",
+          "fr": "Samuel de Champlain"
         },
         {
-          "en": "Comte de Frontenac"
+          "en": "Comte de Frontenac",
+          "fr": "Le comte de Frontenac"
         },
         {
-          "en": "Jacques Cartier"
+          "en": "Jacques Cartier",
+          "fr": "Jacques Cartier"
         },
         {
-          "en": "Louis Riel"
+          "en": "Louis Riel",
+          "fr": "Louis Riel"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Samuel de Champlain founded the fortress of Quebec in 1608."
+        "en": "Samuel de Champlain founded the fortress of Quebec in 1608.",
+        "fr": "En 1608, Samuel de Champlain a construit une forteresse à l'emplacement actuel de la ville de Québec."
       },
       "freeSet": 1,
       "status": "published"
@@ -1079,25 +1229,31 @@
       "id": "q_dcbb1bdc12",
       "chapter": "history",
       "prompt": {
-        "en": "Which company was granted exclusive trading rights in the Hudson Bay region in 1670?"
+        "en": "Which company was granted exclusive trading rights in the Hudson Bay region in 1670?",
+        "fr": "Quelle compagnie a reçu en 1670 des droits commerciaux exclusifs dans la région de la baie d'Hudson?"
       },
       "options": [
         {
-          "en": "The Canadian Pacific Railway"
+          "en": "The Canadian Pacific Railway",
+          "fr": "Le Canadien Pacifique"
         },
         {
-          "en": "The East India Company"
+          "en": "The East India Company",
+          "fr": "La Compagnie des Indes orientales"
         },
         {
-          "en": "The Hudson's Bay Company"
+          "en": "The Hudson's Bay Company",
+          "fr": "La Compagnie de la Baie d'Hudson"
         },
         {
-          "en": "The North West Company"
+          "en": "The North West Company",
+          "fr": "La Compagnie du Nord-Ouest"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "King Charles II granted the Hudson's Bay Company exclusive trading rights over the Hudson Bay watershed in 1670."
+        "en": "King Charles II granted the Hudson's Bay Company exclusive trading rights over the Hudson Bay watershed in 1670.",
+        "fr": "En 1670, le roi Charles II a accordé à la Compagnie de la Baie d'Hudson l'exclusivité du commerce dans le bassin de la baie d'Hudson."
       },
       "freeSet": 2,
       "status": "published"
@@ -1106,25 +1262,31 @@
       "id": "q_45a13597b6",
       "chapter": "history",
       "prompt": {
-        "en": "What happened at the Battle of the Plains of Abraham in 1759?"
+        "en": "What happened at the Battle of the Plains of Abraham in 1759?",
+        "fr": "Que s'est-il passé lors de la bataille des plaines d'Abraham en 1759?"
       },
       "options": [
         {
-          "en": "The French defeated the British at Montreal"
+          "en": "The French defeated the British at Montreal",
+          "fr": "Les Français ont vaincu les Britanniques à Montréal"
         },
         {
-          "en": "Canada defeated the United States"
+          "en": "Canada defeated the United States",
+          "fr": "Le Canada a vaincu les États-Unis"
         },
         {
-          "en": "The Métis defeated the Canadian militia"
+          "en": "The Métis defeated the Canadian militia",
+          "fr": "Les Métis ont vaincu la milice canadienne"
         },
         {
-          "en": "The British defeated the French at Quebec City"
+          "en": "The British defeated the French at Quebec City",
+          "fr": "Les Britanniques ont vaincu les Français à Québec"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "British forces under Wolfe defeated the French under Montcalm, ending France's empire in America."
+        "en": "British forces under Wolfe defeated the French under Montcalm, ending France's empire in America.",
+        "fr": "Les Britanniques de Wolfe ont vaincu les Français de Montcalm, ce qui a marqué la fin de l'empire français en Amérique."
       },
       "freeSet": null,
       "status": "published"
@@ -1133,25 +1295,31 @@
       "id": "q_ff843eded9",
       "chapter": "history",
       "prompt": {
-        "en": "What did the Quebec Act of 1774 do?"
+        "en": "What did the Quebec Act of 1774 do?",
+        "fr": "Qu'a fait l'Acte de Québec de 1774?"
       },
       "options": [
         {
-          "en": "Abolished slavery"
+          "en": "Abolished slavery",
+          "fr": "Il a aboli l'esclavage"
         },
         {
-          "en": "Allowed religious freedom for Catholics and restored French civil law"
+          "en": "Allowed religious freedom for Catholics and restored French civil law",
+          "fr": "Il a accordé la liberté religieuse aux catholiques et rétabli le droit civil français"
         },
         {
-          "en": "Created Upper and Lower Canada"
+          "en": "Created Upper and Lower Canada",
+          "fr": "Il a créé le Haut-Canada et le Bas-Canada"
         },
         {
-          "en": "United Canada into one province"
+          "en": "United Canada into one province",
+          "fr": "Il a uni le Canada en une seule province"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "The Quebec Act accommodated French Canadians: religious freedom for Catholics, French civil law and British criminal law."
+        "en": "The Quebec Act accommodated French Canadians: religious freedom for Catholics, French civil law and British criminal law.",
+        "fr": "L'Acte de Québec permettait aux catholiques de pratiquer leur religion et d'occuper des charges publiques, rétablissait le droit civil français et maintenait le droit criminel britannique."
       },
       "freeSet": null,
       "status": "published"
@@ -1160,25 +1328,31 @@
       "id": "q_71a5d5d7f6",
       "chapter": "history",
       "prompt": {
-        "en": "Who were the United Empire Loyalists?"
+        "en": "Who were the United Empire Loyalists?",
+        "fr": "Qui étaient les loyalistes de l'Empire-Uni?"
       },
       "options": [
         {
-          "en": "French settlers who stayed after 1759"
+          "en": "French settlers who stayed after 1759",
+          "fr": "Des colons français restés après 1759"
         },
         {
-          "en": "Soldiers in the War of 1812"
+          "en": "Soldiers in the War of 1812",
+          "fr": "Des soldats de la guerre de 1812"
         },
         {
-          "en": "People who stayed loyal to the Crown and left the U.S. after the American Revolution"
+          "en": "People who stayed loyal to the Crown and left the U.S. after the American Revolution",
+          "fr": "Des personnes fidèles à la Couronne qui ont quitté les États-Unis après la Révolution américaine"
         },
         {
-          "en": "Fur traders of the North West Company"
+          "en": "Fur traders of the North West Company",
+          "fr": "Des marchands de fourrures de la Compagnie du Nord-Ouest"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "More than 40,000 Loyalists resettled in Nova Scotia and Quebec after the American Revolution."
+        "en": "More than 40,000 Loyalists resettled in Nova Scotia and Quebec after the American Revolution.",
+        "fr": "Plus de 40 000 loyalistes se sont établis en Nouvelle-Écosse et au Québec après la Révolution américaine."
       },
       "freeSet": null,
       "status": "published"
@@ -1187,25 +1361,31 @@
       "id": "q_f1577004e4",
       "chapter": "history",
       "prompt": {
-        "en": "What did the Constitutional Act of 1791 do?"
+        "en": "What did the Constitutional Act of 1791 do?",
+        "fr": "Qu'a fait l'Acte constitutionnel de 1791?"
       },
       "options": [
         {
-          "en": "Gave women the right to vote"
+          "en": "Gave women the right to vote",
+          "fr": "Il a donné le droit de vote aux femmes"
         },
         {
-          "en": "Divided the Province of Quebec into Upper Canada and Lower Canada"
+          "en": "Divided the Province of Quebec into Upper Canada and Lower Canada",
+          "fr": "Il a divisé la Province de Québec en Haut-Canada et Bas-Canada"
         },
         {
-          "en": "Ended the fur trade"
+          "en": "Ended the fur trade",
+          "fr": "Il a mis fin à la traite des fourrures"
         },
         {
-          "en": "Created the Dominion of Canada"
+          "en": "Created the Dominion of Canada",
+          "fr": "Il a créé le Dominion du Canada"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "The 1791 Act created Upper Canada (later Ontario) and Lower Canada (later Quebec), each with an elected assembly."
+        "en": "The 1791 Act created Upper Canada (later Ontario) and Lower Canada (later Quebec), each with an elected assembly.",
+        "fr": "L'Acte constitutionnel de 1791 a créé le Haut-Canada (futur Ontario) et le Bas-Canada (futur Québec), chacun doté d'une assemblée élue."
       },
       "freeSet": null,
       "status": "published"
@@ -1214,25 +1394,31 @@
       "id": "q_5ae071a459",
       "chapter": "history",
       "prompt": {
-        "en": "Which was the first province (colony) to move toward abolishing slavery, in 1793?"
+        "en": "Which was the first province (colony) to move toward abolishing slavery, in 1793?",
+        "fr": "Quelle province (colonie) a été la première à s'engager vers l'abolition de l'esclavage, en 1793?"
       },
       "options": [
         {
-          "en": "Prince Edward Island"
+          "en": "Prince Edward Island",
+          "fr": "L'Île-du-Prince-Édouard"
         },
         {
-          "en": "Upper Canada"
+          "en": "Upper Canada",
+          "fr": "Le Haut-Canada"
         },
         {
-          "en": "Nova Scotia"
+          "en": "Nova Scotia",
+          "fr": "La Nouvelle-Écosse"
         },
         {
-          "en": "Lower Canada"
+          "en": "Lower Canada",
+          "fr": "Le Bas-Canada"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Under Lieutenant Governor John Graves Simcoe, Upper Canada moved to abolish slavery in 1793."
+        "en": "Under Lieutenant Governor John Graves Simcoe, Upper Canada moved to abolish slavery in 1793.",
+        "fr": "Sous le lieutenant-gouverneur John Graves Simcoe, le Haut-Canada a été la première province de l'Empire à s'engager vers l'abolition de l'esclavage, en 1793."
       },
       "freeSet": null,
       "status": "published"
@@ -1241,25 +1427,31 @@
       "id": "q_601b1afefe",
       "chapter": "history",
       "prompt": {
-        "en": "In what year was slavery abolished throughout the British Empire?"
+        "en": "In what year was slavery abolished throughout the British Empire?",
+        "fr": "En quelle année l'esclavage a-t-il été aboli dans tout l'Empire britannique?"
       },
       "options": [
         {
-          "en": "1812"
+          "en": "1812",
+          "fr": "1812"
         },
         {
-          "en": "1867"
+          "en": "1867",
+          "fr": "1867"
         },
         {
-          "en": "1793"
+          "en": "1793",
+          "fr": "1793"
         },
         {
-          "en": "1833"
+          "en": "1833",
+          "fr": "1833"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Slavery was abolished throughout the British Empire in 1833."
+        "en": "Slavery was abolished throughout the British Empire in 1833.",
+        "fr": "Le Parlement britannique a aboli l'esclavage dans tout l'Empire en 1833."
       },
       "freeSet": null,
       "status": "published"
@@ -1268,25 +1460,31 @@
       "id": "q_7a90318e71",
       "chapter": "history",
       "prompt": {
-        "en": "During the War of 1812, who captured Detroit and is remembered as a hero in defending Canada?"
+        "en": "During the War of 1812, who captured Detroit and is remembered as a hero in defending Canada?",
+        "fr": "Pendant la guerre de 1812, qui s'est emparé de Détroit et est resté un héros de la défense du Canada?"
       },
       "options": [
         {
-          "en": "Major-General Sir Isaac Brock"
+          "en": "Major-General Sir Isaac Brock",
+          "fr": "Le major-général sir Isaac Brock"
         },
         {
-          "en": "General James Wolfe"
+          "en": "General James Wolfe",
+          "fr": "Le général James Wolfe"
         },
         {
-          "en": "Sir Sam Steele"
+          "en": "Sir Sam Steele",
+          "fr": "Sir Sam Steele"
         },
         {
-          "en": "Sir John A. Macdonald"
+          "en": "Sir John A. Macdonald",
+          "fr": "Sir John A. Macdonald"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Brock led the capture of Detroit but was killed at the Battle of Queenston Heights."
+        "en": "Brock led the capture of Detroit but was killed at the Battle of Queenston Heights.",
+        "fr": "Brock s'est emparé de Détroit, mais il a été tué à la bataille de Queenston Heights."
       },
       "freeSet": null,
       "status": "published"
@@ -1295,25 +1493,31 @@
       "id": "q_0c11f0719a",
       "chapter": "history",
       "prompt": {
-        "en": "Who walked about 30 km in 1813 to warn British troops of an American attack?"
+        "en": "Who walked about 30 km in 1813 to warn British troops of an American attack?",
+        "fr": "Qui a parcouru environ 30 km à pied en 1813 pour avertir les troupes britanniques d'une attaque américaine?"
       },
       "options": [
         {
-          "en": "Emily Stowe"
+          "en": "Emily Stowe",
+          "fr": "Emily Stowe"
         },
         {
-          "en": "Agnes Macphail"
+          "en": "Agnes Macphail",
+          "fr": "Agnes Macphail"
         },
         {
-          "en": "Laura Secord"
+          "en": "Laura Secord",
+          "fr": "Laura Secord"
         },
         {
-          "en": "Mary Ann Shadd"
+          "en": "Mary Ann Shadd",
+          "fr": "Mary Ann Shadd"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Laura Secord walked 30 km to warn Lieutenant James FitzGibbon, contributing to victory at the Battle of Beaver Dams."
+        "en": "Laura Secord walked 30 km to warn Lieutenant James FitzGibbon, contributing to victory at the Battle of Beaver Dams.",
+        "fr": "Laura Secord a marché 30 km pour avertir le lieutenant James FitzGibbon, contribuant à la victoire de la bataille de Beaver Dams."
       },
       "freeSet": null,
       "status": "published"
@@ -1322,25 +1526,31 @@
       "id": "q_d01fdd9bd4",
       "chapter": "history",
       "prompt": {
-        "en": "Which was the first British North American colony to achieve full responsible government?"
+        "en": "Which was the first British North American colony to achieve full responsible government?",
+        "fr": "Quelle colonie de l'Amérique du Nord britannique a été la première à obtenir un gouvernement pleinement responsable?"
       },
       "options": [
         {
-          "en": "British Columbia"
+          "en": "British Columbia",
+          "fr": "La Colombie-Britannique"
         },
         {
-          "en": "Ontario"
+          "en": "Ontario",
+          "fr": "L'Ontario"
         },
         {
-          "en": "Nova Scotia (1847–48)"
+          "en": "Nova Scotia (1847–48)",
+          "fr": "La Nouvelle-Écosse (1847-1848)"
         },
         {
-          "en": "Quebec"
+          "en": "Quebec",
+          "fr": "Le Québec"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Nova Scotia achieved responsible government in 1847–48; the Province of Canada followed in 1849."
+        "en": "Nova Scotia achieved responsible government in 1847–48; the Province of Canada followed in 1849.",
+        "fr": "La Nouvelle-Écosse a été la première colonie à obtenir un gouvernement pleinement responsable, en 1847-1848; le Canada-Uni a suivi en 1848-1849."
       },
       "freeSet": null,
       "status": "published"
@@ -1349,25 +1559,31 @@
       "id": "q_52c33a2a40",
       "chapter": "history",
       "prompt": {
-        "en": "What is 'responsible government'?"
+        "en": "What is 'responsible government'?",
+        "fr": "Qu'est-ce qu'un « gouvernement responsable »?"
       },
       "options": [
         {
-          "en": "The King chooses all ministers"
+          "en": "The King chooses all ministers",
+          "fr": "Le roi choisit tous les ministres"
         },
         {
-          "en": "Courts decide all laws"
+          "en": "Courts decide all laws",
+          "fr": "Les tribunaux décident de toutes les lois"
         },
         {
-          "en": "The ministers of the Crown must have the support of a majority of elected representatives to govern"
+          "en": "The ministers of the Crown must have the support of a majority of elected representatives to govern",
+          "fr": "Les ministres de la Couronne doivent avoir l'appui de la majorité des représentants élus pour gouverner"
         },
         {
-          "en": "Every citizen must vote"
+          "en": "Every citizen must vote",
+          "fr": "Chaque citoyen doit voter"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Under responsible government, ministers need the confidence of the elected assembly to stay in office."
+        "en": "Under responsible government, ministers need the confidence of the elected assembly to stay in office.",
+        "fr": "Dans un gouvernement responsable, si le gouvernement perd un vote de confiance à l'assemblée, il doit démissionner."
       },
       "freeSet": null,
       "status": "published"
@@ -1376,25 +1592,31 @@
       "id": "q_a5352cb37a",
       "chapter": "history",
       "prompt": {
-        "en": "When did Confederation take place?"
+        "en": "When did Confederation take place?",
+        "fr": "Quand la Confédération a-t-elle eu lieu?"
       },
       "options": [
         {
-          "en": "July 1, 1967"
+          "en": "July 1, 1967",
+          "fr": "Le 1er juillet 1967"
         },
         {
-          "en": "April 9, 1917"
+          "en": "April 9, 1917",
+          "fr": "Le 9 avril 1917"
         },
         {
-          "en": "July 1, 1867"
+          "en": "July 1, 1867",
+          "fr": "Le 1er juillet 1867"
         },
         {
-          "en": "June 24, 1534"
+          "en": "June 24, 1534",
+          "fr": "Le 24 juin 1534"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The Dominion of Canada was created on July 1, 1867."
+        "en": "The Dominion of Canada was created on July 1, 1867.",
+        "fr": "Le Dominion du Canada est officiellement né le 1er juillet 1867."
       },
       "freeSet": null,
       "status": "published"
@@ -1403,25 +1625,31 @@
       "id": "q_a4777ef308",
       "chapter": "history",
       "prompt": {
-        "en": "Which four provinces formed Canada at Confederation?"
+        "en": "Which four provinces formed Canada at Confederation?",
+        "fr": "Quelles quatre provinces ont formé le Canada à la Confédération?"
       },
       "options": [
         {
-          "en": "Ontario, Quebec, Alberta and Saskatchewan"
+          "en": "Ontario, Quebec, Alberta and Saskatchewan",
+          "fr": "L'Ontario, le Québec, l'Alberta et la Saskatchewan"
         },
         {
-          "en": "Ontario, Quebec, Manitoba and British Columbia"
+          "en": "Ontario, Quebec, Manitoba and British Columbia",
+          "fr": "L'Ontario, le Québec, le Manitoba et la Colombie-Britannique"
         },
         {
-          "en": "Ontario, Quebec, Nova Scotia and New Brunswick"
+          "en": "Ontario, Quebec, Nova Scotia and New Brunswick",
+          "fr": "L'Ontario, le Québec, la Nouvelle-Écosse et le Nouveau-Brunswick"
         },
         {
-          "en": "Quebec, Nova Scotia, PEI and Newfoundland"
+          "en": "Quebec, Nova Scotia, PEI and Newfoundland",
+          "fr": "Le Québec, la Nouvelle-Écosse, l'Î.-P.-É. et Terre-Neuve"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The four original provinces were Ontario, Quebec, Nova Scotia and New Brunswick."
+        "en": "The four original provinces were Ontario, Quebec, Nova Scotia and New Brunswick.",
+        "fr": "Les quatre provinces d'origine sont l'Ontario, le Québec, la Nouvelle-Écosse et le Nouveau-Brunswick."
       },
       "freeSet": null,
       "status": "published"
@@ -1430,25 +1658,31 @@
       "id": "q_4cb58ef277",
       "chapter": "history",
       "prompt": {
-        "en": "Who was Canada's first Prime Minister?"
+        "en": "Who was Canada's first Prime Minister?",
+        "fr": "Qui a été le premier premier ministre du Canada?"
       },
       "options": [
         {
-          "en": "Sir Wilfrid Laurier"
+          "en": "Sir Wilfrid Laurier",
+          "fr": "Sir Wilfrid Laurier"
         },
         {
-          "en": "Sir John A. Macdonald"
+          "en": "Sir John A. Macdonald",
+          "fr": "Sir John A. Macdonald"
         },
         {
-          "en": "Lester B. Pearson"
+          "en": "Lester B. Pearson",
+          "fr": "Lester B. Pearson"
         },
         {
-          "en": "Sir George-Étienne Cartier"
+          "en": "Sir George-Étienne Cartier",
+          "fr": "Sir George-Étienne Cartier"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Sir John A. Macdonald, a Father of Confederation, became the first Prime Minister in 1867."
+        "en": "Sir John A. Macdonald, a Father of Confederation, became the first Prime Minister in 1867.",
+        "fr": "Sir John A. Macdonald, un Père de la Confédération, est devenu le premier premier ministre du Canada en 1867."
       },
       "freeSet": null,
       "status": "published"
@@ -1457,25 +1691,31 @@
       "id": "q_890a1d78db",
       "chapter": "history",
       "prompt": {
-        "en": "Who suggested the term 'Dominion of Canada'?"
+        "en": "Who suggested the term 'Dominion of Canada'?",
+        "fr": "Qui a proposé l'expression « Dominion du Canada »?"
       },
       "options": [
         {
-          "en": "Queen Victoria"
+          "en": "Queen Victoria",
+          "fr": "La reine Victoria"
         },
         {
-          "en": "George Brown"
+          "en": "George Brown",
+          "fr": "George Brown"
         },
         {
-          "en": "Sir John A. Macdonald"
+          "en": "Sir John A. Macdonald",
+          "fr": "Sir John A. Macdonald"
         },
         {
-          "en": "Sir Leonard Tilley"
+          "en": "Sir Leonard Tilley",
+          "fr": "Sir Leonard Tilley"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Sir Leonard Tilley of New Brunswick suggested the term, inspired by Psalm 72."
+        "en": "Sir Leonard Tilley of New Brunswick suggested the term, inspired by Psalm 72.",
+        "fr": "Sir Leonard Tilley, du Nouveau-Brunswick, a proposé ce terme en 1864, inspiré du psaume 72 de la Bible."
       },
       "freeSet": null,
       "status": "published"
@@ -1484,25 +1724,31 @@
       "id": "q_fe8017f318",
       "chapter": "history",
       "prompt": {
-        "en": "Who led the Métis in the Red River Resistance and is considered the founder of Manitoba?"
+        "en": "Who led the Métis in the Red River Resistance and is considered the founder of Manitoba?",
+        "fr": "Qui a dirigé les Métis lors du soulèvement de la rivière Rouge et est considéré comme le père du Manitoba?"
       },
       "options": [
         {
-          "en": "Gabriel Dumont"
+          "en": "Gabriel Dumont",
+          "fr": "Gabriel Dumont"
         },
         {
-          "en": "Louis Riel"
+          "en": "Louis Riel",
+          "fr": "Louis Riel"
         },
         {
-          "en": "Chief Poundmaker"
+          "en": "Chief Poundmaker",
+          "fr": "Le chef Poundmaker"
         },
         {
-          "en": "Tecumseh"
+          "en": "Tecumseh",
+          "fr": "Tecumseh"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Louis Riel led the 1869 Red River Resistance; Manitoba joined Canada in 1870."
+        "en": "Louis Riel led the 1869 Red River Resistance; Manitoba joined Canada in 1870.",
+        "fr": "Louis Riel a mené le soulèvement de 1869 à la rivière Rouge; le Manitoba est devenu une province en 1870."
       },
       "freeSet": null,
       "status": "published"
@@ -1511,25 +1757,31 @@
       "id": "q_b1c1bed477",
       "chapter": "history",
       "prompt": {
-        "en": "Which police force was established in 1873 and later became the RCMP?"
+        "en": "Which police force was established in 1873 and later became the RCMP?",
+        "fr": "Quel corps policier, créé en 1873, est devenu la GRC?"
       },
       "options": [
         {
-          "en": "The Ontario Provincial Police"
+          "en": "The Ontario Provincial Police",
+          "fr": "La Police provinciale de l'Ontario"
         },
         {
-          "en": "The North West Mounted Police"
+          "en": "The North West Mounted Police",
+          "fr": "La Police à cheval du Nord-Ouest"
         },
         {
-          "en": "The Royal Newfoundland Constabulary"
+          "en": "The Royal Newfoundland Constabulary",
+          "fr": "La Royal Newfoundland Constabulary"
         },
         {
-          "en": "The Sûreté du Québec"
+          "en": "The Sûreté du Québec",
+          "fr": "La Sûreté du Québec"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "The North West Mounted Police (NWMP) was created in 1873 to pacify the West; it is now the RCMP."
+        "en": "The North West Mounted Police (NWMP) was created in 1873 to pacify the West; it is now the RCMP.",
+        "fr": "La Police à cheval du Nord-Ouest (PCN-O) a été créée en 1873 pour pacifier l'Ouest; elle est devenue la Gendarmerie royale du Canada."
       },
       "freeSet": null,
       "status": "published"
@@ -1538,25 +1790,31 @@
       "id": "q_dd5f0dc266",
       "chapter": "history",
       "prompt": {
-        "en": "Who drove the last spike of the Canadian Pacific Railway on November 7, 1885?"
+        "en": "Who drove the last spike of the Canadian Pacific Railway on November 7, 1885?",
+        "fr": "Qui a posé le dernier crampon du chemin de fer du Canadien Pacifique le 7 novembre 1885?"
       },
       "options": [
         {
-          "en": "Donald Smith (Lord Strathcona)"
+          "en": "Donald Smith (Lord Strathcona)",
+          "fr": "Donald Smith (lord Strathcona)"
         },
         {
-          "en": "Sir John A. Macdonald"
+          "en": "Sir John A. Macdonald",
+          "fr": "Sir John A. Macdonald"
         },
         {
-          "en": "Sir Sandford Fleming"
+          "en": "Sir Sandford Fleming",
+          "fr": "Sir Sandford Fleming"
         },
         {
-          "en": "Louis Riel"
+          "en": "Louis Riel",
+          "fr": "Louis Riel"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Donald Smith, the Scottish-born director of the CPR, drove the last spike — a powerful symbol of unity."
+        "en": "Donald Smith, the Scottish-born director of the CPR, drove the last spike — a powerful symbol of unity.",
+        "fr": "Donald Smith, directeur du Canadien Pacifique né en Écosse, a posé le dernier crampon, un puissant symbole d'unité."
       },
       "freeSet": null,
       "status": "published"
@@ -1565,25 +1823,31 @@
       "id": "q_cfce83c2fc",
       "chapter": "history",
       "prompt": {
-        "en": "Who was the first French-Canadian Prime Minister after Confederation?"
+        "en": "Who was the first French-Canadian Prime Minister after Confederation?",
+        "fr": "Qui a été le premier premier ministre canadien-français depuis la Confédération?"
       },
       "options": [
         {
-          "en": "Louis St. Laurent"
+          "en": "Louis St. Laurent",
+          "fr": "Louis St-Laurent"
         },
         {
-          "en": "Pierre Trudeau"
+          "en": "Pierre Trudeau",
+          "fr": "Pierre Trudeau"
         },
         {
-          "en": "Sir Wilfrid Laurier"
+          "en": "Sir Wilfrid Laurier",
+          "fr": "Sir Wilfrid Laurier"
         },
         {
-          "en": "Sir George-Étienne Cartier"
+          "en": "Sir George-Étienne Cartier",
+          "fr": "Sir George-Étienne Cartier"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Sir Wilfrid Laurier became Prime Minister in 1896."
+        "en": "Sir Wilfrid Laurier became Prime Minister in 1896.",
+        "fr": "Sir Wilfrid Laurier a été le premier premier ministre canadien-français depuis la Confédération; il a encouragé l'immigration dans l'Ouest."
       },
       "freeSet": null,
       "status": "published"
@@ -1592,25 +1856,31 @@
       "id": "q_81bd390642",
       "chapter": "history",
       "prompt": {
-        "en": "In April 1917, Canadian soldiers won a famous victory at which battle?"
+        "en": "In April 1917, Canadian soldiers won a famous victory at which battle?",
+        "fr": "En avril 1917, les soldats canadiens ont remporté une célèbre victoire lors de quelle bataille?"
       },
       "options": [
         {
-          "en": "Juno Beach"
+          "en": "Juno Beach",
+          "fr": "La plage Juno"
         },
         {
-          "en": "Hong Kong"
+          "en": "Hong Kong",
+          "fr": "Hong Kong"
         },
         {
-          "en": "Plains of Abraham"
+          "en": "Plains of Abraham",
+          "fr": "Les plaines d'Abraham"
         },
         {
-          "en": "Vimy Ridge"
+          "en": "Vimy Ridge",
+          "fr": "La crête de Vimy"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Canadians captured Vimy Ridge in April 1917; about 10,000 were killed or wounded. April 9 is Vimy Day."
+        "en": "Canadians captured Vimy Ridge in April 1917; about 10,000 were killed or wounded. April 9 is Vimy Day.",
+        "fr": "Les Canadiens ont pris la crête de Vimy en avril 1917; environ 10 000 ont été tués ou blessés. Le 9 avril est le jour de Vimy."
       },
       "freeSet": null,
       "status": "published"
@@ -1619,25 +1889,31 @@
       "id": "q_6acee380ca",
       "chapter": "history",
       "prompt": {
-        "en": "Which province was the first to grant women the right to vote, in 1916?"
+        "en": "Which province was the first to grant women the right to vote, in 1916?",
+        "fr": "Quelle province a été la première à accorder le droit de vote aux femmes, en 1916?"
       },
       "options": [
         {
-          "en": "Ontario"
+          "en": "Ontario",
+          "fr": "L'Ontario"
         },
         {
-          "en": "Nova Scotia"
+          "en": "Nova Scotia",
+          "fr": "La Nouvelle-Écosse"
         },
         {
-          "en": "Manitoba"
+          "en": "Manitoba",
+          "fr": "Le Manitoba"
         },
         {
-          "en": "Quebec"
+          "en": "Quebec",
+          "fr": "Le Québec"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Manitoba granted women the vote in 1916; Quebec was last, in 1940."
+        "en": "Manitoba granted women the vote in 1916; Quebec was last, in 1940.",
+        "fr": "En 1916, le Manitoba est devenu la première province à accorder le droit de vote aux femmes; le Québec l'a fait en 1940."
       },
       "freeSet": null,
       "status": "published"
@@ -1646,25 +1922,31 @@
       "id": "q_7f251f8f54",
       "chapter": "history",
       "prompt": {
-        "en": "Who was the first woman elected to the House of Commons?"
+        "en": "Who was the first woman elected to the House of Commons?",
+        "fr": "Qui a été la première femme élue à la Chambre des communes?"
       },
       "options": [
         {
-          "en": "Nellie McClung"
+          "en": "Nellie McClung",
+          "fr": "Nellie McClung"
         },
         {
-          "en": "Kim Campbell"
+          "en": "Kim Campbell",
+          "fr": "Kim Campbell"
         },
         {
-          "en": "Agnes Macphail"
+          "en": "Agnes Macphail",
+          "fr": "Agnes Macphail"
         },
         {
-          "en": "Emily Stowe"
+          "en": "Emily Stowe",
+          "fr": "Emily Stowe"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Agnes Macphail, a teacher, was elected to Parliament in 1921."
+        "en": "Agnes Macphail, a teacher, was elected to Parliament in 1921.",
+        "fr": "Agnes Macphail, agricultrice et enseignante, est devenue la première femme députée en 1921."
       },
       "freeSet": null,
       "status": "published"
@@ -1673,25 +1955,31 @@
       "id": "q_e0bfb9a71d",
       "chapter": "history",
       "prompt": {
-        "en": "On D-Day, June 6, 1944, which beach did Canadian troops capture?"
+        "en": "On D-Day, June 6, 1944, which beach did Canadian troops capture?",
+        "fr": "Le jour J, le 6 juin 1944, quelle plage les troupes canadiennes ont-elles prise?"
       },
       "options": [
         {
-          "en": "Gold Beach"
+          "en": "Gold Beach",
+          "fr": "La plage Gold"
         },
         {
-          "en": "Omaha Beach"
+          "en": "Omaha Beach",
+          "fr": "La plage Omaha"
         },
         {
-          "en": "Utah Beach"
+          "en": "Utah Beach",
+          "fr": "La plage Utah"
         },
         {
-          "en": "Juno Beach"
+          "en": "Juno Beach",
+          "fr": "La plage Juno"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "About 15,000 Canadian troops landed on and captured Juno Beach in Normandy."
+        "en": "About 15,000 Canadian troops landed on and captured Juno Beach in Normandy.",
+        "fr": "Le jour J, 15 000 soldats canadiens ont pris d'assaut la plage Juno en Normandie."
       },
       "freeSet": null,
       "status": "published"
@@ -1700,25 +1988,31 @@
       "id": "q_03822d5edb",
       "chapter": "history",
       "prompt": {
-        "en": "Which country did the Canadian Army liberate in 1944–45?"
+        "en": "Which country did the Canadian Army liberate in 1944–45?",
+        "fr": "Quel pays l'Armée canadienne a-t-elle libéré en 1944-1945?"
       },
       "options": [
         {
-          "en": "Germany"
+          "en": "Germany",
+          "fr": "L'Allemagne"
         },
         {
-          "en": "Spain"
+          "en": "Spain",
+          "fr": "L'Espagne"
         },
         {
-          "en": "Norway"
+          "en": "Norway",
+          "fr": "La Norvège"
         },
         {
-          "en": "The Netherlands"
+          "en": "The Netherlands",
+          "fr": "Les Pays-Bas"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The Canadian Army liberated the Netherlands in 1944–45 and helped force the German surrender of May 8, 1945."
+        "en": "The Canadian Army liberated the Netherlands in 1944–45 and helped force the German surrender of May 8, 1945.",
+        "fr": "L'Armée canadienne a libéré les Pays-Bas en 1944-1945 et contribué à la capitulation allemande du 8 mai 1945."
       },
       "freeSet": null,
       "status": "published"
@@ -1727,25 +2021,31 @@
       "id": "q_c196c54138",
       "chapter": "history",
       "prompt": {
-        "en": "Why do Canadians wear poppies on Remembrance Day?"
+        "en": "Why do Canadians wear poppies on Remembrance Day?",
+        "fr": "Pourquoi les Canadiens portent-ils le coquelicot le jour du Souvenir?"
       },
       "options": [
         {
-          "en": "To honour the first Prime Minister"
+          "en": "To honour the first Prime Minister",
+          "fr": "Pour honorer le premier premier ministre"
         },
         {
-          "en": "To celebrate the end of the fur trade"
+          "en": "To celebrate the end of the fur trade",
+          "fr": "Pour célébrer la fin de la traite des fourrures"
         },
         {
-          "en": "To mark the start of spring"
+          "en": "To mark the start of spring",
+          "fr": "Pour marquer le début du printemps"
         },
         {
-          "en": "To remember the sacrifice of soldiers who served and died for Canada"
+          "en": "To remember the sacrifice of soldiers who served and died for Canada",
+          "fr": "Pour se souvenir du sacrifice des soldats qui ont servi et sont morts pour le Canada"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Poppies, inspired by John McCrae's poem 'In Flanders Fields', honour those who served and died."
+        "en": "Poppies, inspired by John McCrae's poem 'In Flanders Fields', honour those who served and died.",
+        "fr": "Le coquelicot, associé au poème « Au champ d'honneur » de John McCrae, honore ceux qui ont servi et ceux qui sont morts."
       },
       "freeSet": null,
       "status": "published"
@@ -1754,25 +2054,31 @@
       "id": "q_79a9f2b92a",
       "chapter": "modern",
       "prompt": {
-        "en": "Which military alliance did Canada form with other democratic countries of the West during the Cold War?"
+        "en": "Which military alliance did Canada form with other democratic countries of the West during the Cold War?",
+        "fr": "Quelle alliance militaire le Canada a-t-il formée avec d'autres pays démocratiques de l'Ouest pendant la guerre froide?"
       },
       "options": [
         {
-          "en": "The Warsaw Pact"
+          "en": "The Warsaw Pact",
+          "fr": "Le Pacte de Varsovie"
         },
         {
-          "en": "La Francophonie"
+          "en": "La Francophonie",
+          "fr": "La Francophonie"
         },
         {
-          "en": "The Commonwealth"
+          "en": "The Commonwealth",
+          "fr": "Le Commonwealth"
         },
         {
-          "en": "NATO (the North Atlantic Treaty Organization)"
+          "en": "NATO (the North Atlantic Treaty Organization)",
+          "fr": "L'OTAN (Organisation du Traité de l'Atlantique Nord)"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Canada joined with other Western democracies to form NATO, and with the U.S. in NORAD."
+        "en": "Canada joined with other Western democracies to form NATO, and with the U.S. in NORAD.",
+        "fr": "Le Canada s'est joint à d'autres démocraties occidentales pour former l'OTAN, et aux États-Unis au sein du NORAD."
       },
       "freeSet": 1,
       "status": "published"
@@ -1781,25 +2087,31 @@
       "id": "q_a07859472f",
       "chapter": "modern",
       "prompt": {
-        "en": "Which international organization did Canada join, taking part in many peacekeeping missions?"
+        "en": "Which international organization did Canada join, taking part in many peacekeeping missions?",
+        "fr": "À quelle organisation internationale le Canada a-t-il adhéré, participant à de nombreuses missions de maintien de la paix?"
       },
       "options": [
         {
-          "en": "The European Union"
+          "en": "The European Union",
+          "fr": "L'Union européenne"
         },
         {
-          "en": "The United Nations"
+          "en": "The United Nations",
+          "fr": "Les Nations Unies"
         },
         {
-          "en": "The Warsaw Pact"
+          "en": "The Warsaw Pact",
+          "fr": "Le Pacte de Varsovie"
         },
         {
-          "en": "OPEC"
+          "en": "OPEC",
+          "fr": "L'OPEP"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Canada joined the UN and has taken part in peacekeeping missions in places such as Egypt, Cyprus and Haiti."
+        "en": "Canada joined the UN and has taken part in peacekeeping missions in places such as Egypt, Cyprus and Haiti.",
+        "fr": "Le Canada a adhéré à l'ONU et a participé à des missions de maintien de la paix en Égypte, à Chypre et en Haïti, entre autres."
       },
       "freeSet": 2,
       "status": "published"
@@ -1808,25 +2120,31 @@
       "id": "q_f97c052bae",
       "chapter": "modern",
       "prompt": {
-        "en": "What was the 'Quiet Revolution'?"
+        "en": "What was the 'Quiet Revolution'?",
+        "fr": "Qu'est-ce que la « Révolution tranquille »?"
       },
       "options": [
         {
-          "en": "The patriation of the Constitution"
+          "en": "The patriation of the Constitution",
+          "fr": "Le rapatriement de la Constitution"
         },
         {
-          "en": "The peaceful end of World War II"
+          "en": "The peaceful end of World War II",
+          "fr": "La fin pacifique de la Seconde Guerre mondiale"
         },
         {
-          "en": "The creation of Nunavut"
+          "en": "The creation of Nunavut",
+          "fr": "La création du Nunavut"
         },
         {
-          "en": "A period of rapid change in Quebec in the 1960s"
+          "en": "A period of rapid change in Quebec in the 1960s",
+          "fr": "Une période de changements rapides au Québec dans les années 1960"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Quebec experienced rapid social, political and economic change in the 1960s."
+        "en": "Quebec experienced rapid social, political and economic change in the 1960s.",
+        "fr": "Le Québec a connu une période de changements rapides dans les années 1960, appelée la Révolution tranquille."
       },
       "freeSet": 3,
       "status": "published"
@@ -1835,25 +2153,31 @@
       "id": "q_fb78fec7ee",
       "chapter": "modern",
       "prompt": {
-        "en": "Who ran across Canada in 1980 to raise money for cancer research?"
+        "en": "Who ran across Canada in 1980 to raise money for cancer research?",
+        "fr": "Qui a traversé le Canada à la course en 1980 pour recueillir des fonds pour la recherche sur le cancer?"
       },
       "options": [
         {
-          "en": "Marshall McLuhan"
+          "en": "Marshall McLuhan",
+          "fr": "Marshall McLuhan"
         },
         {
-          "en": "Wayne Gretzky"
+          "en": "Wayne Gretzky",
+          "fr": "Wayne Gretzky"
         },
         {
-          "en": "Terry Fox"
+          "en": "Terry Fox",
+          "fr": "Terry Fox"
         },
         {
-          "en": "Rick Hansen"
+          "en": "Rick Hansen",
+          "fr": "Rick Hansen"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Terry Fox, who lost a leg to cancer, began his Marathon of Hope in 1980."
+        "en": "Terry Fox, who lost a leg to cancer, began his Marathon of Hope in 1980.",
+        "fr": "Terry Fox, amputé d'une jambe à cause du cancer, a entrepris le « marathon de l'espoir » en 1980."
       },
       "freeSet": 1,
       "status": "published"
@@ -1862,25 +2186,31 @@
       "id": "q_2f2e5be024",
       "chapter": "modern",
       "prompt": {
-        "en": "In which UN operation (1950–53) did about 500 Canadians die defending South Korea?"
+        "en": "In which UN operation (1950–53) did about 500 Canadians die defending South Korea?",
+        "fr": "Dans quelle opération de l'ONU (1950-1953) environ 500 Canadiens sont-ils morts en défendant la Corée du Sud?"
       },
       "options": [
         {
-          "en": "The Boer War"
+          "en": "The Boer War",
+          "fr": "La guerre des Boers"
         },
         {
-          "en": "The Vietnam War"
+          "en": "The Vietnam War",
+          "fr": "La guerre du Vietnam"
         },
         {
-          "en": "The Korean War"
+          "en": "The Korean War",
+          "fr": "La guerre de Corée"
         },
         {
-          "en": "The Second World War"
+          "en": "The Second World War",
+          "fr": "La Seconde Guerre mondiale"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Canada took part in the UN operation defending South Korea in the Korean War (1950–53), with 500 dead and 1,000 wounded."
+        "en": "Canada took part in the UN operation defending South Korea in the Korean War (1950–53), with 500 dead and 1,000 wounded.",
+        "fr": "Le Canada a participé à l'opération de l'ONU pour défendre la Corée du Sud (1950-1953) : 500 morts et 1 000 blessés."
       },
       "freeSet": 2,
       "status": "published"
@@ -1889,25 +2219,31 @@
       "id": "q_249abf4e66",
       "chapter": "government",
       "prompt": {
-        "en": "What are the three branches of government in Canada?"
+        "en": "What are the three branches of government in Canada?",
+        "fr": "Quels sont les trois pouvoirs du gouvernement au Canada?"
       },
       "options": [
         {
-          "en": "Senate, House of Commons and Cabinet"
+          "en": "Senate, House of Commons and Cabinet",
+          "fr": "Le Sénat, la Chambre des communes et le Cabinet"
         },
         {
-          "en": "Executive, legislative and judicial"
+          "en": "Executive, legislative and judicial",
+          "fr": "L'exécutif, le législatif et le judiciaire"
         },
         {
-          "en": "Federal, provincial and municipal"
+          "en": "Federal, provincial and municipal",
+          "fr": "Le fédéral, le provincial et le municipal"
         },
         {
-          "en": "Police, courts and prisons"
+          "en": "Police, courts and prisons",
+          "fr": "La police, les tribunaux et les prisons"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Power is divided among the executive, legislative and judicial branches."
+        "en": "Power is divided among the executive, legislative and judicial branches.",
+        "fr": "Les pouvoirs exécutif, législatif et judiciaire travaillent ensemble pour protéger les droits et libertés des Canadiens."
       },
       "freeSet": 2,
       "status": "published"
@@ -1916,25 +2252,31 @@
       "id": "q_3277e5bd3a",
       "chapter": "government",
       "prompt": {
-        "en": "What are the three parts of Parliament?"
+        "en": "What are the three parts of Parliament?",
+        "fr": "Quelles sont les trois composantes du Parlement?"
       },
       "options": [
         {
-          "en": "The Sovereign, the Senate and the House of Commons"
+          "en": "The Sovereign, the Senate and the House of Commons",
+          "fr": "Le souverain, le Sénat et la Chambre des communes"
         },
         {
-          "en": "The Governor General, Premiers and Mayors"
+          "en": "The Governor General, Premiers and Mayors",
+          "fr": "Le gouverneur général, les premiers ministres provinciaux et les maires"
         },
         {
-          "en": "The House of Commons, the courts and the police"
+          "en": "The House of Commons, the courts and the police",
+          "fr": "La Chambre des communes, les tribunaux et la police"
         },
         {
-          "en": "The Prime Minister, Cabinet and Senate"
+          "en": "The Prime Minister, Cabinet and Senate",
+          "fr": "Le premier ministre, le Cabinet et le Sénat"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Parliament consists of the Sovereign (King), the Senate and the House of Commons."
+        "en": "Parliament consists of the Sovereign (King), the Senate and the House of Commons.",
+        "fr": "Le Parlement est composé du souverain (roi ou reine), du Sénat et de la Chambre des communes."
       },
       "freeSet": 3,
       "status": "published"
@@ -1943,25 +2285,31 @@
       "id": "q_3b3a80cbc0",
       "chapter": "government",
       "prompt": {
-        "en": "Who is Canada's Head of State?"
+        "en": "Who is Canada's Head of State?",
+        "fr": "Qui est le chef d'État du Canada?"
       },
       "options": [
         {
-          "en": "The Chief Justice"
+          "en": "The Chief Justice",
+          "fr": "Le juge en chef"
         },
         {
-          "en": "The Prime Minister"
+          "en": "The Prime Minister",
+          "fr": "Le premier ministre"
         },
         {
-          "en": "The Sovereign (the King)"
+          "en": "The Sovereign (the King)",
+          "fr": "Le souverain (le roi)"
         },
         {
-          "en": "The Speaker of the House"
+          "en": "The Speaker of the House",
+          "fr": "Le président de la Chambre"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The Sovereign is Head of State; the Prime Minister is Head of Government."
+        "en": "The Sovereign is Head of State; the Prime Minister is Head of Government.",
+        "fr": "Le souverain est le chef d'État; le premier ministre est le chef du gouvernement."
       },
       "freeSet": 1,
       "status": "published"
@@ -1970,25 +2318,31 @@
       "id": "q_43db6cf54e",
       "chapter": "government",
       "prompt": {
-        "en": "Who represents the Sovereign in Canada?"
+        "en": "Who represents the Sovereign in Canada?",
+        "fr": "Qui représente le souverain au Canada?"
       },
       "options": [
         {
-          "en": "The Governor General"
+          "en": "The Governor General",
+          "fr": "Le gouverneur général"
         },
         {
-          "en": "The Speaker of the Senate"
+          "en": "The Speaker of the Senate",
+          "fr": "Le président du Sénat"
         },
         {
-          "en": "The Premier"
+          "en": "The Premier",
+          "fr": "Le premier ministre provincial"
         },
         {
-          "en": "The Prime Minister"
+          "en": "The Prime Minister",
+          "fr": "Le premier ministre"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "The Governor General represents the Sovereign federally; Lieutenant Governors do so in each province."
+        "en": "The Governor General represents the Sovereign federally; Lieutenant Governors do so in each province.",
+        "fr": "Le gouverneur général représente le souverain au Canada; dans chaque province, c'est le lieutenant-gouverneur."
       },
       "freeSet": 2,
       "status": "published"
@@ -1997,25 +2351,31 @@
       "id": "q_82b7ff729f",
       "chapter": "government",
       "prompt": {
-        "en": "Who represents the Sovereign in each province?"
+        "en": "Who represents the Sovereign in each province?",
+        "fr": "Qui représente le souverain dans chaque province?"
       },
       "options": [
         {
-          "en": "The Premier"
+          "en": "The Premier",
+          "fr": "Le premier ministre provincial"
         },
         {
-          "en": "The Lieutenant Governor"
+          "en": "The Lieutenant Governor",
+          "fr": "Le lieutenant-gouverneur"
         },
         {
-          "en": "The Commissioner"
+          "en": "The Commissioner",
+          "fr": "Le commissaire"
         },
         {
-          "en": "The Mayor"
+          "en": "The Mayor",
+          "fr": "Le maire"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Each province has a Lieutenant Governor appointed by the Governor General on the Prime Minister's advice."
+        "en": "Each province has a Lieutenant Governor appointed by the Governor General on the Prime Minister's advice.",
+        "fr": "Le lieutenant-gouverneur est nommé par le gouverneur général sur l'avis du premier ministre, normalement pour cinq ans."
       },
       "freeSet": 3,
       "status": "published"
@@ -2024,25 +2384,31 @@
       "id": "q_3ede025ff7",
       "chapter": "government",
       "prompt": {
-        "en": "Who represents the federal government in each of the three territories?"
+        "en": "Who represents the federal government in each of the three territories?",
+        "fr": "Qui représente le gouvernement fédéral dans chacun des trois territoires?"
       },
       "options": [
         {
-          "en": "A Commissioner"
+          "en": "A Commissioner",
+          "fr": "Un commissaire"
         },
         {
-          "en": "A Lieutenant Governor"
+          "en": "A Lieutenant Governor",
+          "fr": "Un lieutenant-gouverneur"
         },
         {
-          "en": "A Senator"
+          "en": "A Senator",
+          "fr": "Un sénateur"
         },
         {
-          "en": "A Premier"
+          "en": "A Premier",
+          "fr": "Un premier ministre"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "In the territories, the Commissioner represents the federal government and plays a ceremonial role."
+        "en": "In the territories, the Commissioner represents the federal government and plays a ceremonial role.",
+        "fr": "Dans les territoires, le commissaire représente le gouvernement fédéral et joue un rôle protocolaire."
       },
       "freeSet": 3,
       "status": "published"
@@ -2051,25 +2417,31 @@
       "id": "q_94aa9592a4",
       "chapter": "government",
       "prompt": {
-        "en": "How are Senators chosen?"
+        "en": "How are Senators chosen?",
+        "fr": "Comment les sénateurs sont-ils choisis?"
       },
       "options": [
         {
-          "en": "Chosen by the provincial Premiers"
+          "en": "Chosen by the provincial Premiers",
+          "fr": "Ils sont choisis par les premiers ministres provinciaux"
         },
         {
-          "en": "Appointed by the Governor General on the advice of the Prime Minister"
+          "en": "Appointed by the Governor General on the advice of the Prime Minister",
+          "fr": "Ils sont nommés par le gouverneur général sur l'avis du premier ministre"
         },
         {
-          "en": "Elected by voters in each province"
+          "en": "Elected by voters in each province",
+          "fr": "Ils sont élus par les électeurs de chaque province"
         },
         {
-          "en": "Elected by Members of Parliament"
+          "en": "Elected by Members of Parliament",
+          "fr": "Ils sont élus par les députés"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Senators are appointed and serve until age 75."
+        "en": "Senators are appointed and serve until age 75.",
+        "fr": "Les sénateurs sont nommés par le gouverneur général sur l'avis du premier ministre et siègent jusqu'à 75 ans."
       },
       "freeSet": null,
       "status": "published"
@@ -2078,25 +2450,31 @@
       "id": "q_6e017e355f",
       "chapter": "government",
       "prompt": {
-        "en": "Until what age can Senators serve?"
+        "en": "Until what age can Senators serve?",
+        "fr": "Jusqu'à quel âge les sénateurs peuvent-ils siéger?"
       },
       "options": [
         {
-          "en": "75"
+          "en": "75",
+          "fr": "75 ans"
         },
         {
-          "en": "70"
+          "en": "70",
+          "fr": "70 ans"
         },
         {
-          "en": "65"
+          "en": "65",
+          "fr": "65 ans"
         },
         {
-          "en": "For life"
+          "en": "For life",
+          "fr": "À vie"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Senators may serve until they reach 75 years of age."
+        "en": "Senators may serve until they reach 75 years of age.",
+        "fr": "Les sénateurs siègent jusqu'à l'âge de 75 ans."
       },
       "freeSet": null,
       "status": "published"
@@ -2105,25 +2483,31 @@
       "id": "q_e5047625e6",
       "chapter": "government",
       "prompt": {
-        "en": "What is Canada's system of government called?"
+        "en": "What is Canada's system of government called?",
+        "fr": "Comment décrit-on le système de gouvernement du Canada?"
       },
       "options": [
         {
-          "en": "A republic with a president"
+          "en": "A republic with a president",
+          "fr": "Une république présidentielle"
         },
         {
-          "en": "A one-party state"
+          "en": "A one-party state",
+          "fr": "Un État à parti unique"
         },
         {
-          "en": "A federal state, parliamentary democracy and constitutional monarchy"
+          "en": "A federal state, parliamentary democracy and constitutional monarchy",
+          "fr": "Un État fédéral, une démocratie parlementaire et une monarchie constitutionnelle"
         },
         {
-          "en": "An absolute monarchy"
+          "en": "An absolute monarchy",
+          "fr": "Une monarchie absolue"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Canada is a federal state, a parliamentary democracy and a constitutional monarchy."
+        "en": "Canada is a federal state, a parliamentary democracy and a constitutional monarchy.",
+        "fr": "Trois faits clés : le Canada est un État fédéral, une démocratie parlementaire et une monarchie constitutionnelle."
       },
       "freeSet": null,
       "status": "published"
@@ -2132,25 +2516,31 @@
       "id": "q_f38fdd6c5f",
       "chapter": "government",
       "prompt": {
-        "en": "What must happen for a bill to become law?"
+        "en": "What must happen for a bill to become law?",
+        "fr": "Que faut-il pour qu'un projet de loi devienne loi?"
       },
       "options": [
         {
-          "en": "A majority of provinces must vote for it"
+          "en": "A majority of provinces must vote for it",
+          "fr": "Une majorité de provinces doit voter pour"
         },
         {
-          "en": "It must pass three readings in both the House of Commons and the Senate and receive Royal Assent"
+          "en": "It must pass three readings in both the House of Commons and the Senate and receive Royal Assent",
+          "fr": "Il doit franchir trois lectures à la Chambre des communes et au Sénat, puis recevoir la sanction royale"
         },
         {
-          "en": "The Prime Minister must sign it"
+          "en": "The Prime Minister must sign it",
+          "fr": "Le premier ministre doit le signer"
         },
         {
-          "en": "The Supreme Court must approve it"
+          "en": "The Supreme Court must approve it",
+          "fr": "La Cour suprême doit l'approuver"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "A bill passes first, second and third readings in both houses, then receives Royal Assent."
+        "en": "A bill passes first, second and third readings in both houses, then receives Royal Assent.",
+        "fr": "Aucun projet de loi ne devient loi sans avoir été adopté par les deux Chambres et avoir reçu la sanction royale."
       },
       "freeSet": null,
       "status": "published"
@@ -2159,25 +2549,31 @@
       "id": "q_c4c3e01bc7",
       "chapter": "government",
       "prompt": {
-        "en": "Who is the head of a provincial government?"
+        "en": "Who is the head of a provincial government?",
+        "fr": "Qui dirige le gouvernement d'une province?"
       },
       "options": [
         {
-          "en": "The Mayor"
+          "en": "The Mayor",
+          "fr": "Le maire"
         },
         {
-          "en": "The Lieutenant Governor"
+          "en": "The Lieutenant Governor",
+          "fr": "Le lieutenant-gouverneur"
         },
         {
-          "en": "The Prime Minister"
+          "en": "The Prime Minister",
+          "fr": "Le premier ministre du Canada"
         },
         {
-          "en": "The Premier"
+          "en": "The Premier",
+          "fr": "Le premier ministre provincial"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The Premier leads the provincial government, much as the Prime Minister leads the federal government."
+        "en": "The Premier leads the provincial government, much as the Prime Minister leads the federal government.",
+        "fr": "Dans chaque province, le premier ministre joue un rôle semblable à celui du premier ministre fédéral."
       },
       "freeSet": null,
       "status": "published"
@@ -2186,25 +2582,31 @@
       "id": "q_6a193cb9be",
       "chapter": "government",
       "prompt": {
-        "en": "Which of these is a federal government responsibility?"
+        "en": "Which of these is a federal government responsibility?",
+        "fr": "Laquelle de ces responsabilités relève du gouvernement fédéral?"
       },
       "options": [
         {
-          "en": "National defence"
+          "en": "National defence",
+          "fr": "La défense nationale"
         },
         {
-          "en": "Education"
+          "en": "Education",
+          "fr": "L'éducation"
         },
         {
-          "en": "Health care delivery"
+          "en": "Health care delivery",
+          "fr": "La prestation des soins de santé"
         },
         {
-          "en": "Municipal government"
+          "en": "Municipal government",
+          "fr": "Les administrations municipales"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Federal responsibilities include defence, foreign policy, currency, criminal law and citizenship."
+        "en": "Federal responsibilities include defence, foreign policy, currency, criminal law and citizenship.",
+        "fr": "Le fédéral est responsable notamment de la défense, de la politique étrangère, de la monnaie, du droit criminel et de la citoyenneté."
       },
       "freeSet": null,
       "status": "published"
@@ -2213,25 +2615,31 @@
       "id": "q_c69055693d",
       "chapter": "government",
       "prompt": {
-        "en": "Which of these is a provincial responsibility?"
+        "en": "Which of these is a provincial responsibility?",
+        "fr": "Laquelle de ces responsabilités relève des provinces?"
       },
       "options": [
         {
-          "en": "Education"
+          "en": "Education",
+          "fr": "L'éducation"
         },
         {
-          "en": "Foreign policy"
+          "en": "Foreign policy",
+          "fr": "La politique étrangère"
         },
         {
-          "en": "National defence"
+          "en": "National defence",
+          "fr": "La défense nationale"
         },
         {
-          "en": "Currency"
+          "en": "Currency",
+          "fr": "La monnaie"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Provinces are responsible for education, health, natural resources, property and civil rights, and highways."
+        "en": "Provinces are responsible for education, health, natural resources, property and civil rights, and highways.",
+        "fr": "Les provinces sont responsables des municipalités, de l'éducation, de la santé, des ressources naturelles, de la propriété et des droits civils, et des routes."
       },
       "freeSet": null,
       "status": "published"
@@ -2240,25 +2648,31 @@
       "id": "q_dca0401c0e",
       "chapter": "government",
       "prompt": {
-        "en": "Which responsibilities are shared by the federal and provincial governments?"
+        "en": "Which responsibilities are shared by the federal and provincial governments?",
+        "fr": "Quels domaines sont partagés entre le fédéral et les provinces?"
       },
       "options": [
         {
-          "en": "Foreign policy and criminal law"
+          "en": "Foreign policy and criminal law",
+          "fr": "La politique étrangère et le droit criminel"
         },
         {
-          "en": "Defence and currency"
+          "en": "Defence and currency",
+          "fr": "La défense et la monnaie"
         },
         {
-          "en": "Agriculture and immigration"
+          "en": "Agriculture and immigration",
+          "fr": "L'agriculture et l'immigration"
         },
         {
-          "en": "Education and highways"
+          "en": "Education and highways",
+          "fr": "L'éducation et les routes"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The federal and provincial governments share responsibility for agriculture and immigration."
+        "en": "The federal and provincial governments share responsibility for agriculture and immigration.",
+        "fr": "Le gouvernement fédéral et les provinces partagent la compétence en matière d'agriculture et d'immigration."
       },
       "freeSet": null,
       "status": "published"
@@ -2267,25 +2681,31 @@
       "id": "q_36547a8fbe",
       "chapter": "government",
       "prompt": {
-        "en": "What is the role of the Cabinet?"
+        "en": "What is the role of the Cabinet?",
+        "fr": "Quel est le rôle du Cabinet?"
       },
       "options": [
         {
-          "en": "Ministers chosen by the Prime Minister who run federal departments and prepare the budget"
+          "en": "Ministers chosen by the Prime Minister who run federal departments and prepare the budget",
+          "fr": "Des ministres choisis par le premier ministre qui dirigent les ministères fédéraux et préparent le budget"
         },
         {
-          "en": "Senators who review bills"
+          "en": "Senators who review bills",
+          "fr": "Des sénateurs qui révisent les projets de loi"
         },
         {
-          "en": "Officials who count election votes"
+          "en": "Officials who count election votes",
+          "fr": "Des fonctionnaires qui comptent les votes"
         },
         {
-          "en": "Judges who interpret the law"
+          "en": "Judges who interpret the law",
+          "fr": "Des juges qui interprètent la loi"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Cabinet ministers are responsible for running federal departments and proposing most new laws."
+        "en": "Cabinet ministers are responsible for running federal departments and proposing most new laws.",
+        "fr": "Les ministres du Cabinet dirigent les ministères fédéraux, préparent le budget et proposent la plupart des nouvelles lois."
       },
       "freeSet": null,
       "status": "published"
@@ -2294,25 +2714,31 @@
       "id": "q_f33ab0a3ee",
       "chapter": "government",
       "prompt": {
-        "en": "What is a 'majority government'?"
+        "en": "What is a 'majority government'?",
+        "fr": "Qu'est-ce qu'un « gouvernement majoritaire »?"
       },
       "options": [
         {
-          "en": "When the governing party holds at least half of the seats in the House of Commons"
+          "en": "When the governing party holds at least half of the seats in the House of Commons",
+          "fr": "Lorsque le parti au pouvoir détient au moins la moitié des sièges à la Chambre des communes"
         },
         {
-          "en": "When the Prime Minister wins his own riding"
+          "en": "When the Prime Minister wins his own riding",
+          "fr": "Lorsque le premier ministre gagne sa circonscription"
         },
         {
-          "en": "When two parties share power"
+          "en": "When two parties share power",
+          "fr": "Lorsque deux partis partagent le pouvoir"
         },
         {
-          "en": "When the Senate agrees with the House"
+          "en": "When the Senate agrees with the House",
+          "fr": "Lorsque le Sénat approuve la Chambre"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "A party with at least half of the seats forms a majority government; with fewer it forms a minority."
+        "en": "A party with at least half of the seats forms a majority government; with fewer it forms a minority.",
+        "fr": "Si le parti au pouvoir détient au moins la moitié des sièges, le gouvernement est majoritaire; s'il en détient moins, il est minoritaire."
       },
       "freeSet": null,
       "status": "published"
@@ -2321,25 +2747,31 @@
       "id": "q_f4941e499a",
       "chapter": "elections",
       "prompt": {
-        "en": "Who has the right to vote in federal elections?"
+        "en": "Who has the right to vote in federal elections?",
+        "fr": "Qui a le droit de voter aux élections fédérales?"
       },
       "options": [
         {
-          "en": "All residents of Canada over 16"
+          "en": "All residents of Canada over 16",
+          "fr": "Tous les résidents du Canada de plus de 16 ans"
         },
         {
-          "en": "Canadian citizens who are at least 18 years old on voting day and on the voters' list"
+          "en": "Canadian citizens who are at least 18 years old on voting day and on the voters' list",
+          "fr": "Les citoyens canadiens âgés d'au moins 18 ans le jour du scrutin et inscrits sur la liste électorale"
         },
         {
-          "en": "Permanent residents who have lived in Canada for 3 years"
+          "en": "Permanent residents who have lived in Canada for 3 years",
+          "fr": "Les résidents permanents qui vivent au Canada depuis 3 ans"
         },
         {
-          "en": "Only property owners"
+          "en": "Only property owners",
+          "fr": "Seulement les propriétaires"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "You must be a Canadian citizen, at least 18 on election day, and on the voters' list."
+        "en": "You must be a Canadian citizen, at least 18 on election day, and on the voters' list.",
+        "fr": "Pour voter, il faut être citoyen canadien, avoir au moins 18 ans le jour du scrutin et être inscrit sur la liste électorale."
       },
       "freeSet": 3,
       "status": "published"
@@ -2348,25 +2780,31 @@
       "id": "q_0591471094",
       "chapter": "elections",
       "prompt": {
-        "en": "What is an 'electoral district' commonly called?"
+        "en": "What is an 'electoral district' commonly called?",
+        "fr": "Comment appelle-t-on aussi une circonscription électorale?"
       },
       "options": [
         {
-          "en": "A county"
+          "en": "A county",
+          "fr": "Une paroisse"
         },
         {
-          "en": "A riding"
+          "en": "A riding",
+          "fr": "Un comté (circonscription ou « riding »)"
         },
         {
-          "en": "A ward"
+          "en": "A ward",
+          "fr": "Un quartier"
         },
         {
-          "en": "A township"
+          "en": "A township",
+          "fr": "Un canton"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Canada is divided into electoral districts, also called ridings or constituencies."
+        "en": "Canada is divided into electoral districts, also called ridings or constituencies.",
+        "fr": "Le Canada est divisé en circonscriptions électorales, une région géographique représentée par un député."
       },
       "freeSet": 1,
       "status": "published"
@@ -2375,25 +2813,31 @@
       "id": "q_9cf07435c9",
       "chapter": "elections",
       "prompt": {
-        "en": "How is the winner in a riding decided?"
+        "en": "How is the winner in a riding decided?",
+        "fr": "Comment détermine-t-on le gagnant dans une circonscription?"
       },
       "options": [
         {
-          "en": "The party leader chooses the winner"
+          "en": "The party leader chooses the winner",
+          "fr": "Le chef du parti choisit le gagnant"
         },
         {
-          "en": "The candidate with over 50% of votes wins"
+          "en": "The candidate with over 50% of votes wins",
+          "fr": "Le candidat qui obtient plus de 50 % des votes l'emporte"
         },
         {
-          "en": "The Governor General decides"
+          "en": "The Governor General decides",
+          "fr": "Le gouverneur général décide"
         },
         {
-          "en": "The candidate with the most votes wins"
+          "en": "The candidate with the most votes wins",
+          "fr": "Le candidat qui obtient le plus de votes l'emporte"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Canada uses a 'first-past-the-post' system: the candidate with the most votes wins."
+        "en": "Canada uses a 'first-past-the-post' system: the candidate with the most votes wins.",
+        "fr": "Le candidat qui obtient le plus de votes devient le député de la circonscription."
       },
       "freeSet": 2,
       "status": "published"
@@ -2402,25 +2846,31 @@
       "id": "q_ba332e0584",
       "chapter": "elections",
       "prompt": {
-        "en": "When are federal elections normally held, according to the fixed-date law?"
+        "en": "When are federal elections normally held, according to the fixed-date law?",
+        "fr": "Selon la loi sur les élections à date fixe, quand ont lieu normalement les élections fédérales?"
       },
       "options": [
         {
-          "en": "On the third Monday in October, every four years after the last general election"
+          "en": "On the third Monday in October, every four years after the last general election",
+          "fr": "Le troisième lundi d'octobre, tous les quatre ans après la dernière élection générale"
         },
         {
-          "en": "Every two years in spring"
+          "en": "Every two years in spring",
+          "fr": "Tous les deux ans au printemps"
         },
         {
-          "en": "Every five years on July 1"
+          "en": "Every five years on July 1",
+          "fr": "Tous les cinq ans le 1er juillet"
         },
         {
-          "en": "Whenever the Senate decides"
+          "en": "Whenever the Senate decides",
+          "fr": "Quand le Sénat le décide"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "The law sets general elections on the third Monday in October every four years, though an election can be called earlier."
+        "en": "The law sets general elections on the third Monday in October every four years, though an election can be called earlier.",
+        "fr": "Les élections fédérales ont lieu le troisième lundi d'octobre tous les quatre ans; le premier ministre peut demander au gouverneur général de déclencher une élection plus tôt."
       },
       "freeSet": 3,
       "status": "published"
@@ -2429,25 +2879,31 @@
       "id": "q_732ac5846c",
       "chapter": "elections",
       "prompt": {
-        "en": "What is the 'secret ballot'?"
+        "en": "What is the 'secret ballot'?",
+        "fr": "Qu'est-ce que le scrutin secret?"
       },
       "options": [
         {
-          "en": "Voting is done by mail only"
+          "en": "Voting is done by mail only",
+          "fr": "On vote uniquement par la poste"
         },
         {
-          "en": "Only the government knows your vote"
+          "en": "Only the government knows your vote",
+          "fr": "Seul le gouvernement connaît votre vote"
         },
         {
-          "en": "Ballots are destroyed before counting"
+          "en": "Ballots are destroyed before counting",
+          "fr": "Les bulletins sont détruits avant le dépouillement"
         },
         {
-          "en": "No one can watch you vote or look at how you voted"
+          "en": "No one can watch you vote or look at how you voted",
+          "fr": "Personne ne peut vous regarder voter ni voir pour qui vous avez voté"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Canadian law protects the right to vote in secret."
+        "en": "Canadian law protects the right to vote in secret.",
+        "fr": "La loi canadienne garantit le droit au scrutin secret : personne n'a le droit d'exiger que vous révéliez votre vote."
       },
       "freeSet": 1,
       "status": "published"
@@ -2456,25 +2912,31 @@
       "id": "q_9d21fc2d14",
       "chapter": "elections",
       "prompt": {
-        "en": "What document does Elections Canada mail to people on the voters' list?"
+        "en": "What document does Elections Canada mail to people on the voters' list?",
+        "fr": "Quel document Élections Canada envoie-t-il aux personnes inscrites sur la liste électorale?"
       },
       "options": [
         {
-          "en": "A voter information card"
+          "en": "A voter information card",
+          "fr": "Une carte d'information de l'électeur"
         },
         {
-          "en": "A citizenship certificate"
+          "en": "A citizenship certificate",
+          "fr": "Un certificat de citoyenneté"
         },
         {
-          "en": "A census form"
+          "en": "A census form",
+          "fr": "Un formulaire de recensement"
         },
         {
-          "en": "A passport application"
+          "en": "A passport application",
+          "fr": "Une demande de passeport"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "The voter information card tells you when and where to vote."
+        "en": "The voter information card tells you when and where to vote.",
+        "fr": "La carte d'information de l'électeur indique quand et où voter."
       },
       "freeSet": 1,
       "status": "published"
@@ -2483,25 +2945,31 @@
       "id": "q_5614756cb1",
       "chapter": "elections",
       "prompt": {
-        "en": "What do you call the elected representatives in the House of Commons?"
+        "en": "What do you call the elected representatives in the House of Commons?",
+        "fr": "Comment appelle-t-on les représentants élus à la Chambre des communes?"
       },
       "options": [
         {
-          "en": "Senators"
+          "en": "Senators",
+          "fr": "Les sénateurs"
         },
         {
-          "en": "Councillors"
+          "en": "Councillors",
+          "fr": "Les conseillers municipaux"
         },
         {
-          "en": "Members of Parliament (MPs)"
+          "en": "Members of Parliament (MPs)",
+          "fr": "Les députés"
         },
         {
-          "en": "Members of the Legislative Assembly (MLAs)"
+          "en": "Members of the Legislative Assembly (MLAs)",
+          "fr": "Les membres de l'Assemblée législative (MAL)"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Voters in each riding elect one Member of Parliament."
+        "en": "Voters in each riding elect one Member of Parliament.",
+        "fr": "Les électeurs de chaque circonscription élisent un député qui siège à la Chambre des communes."
       },
       "freeSet": null,
       "status": "published"
@@ -2510,25 +2978,31 @@
       "id": "q_0c9daa7dd8",
       "chapter": "justice",
       "prompt": {
-        "en": "What is the highest court in Canada?"
+        "en": "What is the highest court in Canada?",
+        "fr": "Quel est le plus haut tribunal du Canada?"
       },
       "options": [
         {
-          "en": "The Court of Appeal of Ontario"
+          "en": "The Court of Appeal of Ontario",
+          "fr": "La Cour d'appel de l'Ontario"
         },
         {
-          "en": "The Federal Court"
+          "en": "The Federal Court",
+          "fr": "La Cour fédérale"
         },
         {
-          "en": "The Supreme Court of Canada"
+          "en": "The Supreme Court of Canada",
+          "fr": "La Cour suprême du Canada"
         },
         {
-          "en": "The Tax Court"
+          "en": "The Tax Court",
+          "fr": "La Cour canadienne de l'impôt"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "The Supreme Court of Canada is the country's final court of appeal."
+        "en": "The Supreme Court of Canada is the country's final court of appeal.",
+        "fr": "La Cour suprême du Canada est le plus haut tribunal du pays."
       },
       "freeSet": 1,
       "status": "published"
@@ -2537,25 +3011,31 @@
       "id": "q_1b2ab5194f",
       "chapter": "justice",
       "prompt": {
-        "en": "What does 'presumption of innocence' mean?"
+        "en": "What does 'presumption of innocence' mean?",
+        "fr": "Que signifie la « présomption d'innocence »?"
       },
       "options": [
         {
-          "en": "Everyone is considered innocent until proven guilty"
+          "en": "Everyone is considered innocent until proven guilty",
+          "fr": "Toute personne est innocente jusqu'à preuve du contraire"
         },
         {
-          "en": "The police decide who is innocent"
+          "en": "The police decide who is innocent",
+          "fr": "La police décide qui est innocent"
         },
         {
-          "en": "Only citizens are innocent"
+          "en": "Only citizens are innocent",
+          "fr": "Seuls les citoyens sont innocents"
         },
         {
-          "en": "Judges must believe the accused"
+          "en": "Judges must believe the accused",
+          "fr": "Les juges doivent croire l'accusé"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "The accused is presumed innocent until proven guilty in a court of law."
+        "en": "The accused is presumed innocent until proven guilty in a court of law.",
+        "fr": "Notre système judiciaire repose sur la présomption d'innocence en matière criminelle : chacun est innocent jusqu'à preuve de sa culpabilité."
       },
       "freeSet": 2,
       "status": "published"
@@ -2564,25 +3044,31 @@
       "id": "q_1074496404",
       "chapter": "justice",
       "prompt": {
-        "en": "What is the 'rule of law'?"
+        "en": "What is the 'rule of law'?",
+        "fr": "Qu'est-ce que la « primauté du droit »?"
       },
       "options": [
         {
-          "en": "Laws apply only to citizens"
+          "en": "Laws apply only to citizens",
+          "fr": "Les lois ne s'appliquent qu'aux citoyens"
         },
         {
-          "en": "Everyone, including government and police, is subject to the law"
+          "en": "Everyone, including government and police, is subject to the law",
+          "fr": "Tout le monde, y compris le gouvernement et la police, est soumis à la loi"
         },
         {
-          "en": "The Prime Minister makes all laws"
+          "en": "The Prime Minister makes all laws",
+          "fr": "Le premier ministre fait toutes les lois"
         },
         {
-          "en": "Courts can ignore the Constitution"
+          "en": "Courts can ignore the Constitution",
+          "fr": "Les tribunaux peuvent ignorer la Constitution"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "No one is above the law in Canada; government and individuals must follow the law."
+        "en": "No one is above the law in Canada; government and individuals must follow the law.",
+        "fr": "Personne n'est au-dessus de la loi : les individus et les gouvernements sont régis par des lois et non par des décisions arbitraires."
       },
       "freeSet": 3,
       "status": "published"
@@ -2591,25 +3077,31 @@
       "id": "q_2f7f46384f",
       "chapter": "justice",
       "prompt": {
-        "en": "Which police force enforces federal laws throughout Canada?"
+        "en": "Which police force enforces federal laws throughout Canada?",
+        "fr": "Quel corps policier applique les lois fédérales partout au Canada?"
       },
       "options": [
         {
-          "en": "The Royal Canadian Mounted Police (RCMP)"
+          "en": "The Royal Canadian Mounted Police (RCMP)",
+          "fr": "La Gendarmerie royale du Canada (GRC)"
         },
         {
-          "en": "The Sûreté du Québec"
+          "en": "The Sûreté du Québec",
+          "fr": "La Sûreté du Québec"
         },
         {
-          "en": "The Ontario Provincial Police"
+          "en": "The Ontario Provincial Police",
+          "fr": "La Police provinciale de l'Ontario"
         },
         {
-          "en": "The Canadian Armed Forces"
+          "en": "The Canadian Armed Forces",
+          "fr": "Les Forces armées canadiennes"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "The RCMP enforces federal laws and serves as provincial police in all provinces except Ontario and Quebec."
+        "en": "The RCMP enforces federal laws and serves as provincial police in all provinces except Ontario and Quebec.",
+        "fr": "La GRC applique les lois fédérales et sert de police provinciale partout sauf en Ontario et au Québec."
       },
       "freeSet": 1,
       "status": "published"
@@ -2618,25 +3110,31 @@
       "id": "q_87aef670da",
       "chapter": "justice",
       "prompt": {
-        "en": "Which two provinces have their own provincial police forces?"
+        "en": "Which two provinces have their own provincial police forces?",
+        "fr": "Quelles deux provinces ont leur propre police provinciale?"
       },
       "options": [
         {
-          "en": "Alberta and British Columbia"
+          "en": "Alberta and British Columbia",
+          "fr": "L'Alberta et la Colombie-Britannique"
         },
         {
-          "en": "Nova Scotia and New Brunswick"
+          "en": "Nova Scotia and New Brunswick",
+          "fr": "La Nouvelle-Écosse et le Nouveau-Brunswick"
         },
         {
-          "en": "Manitoba and Saskatchewan"
+          "en": "Manitoba and Saskatchewan",
+          "fr": "Le Manitoba et la Saskatchewan"
         },
         {
-          "en": "Ontario and Quebec"
+          "en": "Ontario and Quebec",
+          "fr": "L'Ontario et le Québec"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Ontario (OPP) and Quebec (Sûreté du Québec) have provincial police forces."
+        "en": "Ontario (OPP) and Quebec (Sûreté du Québec) have provincial police forces.",
+        "fr": "Il y a des forces policières provinciales en Ontario et au Québec."
       },
       "freeSet": 2,
       "status": "published"
@@ -2645,25 +3143,31 @@
       "id": "q_0d6ae2d3ec",
       "chapter": "justice",
       "prompt": {
-        "en": "Where can people settle disputes involving small amounts of money?"
+        "en": "Where can people settle disputes involving small amounts of money?",
+        "fr": "Où peut-on régler des litiges portant sur de petites sommes d'argent?"
       },
       "options": [
         {
-          "en": "The House of Commons"
+          "en": "The House of Commons",
+          "fr": "À la Chambre des communes"
         },
         {
-          "en": "Federal Court"
+          "en": "Federal Court",
+          "fr": "À la Cour fédérale"
         },
         {
-          "en": "The Supreme Court of Canada"
+          "en": "The Supreme Court of Canada",
+          "fr": "À la Cour suprême du Canada"
         },
         {
-          "en": "Small claims court"
+          "en": "Small claims court",
+          "fr": "À la Cour des petites créances"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Small claims courts handle civil disputes involving limited sums of money."
+        "en": "Small claims courts handle civil disputes involving limited sums of money.",
+        "fr": "Les tribunaux des petites créances règlent les causes civiles portant sur de petites sommes d'argent."
       },
       "freeSet": 2,
       "status": "published"
@@ -2672,25 +3176,31 @@
       "id": "q_b02672d38b",
       "chapter": "symbols",
       "prompt": {
-        "en": "In what year was the current Canadian flag first raised?"
+        "en": "In what year was the current Canadian flag first raised?",
+        "fr": "En quelle année l'actuel drapeau canadien a-t-il été hissé pour la première fois?"
       },
       "options": [
         {
-          "en": "1965"
+          "en": "1965",
+          "fr": "1965"
         },
         {
-          "en": "1867"
+          "en": "1867",
+          "fr": "1867"
         },
         {
-          "en": "1945"
+          "en": "1945",
+          "fr": "1945"
         },
         {
-          "en": "1982"
+          "en": "1982",
+          "fr": "1982"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "The red-and-white maple leaf flag was first raised in 1965."
+        "en": "The red-and-white maple leaf flag was first raised in 1965.",
+        "fr": "Le nouveau drapeau canadien rouge et blanc a été hissé pour la première fois en 1965."
       },
       "freeSet": 2,
       "status": "published"
@@ -2699,25 +3209,31 @@
       "id": "q_2ae42060ae",
       "chapter": "symbols",
       "prompt": {
-        "en": "What is Canada's national anthem?"
+        "en": "What is Canada's national anthem?",
+        "fr": "Quel est l'hymne national du Canada?"
       },
       "options": [
         {
-          "en": "The Maple Leaf Forever"
+          "en": "The Maple Leaf Forever",
+          "fr": "The Maple Leaf Forever"
         },
         {
-          "en": "O Canada"
+          "en": "O Canada",
+          "fr": "Ô Canada"
         },
         {
-          "en": "Land of Hope and Glory"
+          "en": "Land of Hope and Glory",
+          "fr": "Land of Hope and Glory"
         },
         {
-          "en": "God Save the King"
+          "en": "God Save the King",
+          "fr": "Dieu protège le Roi"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "'O Canada' was proclaimed the national anthem in 1980; 'God Save the King' is the royal anthem."
+        "en": "'O Canada' was proclaimed the national anthem in 1980; 'God Save the King' is the royal anthem.",
+        "fr": "« Ô Canada » est devenu l'hymne national en 1980; « Dieu protège le Roi » est l'hymne royal."
       },
       "freeSet": 3,
       "status": "published"
@@ -2726,25 +3242,31 @@
       "id": "q_0f9621c46b",
       "chapter": "symbols",
       "prompt": {
-        "en": "What is Canada's national motto, meaning 'From sea to sea'?"
+        "en": "What is Canada's national motto, meaning 'From sea to sea'?",
+        "fr": "Quelle est la devise nationale du Canada, qui signifie « d'un océan à l'autre »?"
       },
       "options": [
         {
-          "en": "A Mari Usque ad Mare"
+          "en": "A Mari Usque ad Mare",
+          "fr": "A mari usque ad mare"
         },
         {
-          "en": "Splendor sine occasu"
+          "en": "Splendor sine occasu",
+          "fr": "Splendor sine occasu"
         },
         {
-          "en": "Je me souviens"
+          "en": "Je me souviens",
+          "fr": "Je me souviens"
         },
         {
-          "en": "Fortis et Liber"
+          "en": "Fortis et Liber",
+          "fr": "Fortis et liber"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "'A mari usque ad mare' comes from Psalm 72 and appears on the Coat of Arms."
+        "en": "'A mari usque ad mare' comes from Psalm 72 and appears on the Coat of Arms.",
+        "fr": "Après la Première Guerre mondiale, le Canada a adopté des armoiries officielles et la devise « A mari usque ad mare »."
       },
       "freeSet": 1,
       "status": "published"
@@ -2753,25 +3275,31 @@
       "id": "q_8b47d7a5be",
       "chapter": "symbols",
       "prompt": {
-        "en": "What is Canada's official national winter sport?"
+        "en": "What is Canada's official national winter sport?",
+        "fr": "Quel est le sport national d'hiver officiel du Canada?"
       },
       "options": [
         {
-          "en": "Curling"
+          "en": "Curling",
+          "fr": "Le curling"
         },
         {
-          "en": "Lacrosse"
+          "en": "Lacrosse",
+          "fr": "La crosse"
         },
         {
-          "en": "Ice hockey"
+          "en": "Ice hockey",
+          "fr": "Le hockey sur glace"
         },
         {
-          "en": "Skiing"
+          "en": "Skiing",
+          "fr": "Le ski"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Hockey is the national winter sport; lacrosse is the national summer sport."
+        "en": "Hockey is the national winter sport; lacrosse is the national summer sport.",
+        "fr": "Le hockey est le sport national d'hiver; la crosse est le sport national d'été."
       },
       "freeSet": 2,
       "status": "published"
@@ -2780,25 +3308,31 @@
       "id": "q_278976c4c0",
       "chapter": "symbols",
       "prompt": {
-        "en": "What is Canada's national summer sport?"
+        "en": "What is Canada's national summer sport?",
+        "fr": "Quel est le sport national d'été du Canada?"
       },
       "options": [
         {
-          "en": "Soccer"
+          "en": "Soccer",
+          "fr": "Le soccer"
         },
         {
-          "en": "Lacrosse"
+          "en": "Lacrosse",
+          "fr": "La crosse"
         },
         {
-          "en": "Canoeing"
+          "en": "Canoeing",
+          "fr": "Le canot"
         },
         {
-          "en": "Baseball"
+          "en": "Baseball",
+          "fr": "Le baseball"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Lacrosse, an ancient sport first played by Indigenous peoples, is the official summer sport."
+        "en": "Lacrosse, an ancient sport first played by Indigenous peoples, is the official summer sport.",
+        "fr": "La crosse, un sport ancien pratiqué d'abord par les Autochtones, est le sport officiel d'été."
       },
       "freeSet": 3,
       "status": "published"
@@ -2807,25 +3341,31 @@
       "id": "q_f9855f8f3c",
       "chapter": "symbols",
       "prompt": {
-        "en": "Who donated the Stanley Cup in 1892?"
+        "en": "Who donated the Stanley Cup in 1892?",
+        "fr": "Qui a fait don de la coupe Stanley en 1892?"
       },
       "options": [
         {
-          "en": "Queen Victoria"
+          "en": "Queen Victoria",
+          "fr": "La reine Victoria"
         },
         {
-          "en": "Sir John A. Macdonald"
+          "en": "Sir John A. Macdonald",
+          "fr": "Sir John A. Macdonald"
         },
         {
-          "en": "The Hudson's Bay Company"
+          "en": "The Hudson's Bay Company",
+          "fr": "La Compagnie de la Baie d'Hudson"
         },
         {
-          "en": "Lord Stanley, the Governor General"
+          "en": "Lord Stanley, the Governor General",
+          "fr": "Lord Stanley, le gouverneur général"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Governor General Lord Stanley donated the Stanley Cup in 1892."
+        "en": "Governor General Lord Stanley donated the Stanley Cup in 1892.",
+        "fr": "Le gouverneur général lord Stanley a fait don de la coupe Stanley en 1892."
       },
       "freeSet": 3,
       "status": "published"
@@ -2834,25 +3374,31 @@
       "id": "q_cd13596140",
       "chapter": "symbols",
       "prompt": {
-        "en": "When is Remembrance Day?"
+        "en": "When is Remembrance Day?",
+        "fr": "Quand a lieu le jour du Souvenir?"
       },
       "options": [
         {
-          "en": "May 24"
+          "en": "May 24",
+          "fr": "Le 24 mai"
         },
         {
-          "en": "July 1"
+          "en": "July 1",
+          "fr": "Le 1er juillet"
         },
         {
-          "en": "November 11"
+          "en": "November 11",
+          "fr": "Le 11 novembre"
         },
         {
-          "en": "April 9"
+          "en": "April 9",
+          "fr": "Le 9 avril"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "On November 11 Canadians remember the sacrifice of veterans and those who died in service."
+        "en": "On November 11 Canadians remember the sacrifice of veterans and those who died in service.",
+        "fr": "Chaque 11 novembre, les Canadiens se souviennent des anciens combattants et de ceux qui sont morts au service du pays."
       },
       "freeSet": null,
       "status": "published"
@@ -2861,25 +3407,31 @@
       "id": "q_47fca79d06",
       "chapter": "symbols",
       "prompt": {
-        "en": "What is the highest honour available to Canadians for bravery in battle?"
+        "en": "What is the highest honour available to Canadians for bravery in battle?",
+        "fr": "Quelle est la plus haute distinction qu'un Canadien puisse recevoir pour bravoure au combat?"
       },
       "options": [
         {
-          "en": "The Medal of Bravery"
+          "en": "The Medal of Bravery",
+          "fr": "La Médaille de la bravoure"
         },
         {
-          "en": "The Victoria Cross"
+          "en": "The Victoria Cross",
+          "fr": "La Croix de Victoria"
         },
         {
-          "en": "The Polar Medal"
+          "en": "The Polar Medal",
+          "fr": "La Médaille polaire"
         },
         {
-          "en": "The Order of Canada"
+          "en": "The Order of Canada",
+          "fr": "L'Ordre du Canada"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "The Victoria Cross is the highest honour for gallantry in the face of the enemy."
+        "en": "The Victoria Cross is the highest honour for gallantry in the face of the enemy.",
+        "fr": "La Croix de Victoria est décernée pour la plus grande bravoure en présence de l'ennemi."
       },
       "freeSet": null,
       "status": "published"
@@ -2888,25 +3440,31 @@
       "id": "q_926ecf25a0",
       "chapter": "symbols",
       "prompt": {
-        "en": "Which animal was adopted as a symbol of the Hudson's Bay Company and is an emblem of Canada?"
+        "en": "Which animal was adopted as a symbol of the Hudson's Bay Company and is an emblem of Canada?",
+        "fr": "Quel animal a été adopté comme symbole de la Compagnie de la Baie d'Hudson et est un emblème du Canada?"
       },
       "options": [
         {
-          "en": "The moose"
+          "en": "The moose",
+          "fr": "L'orignal"
         },
         {
-          "en": "The polar bear"
+          "en": "The polar bear",
+          "fr": "L'ours polaire"
         },
         {
-          "en": "The loon"
+          "en": "The loon",
+          "fr": "Le huard"
         },
         {
-          "en": "The beaver"
+          "en": "The beaver",
+          "fr": "Le castor"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The beaver became an emblem through the fur trade and the Hudson's Bay Company."
+        "en": "The beaver became an emblem through the fur trade and the Hudson's Bay Company.",
+        "fr": "Le castor a été adopté il y a des siècles comme symbole de la Compagnie de la Baie d'Hudson."
       },
       "freeSet": null,
       "status": "published"
@@ -2915,25 +3473,31 @@
       "id": "q_4ac0374367",
       "chapter": "symbols",
       "prompt": {
-        "en": "When is Canada Day celebrated?"
+        "en": "When is Canada Day celebrated?",
+        "fr": "Quand célèbre-t-on la fête du Canada?"
       },
       "options": [
         {
-          "en": "November 11"
+          "en": "November 11",
+          "fr": "Le 11 novembre"
         },
         {
-          "en": "Third Monday in October"
+          "en": "Third Monday in October",
+          "fr": "Le troisième lundi d'octobre"
         },
         {
-          "en": "June 24"
+          "en": "June 24",
+          "fr": "Le 24 juin"
         },
         {
-          "en": "July 1"
+          "en": "July 1",
+          "fr": "Le 1er juillet"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Canada Day, July 1, marks the anniversary of Confederation in 1867."
+        "en": "Canada Day, July 1, marks the anniversary of Confederation in 1867.",
+        "fr": "La fête du Canada, le 1er juillet, souligne l'anniversaire de la Confédération de 1867."
       },
       "freeSet": null,
       "status": "published"
@@ -2942,25 +3506,31 @@
       "id": "q_e215cb3b30",
       "chapter": "economy",
       "prompt": {
-        "en": "What are the three main types of industries in Canada?"
+        "en": "What are the three main types of industries in Canada?",
+        "fr": "Quels sont les trois principaux types d'industries au Canada?"
       },
       "options": [
         {
-          "en": "Oil, forestry and hockey"
+          "en": "Oil, forestry and hockey",
+          "fr": "Le pétrole, la foresterie et le hockey"
         },
         {
-          "en": "Service, manufacturing and natural resources"
+          "en": "Service, manufacturing and natural resources",
+          "fr": "Les services, la fabrication et les ressources naturelles"
         },
         {
-          "en": "Fishing, farming and mining"
+          "en": "Fishing, farming and mining",
+          "fr": "La pêche, l'agriculture et les mines"
         },
         {
-          "en": "Banking, retail and tourism"
+          "en": "Banking, retail and tourism",
+          "fr": "Les banques, le commerce de détail et le tourisme"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Canada's economy is built on service, manufacturing and natural resource industries."
+        "en": "Canada's economy is built on service, manufacturing and natural resource industries.",
+        "fr": "L'économie canadienne comprend trois grands types d'industries : les services, la fabrication et les ressources naturelles."
       },
       "freeSet": 3,
       "status": "published"
@@ -2969,25 +3539,31 @@
       "id": "q_7827bb5895",
       "chapter": "economy",
       "prompt": {
-        "en": "Which type of industry employs most Canadians?"
+        "en": "Which type of industry employs most Canadians?",
+        "fr": "Quel type d'industrie emploie la plupart des Canadiens?"
       },
       "options": [
         {
-          "en": "Service industries"
+          "en": "Service industries",
+          "fr": "Les industries de services"
         },
         {
-          "en": "Agriculture"
+          "en": "Agriculture",
+          "fr": "L'agriculture"
         },
         {
-          "en": "Manufacturing"
+          "en": "Manufacturing",
+          "fr": "La fabrication"
         },
         {
-          "en": "Natural resources"
+          "en": "Natural resources",
+          "fr": "Les ressources naturelles"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "More than 75% of working Canadians work in service industries."
+        "en": "More than 75% of working Canadians work in service industries.",
+        "fr": "Plus de 75 % des Canadiens qui travaillent occupent un emploi dans les industries de services."
       },
       "freeSet": 1,
       "status": "published"
@@ -2996,25 +3572,31 @@
       "id": "q_73145c18dc",
       "chapter": "economy",
       "prompt": {
-        "en": "Which country is Canada's largest trading partner?"
+        "en": "Which country is Canada's largest trading partner?",
+        "fr": "Quel pays est le plus important partenaire commercial du Canada?"
       },
       "options": [
         {
-          "en": "The United States"
+          "en": "The United States",
+          "fr": "Les États-Unis"
         },
         {
-          "en": "Mexico"
+          "en": "Mexico",
+          "fr": "Le Mexique"
         },
         {
-          "en": "The United Kingdom"
+          "en": "The United Kingdom",
+          "fr": "Le Royaume-Uni"
         },
         {
-          "en": "China"
+          "en": "China",
+          "fr": "La Chine"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Canada and the United States have one of the largest bilateral trading relationships in the world."
+        "en": "Canada and the United States have one of the largest bilateral trading relationships in the world.",
+        "fr": "Le Canada et les États-Unis entretiennent la plus importante relation commerciale bilatérale au monde."
       },
       "freeSet": 2,
       "status": "published"
@@ -3023,25 +3605,31 @@
       "id": "q_6f782853a0",
       "chapter": "regions",
       "prompt": {
-        "en": "What are the five regions of Canada?"
+        "en": "What are the five regions of Canada?",
+        "fr": "Quelles sont les cinq régions du Canada?"
       },
       "options": [
         {
-          "en": "East, West, North, South and Central"
+          "en": "East, West, North, South and Central",
+          "fr": "L'Est, l'Ouest, le Nord, le Sud et le Centre"
         },
         {
-          "en": "Atlantic, Central, Prairie, West Coast and North"
+          "en": "Atlantic, Central, Prairie, West Coast and North",
+          "fr": "L'Atlantique, le Centre, les Prairies, la côte Ouest et le Nord"
         },
         {
-          "en": "Maritimes, Quebec, Ontario, West and Arctic"
+          "en": "Maritimes, Quebec, Ontario, West and Arctic",
+          "fr": "Les Maritimes, le Québec, l'Ontario, l'Ouest et l'Arctique"
         },
         {
-          "en": "Atlantic, Pacific, Arctic, Prairie and Shield"
+          "en": "Atlantic, Pacific, Arctic, Prairie and Shield",
+          "fr": "L'Atlantique, le Pacifique, l'Arctique, les Prairies et le Bouclier"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Canada is often described as having five regions."
+        "en": "Canada is often described as having five regions.",
+        "fr": "Le Canada compte cinq régions distinctes : les provinces de l'Atlantique, le centre du Canada, les Prairies, la côte Ouest et le Nord."
       },
       "freeSet": 1,
       "status": "published"
@@ -3050,25 +3638,31 @@
       "id": "q_85e44f3c53",
       "chapter": "regions",
       "prompt": {
-        "en": "What is the capital of Canada?"
+        "en": "What is the capital of Canada?",
+        "fr": "Quelle est la capitale du Canada?"
       },
       "options": [
         {
-          "en": "Toronto"
+          "en": "Toronto",
+          "fr": "Toronto"
         },
         {
-          "en": "Ottawa"
+          "en": "Ottawa",
+          "fr": "Ottawa"
         },
         {
-          "en": "Quebec City"
+          "en": "Quebec City",
+          "fr": "Québec"
         },
         {
-          "en": "Montreal"
+          "en": "Montreal",
+          "fr": "Montréal"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Queen Victoria chose Ottawa as the capital in 1857."
+        "en": "Queen Victoria chose Ottawa as the capital in 1857.",
+        "fr": "La reine Victoria a choisi Ottawa comme capitale en 1857."
       },
       "freeSet": 2,
       "status": "published"
@@ -3077,25 +3671,31 @@
       "id": "q_47941d6ffe",
       "chapter": "regions",
       "prompt": {
-        "en": "Which is the only officially bilingual province?"
+        "en": "Which is the only officially bilingual province?",
+        "fr": "Quelle est la seule province officiellement bilingue?"
       },
       "options": [
         {
-          "en": "Quebec"
+          "en": "Quebec",
+          "fr": "Le Québec"
         },
         {
-          "en": "New Brunswick"
+          "en": "New Brunswick",
+          "fr": "Le Nouveau-Brunswick"
         },
         {
-          "en": "Ontario"
+          "en": "Ontario",
+          "fr": "L'Ontario"
         },
         {
-          "en": "Manitoba"
+          "en": "Manitoba",
+          "fr": "Le Manitoba"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "New Brunswick is Canada's only officially bilingual province."
+        "en": "New Brunswick is Canada's only officially bilingual province.",
+        "fr": "Le Nouveau-Brunswick est la seule province officiellement bilingue."
       },
       "freeSet": 3,
       "status": "published"
@@ -3104,25 +3704,31 @@
       "id": "q_6b4f1dfd0b",
       "chapter": "regions",
       "prompt": {
-        "en": "Which is the smallest province?"
+        "en": "Which is the smallest province?",
+        "fr": "Quelle est la plus petite province?"
       },
       "options": [
         {
-          "en": "Prince Edward Island"
+          "en": "Prince Edward Island",
+          "fr": "L'Île-du-Prince-Édouard"
         },
         {
-          "en": "New Brunswick"
+          "en": "New Brunswick",
+          "fr": "Le Nouveau-Brunswick"
         },
         {
-          "en": "Newfoundland and Labrador"
+          "en": "Newfoundland and Labrador",
+          "fr": "Terre-Neuve-et-Labrador"
         },
         {
-          "en": "Nova Scotia"
+          "en": "Nova Scotia",
+          "fr": "La Nouvelle-Écosse"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "PEI is the smallest province, known for its beaches, red soil and agriculture."
+        "en": "PEI is the smallest province, known for its beaches, red soil and agriculture.",
+        "fr": "L'Î.-P.-É. est la plus petite province, connue pour ses plages, sa terre rouge et son agriculture."
       },
       "freeSet": 1,
       "status": "published"
@@ -3131,25 +3737,31 @@
       "id": "q_376fb6597e",
       "chapter": "regions",
       "prompt": {
-        "en": "Which bridge links Prince Edward Island to mainland New Brunswick?"
+        "en": "Which bridge links Prince Edward Island to mainland New Brunswick?",
+        "fr": "Quel pont relie l'Île-du-Prince-Édouard au Nouveau-Brunswick continental?"
       },
       "options": [
         {
-          "en": "The Confederation Bridge"
+          "en": "The Confederation Bridge",
+          "fr": "Le pont de la Confédération"
         },
         {
-          "en": "The Lions Gate Bridge"
+          "en": "The Lions Gate Bridge",
+          "fr": "Le pont Lions Gate"
         },
         {
-          "en": "The Ambassador Bridge"
+          "en": "The Ambassador Bridge",
+          "fr": "Le pont Ambassador"
         },
         {
-          "en": "The Jacques Cartier Bridge"
+          "en": "The Jacques Cartier Bridge",
+          "fr": "Le pont Jacques-Cartier"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "The 13-km Confederation Bridge links PEI with New Brunswick."
+        "en": "The 13-km Confederation Bridge links PEI with New Brunswick.",
+        "fr": "Le pont de la Confédération, long de près de 13 km, relie l'Î.-P.-É. au Nouveau-Brunswick."
       },
       "freeSet": 2,
       "status": "published"
@@ -3158,25 +3770,31 @@
       "id": "q_0b5fd7ec76",
       "chapter": "regions",
       "prompt": {
-        "en": "Which province is home to more than one-third of Canadians?"
+        "en": "Which province is home to more than one-third of Canadians?",
+        "fr": "Quelle province compte plus du tiers de la population canadienne?"
       },
       "options": [
         {
-          "en": "Quebec"
+          "en": "Quebec",
+          "fr": "Le Québec"
         },
         {
-          "en": "Alberta"
+          "en": "Alberta",
+          "fr": "L'Alberta"
         },
         {
-          "en": "British Columbia"
+          "en": "British Columbia",
+          "fr": "La Colombie-Britannique"
         },
         {
-          "en": "Ontario"
+          "en": "Ontario",
+          "fr": "L'Ontario"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Ontario has the largest population of any province."
+        "en": "Ontario has the largest population of any province.",
+        "fr": "Avec plus de 12 millions d'habitants, l'Ontario regroupe plus du tiers des Canadiens."
       },
       "freeSet": 2,
       "status": "published"
@@ -3185,25 +3803,31 @@
       "id": "q_294b0eedb4",
       "chapter": "regions",
       "prompt": {
-        "en": "What does 'Nunavut' mean in Inuktitut?"
+        "en": "What does 'Nunavut' mean in Inuktitut?",
+        "fr": "Que signifie « Nunavut » en inuktitut?"
       },
       "options": [
         {
-          "en": "Our land"
+          "en": "Our land",
+          "fr": "Notre terre"
         },
         {
-          "en": "The people"
+          "en": "The people",
+          "fr": "Le peuple"
         },
         {
-          "en": "Big water"
+          "en": "Big water",
+          "fr": "Grande eau"
         },
         {
-          "en": "Far north"
+          "en": "Far north",
+          "fr": "Le Grand Nord"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Nunavut, created in 1999 from the eastern Northwest Territories, means 'our land'."
+        "en": "Nunavut, created in 1999 from the eastern Northwest Territories, means 'our land'.",
+        "fr": "Le Nunavut, créé en 1999 à partir de la partie est des Territoires du Nord-Ouest, signifie « notre terre »."
       },
       "freeSet": null,
       "status": "published"
@@ -3212,25 +3836,31 @@
       "id": "q_f7f9814dee",
       "chapter": "regions",
       "prompt": {
-        "en": "In what year was Nunavut established?"
+        "en": "In what year was Nunavut established?",
+        "fr": "En quelle année le Nunavut a-t-il été créé?"
       },
       "options": [
         {
-          "en": "1949"
+          "en": "1949",
+          "fr": "1949"
         },
         {
-          "en": "1999"
+          "en": "1999",
+          "fr": "1999"
         },
         {
-          "en": "1905"
+          "en": "1905",
+          "fr": "1905"
         },
         {
-          "en": "1982"
+          "en": "1982",
+          "fr": "1982"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Nunavut became a territory on April 1, 1999."
+        "en": "Nunavut became a territory on April 1, 1999.",
+        "fr": "Le Nunavut est devenu un territoire en 1999."
       },
       "freeSet": null,
       "status": "published"
@@ -3239,25 +3869,31 @@
       "id": "q_6f8b5c46c8",
       "chapter": "regions",
       "prompt": {
-        "en": "What is the capital of Nunavut?"
+        "en": "What is the capital of Nunavut?",
+        "fr": "Quelle est la capitale du Nunavut?"
       },
       "options": [
         {
-          "en": "Whitehorse"
+          "en": "Whitehorse",
+          "fr": "Whitehorse"
         },
         {
-          "en": "Iqaluit"
+          "en": "Iqaluit",
+          "fr": "Iqaluit"
         },
         {
-          "en": "Rankin Inlet"
+          "en": "Rankin Inlet",
+          "fr": "Rankin Inlet"
         },
         {
-          "en": "Yellowknife"
+          "en": "Yellowknife",
+          "fr": "Yellowknife"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Iqaluit, formerly Frobisher Bay, is the capital of Nunavut."
+        "en": "Iqaluit, formerly Frobisher Bay, is the capital of Nunavut.",
+        "fr": "Iqaluit, autrefois Frobisher Bay, est la capitale du Nunavut."
       },
       "freeSet": null,
       "status": "published"
@@ -3266,25 +3902,31 @@
       "id": "q_319a0a9c7c",
       "chapter": "regions",
       "prompt": {
-        "en": "What is the capital of the Northwest Territories?"
+        "en": "What is the capital of the Northwest Territories?",
+        "fr": "Quelle est la capitale des Territoires du Nord-Ouest?"
       },
       "options": [
         {
-          "en": "Inuvik"
+          "en": "Inuvik",
+          "fr": "Inuvik"
         },
         {
-          "en": "Yellowknife"
+          "en": "Yellowknife",
+          "fr": "Yellowknife"
         },
         {
-          "en": "Whitehorse"
+          "en": "Whitehorse",
+          "fr": "Whitehorse"
         },
         {
-          "en": "Iqaluit"
+          "en": "Iqaluit",
+          "fr": "Iqaluit"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Yellowknife is called the 'diamond capital of North America'."
+        "en": "Yellowknife is called the 'diamond capital of North America'.",
+        "fr": "Yellowknife est surnommée la « capitale du diamant de l'Amérique du Nord »."
       },
       "freeSet": null,
       "status": "published"
@@ -3293,25 +3935,31 @@
       "id": "q_218d8386aa",
       "chapter": "regions",
       "prompt": {
-        "en": "What is the capital of Yukon?"
+        "en": "What is the capital of Yukon?",
+        "fr": "Quelle est la capitale du Yukon?"
       },
       "options": [
         {
-          "en": "Whitehorse"
+          "en": "Whitehorse",
+          "fr": "Whitehorse"
         },
         {
-          "en": "Dawson City"
+          "en": "Dawson City",
+          "fr": "Dawson City"
         },
         {
-          "en": "Yellowknife"
+          "en": "Yellowknife",
+          "fr": "Yellowknife"
         },
         {
-          "en": "Iqaluit"
+          "en": "Iqaluit",
+          "fr": "Iqaluit"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "Whitehorse is the capital of Yukon."
+        "en": "Whitehorse is the capital of Yukon.",
+        "fr": "Whitehorse est la capitale du Yukon."
       },
       "freeSet": null,
       "status": "published"
@@ -3320,25 +3968,31 @@
       "id": "q_b92d20371f",
       "chapter": "regions",
       "prompt": {
-        "en": "What brought thousands of people to Yukon in the 1890s?"
+        "en": "What brought thousands of people to Yukon in the 1890s?",
+        "fr": "Qu'est-ce qui a attiré des milliers de personnes au Yukon dans les années 1890?"
       },
       "options": [
         {
-          "en": "The fur trade"
+          "en": "The fur trade",
+          "fr": "La traite des fourrures"
         },
         {
-          "en": "The railway"
+          "en": "The railway",
+          "fr": "Le chemin de fer"
         },
         {
-          "en": "The Gold Rush"
+          "en": "The Gold Rush",
+          "fr": "La ruée vers l'or"
         },
         {
-          "en": "Oil discoveries"
+          "en": "Oil discoveries",
+          "fr": "La découverte de pétrole"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Thousands of miners came to the Yukon during the Gold Rush of the 1890s; mining remains significant today."
+        "en": "Thousands of miners came to the Yukon during the Gold Rush of the 1890s; mining remains significant today.",
+        "fr": "Des milliers de mineurs se sont rendus au Yukon pendant la ruée vers l'or des années 1890; l'exploitation minière demeure importante."
       },
       "freeSet": null,
       "status": "published"
@@ -3347,25 +4001,31 @@
       "id": "q_b10d74902f",
       "chapter": "regions",
       "prompt": {
-        "en": "Which was the last province to join Canada, in 1949?"
+        "en": "Which was the last province to join Canada, in 1949?",
+        "fr": "Quelle a été la dernière province à se joindre au Canada, en 1949?"
       },
       "options": [
         {
-          "en": "Prince Edward Island"
+          "en": "Prince Edward Island",
+          "fr": "L'Île-du-Prince-Édouard"
         },
         {
-          "en": "British Columbia"
+          "en": "British Columbia",
+          "fr": "La Colombie-Britannique"
         },
         {
-          "en": "Newfoundland and Labrador"
+          "en": "Newfoundland and Labrador",
+          "fr": "Terre-Neuve-et-Labrador"
         },
         {
-          "en": "Alberta"
+          "en": "Alberta",
+          "fr": "L'Alberta"
         }
       ],
       "correct": 2,
       "explanation": {
-        "en": "Newfoundland and Labrador joined Canada in 1949."
+        "en": "Newfoundland and Labrador joined Canada in 1949.",
+        "fr": "Terre-Neuve-et-Labrador s'est jointe au Canada en 1949."
       },
       "freeSet": null,
       "status": "published"
@@ -3374,25 +4034,31 @@
       "id": "q_15d4f2e461",
       "chapter": "regions",
       "prompt": {
-        "en": "Which two provinces joined Canada in 1905?"
+        "en": "Which two provinces joined Canada in 1905?",
+        "fr": "Quelles deux provinces se sont jointes au Canada en 1905?"
       },
       "options": [
         {
-          "en": "Ontario and Quebec"
+          "en": "Ontario and Quebec",
+          "fr": "L'Ontario et le Québec"
         },
         {
-          "en": "PEI and Newfoundland"
+          "en": "PEI and Newfoundland",
+          "fr": "L'Î.-P.-É. et Terre-Neuve"
         },
         {
-          "en": "Manitoba and British Columbia"
+          "en": "Manitoba and British Columbia",
+          "fr": "Le Manitoba et la Colombie-Britannique"
         },
         {
-          "en": "Alberta and Saskatchewan"
+          "en": "Alberta and Saskatchewan",
+          "fr": "L'Alberta et la Saskatchewan"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Alberta and Saskatchewan were created from the Northwest Territories in 1905."
+        "en": "Alberta and Saskatchewan were created from the Northwest Territories in 1905.",
+        "fr": "L'Alberta et la Saskatchewan sont devenues des provinces en 1905."
       },
       "freeSet": null,
       "status": "published"
@@ -3401,25 +4067,31 @@
       "id": "q_043fe50709",
       "chapter": "regions",
       "prompt": {
-        "en": "What is the capital of British Columbia?"
+        "en": "What is the capital of British Columbia?",
+        "fr": "Quelle est la capitale de la Colombie-Britannique?"
       },
       "options": [
         {
-          "en": "Vancouver"
+          "en": "Vancouver",
+          "fr": "Vancouver"
         },
         {
-          "en": "Prince George"
+          "en": "Prince George",
+          "fr": "Prince George"
         },
         {
-          "en": "Kelowna"
+          "en": "Kelowna",
+          "fr": "Kelowna"
         },
         {
-          "en": "Victoria"
+          "en": "Victoria",
+          "fr": "Victoria"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Victoria, on Vancouver Island, is BC's capital; Vancouver is its largest city and port."
+        "en": "Victoria, on Vancouver Island, is BC's capital; Vancouver is its largest city and port.",
+        "fr": "Victoria est la capitale de la C.-B.; Vancouver est sa plus grande ville et son principal port."
       },
       "freeSet": null,
       "status": "published"
@@ -3428,25 +4100,31 @@
       "id": "q_ed002f2544",
       "chapter": "regions",
       "prompt": {
-        "en": "What is the capital of Manitoba?"
+        "en": "What is the capital of Manitoba?",
+        "fr": "Quelle est la capitale du Manitoba?"
       },
       "options": [
         {
-          "en": "Brandon"
+          "en": "Brandon",
+          "fr": "Brandon"
         },
         {
-          "en": "Regina"
+          "en": "Regina",
+          "fr": "Regina"
         },
         {
-          "en": "Thunder Bay"
+          "en": "Thunder Bay",
+          "fr": "Thunder Bay"
         },
         {
-          "en": "Winnipeg"
+          "en": "Winnipeg",
+          "fr": "Winnipeg"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "Winnipeg is Manitoba's most populous city; its Exchange District includes the famous corner of Portage and Main."
+        "en": "Winnipeg is Manitoba's most populous city; its Exchange District includes the famous corner of Portage and Main.",
+        "fr": "Winnipeg est la ville la plus peuplée du Manitoba; son quartier de la Bourse comprend le célèbre carrefour Portage et Main."
       },
       "freeSet": null,
       "status": "published"
@@ -3455,25 +4133,31 @@
       "id": "q_5e3b280c06",
       "chapter": "regions",
       "prompt": {
-        "en": "Which province is known as the 'breadbasket of the world' and has the most farmland?"
+        "en": "Which province is known as the 'breadbasket of the world' and has the most farmland?",
+        "fr": "Quelle province était surnommée le « grenier du monde » et possède le plus de terres cultivables?"
       },
       "options": [
         {
-          "en": "Manitoba"
+          "en": "Manitoba",
+          "fr": "Le Manitoba"
         },
         {
-          "en": "Saskatchewan"
+          "en": "Saskatchewan",
+          "fr": "La Saskatchewan"
         },
         {
-          "en": "Alberta"
+          "en": "Alberta",
+          "fr": "L'Alberta"
         },
         {
-          "en": "Ontario"
+          "en": "Ontario",
+          "fr": "L'Ontario"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Saskatchewan has about 40% of Canada's farmland."
+        "en": "Saskatchewan has about 40% of Canada's farmland.",
+        "fr": "La Saskatchewan possède 40 % des terres arables du Canada."
       },
       "freeSet": null,
       "status": "published"
@@ -3482,25 +4166,31 @@
       "id": "q_a41a61e2d5",
       "chapter": "regions",
       "prompt": {
-        "en": "Which city is Canada's largest port, its gateway to the Asia-Pacific?"
+        "en": "Which city is Canada's largest port, its gateway to the Asia-Pacific?",
+        "fr": "Quelle ville abrite le plus grand port du Canada, sa porte d'entrée vers l'Asie-Pacifique?"
       },
       "options": [
         {
-          "en": "Vancouver"
+          "en": "Vancouver",
+          "fr": "Vancouver"
         },
         {
-          "en": "Prince Rupert"
+          "en": "Prince Rupert",
+          "fr": "Prince Rupert"
         },
         {
-          "en": "Halifax"
+          "en": "Halifax",
+          "fr": "Halifax"
         },
         {
-          "en": "Montreal"
+          "en": "Montreal",
+          "fr": "Montréal"
         }
       ],
       "correct": 0,
       "explanation": {
-        "en": "The Port of Vancouver is Canada's largest and busiest port."
+        "en": "The Port of Vancouver is Canada's largest and busiest port.",
+        "fr": "Le port de Vancouver est le plus grand et le plus actif du Canada."
       },
       "freeSet": null,
       "status": "published"
@@ -3509,25 +4199,31 @@
       "id": "q_9cbfbf9cd9",
       "chapter": "regions",
       "prompt": {
-        "en": "What portion of Canada's land mass do the three territories make up?"
+        "en": "What portion of Canada's land mass do the three territories make up?",
+        "fr": "Quelle part de la superficie du Canada les trois territoires représentent-ils?"
       },
       "options": [
         {
-          "en": "About two-thirds"
+          "en": "About two-thirds",
+          "fr": "Environ les deux tiers"
         },
         {
-          "en": "About one-tenth"
+          "en": "About one-tenth",
+          "fr": "Environ le dixième"
         },
         {
-          "en": "About half"
+          "en": "About half",
+          "fr": "Environ la moitié"
         },
         {
-          "en": "About one-third"
+          "en": "About one-third",
+          "fr": "Environ le tiers"
         }
       ],
       "correct": 3,
       "explanation": {
-        "en": "The North (Yukon, NWT, Nunavut) covers about one-third of Canada's land mass."
+        "en": "The North (Yukon, NWT, Nunavut) covers about one-third of Canada's land mass.",
+        "fr": "Les Territoires du Nord-Ouest, le Nunavut et le Yukon représentent le tiers de la superficie du Canada."
       },
       "freeSet": null,
       "status": "published"
@@ -3536,25 +4232,31 @@
       "id": "q_46fbc13a38",
       "chapter": "regions",
       "prompt": {
-        "en": "What three oceans border Canada?"
+        "en": "What three oceans border Canada?",
+        "fr": "Quels trois océans bordent le Canada?"
       },
       "options": [
         {
-          "en": "Atlantic, Arctic and Indian"
+          "en": "Atlantic, Arctic and Indian",
+          "fr": "L'Atlantique, l'Arctique et l'Indien"
         },
         {
-          "en": "Atlantic, Pacific and Arctic"
+          "en": "Atlantic, Pacific and Arctic",
+          "fr": "L'Atlantique, le Pacifique et l'Arctique"
         },
         {
-          "en": "Pacific, Arctic and Southern"
+          "en": "Pacific, Arctic and Southern",
+          "fr": "Le Pacifique, l'Arctique et l'Austral"
         },
         {
-          "en": "Atlantic, Pacific and Indian"
+          "en": "Atlantic, Pacific and Indian",
+          "fr": "L'Atlantique, le Pacifique et l'Indien"
         }
       ],
       "correct": 1,
       "explanation": {
-        "en": "Canada has the longest coastline in the world, on three oceans."
+        "en": "Canada has the longest coastline in the world, on three oceans.",
+        "fr": "Trois océans bordent le Canada : le Pacifique à l'ouest, l'Atlantique à l'est et l'Arctique au nord."
       },
       "freeSet": null,
       "status": "published"
