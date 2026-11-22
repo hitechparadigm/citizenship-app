@@ -97,6 +97,13 @@ Put the real values into the **PaymentSecrets** secret in Secrets Manager (its A
 
 **"✨ Write with AI"** (Admin → Pricing) uses Amazon Bedrock with **Claude Haiku 5.5** through cross-region inference. Open Bedrock console (ca-central-1) → **Model catalog** → *Claude Haiku 5.5*, accept access if asked, and copy its **Inference profile ID**. Then deploy with `npm run deploy -- -c bedrockModel=<that ID>`. Only the admin's brief and prices are sent to the model, never user data.
 
+If the coach says "not available" or Write with AI shows `AccessDeniedException … is not available for this account`, the account has not accepted the model's agreement yet: Bedrock console (ca-central-1) → Model catalog → Claude Haiku 5.5 → request access (first Anthropic model: short use-case form). No redeploy needed. To read the server errors, tail the stack's own log group (not `/aws/lambda/…`):
+
+```
+LG=$(aws logs describe-log-groups --log-group-name-prefix CitizenshipApp-ApiLogs --query "logGroups[0].logGroupName" --output text --profile citizenship-prod --region ca-central-1)
+aws logs tail "$LG" --since 3h --filter-pattern '?bedrock ?Bedrock ?ERROR' --profile citizenship-prod --region ca-central-1
+```
+
 **Mobile in-app purchase:**
 1. Create a **non-consumable** product `premium_lifetime` in App Store Connect and Google Play Console.
 2. In RevenueCat, attach it to an entitlement named **`premium`** inside the *current* offering.
