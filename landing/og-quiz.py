@@ -9,6 +9,7 @@ import html, json, math, os, subprocess, tempfile
 here = os.path.dirname(__file__)
 out = os.path.join(here, "..", "app/public/landing")
 CHROME = os.environ.get("CHROME", "google-chrome")
+B = json.load(open(os.path.join(here, "..", "app/src/brand.json")))["brand"]
 
 # ── Canada outline → SVG path (Lambert conformal conic, like Statistics Canada maps) ──
 def canada_path(w, h):
@@ -63,7 +64,7 @@ body:after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(255,2
   display:grid;place-items:center;font-family:'Noto Color Emoji';font-size:140px;line-height:1}
 .l{position:absolute;left:68px;top:52px;width:700px}
 .q{display:flex;align-items:center;gap:12px;font:700 26px/1 Inter;color:#E6C470}
-.q svg{width:30px;height:30px;fill:#C8102E}
+.q svg{width:30px;height:30px;fill:%(primary)s}
 .score{display:flex;align-items:baseline;gap:8px;font-family:Anton;line-height:.86;margin-top:22px}
 .score b{font-weight:400;font-size:250px;letter-spacing:-2px;
   background:linear-gradient(180deg,#F6DE97 0%,#D4AF5A 55%,#A9812F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -71,14 +72,17 @@ body:after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(255,2
 .tier{font-family:'Archivo Black';font-size:50px;line-height:1.05;margin-top:16px;white-space:nowrap;max-width:720px}
 .leaves{display:flex;gap:10px;margin-top:22px}
 .leaves svg{width:46px;height:46px}
-.leaves .on{fill:#C8102E;filter:drop-shadow(0 0 6px rgba(200,16,46,.55))}
+.leaves .on{fill:%(primaryLight)s;filter:drop-shadow(0 0 6px %(primaryLight)s88)}
 .leaves .off{fill:none;stroke:rgba(255,255,255,.4);stroke-width:2.6;stroke-linejoin:round}
 .cta{position:absolute;left:68px;bottom:50px;display:flex;align-items:center;gap:18px}
-.cta span{background:#C8102E;color:#fff;font:800 24px/1 Inter;padding:15px 22px;border-radius:12px}
+.cta span{background:linear-gradient(135deg,%(gfrom)s,%(gto)s);color:#fff;font:800 24px/1 Inter;padding:15px 22px;border-radius:12px}
 .cta small{font:600 20px/1 Inter;color:rgba(255,255,255,.6)}
 .head{font-family:'Archivo Black';font-size:72px;line-height:1.02;letter-spacing:-.01em;margin-top:34px;max-width:720px}
 .meta{font:600 26px/1 Inter;color:#E6C470;margin-top:26px}
 """
+_dark = json.load(open(os.path.join(here, "..", "app/src/brand.json")))["dark"]["brand"]
+for k, v in {"%(primary)s": B["primary"], "%(primaryLight)s": _dark, "%(gfrom)s": B["gradient"]["from"], "%(gto)s": B["gradient"]["to"]}.items():
+    CSS = CSS.replace(k, v)
 
 def card(lang, n):
     t = T[lang]

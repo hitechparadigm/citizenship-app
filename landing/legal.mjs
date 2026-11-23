@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const BRAND = JSON.parse(readFileSync(new URL("../app/src/brand.json", import.meta.url), "utf8")).brand;
 const cfg = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "legal.config.json"), "utf8"));
 export const legalReady = !!(cfg.operator && cfg.contactEmail && cfg.province);
 
@@ -154,7 +155,7 @@ export function legalPages({ S, CSS, esc, leaf, appUrl }) {
 <link rel="canonical" href="${appUrl}${L[key]}">
 <link rel="alternate" hreflang="en-CA" href="${appUrl}${LEGAL.en[key]}">
 <link rel="alternate" hreflang="fr-CA" href="${appUrl}${LEGAL.fr[key]}">
-<meta name="theme-color" content="#C8102E">
+<meta name="theme-color" content="${BRAND.primary}">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

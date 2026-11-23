@@ -1,7 +1,7 @@
 import React from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextStyle, View, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useColors, radius, space } from "../theme";
+import { gradientStyle, useColors, radius, space } from "../theme";
 import { useApp } from "../store";
 import { languages } from "../i18n";
 import { money } from "../lib/pricing";
@@ -49,7 +49,7 @@ export function Button({ title, onPress, kind = "primary", disabled, loading, st
   const fg = kind === "primary" ? c.onBrand : c.brand;
   return (
     <Pressable accessibilityRole="button" disabled={disabled || loading} onPress={onPress}
-      style={({ pressed }) => [{ minHeight: 52, borderRadius: radius.md, paddingHorizontal: space(5), alignItems: "center", justifyContent: "center", backgroundColor: bg, opacity: disabled ? 0.45 : pressed ? 0.85 : 1 }, style]}>
+      style={({ pressed }) => [{ minHeight: 52, borderRadius: radius.md, paddingHorizontal: space(5), alignItems: "center", justifyContent: "center", backgroundColor: bg, opacity: disabled ? 0.45 : pressed ? 0.85 : 1 }, kind === "primary" && gradientStyle(), style]}>
       {loading ? <ActivityIndicator color={fg} /> : <Text style={{ color: fg, fontSize: 17, fontWeight: "700" }}>{title}</Text>}
     </Pressable>
   );

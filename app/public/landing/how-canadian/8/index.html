@@ -17,14 +17,14 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#C8102E">
+<meta name="theme-color" content="#A8172F">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>:root{
   --snow:#F3F5F6; --paper:#FFFFFF; --ink:#18212F; --slate:#566070; --frost:#DCE1E6;
-  --maple:#C8102E; --maple-deep:#A10C24; --maple-soft:#FBE7EA; --pass:#1E7F52; --pass-soft:#E3F2EA;
+  --maple:#A8172F; --maple-deep:#8C1227; --maple-soft:#F7E4E8; --maple-grad:linear-gradient(135deg,#BC1C38,#760F24); --pass:#1E7F52; --pass-soft:#E3F2EA;
   --f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}
@@ -38,7 +38,7 @@ img,svg{display:block}
 .skip:focus{left:8px}
 
 /* sale strip (shown only when a sale is live in Admin → Pricing) */
-.sale{display:none;background:var(--maple);color:#fff;font-weight:500;font-size:15px}
+.sale{display:none;background:var(--maple-grad);color:#fff;font-weight:500;font-size:15px}
 .sale.on{display:block}
 .sale .wrap{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 0;text-align:center}
 .sale b{font-weight:800}
@@ -56,6 +56,7 @@ header .btn{white-space:nowrap}
 .lang:hover{color:var(--ink);background:var(--paper)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:0;
   background:var(--maple);color:#fff;font:700 17px/1 var(--f);text-decoration:none;cursor:pointer}
+.btn:not(.quiet){background:var(--maple-grad)}
 .btn:hover{background:var(--maple-deep)}
 .btn.small{min-height:40px;padding:0 16px;font-size:15px;border-radius:10px}
 .btn.quiet{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--frost)}

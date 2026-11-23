@@ -2,6 +2,8 @@
 // Pages: /how-canadian/ and /fr/quiz-canadien/, plus one page per score (/how-canadian/7/) whose
 // Open Graph tags carry that score's share image, so a shared result previews nicely on Facebook.
 import fun from "../content/source/fun.mjs";
+import { readFileSync } from "node:fs";
+const BRAND = JSON.parse(readFileSync(new URL("../app/src/brand.json", import.meta.url), "utf8")).brand;
 
 export const QUIZ = {
   en: {
@@ -89,7 +91,7 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="${t.locale.replace("-", "_")}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#C8102E">
+<meta name="theme-color" content="${BRAND.primary}">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

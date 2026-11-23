@@ -4,7 +4,7 @@ import { Pressable, ScrollView, Text, View, useWindowDimensions } from "react-na
 import { LangToggle } from "../../src/components/ui";
 import { localeTag } from "../../src/i18n";
 import { useApp } from "../../src/store";
-import { useColors, radius, space } from "../../src/theme";
+import { gradientStyle, useColors, radius, space } from "../../src/theme";
 
 const GLYPH: Record<string, string> = { index: "⌂", learn: "📖", tests: "✓", progress: "📈", settings: "⚙︎" };
 const icon = (glyph: string) => ({ color }: { color: string }) => <Text style={{ fontSize: 20, color }}>{glyph}</Text>;
@@ -55,7 +55,7 @@ function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
               {!!me?.devices && <Text style={{ fontSize: 13, color: c.sub }}>{me.devices.length} / 3 · {t("devices")}</Text>}
             </Pressable>
           ) : (
-            <Pressable onPress={() => router.push("/premium")} style={{ padding: space(3), borderRadius: radius.sm, backgroundColor: c.brand, gap: 2 }}>
+            <Pressable onPress={() => router.push("/premium")} style={{ padding: space(3), borderRadius: radius.sm, backgroundColor: c.brand, ...gradientStyle(), gap: 2 }}>
               <Text style={{ fontWeight: "800", color: c.onBrand }}>⭐ {t("unlock")}</Text>
             </Pressable>
           )}

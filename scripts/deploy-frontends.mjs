@@ -24,6 +24,9 @@ writeFileSync(envPath, [
   `EXPO_PUBLIC_CLIENT_ID=${out.AppClientId}`,
   ...keep, "",
 ].join("\n"));
+// Admin colours from the shared brand file (app/src/brand.json).
+const B = JSON.parse(readFileSync(join(root, "app", "src", "brand.json"), "utf8")).brand;
+writeFileSync(join(root, "admin", "theme.css"), `:root{--brand:${B.primary};--brand-deep:${B.hover};--brand-soft:${B.soft}}\n`);
 writeFileSync(join(root, "admin", "config.js"),
   `window.ADMIN_CONFIG = { apiUrl: "${out.ApiUrl}", authDomain: "${out.AdminAuthDomain}", clientId: "${out.AdminClientId}" };\n`);
 

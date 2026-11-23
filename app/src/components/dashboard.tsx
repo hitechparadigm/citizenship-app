@@ -7,7 +7,7 @@ import Svg, { Circle, Line } from "react-native-svg";
 import { L, type Key } from "../i18n";
 import { answeredCount, chapterMastery, readiness, weakChapters } from "../lib/quiz";
 import { useApp } from "../store";
-import { useColors, radius, space } from "../theme";
+import { gradientStyle, useColors, radius, space } from "../theme";
 import { Button, Card, H2, P, Row } from "./ui";
 import { config, TEST } from "../config";
 import type { Progress } from "../types";
@@ -91,7 +91,7 @@ export function CountdownCard({ style }: { style?: ViewStyle }) {
   const unseen = Math.max(0, total - statsOf(progress).filter((s) => s.seen).length);
   const plan = days === null || days < 0 ? t("noDatePlan") : unseen === 0 ? t("allSeen") : fill(t("perDay"), Math.max(1, Math.ceil(unseen / Math.max(1, days))));
   return (
-    <View style={{ backgroundColor: c.brand, borderRadius: radius.md, padding: space(5), gap: space(2), ...style }}>
+    <View style={{ backgroundColor: c.brand, ...gradientStyle(), borderRadius: radius.md, padding: space(5), gap: space(2), ...style }}>
       <Text style={{ color: c.onBrand, opacity: 0.9, fontWeight: "700" }}>{t("yourTest")}</Text>
       {days !== null && days >= 0 && (
         <Row style={{ alignItems: "baseline", gap: space(2) }}>

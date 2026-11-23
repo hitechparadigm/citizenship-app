@@ -16,7 +16,7 @@
 <meta property="og:locale" content="en_CA">
 <meta property="og:image" content="https://d31t6jtzgsj844.cloudfront.net/landing/og-en.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#C8102E">
+<meta name="theme-color" content="#A8172F">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
 <style>
 :root{
   --snow:#F3F5F6; --paper:#FFFFFF; --ink:#18212F; --slate:#566070; --frost:#DCE1E6;
-  --maple:#C8102E; --maple-deep:#A10C24; --maple-soft:#FBE7EA; --pass:#1E7F52; --pass-soft:#E3F2EA;
+  --maple:#A8172F; --maple-deep:#8C1227; --maple-soft:#F7E4E8; --maple-grad:linear-gradient(135deg,#BC1C38,#760F24); --pass:#1E7F52; --pass-soft:#E3F2EA;
   --f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}
@@ -40,7 +40,7 @@ img,svg{display:block}
 .skip:focus{left:8px}
 
 /* sale strip (shown only when a sale is live in Admin → Pricing) */
-.sale{display:none;background:var(--maple);color:#fff;font-weight:500;font-size:15px}
+.sale{display:none;background:var(--maple-grad);color:#fff;font-weight:500;font-size:15px}
 .sale.on{display:block}
 .sale .wrap{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 0;text-align:center}
 .sale b{font-weight:800}
@@ -58,6 +58,7 @@ header .btn{white-space:nowrap}
 .lang:hover{color:var(--ink);background:var(--paper)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:0;
   background:var(--maple);color:#fff;font:700 17px/1 var(--f);text-decoration:none;cursor:pointer}
+.btn:not(.quiet){background:var(--maple-grad)}
 .btn:hover{background:var(--maple-deep)}
 .btn.small{min-height:40px;padding:0 16px;font-size:15px;border-radius:10px}
 .btn.quiet{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--frost)}
@@ -274,7 +275,7 @@ footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="band" aria-labelledby="h-faq">
+<section class="band" id="faq" aria-labelledby="h-faq">
   <div class="wrap">
     <h2 id="h-faq">Questions</h2>
     <div class="faq"><details><summary>Is this the official test?</summary><p>No. This is an independent study app. It isn’t affiliated with Immigration, Refugees and Citizenship Canada (IRCC) or the Government of Canada. The only official study guide is Discover Canada, which is free on canada.ca.</p></details><details><summary>Where do the questions come from?</summary><p>Every question is written from Discover Canada. The French questions are written from Découvrir le Canada, the guide’s official French edition, using its own wording. They aren’t machine translations.</p></details><details><summary>Can I switch between English and French?</summary><p>Yes, at any time. The app starts in your phone or browser language, and one tap switches it.</p></details><details><summary>Do I need an account?</summary><p>Not for the free tests. Premium needs an account so your purchase and progress follow you to other devices.</p></details><details><summary>What does Premium cost?</summary><p><span data-price>$14.99</span>, paid once for 12 months. There is no subscription and nothing renews automatically.</p></details><details><summary>Can I use it on more than one device?</summary><p>Yes. Premium works on up to 3 devices at a time: phone, tablet or computer, on the web, iPhone and Android.</p></details><details><summary>What if I don’t pass the test?</summary><p>You get 3 chances to pass. Use the exam simulator to find your weak chapters before you try again.</p></details><details><summary>Does it work on my phone?</summary><p>Yes. It runs in any phone or computer browser today. iPhone and Android apps are on the way.</p></details></div>

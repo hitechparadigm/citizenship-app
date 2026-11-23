@@ -6,6 +6,7 @@
 // are fetched in the browser so the page never shows a stale price.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { QUIZ, quizPages } from "./quiz.mjs";
+export const BRAND = JSON.parse(readFileSync(new URL("../app/src/brand.json", import.meta.url), "utf8")).brand;
 import { LEGAL, legalPages, legalReady } from "./legal.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -163,7 +164,7 @@ const leaf = `<svg viewBox="0 0 64 64" aria-hidden="true"><polygon fill="current
 
 const CSS = `:root{
   --snow:#F3F5F6; --paper:#FFFFFF; --ink:#18212F; --slate:#566070; --frost:#DCE1E6;
-  --maple:#C8102E; --maple-deep:#A10C24; --maple-soft:#FBE7EA; --pass:#1E7F52; --pass-soft:#E3F2EA;
+  --maple:${BRAND.primary}; --maple-deep:${BRAND.hover}; --maple-soft:${BRAND.soft}; --maple-grad:linear-gradient(${BRAND.gradient.angle}deg,${BRAND.gradient.from},${BRAND.gradient.to}); --pass:#1E7F52; --pass-soft:#E3F2EA;
   --f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}
@@ -177,7 +178,7 @@ img,svg{display:block}
 .skip:focus{left:8px}
 
 /* sale strip (shown only when a sale is live in Admin → Pricing) */
-.sale{display:none;background:var(--maple);color:#fff;font-weight:500;font-size:15px}
+.sale{display:none;background:var(--maple-grad);color:#fff;font-weight:500;font-size:15px}
 .sale.on{display:block}
 .sale .wrap{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 0;text-align:center}
 .sale b{font-weight:800}
@@ -195,6 +196,7 @@ header .btn{white-space:nowrap}
 .lang:hover{color:var(--ink);background:var(--paper)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:0;
   background:var(--maple);color:#fff;font:700 17px/1 var(--f);text-decoration:none;cursor:pointer}
+.btn:not(.quiet){background:var(--maple-grad)}
 .btn:hover{background:var(--maple-deep)}
 .btn.small{min-height:40px;padding:0 16px;font-size:15px;border-radius:10px}
 .btn.quiet{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--frost)}
@@ -359,7 +361,7 @@ function page(lang) {
 <meta property="og:locale" content="${t.locale.replace("-", "_")}">
 <meta property="og:image" content="${appUrl}/landing/og-${lang}.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#C8102E">
+<meta name="theme-color" content="${BRAND.primary}">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -449,7 +451,7 @@ ${CSS}</style>
   </div>
 </section>
 
-<section class="band" aria-labelledby="h-faq">
+<section class="band" id="faq" aria-labelledby="h-faq">
   <div class="wrap">
     <h2 id="h-faq">${t.faqH}</h2>
     <div class="faq">${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a).replace("__PRICE__", priceSpan)}</p></details>`).join("")}</div>
@@ -550,7 +552,7 @@ function qaPage(lang) {
 <meta property="og:description" content="${esc(t.qaDesc)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${appUrl}/landing/og-${lang}.png">
-<meta name="theme-color" content="#C8102E">
+<meta name="theme-color" content="${BRAND.primary}">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

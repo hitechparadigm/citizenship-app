@@ -1,0 +1,23 @@
+{
+  "_help": "The one place for True North Pass colours. Used by the app (src/theme.ts), the website and quiz pages (landing/build.mjs), the admin panel (admin/theme.css, written by scripts/deploy-frontends.mjs) and the share images (landing/og*.py). Change a value here, then rebuild.",
+  "brand": {
+    "name": "Pomegranate",
+    "primary": "#A8172F",
+    "hover": "#8C1227",
+    "deep": "#6E0D1F",
+    "soft": "#F7E4E8",
+    "onPrimary": "#FFFFFF",
+    "gradient": { "angle": 135, "from": "#BC1C38", "to": "#760F24" }
+  },
+  "light": {
+    "bg": "#F6F4F1", "card": "#FFFFFF", "text": "#1B1B1F", "sub": "#5C5F66", "border": "#E6E2DC",
+    "brand": "#A8172F", "brandSoft": "#F7E4E8", "onBrand": "#FFFFFF",
+    "good": "#1E8E5A", "goodSoft": "#E3F4EC", "bad": "#C62828", "badSoft": "#FDECEC", "gold": "#B7791F", "goldSoft": "#FFF4E0"
+  },
+  "dark": {
+    "bg": "#111214", "card": "#1C1D21", "text": "#F2F2F3", "sub": "#A3A6AD", "border": "#2C2E33",
+    "brand": "#E8506A", "brandSoft": "#3A1720", "onBrand": "#FFFFFF",
+    "good": "#3DD68C", "goodSoft": "#14352A", "bad": "#FF6B6B", "badSoft": "#3A1C1C", "gold": "#F6C453", "goldSoft": "#3A2E14"
+  },
+  "share": { "night": "#0B1C38", "nightDeep": "#060F20", "nightGlow": "#16305A", "goldTop": "#F6DE97", "gold": "#D4AF5A", "goldBottom": "#A9812F" }
+}

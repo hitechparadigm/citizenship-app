@@ -9,6 +9,19 @@ import { remindersSupported, setDailyReminder } from "../../src/lib/reminders";
 import { useApp } from "../../src/store";
 import { useColors, radius, space } from "../../src/theme";
 
+function LinkRow({ label, sub, onPress }: { label: string; sub?: string; onPress: () => void }) {
+  const c = useColors();
+  return (
+    <Pressable accessibilityRole="link" onPress={onPress} style={{ flexDirection: "row", alignItems: "center", paddingVertical: 10, gap: space(2) }}>
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontSize: 16, color: c.text }}>{label}</Text>
+        {!!sub && <Text style={{ fontSize: 13, color: c.sub }}>{sub}</Text>}
+      </View>
+      <Text style={{ color: c.brand, fontSize: 18 }}>↗</Text>
+    </Pressable>
+  );
+}
+
 function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { v: T; label: string }[]; onChange: (v: T) => void }) {
   const c = useColors();
   return (
@@ -24,7 +37,7 @@ function Segmented<T extends string>({ value, options, onChange }: { value: T; o
 }
 
 export default function SettingsScreen() {
-  const { settings, setSettings, me, premium, t, signIn, signOut, deleteAccount, refreshMe, lang } = useApp();
+  const { settings, setSettings, me, premium, t, signIn, signOut, deleteAccount, resetProgress, refreshMe, lang } = useApp();
   const c = useColors();
   const [date, setDate] = useState(settings.testDate ?? "");
   const [busy, setBusy] = useState(false);
@@ -86,6 +99,18 @@ export default function SettingsScreen() {
 
       <Card onPress={() => router.push("/whoswho")}><Row><Text style={{ flex: 1, fontSize: 17, color: c.text }}>{t("yourProvince")}{settings.province ? ` · ${settings.province}` : ""}</Text><Text style={{ color: c.brand }}>›</Text></Row></Card>
       <Card onPress={() => router.push("/glossary")}><Row><Text style={{ flex: 1, fontSize: 17, color: c.text }}>{t("glossary")}</Text><Text style={{ color: c.brand }}>›</Text></Row></Card>
+      <Card style={{ gap: space(1) }}>
+        <H2>{t("helpTitle")}</H2>
+        <LinkRow label={t("emailUs")} sub="hello@truenorthpass.ca" onPress={() => Linking.openURL("mailto:hello@truenorthpass.ca")} />
+        {!!config.webUrl && <LinkRow label={t("faqLink")} onPress={() => Linking.openURL(`${config.webUrl}${lang === "fr" ? "/fr/" : "/en/"}#faq`)} />}
+        <P sub style={{ fontSize: 13, marginTop: space(2) }}>{t("officialSources")}</P>
+        <LinkRow label={lang === "fr" ? "Découvrir le Canada (guide officiel)" : "Discover Canada (official guide)"} onPress={() => Linking.openURL(lang === "fr" ? "https://www.canada.ca/fr/immigration-refugies-citoyennete/organisation/publications-guides/decouvrir-canada.html" : "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada.html")} />
+        <LinkRow label={t("testInfo")} onPress={() => Linking.openURL(lang === "fr" ? "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/citoyennete-canadienne/examen/etudier.html" : "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/test/study.html")} />
+        <LinkRow label="IRCC — canada.ca" onPress={() => Linking.openURL(lang === "fr" ? "https://www.canada.ca/fr/immigration-refugies-citoyennete.html" : "https://www.canada.ca/en/immigration-refugees-citizenship.html")} />
+      </Card>
+
+      {premium && <Button kind="ghost" title={t("resetProgress")} onPress={() => confirm(t("resetProgress"), t("resetConfirm"), resetProgress)} />}
+
       <View style={{ gap: space(1) }}>
         <P sub style={{ fontSize: 12, textAlign: "center" }}>{t("disclaimer")}</P>
         <P sub style={{ fontSize: 12, textAlign: "center" }}>{t("originalWork")}</P>

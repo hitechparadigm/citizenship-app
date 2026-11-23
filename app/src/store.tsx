@@ -33,6 +33,8 @@ interface AppState {
   recordAttempt: (a: Attempt) => void;
   toggleLesson: (id: string) => void;
   deleteAccount: () => Promise<void>;
+  /** Clears answers, lessons and flashcards (on this device and, for Premium, on the server). */
+  resetProgress: () => void;
   /** Question of the day: saves the answer and updates the daily streak (on the device, for everyone). */
   answerDaily: (qid: string, answer: number) => void;
   /** Flashcards (Premium): move a card between Leitner boxes. */
@@ -202,6 +204,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setContent(await cachedContent(false));
   }, []);
 
+  const resetProgress = useCallback(() => {
+    const next = { ...emptyProgress(), updatedAt: new Date().toISOString() };
+    setProgress(next);
+    persistProgress(next);
+  }, [persistProgress]);
+
   const deleteAccount = useCallback(async () => {
     await api("/me", { method: "DELETE", auth: true });
     await signOut();
@@ -209,8 +217,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo<AppState>(() => ({
     ready, content, settings, lang, me, premium, progress, offer, t,
-    setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount, answerDaily, recordCard,
-  }), [ready, content, settings, lang, me, premium, progress, offer, t, setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount, answerDaily, recordCard]);
+    setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount, resetProgress, answerDaily, recordCard,
+  }), [ready, content, settings, lang, me, premium, progress, offer, t, setSettings, signIn, signOut, refreshMe, recordAttempt, toggleLesson, deleteAccount, resetProgress, answerDaily, recordCard]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
