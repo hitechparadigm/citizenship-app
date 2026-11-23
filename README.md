@@ -176,7 +176,7 @@ The domain is set in `infra/cdk.json` → `context.domain`. With it, one deploy 
 
 A wildcard certificate is created in us-east-1 (stack `CitizenshipCerts`, required by CloudFront and Cognito) and one for `api.` in ca-central-1, both validated through Route 53. The old cloudfront.net addresses keep working. The domain must already be registered in Route 53 in this account (with its hosted zone) and, for .ca, the CIRA registrant agreement accepted.
 
-Email: the stack verifies the domain in Amazon SES (DKIM) and adds a DMARC record. To send sign-up emails from `no-reply@truenorthpass.ca` instead of Cognito's default sender, first request SES production access (SES console → Account dashboard), then switch the user pool's email to SES.
+Email: the domain is verified in Amazon SES (created in the SES console, DKIM records published to Route 53); the stack adds DMARC, SPF and MX (ImprovMX forwarding) records. To send sign-up emails from `no-reply@truenorthpass.ca` instead of Cognito's default sender, first request SES production access (SES console → Account dashboard), then switch the user pool's email to SES.
 
 After switching, update the redirect URI in Google and Facebook to the new `SocialRedirectUri` output, and the Stripe webhook can stay on the execute-api URL (it still works).
 

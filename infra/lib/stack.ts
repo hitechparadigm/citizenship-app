@@ -18,7 +18,6 @@ import * as budgets from "aws-cdk-lib/aws-budgets";
 import * as route53 from "aws-cdk-lib/aws-route53";
 import * as targets from "aws-cdk-lib/aws-route53-targets";
 import * as acm from "aws-cdk-lib/aws-certificatemanager";
-import * as ses from "aws-cdk-lib/aws-ses";
 
 export interface CitizenshipStackProps extends cdk.StackProps {
   /** Public URL of the web app (custom domain later). Defaults to the CloudFront URL after first deploy. */
@@ -133,8 +132,8 @@ export class CitizenshipStack extends cdk.Stack {
       new route53.AaaaRecord(this, "WwwAAAA", { zone, recordName: "www", target: web });
       new route53.ARecord(this, "AdminA", { zone, recordName: "admin", target: adm });
       new route53.AaaaRecord(this, "AdminAAAA", { zone, recordName: "admin", target: adm });
-      // Email from the domain (Amazon SES): DKIM records are added automatically; DMARC in monitoring mode.
-      new ses.EmailIdentity(this, "MailIdentity", { identity: ses.Identity.publicHostedZone(zone) });
+      // Email from the domain: the SES domain identity (with its DKIM records) was created in the SES console's
+      // "Get set up" wizard, so it is not managed here. DMARC in monitoring mode:
       new route53.TxtRecord(this, "Dmarc", { zone, recordName: "_dmarc", values: [`v=DMARC1; p=none; rua=mailto:dmarc@${site}`] });
       // Incoming mail: free forwarding by ImprovMX (hello@, support@… → your own inbox). Add the domain at improvmx.com.
       new route53.MxRecord(this, "Mx", { zone, values: [{ priority: 10, hostName: "mx1.improvmx.com" }, { priority: 20, hostName: "mx2.improvmx.com" }] });
