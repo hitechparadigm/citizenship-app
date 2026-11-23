@@ -136,6 +136,10 @@ export class CitizenshipStack extends cdk.Stack {
       // Email from the domain (Amazon SES): DKIM records are added automatically; DMARC in monitoring mode.
       new ses.EmailIdentity(this, "MailIdentity", { identity: ses.Identity.publicHostedZone(zone) });
       new route53.TxtRecord(this, "Dmarc", { zone, recordName: "_dmarc", values: [`v=DMARC1; p=none; rua=mailto:dmarc@${site}`] });
+      // Incoming mail: free forwarding by ImprovMX (hello@, support@… → your own inbox). Add the domain at improvmx.com.
+      new route53.MxRecord(this, "Mx", { zone, values: [{ priority: 10, hostName: "mx1.improvmx.com" }, { priority: 20, hostName: "mx2.improvmx.com" }] });
+      // SPF: who may send mail as @domain (ImprovMX forwarding, Amazon SES for app emails).
+      new route53.TxtRecord(this, "Spf", { zone, values: ["v=spf1 include:spf.improvmx.com include:amazonses.com ~all"] });
     }
 
     // ── Auth ───────────────────────────────────────────────
