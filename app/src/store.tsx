@@ -122,7 +122,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     syncTimer.current = setTimeout(() => { api("/me/progress", { method: "PUT", body: next, auth: true }).catch(() => {}); }, 1500);
   }, []);
 
+  // Study streak: any study activity today (a test, a lesson, flashcards, the daily question) keeps it going.
+  const bumpStreak = useCallback(() => {
+    setSettingsState((prev) => {
+      const d = today();
+      if (prev.streak?.last === d) return prev;
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      const next = { ...prev, streak: { count: prev.streak?.last === today(y) ? prev.streak.count + 1 : 1, last: d } };
+      save("settings", next);
+      return next;
+    });
+  }, []);
+
   const recordAttempt = useCallback((a: Attempt) => {
+    bumpStreak();
     if (!premium) return; // free tier: results are shown but never saved
     setProgress((prev) => {
       const stats = { ...prev.stats };
@@ -136,9 +149,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       persistProgress(next);
       return next;
     });
-  }, [premium, persistProgress]);
+  }, [premium, persistProgress, bumpStreak]);
 
   const toggleLesson = useCallback((id: string) => {
+    bumpStreak();
     if (!premium) return;
     setProgress((prev) => {
       const done = prev.lessonsDone.includes(id) ? prev.lessonsDone.filter((x) => x !== id) : [...prev.lessonsDone, id];
@@ -146,7 +160,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       persistProgress(next);
       return next;
     });
-  }, [premium, persistProgress]);
+  }, [premium, persistProgress, bumpStreak]);
 
   const answerDaily = useCallback((qid: string, answer: number) => {
     setSettingsState((prev) => {
@@ -162,6 +176,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const recordCard = useCallback((id: string, knew: boolean) => {
+    bumpStreak();
     if (!premium) return;
     setProgress((prev) => {
       const cur = prev.cards?.[id]?.box ?? 0;
@@ -169,7 +184,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       persistProgress(next);
       return next;
     });
-  }, [premium, persistProgress]);
+  }, [premium, persistProgress, bumpStreak]);
 
   const signIn = useCallback(async () => {
     const tokens = await auth.signIn(lang);

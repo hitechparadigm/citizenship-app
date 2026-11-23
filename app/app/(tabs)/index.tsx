@@ -1,8 +1,9 @@
 import { router } from "expo-router";
-import { useEffect } from "react";
-import { Pressable, Text, View } from "react-native";
+import { useEffect, type ReactNode } from "react";
+import { Pressable, Text, View, useWindowDimensions } from "react-native";
 import { Badge, Button, Card, H2, LangToggle, P, Row, SaleBanner, Screen } from "../../src/components/ui";
 import { StoryCard } from "../../src/components/story";
+import { ChaptersCard, CountdownCard, ExamCard, MilestonesCard, ReadinessCard, StudyNextCard, greetingKey } from "../../src/components/dashboard";
 import { L } from "../../src/i18n";
 import { SMART_MIN_ANSWERS, answeredCount, chapterMastery, dailyQuestion, readiness, today, weakChapters } from "../../src/lib/quiz";
 import { useApp } from "../../src/store";
@@ -53,39 +54,28 @@ function DailyCard() {
 export default function Home() {
   const { t, content, settings, premium, progress, lang, ready, me } = useApp();
   const c = useColors();
+  const { width } = useWindowDimensions();
+  const wide = width >= 900;
   useEffect(() => { if (ready && !settings.onboarded) router.replace("/onboarding"); }, [ready, settings.onboarded]);
 
-  const days = settings.testDate ? Math.ceil((new Date(settings.testDate + "T12:00:00").getTime() - Date.now()) / 86_400_000) : null;
   const total = content.counts?.questions ?? content.questions.length;
-  const ready_ = premium ? readiness(content, progress) : null;
-  const weakest = premium && answeredCount(progress) > 0 ? content.chapters.find((ch) => ch.id === weakChapters(content, progress)[0]) : undefined;
-  const weakLesson = weakest ? content.lessons.find((l) => l.chapter === weakest.id && !progress.lessonsDone.includes(l.id)) : undefined;
-  const nextLesson = content.lessons.find((l) => !progress.lessonsDone.includes(l.id));
-  const smartReady = answeredCount(progress) >= SMART_MIN_ANSWERS;
+  const streak = settings.streak && settings.streak.last >= today(new Date(Date.now() - 86_400_000)) ? settings.streak.count : 0;
+  const pair = (a: ReactNode, b: ReactNode, ratio: [number, number] = [1, 1]) => wide
+    ? <Row style={{ alignItems: "stretch", gap: space(4) }}><View style={{ flex: ratio[0] }}>{a}</View><View style={{ flex: ratio[1], gap: space(4) }}>{b}</View></Row>
+    : <>{a}{b}</>;
 
   return (
-    <Screen>
-      <View style={{ backgroundColor: c.brand, borderRadius: 24, padding: space(5), gap: space(2) }}>
-        <Row style={{ justifyContent: "space-between" }}><Text style={{ color: c.onBrand, fontSize: 30 }}>🍁</Text><LangToggle onDark /></Row>
-        <Text style={{ color: c.onBrand, fontSize: 24, fontWeight: "800" }}>{t("hello")}</Text>
-        {days !== null && days >= 0 ? (
-          <Text style={{ color: c.onBrand, fontSize: 16, opacity: 0.95 }}><Text style={{ fontWeight: "800", fontSize: 20 }}>{days}</Text> {t("daysLeft")}</Text>
-        ) : (
-          <Text onPress={() => router.push("/settings")} style={{ color: c.onBrand, fontSize: 15, textDecorationLine: "underline" }}>{t("setDate")} →</Text>
-        )}
-        {ready_ !== null && (
-          <View style={{ gap: 6, marginTop: space(1) }}>
-            <Row style={{ justifyContent: "space-between" }}>
-              <Text style={{ color: c.onBrand, fontSize: 15 }}>{t("readiness")}: <Text style={{ fontWeight: "800" }}>{ready_}%</Text></Text>
-              <Text style={{ color: c.onBrand, fontSize: 12, opacity: 0.85 }}>{t("passLine")}</Text>
-            </Row>
-            <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: ready_ }} style={{ height: 10, borderRadius: 5, backgroundColor: "rgba(255,255,255,0.3)" }}>
-              <View style={{ width: `${ready_}%`, height: "100%", borderRadius: 5, backgroundColor: c.onBrand }} />
-              <View style={{ position: "absolute", left: "75%", top: -3, bottom: -3, width: 2, backgroundColor: c.onBrand }} />
-            </View>
-          </View>
-        )}
-      </View>
+    <Screen maxWidth={wide ? 1100 : 720}>
+      <Row style={{ justifyContent: "space-between", flexWrap: "wrap", gap: space(2) }}>
+        <View style={{ flexShrink: 1 }}>
+          {!wide && <Row style={{ gap: space(2), marginBottom: space(1) }}><Text style={{ fontSize: 22 }}>🍁</Text><Text style={{ fontSize: 17, fontWeight: "800", color: c.text }}>True North Pass</Text></Row>}
+          <Text accessibilityRole="header" style={{ fontSize: wide ? 30 : 26, fontWeight: "900", color: c.text, letterSpacing: -0.5 }}>{t(greetingKey())}</Text>
+        </View>
+        <Row style={{ gap: space(2) }}>
+          {streak > 0 && <View style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: c.goldSoft }}><Text style={{ color: c.gold, fontWeight: "800" }}>🔥 {streak} {t("dayStreak")}</Text></View>}
+          {!wide && <LangToggle />}
+        </Row>
+      </Row>
 
       {me?.deviceLimit && (
         <Card onPress={() => router.push("/devices")} style={{ borderColor: c.brand, borderWidth: 2, gap: space(1) }}>
@@ -93,55 +83,34 @@ export default function Home() {
           <P sub>{t("deviceLimitMsg")}</P>
         </Card>
       )}
-      {!me?.deviceLimit && <SaleBanner onPress={() => router.push("/premium")} />}
+      {!me?.deviceLimit && !premium && <SaleBanner onPress={() => router.push("/premium")} />}
 
-      {premium && weakest && (
-        <Card style={{ gap: space(2) }}>
-          <P sub style={{ fontSize: 13, fontWeight: "700" }}>💡 {t("studyNext")}</P>
-          <Row>
-            <Text style={{ fontSize: 26 }}>{weakest.icon}</Text>
-            <View style={{ flex: 1 }}>
-              <Text style={{ color: c.text, fontSize: 17, fontWeight: "700" }}>{L(weakest.title, lang)}</Text>
-              <P sub style={{ fontSize: 13 }}>{t("weakChapter")} · {chapterMastery(content, progress, weakest.id).mastered}/{chapterMastery(content, progress, weakest.id).total}</P>
-            </View>
-          </Row>
-          <Row>
-            {weakLesson && <Button kind="secondary" style={{ flex: 1 }} title={`📖 ${t("readLesson")}`} onPress={() => router.push(`/lesson/${weakLesson.id}`)} />}
-            <Button style={{ flex: 1 }} title={t("practiceChapter")} onPress={() => router.push({ pathname: "/quiz", params: { mode: "chapter", chapter: weakest.id } })} />
-          </Row>
-        </Card>
+      {premium ? (
+        <>
+          {pair(<ReadinessCard style={{ flex: 1 }} />, <CountdownCard style={{ flex: 1 }} />, [2, 1])}
+          {pair(<StudyNextCard style={{ flex: 1 }} />, <ExamCard style={{ flex: 1 }} />)}
+          {wide
+            ? pair(<ChaptersCard />, <><DailyCard /><MilestonesCard /></>, [2, 1])
+            : <><ChaptersCard limit={5} /><MilestonesCard /><DailyCard /></>}
+        </>
+      ) : (
+        <>
+          {pair(
+            <Card style={{ gap: space(2), flex: 1 }}>
+              <H2>{t("readiness")}</H2>
+              <P sub>{t("trackTeaser")}</P>
+              <Button title={t("unlock")} onPress={() => router.push("/premium")} style={{ alignSelf: "flex-start" }} />
+            </Card>,
+            <CountdownCard style={{ flex: 1 }} />, [2, 1])}
+          <DailyCard />
+        </>
       )}
 
-      {premium && (
-        <Row style={{ gap: space(3), alignItems: "stretch" }}>
-          <Card style={{ flex: 1 }} onPress={() => router.push({ pathname: "/quiz", params: { mode: "mock" } })}>
-            <Text style={{ fontSize: 24 }}>⏱️</Text>
-            <H2>{t("mockTest")}</H2>
-            <P sub style={{ fontSize: 14 }}>20 · 45 min</P>
-          </Card>
-          {smartReady ? (
-            <Card style={{ flex: 1 }} onPress={() => router.push({ pathname: "/quiz", params: { mode: "smart" } })}>
-              <Text style={{ fontSize: 24 }}>🧠</Text>
-              <H2>{t("smartTest")}</H2>
-              <P sub style={{ fontSize: 14 }}>70 / 30</P>
-            </Card>
-          ) : nextLesson ? (
-            <Card style={{ flex: 1 }} onPress={() => router.push(`/lesson/${nextLesson.id}`)}>
-              <Text style={{ fontSize: 24 }}>📖</Text>
-              <H2>{t("continue")}</H2>
-              <P sub style={{ fontSize: 14 }}>{L(nextLesson.title, lang)}</P>
-            </Card>
-          ) : null}
-        </Row>
-      )}
-
-      <DailyCard />
-
-      <View style={{ gap: space(2) }}>
+      {!premium && <View style={{ gap: space(2) }}>
         <H2>{t("freeTests")}</H2>
         <P sub>{t("freeNote")}</P>
-      </View>
-      {content.freeTests.map((ft, i) => (
+      </View>}
+      {!premium && content.freeTests.map((ft, i) => (
         <Card key={ft.id} onPress={() => router.push({ pathname: "/quiz", params: { mode: "free", id: ft.id } })} accessibilityLabel={L(ft.title, lang)}>
           <Row>
             <View style={{ width: 48, height: 48, borderRadius: 14, backgroundColor: c.brandSoft, alignItems: "center", justifyContent: "center" }}>

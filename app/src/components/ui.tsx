@@ -6,9 +6,9 @@ import { useApp } from "../store";
 import { languages } from "../i18n";
 import { money } from "../lib/pricing";
 
-export function Screen({ children, scroll = true, padded = true }: { children: React.ReactNode; scroll?: boolean; padded?: boolean }) {
+export function Screen({ children, scroll = true, padded = true, maxWidth = 720 }: { children: React.ReactNode; scroll?: boolean; padded?: boolean; maxWidth?: number }) {
   const c = useColors();
-  const inner = <View style={[{ width: "100%", maxWidth: 720, alignSelf: "center" }, padded && { padding: space(4), gap: space(4) }]}>{children}</View>;
+  const inner = <View style={[{ width: "100%", maxWidth, alignSelf: "center" }, padded && { padding: space(4), gap: space(4) }]}>{children}</View>;
   return (
     <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: c.bg }}>
       {scroll ? <ScrollView contentContainerStyle={{ paddingBottom: space(10) }}>{inner}</ScrollView> : inner}
