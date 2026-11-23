@@ -133,7 +133,11 @@ export class CitizenshipStack extends cdk.Stack {
       new route53.ARecord(this, "AdminA", { zone, recordName: "admin", target: adm });
       new route53.AaaaRecord(this, "AdminAAAA", { zone, recordName: "admin", target: adm });
       // Email from the domain: the SES domain identity (with its DKIM records) was created in the SES console's
-      // "Get set up" wizard, so it is not managed here. DMARC in monitoring mode:
+      // "Get set up" wizard, so it is not managed here; its DKIM tokens are published below.
+      // Check them against: aws sesv2 get-email-identity --email-identity truenorthpass.ca (DkimAttributes.Tokens).
+      const dkimTokens: string[] = this.node.tryGetContext("sesDkimTokens") ?? [];
+      dkimTokens.forEach((t, i) => new route53.CnameRecord(this, `Dkim${i}`, { zone, recordName: `${t}._domainkey`, domainName: `${t}.dkim.amazonses.com` }));
+      // DMARC in monitoring mode:
       new route53.TxtRecord(this, "Dmarc", { zone, recordName: "_dmarc", values: [`v=DMARC1; p=none; rua=mailto:dmarc@${site}`] });
       // Incoming mail: free forwarding by ImprovMX (hello@, support@… → your own inbox). Add the domain at improvmx.com.
       new route53.MxRecord(this, "Mx", { zone, values: [{ priority: 10, hostName: "mx1.improvmx.com" }, { priority: 20, hostName: "mx2.improvmx.com" }] });

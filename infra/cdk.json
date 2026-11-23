@@ -2,6 +2,7 @@
   "app": "npx tsx bin/app.ts",
   "context": {
     "bedrockModel": "ca.anthropic.claude-haiku-5-5",
-    "domain": "truenorthpass.ca"
+    "domain": "truenorthpass.ca",
+    "sesDkimTokens": ["dnr76fbznqrqts3x7wcvzcoml27hqzwn", "d32icntb2hradenmho52bi7enbhey43k", "zbwpbk2uojjvcdoeqcaw6zs55ejmov4n"]
   }
 }
