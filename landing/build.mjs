@@ -26,6 +26,10 @@ const QA = (() => {
   return out;
 })();
 const sample = free.questions.find((q) => q.chapter === "symbols") ?? free.questions[0];
+// Opening questions: one per chapter, each with a story, so visitors see a different one on each visit.
+const HOOKS = chapters.map((c) => free.questions.find((q) => q.chapter === c.id && q.story && !q.type && q.options.length === 4)).filter(Boolean)
+  .map((q) => ({ chapter: q.chapter, prompt: q.prompt, options: q.options, correct: q.correct, explanation: q.explanation, story: q.story }));
+const CH = Object.fromEntries(chapters.map((c) => [c.id, c.title]));
 
 const GUIDE = {
   en: "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada.html",
@@ -487,11 +491,15 @@ ${CSS}</style>
     if(pool.length)$("next").hidden=false;
   }
   function show(q){
-    cur=q;$("slipq").textContent=tx(q.prompt);$("slipch").textContent=tx(chapters[q.chapter]);$("fb").innerHTML="";$("next").hidden=true;
-    $("opts").innerHTML=q.options.map(function(o,i){return '<li><button class="opt" type="button" data-i="'+i+'"><span class="k">'+L[i]+'</span><span>'+esc(tx(o))+'</span></button></li>'}).join("");
+    // Shuffle the answers each time so the right one isn't always in the same place.
+    var ord=q.options.map(function(_,i){return i});for(var i=ord.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=ord[i];ord[i]=ord[j];ord[j]=x}
+    cur={correct:ord.indexOf(q.correct),explanation:q.explanation,story:q.story};
+    $("slipq").textContent=tx(q.prompt);$("slipch").textContent=tx(chapters[q.chapter]||CH[q.chapter]);$("fb").innerHTML="";$("next").hidden=true;
+    $("opts").innerHTML=ord.map(function(k,i){return '<li><button class="opt" type="button" data-i="'+i+'"><span class="k">'+L[i]+'</span><span>'+esc(tx(q.options[k]))+'</span></button></li>'}).join("");
     bind();
   }
-  bind();
+  var HOOKS=${JSON.stringify(HOOKS)}, CH=${JSON.stringify(CH)};
+  if(HOOKS.length)show(HOOKS[Math.floor(Math.random()*HOOKS.length)]);else bind();
   $("next").onclick=function(){if(pool.length){show(pool[Math.floor(Math.random()*pool.length)]);var b=$("opts").querySelector(".opt");if(b)b.focus()}};
   fetch("/free.json").then(function(r){return r.ok?r.json():null}).then(function(j){
     if(!j)return; j.chapters.forEach(function(c){chapters[c.id]=c.title});
