@@ -8,7 +8,7 @@ import { Event, HttpError, body, claims, json, rawBody, userId } from "../lib/ht
 import { secrets } from "../lib/secrets";
 
 const APP_URL = process.env.APP_URL!;           // e.g. https://app.example.com
-const PRODUCT = { en: "Citizenship Test Prep — Premium (12 months)", fr: "Préparation à l'examen de citoyenneté — Premium (12 mois)" };
+const PRODUCT = { en: "True North Pass — Premium (12 months)", fr: "True North Pass — Premium (12 mois)" };
 
 /** Public: current price, live sale and (optionally) a discount code check. */
 export async function pricing(ev: Event) {
@@ -133,7 +133,7 @@ export async function paypalCreate(ev: Event) {
       intent: "CAPTURE",
       purchase_units: [{ custom_id: sub, description: lang === "fr" ? PRODUCT.fr : PRODUCT.en, amount: { currency_code: offer.currency, value: amount } }],
       payment_source: { paypal: { experience_context: {
-        brand_name: "Citizenship Test Prep", user_action: "PAY_NOW", shipping_preference: "NO_SHIPPING",
+        brand_name: "True North Pass", user_action: "PAY_NOW", shipping_preference: "NO_SHIPPING",
         locale: lang === "fr" ? "fr-CA" : "en-CA",
         return_url: `${APP_URL}/purchase/success?provider=paypal`, cancel_url: `${APP_URL}/premium?cancelled=1`,
       } } },

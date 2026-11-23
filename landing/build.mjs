@@ -43,9 +43,9 @@ const RULES = {
 const S = {
   en: {
     locale: "en-CA", other: "fr", otherName: "Français", path: "/",
-    title: "Canadian Citizenship Test Practice in English and French | Citizenship Test Prep",
+    title: "Canadian Citizenship Test Practice in English and French | True North Pass",
     desc: `Practise for the Canadian citizenship test with ${nQ} questions based on Discover Canada. Three free 20-question tests, no sign-up. Study in English or French.`,
-    brand: "Citizenship Test Prep", open: "Open the app",
+    brand: "True North Pass", open: "Open the app",
     h1: "Pass your Canadian citizenship test",
     lede: "Practice questions and short lessons based on Discover Canada, the official study guide. Study in English or French, on your phone or computer.",
     cta: "Start a free test", ctaNote: "3 tests of 20 questions. No sign-up.",
@@ -97,9 +97,9 @@ const S = {
   },
   fr: {
     locale: "fr-CA", other: "en", otherName: "English", path: "/fr/",
-    title: "Examen de citoyenneté canadienne : tests d’entraînement en français et en anglais | Citizenship Test Prep",
+    title: "Examen de citoyenneté canadienne : tests d’entraînement en français et en anglais | True North Pass",
     desc: `Préparez l’examen de citoyenneté canadienne avec ${nQ} questions fondées sur Découvrir le Canada. Trois tests gratuits de 20 questions, sans inscription. En français ou en anglais.`,
-    brand: "Citizenship Test Prep", open: "Ouvrir l’application",
+    brand: "True North Pass", open: "Ouvrir l’application",
     h1: "Réussissez votre examen de citoyenneté canadienne",
     lede: "Des questions d’entraînement et de courtes leçons fondées sur Découvrir le Canada, le guide d’étude officiel. Étudiez en français ou en anglais, sur votre téléphone ou votre ordinateur.",
     cta: "Commencer un test gratuit", ctaNote: "3 tests de 20 questions. Sans inscription.",

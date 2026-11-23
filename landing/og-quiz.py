@@ -83,7 +83,7 @@ body:after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(255,2
 def card(lang, n):
     t = T[lang]
     if n == "x":
-        left = f'''<div class="q">{leaf("")}Citizenship Test Prep</div>
+        left = f'''<div class="q">{leaf("")}True North Pass</div>
           <div class="head">{html.escape(t["head"][0])}<br>{html.escape(t["head"][1])}</div>
           <div class="leaves" style="margin-top:30px">{"".join(leaf("off") for _ in range(10))}</div>
           <div class="meta">{html.escape(t["meta"])}</div>'''
@@ -94,7 +94,7 @@ def card(lang, n):
           <div class="score"><b>{n}</b><i>/10</i></div>
           <div class="tier" id="tier">{html.escape(tier)}</div>
           <div class="leaves">{"".join(leaf("on" if i < n else "off") for i in range(10))}</div>'''
-        cta, sub = t["beat"], "Citizenship Test Prep"
+        cta, sub = t["beat"], "True North Pass"
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
       <svg class="map" viewBox="0 0 700 560"><path class="glow" d="{MAP}"/><path class="c3" d="{MAP}"/><path class="c2" d="{MAP}"/><path class="c1" d="{MAP}"/></svg>
       <div class="medal">{mascot}</div>

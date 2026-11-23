@@ -27,7 +27,7 @@ function docs(lang) {
   const L = LEGAL[lang];
   if (lang === "en") return {
     privacy: ["Privacy policy", [
-      ["Who we are", [`Citizenship Test Prep (the website, the web app and the mobile apps) is operated by ${op}. Questions about your personal information: ${m}. ${op} is the person responsible for the protection of personal information.`]],
+      ["Who we are", [`True North Pass (the website, the web app and the mobile apps) is operated by ${op}. Questions about your personal information: ${m}. ${op} is the person responsible for the protection of personal information.`]],
       ["What we collect", [
         "<b>Your account.</b> Your email address. If you sign in with Google or Facebook, we receive your name and email from them, never your password.",
         "<b>Your studying.</b> Your answers, scores, progress, settings, test date and province. This is kept on your device. If you have Premium, it is also saved to our servers so it syncs between your devices.",
@@ -53,7 +53,7 @@ function docs(lang) {
       ["Changes", ["We will post any change on this page with a new date. If a change is significant, we will tell you in the app or by email before it applies."]],
     ]],
     terms: ["Terms of use", [
-      ["Agreement", [`By using Citizenship Test Prep you agree to these terms. The service is operated by ${op} (“we”). Contact: ${m}.`]],
+      ["Agreement", [`By using True North Pass you agree to these terms. The service is operated by ${op} (“we”). Contact: ${m}.`]],
       ["An independent study tool", ["We are not affiliated with or endorsed by the Government of Canada or Immigration, Refugees and Citizenship Canada (IRCC). Our study notes and questions are our own work, based on the official guide Discover Canada. We cannot guarantee that you will pass the test. For official information, see canada.ca."]],
       ["Your account", ["Give a valid email address and keep your sign-in secure. An account is for one person."]],
       ["Free and Premium", [
@@ -76,13 +76,13 @@ function docs(lang) {
       ["In the app", ["Open <b>Settings → Delete account</b> and confirm. This deletes your account and your data right away."]],
       ["By email", [`Or write to ${m} from the email address on your account, with the subject “Delete my data”. We confirm within 30 days.`]],
       ["What is deleted", ["Your account, sign-in links to Google or Facebook, progress, settings, devices and AI coach usage. Purchase records are kept for 7 years because tax law requires it, then deleted."]],
-      ["If you signed in with Facebook", ["You can also remove our app from Facebook: Settings & privacy → Settings → Apps and websites → Citizenship Test Prep → Remove. This stops Facebook sharing your information with us; to delete what we already have, use one of the options above."]],
+      ["If you signed in with Facebook", ["You can also remove our app from Facebook: Settings & privacy → Settings → Apps and websites → True North Pass → Remove. This stops Facebook sharing your information with us; to delete what we already have, use one of the options above."]],
       ["Purchases in the App Store or Google Play", ["Deleting your account does not cancel or refund a store purchase. Those are managed in your Apple or Google account."]],
     ]],
   };
   return {
     privacy: ["Politique de confidentialité", [
-      ["Qui nous sommes", [`Citizenship Test Prep (le site Web, l’application Web et les applications mobiles) est exploité par ${op}. Pour toute question sur vos renseignements personnels : ${m}. ${op} est la personne responsable de la protection des renseignements personnels.`]],
+      ["Qui nous sommes", [`True North Pass (le site Web, l’application Web et les applications mobiles) est exploité par ${op}. Pour toute question sur vos renseignements personnels : ${m}. ${op} est la personne responsable de la protection des renseignements personnels.`]],
       ["Ce que nous recueillons", [
         "<b>Votre compte.</b> Votre adresse courriel. Si vous vous connectez avec Google ou Facebook, nous recevons votre nom et votre courriel, jamais votre mot de passe.",
         "<b>Vos études.</b> Vos réponses, résultats, progrès, réglages, date d’examen et province. Ces données restent sur votre appareil. Si vous avez Premium, elles sont aussi enregistrées sur nos serveurs pour se synchroniser entre vos appareils.",
@@ -108,7 +108,7 @@ function docs(lang) {
       ["Modifications", ["Toute modification sera publiée sur cette page avec une nouvelle date. Si elle est importante, nous vous en informerons dans l’application ou par courriel avant son entrée en vigueur."]],
     ]],
     terms: ["Conditions d’utilisation", [
-      ["Acceptation", [`En utilisant Citizenship Test Prep, vous acceptez ces conditions. Le service est exploité par ${op} (« nous »). Contact : ${m}.`]],
+      ["Acceptation", [`En utilisant True North Pass, vous acceptez ces conditions. Le service est exploité par ${op} (« nous »). Contact : ${m}.`]],
       ["Un outil d’étude indépendant", ["Nous ne sommes ni affiliés ni approuvés par le gouvernement du Canada ou Immigration, Réfugiés et Citoyenneté Canada (IRCC). Nos notes d’étude et nos questions sont des œuvres originales fondées sur le guide officiel Découvrir le Canada. Nous ne pouvons pas garantir votre réussite à l’examen. Pour l’information officielle, consultez canada.ca."]],
       ["Votre compte", ["Fournissez une adresse courriel valide et protégez votre connexion. Un compte est destiné à une seule personne."]],
       ["Gratuit et Premium", [
@@ -131,7 +131,7 @@ function docs(lang) {
       ["Dans l’application", ["Ouvrez <b>Réglages → Supprimer le compte</b> et confirmez. Votre compte et vos données sont supprimés immédiatement."]],
       ["Par courriel", [`Ou écrivez à ${m} à partir de l’adresse de votre compte, avec l’objet « Supprimer mes données ». Nous confirmons dans un délai de 30 jours.`]],
       ["Ce qui est supprimé", ["Votre compte, les liens de connexion avec Google ou Facebook, vos progrès, vos réglages, vos appareils et l’utilisation de l’assistant IA. Les dossiers d’achat sont conservés 7 ans parce que la loi fiscale l’exige, puis supprimés."]],
-      ["Si vous vous êtes connecté avec Facebook", ["Vous pouvez aussi retirer notre application de Facebook : Paramètres et confidentialité → Paramètres → Applications et sites Web → Citizenship Test Prep → Supprimer. Facebook cesse alors de nous transmettre vos renseignements; pour supprimer ceux que nous avons déjà, utilisez l’une des options ci-dessus."]],
+      ["Si vous vous êtes connecté avec Facebook", ["Vous pouvez aussi retirer notre application de Facebook : Paramètres et confidentialité → Paramètres → Applications et sites Web → True North Pass → Supprimer. Facebook cesse alors de nous transmettre vos renseignements; pour supprimer ceux que nous avons déjà, utilisez l’une des options ci-dessus."]],
       ["Achats dans l’App Store ou Google Play", ["Supprimer votre compte n’annule ni ne rembourse un achat fait dans une boutique. Ces achats se gèrent dans votre compte Apple ou Google."]],
     ]],
   };

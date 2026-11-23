@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "synth": "cdk synth",
-    "deploy": "cdk deploy --outputs-file ../cdk-outputs.json",
+    "deploy": "cdk deploy --all --outputs-file ../cdk-outputs.json",
     "diff": "cdk diff"
   },
   "dependencies": {

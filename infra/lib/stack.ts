@@ -15,6 +15,10 @@ import * as secretsmanager from "aws-cdk-lib/aws-secretsmanager";
 import * as logs from "aws-cdk-lib/aws-logs";
 import * as iam from "aws-cdk-lib/aws-iam";
 import * as budgets from "aws-cdk-lib/aws-budgets";
+import * as route53 from "aws-cdk-lib/aws-route53";
+import * as targets from "aws-cdk-lib/aws-route53-targets";
+import * as acm from "aws-cdk-lib/aws-certificatemanager";
+import * as ses from "aws-cdk-lib/aws-ses";
 
 export interface CitizenshipStackProps extends cdk.StackProps {
   /** Public URL of the web app (custom domain later). Defaults to the CloudFront URL after first deploy. */
@@ -25,6 +29,10 @@ export interface CitizenshipStackProps extends cdk.StackProps {
   alertEmail?: string;
   /** Monthly budget in USD before you get an email. */
   monthlyBudgetUsd?: number;
+  /** Custom domain registered in Route 53 in this account (e.g. truenorthpass.ca). */
+  domain?: string;
+  /** us-east-1 wildcard certificate for the domain (CertStack), used by CloudFront and Cognito. */
+  globalCert?: acm.ICertificate;
 }
 
 export class CitizenshipStack extends cdk.Stack {
@@ -80,7 +88,12 @@ export class CitizenshipStack extends cdk.Stack {
         `var m=u.match(/^\\/(how-canadian|fr\\/quiz-canadien)(\\/(10|[0-9]))?\\/?$/);if(m){r.uri='/landing/'+m[1]+(m[3]?'/'+m[3]:'')+'/index.html';return r;}` +
         `if(u.indexOf('.')===-1){r.uri='/index.html';}return r;}`),
     });
+    // ── Custom domain (optional): truenorthpass.ca, www., admin., api., auth., adminauth. ──
+    const site = props.domain;
+    const zone = site ? route53.HostedZone.fromLookup(this, "Zone", { domainName: site }) : undefined;
+    const cert = props.globalCert;
     const webDist = new cloudfront.Distribution(this, "WebDist", {
+      ...(site && cert ? { domainNames: [site, `www.${site}`], certificate: cert } : {}),
       defaultRootObject: "index.html",
       defaultBehavior: {
         origin: origins.S3BucketOrigin.withOriginAccessControl(webBucket),
@@ -98,6 +111,7 @@ export class CitizenshipStack extends cdk.Stack {
       },
     });
     const adminDist = new cloudfront.Distribution(this, "AdminDist", {
+      ...(site && cert ? { domainNames: [`admin.${site}`], certificate: cert } : {}),
       defaultRootObject: "index.html",
       defaultBehavior: {
         origin: origins.S3BucketOrigin.withOriginAccessControl(adminBucket),
@@ -106,7 +120,23 @@ export class CitizenshipStack extends cdk.Stack {
       },
     });
     const appUrl = props.appUrl ?? `https://${webDist.distributionDomainName}`;
-    const adminUrl = `https://${adminDist.distributionDomainName}`;
+    const adminUrl = site ? `https://admin.${site}` : `https://${adminDist.distributionDomainName}`;
+    // The CloudFront addresses keep working during the move; links shared earlier still open.
+    const webCf = `https://${webDist.distributionDomainName}`, adminCf = `https://${adminDist.distributionDomainName}`;
+    let apexRecord: route53.ARecord | undefined;
+    if (zone) {
+      const web = route53.RecordTarget.fromAlias(new targets.CloudFrontTarget(webDist));
+      const adm = route53.RecordTarget.fromAlias(new targets.CloudFrontTarget(adminDist));
+      apexRecord = new route53.ARecord(this, "ApexA", { zone, target: web });
+      new route53.AaaaRecord(this, "ApexAAAA", { zone, target: web });
+      new route53.ARecord(this, "WwwA", { zone, recordName: "www", target: web });
+      new route53.AaaaRecord(this, "WwwAAAA", { zone, recordName: "www", target: web });
+      new route53.ARecord(this, "AdminA", { zone, recordName: "admin", target: adm });
+      new route53.AaaaRecord(this, "AdminAAAA", { zone, recordName: "admin", target: adm });
+      // Email from the domain (Amazon SES): DKIM records are added automatically; DMARC in monitoring mode.
+      new ses.EmailIdentity(this, "MailIdentity", { identity: ses.Identity.publicHostedZone(zone) });
+      new route53.TxtRecord(this, "Dmarc", { zone, recordName: "_dmarc", values: [`v=DMARC1; p=none; rua=mailto:dmarc@${site}`] });
+    }
 
     // ── Auth ───────────────────────────────────────────────
     const userPool = new cognito.UserPool(this, "Users", {
@@ -123,6 +153,17 @@ export class CitizenshipStack extends cdk.Stack {
       cognitoDomain: { domainPrefix: `citizenship-${this.account}` },
       managedLoginVersion: cognito.ManagedLoginVersion.NEWER_MANAGED_LOGIN,
     });
+    // Sign-in page at auth.<domain>. Cognito requires the parent domain's A record to exist first.
+    let authUrl = `https://${domain.domainName}.auth.${this.region}.amazoncognito.com`;
+    if (zone && cert && apexRecord) {
+      const custom = userPool.addDomain("AuthCustomDomain", {
+        customDomain: { domainName: `auth.${site}`, certificate: cert },
+        managedLoginVersion: cognito.ManagedLoginVersion.NEWER_MANAGED_LOGIN,
+      });
+      custom.node.addDependency(apexRecord);
+      new route53.ARecord(this, "AuthA", { zone, recordName: "auth", target: route53.RecordTarget.fromAlias(new targets.UserPoolDomainTarget(custom)) });
+      authUrl = `https://auth.${site}`;
+    }
 
     // ── Social sign-in (Google, Facebook) ──
     // Turned on by context: npm run deploy -- -c googleClientId=... -c facebookAppId=...
@@ -172,8 +213,8 @@ export class CitizenshipStack extends cdk.Stack {
       oAuth: {
         flows: { authorizationCodeGrant: true },
         scopes: [cognito.OAuthScope.OPENID, cognito.OAuthScope.EMAIL, cognito.OAuthScope.PROFILE],
-        callbackUrls: [`${appUrl}/auth`, "http://localhost:8081/auth", "citizenship://auth"],
-        logoutUrls: [`${appUrl}/`, "http://localhost:8081/", "citizenship://"],
+        callbackUrls: [...new Set([`${appUrl}/auth`, `${webCf}/auth`, ...(site ? [`https://www.${site}/auth`] : [])])].concat(["http://localhost:8081/auth", "citizenship://auth"]),
+        logoutUrls: [...new Set([`${appUrl}/`, `${webCf}/`, ...(site ? [`https://www.${site}/`] : [])])].concat(["http://localhost:8081/", "citizenship://"]),
       },
       supportedIdentityProviders: idpNames,
       refreshTokenValidity: cdk.Duration.days(365),
@@ -198,13 +239,23 @@ export class CitizenshipStack extends cdk.Stack {
       cognitoDomain: { domainPrefix: `citizenship-admin-${this.account}` },
       managedLoginVersion: cognito.ManagedLoginVersion.NEWER_MANAGED_LOGIN,
     });
+    let adminAuthUrl = `https://${adminDomain.domainName}.auth.${this.region}.amazoncognito.com`;
+    if (zone && cert && apexRecord) {
+      const custom = adminPool.addDomain("AdminAuthCustomDomain", {
+        customDomain: { domainName: `adminauth.${site}`, certificate: cert },
+        managedLoginVersion: cognito.ManagedLoginVersion.NEWER_MANAGED_LOGIN,
+      });
+      custom.node.addDependency(apexRecord);
+      new route53.ARecord(this, "AdminAuthA", { zone, recordName: "adminauth", target: route53.RecordTarget.fromAlias(new targets.UserPoolDomainTarget(custom)) });
+      adminAuthUrl = `https://adminauth.${site}`;
+    }
     const adminClient = adminPool.addClient("AdminPanelClient", {
       generateSecret: false,
       oAuth: {
         flows: { authorizationCodeGrant: true },
         scopes: [cognito.OAuthScope.OPENID, cognito.OAuthScope.EMAIL],
-        callbackUrls: [`${adminUrl}/`, "http://localhost:5500/"],
-        logoutUrls: [`${adminUrl}/`, "http://localhost:5500/"],
+        callbackUrls: [...new Set([`${adminUrl}/`, `${adminCf}/`])].concat(["http://localhost:5500/"]),
+        logoutUrls: [...new Set([`${adminUrl}/`, `${adminCf}/`])].concat(["http://localhost:5500/"]),
       },
       idTokenValidity: cdk.Duration.hours(1),
       refreshTokenValidity: cdk.Duration.hours(12),
@@ -261,9 +312,17 @@ export class CitizenshipStack extends cdk.Stack {
       resources: ["arn:aws:bedrock:*::foundation-model/*", `arn:aws:bedrock:*:${this.account}:inference-profile/*`],
     }));
 
+    // api.<domain> (regional certificate, in this region)
+    let apiDomain: apigw.DomainName | undefined;
+    if (zone) {
+      const apiCert = new acm.Certificate(this, "ApiCert", { domainName: `api.${site}`, validation: acm.CertificateValidation.fromDns(zone) });
+      apiDomain = new apigw.DomainName(this, "ApiDomain", { domainName: `api.${site}`, certificate: apiCert });
+      new route53.ARecord(this, "ApiA", { zone, recordName: "api", target: route53.RecordTarget.fromAlias(new targets.ApiGatewayv2DomainProperties(apiDomain.regionalDomainName, apiDomain.regionalHostedZoneId)) });
+    }
     const api = new apigw.HttpApi(this, "HttpApi", {
+      ...(apiDomain ? { defaultDomainMapping: { domainName: apiDomain } } : {}),
       corsPreflight: {
-        allowOrigins: [appUrl, adminUrl, "http://localhost:8081", "http://localhost:5500"],
+        allowOrigins: [...new Set([appUrl, adminUrl, webCf, adminCf, ...(site ? [`https://www.${site}`] : [])])].concat(["http://localhost:8081", "http://localhost:5500"]),
         allowMethods: [apigw.CorsHttpMethod.ANY],
         allowHeaders: ["authorization", "content-type", "x-device-id", "x-device-name"],
         maxAge: cdk.Duration.days(1),
@@ -319,16 +378,16 @@ export class CitizenshipStack extends cdk.Stack {
     // ── Outputs (copy these into app/.env and admin/config.js) ──
     const out = (k: string, v: string) => new cdk.CfnOutput(this, k, { value: v });
     // Paste into Google Cloud (Authorized redirect URI) and Meta (Valid OAuth Redirect URI).
-    out("SocialRedirectUri", `${domain.baseUrl()}/oauth2/idpresponse`);
-    out("ApiUrl", api.apiEndpoint);
+    out("SocialRedirectUri", `${authUrl}/oauth2/idpresponse`);
+    out("ApiUrl", apiDomain ? `https://api.${site}` : api.apiEndpoint);
     out("AppUrl", appUrl);
     out("AdminUrl", adminUrl);
     out("UserPoolId", userPool.userPoolId);
     out("AppClientId", appClient.userPoolClientId);
     out("AdminClientId", adminClient.userPoolClientId);
     out("AdminPoolId", adminPool.userPoolId);
-    out("AdminAuthDomain", `https://${adminDomain.domainName}.auth.${this.region}.amazoncognito.com`);
-    out("AuthDomain", `https://${domain.domainName}.auth.${this.region}.amazoncognito.com`);
+    out("AdminAuthDomain", adminAuthUrl);
+    out("AuthDomain", authUrl);
     out("TableName", table.tableName);
     out("ContentBucketName", contentBucket.bucketName);
     out("WebBucketName", webBucket.bucketName);

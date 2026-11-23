@@ -1,6 +1,7 @@
 {
   "app": "npx tsx bin/app.ts",
   "context": {
-    "bedrockModel": "ca.anthropic.claude-haiku-5-5"
+    "bedrockModel": "ca.anthropic.claude-haiku-5-5",
+    "domain": "truenorthpass.ca"
   }
 }

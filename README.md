@@ -1,4 +1,4 @@
-# 🍁 Citizenship Test Prep
+# 🍁 True North Pass
 
 Study app for the Canadian citizenship test. One codebase runs on **web, Android and iOS**. A simple **browser admin panel** manages the content, and the whole backend runs on **AWS**.
 
@@ -162,6 +162,23 @@ Lambda, API Gateway, DynamoDB on-demand, S3 and CloudFront together cost about *
 ## Landing page
 
 `landing/build.mjs` generates a static bilingual landing page into `app/public/landing/` (English at `/`, French at `/fr/`), plus `robots.txt` and `sitemap.xml`. `deploy-frontends.mjs` runs it automatically with the live URLs. The CloudFront function in `infra/lib/stack.ts` shows the landing page at `/` to new visitors and search engines; anyone who has opened the app (cookie `app=1`, set by the app) goes straight to the app. The price and any sale banner come live from `/pricing` (Admin → Pricing). Social images: `python3 landing/og.py`.
+
+## Custom domain (truenorthpass.ca)
+
+The domain is set in `infra/cdk.json` → `context.domain`. With it, one deploy (`npm run deploy`, which deploys both stacks) sets up:
+
+| Address | What |
+|---|---|
+| `truenorthpass.ca`, `www.` | Website and web app |
+| `admin.` | Admin panel |
+| `api.` | API |
+| `auth.` / `adminauth.` | Sign-in pages (app / admin) |
+
+A wildcard certificate is created in us-east-1 (stack `CitizenshipCerts`, required by CloudFront and Cognito) and one for `api.` in ca-central-1, both validated through Route 53. The old cloudfront.net addresses keep working. The domain must already be registered in Route 53 in this account (with its hosted zone) and, for .ca, the CIRA registrant agreement accepted.
+
+Email: the stack verifies the domain in Amazon SES (DKIM) and adds a DMARC record. To send sign-up emails from `no-reply@truenorthpass.ca` instead of Cognito's default sender, first request SES production access (SES console → Account dashboard), then switch the user pool's email to SES.
+
+After switching, update the redirect URI in Google and Facebook to the new `SocialRedirectUri` output, and the Stripe webhook can stay on the execute-api URL (it still works).
 
 ## Privacy policy, terms, data deletion
 
