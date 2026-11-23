@@ -42,8 +42,8 @@ TIERS = {
   "fr": [(10, "Légende du Grand Nord", "🫎"), (8, "Étoile de la feuille d’érable", "🏒"), (6, "Cœur d’érable", "🦫"), (4, "Double-double en formation", "☕"), (0, "Saison recrue", "⛸️")],
 }
 T = {
-  "en": dict(q="How Canadian are you?", head=("How Canadian", "are you?"), beat="Can you beat my score?", meta="10 questions · 2 minutes · free", cta="Take the quiz"),
-  "fr": dict(q="À quel point êtes-vous canadien ?", head=("À quel point êtes-", "vous canadien ?"), beat="Pouvez-vous faire mieux ?", meta="10 questions · 2 minutes · gratuit", cta="Faites le quiz"),
+  "en": dict(brand="True North Pass · Citizenship Test Prep", q="How Canadian are you?", head=("How Canadian", "are you?"), beat="Can you beat my score?", meta="10 questions · 2 minutes · free", cta="Take the quiz"),
+  "fr": dict(brand="True North Pass · Préparation à l’examen de citoyenneté", q="À quel point êtes-vous canadien ?", head=("À quel point êtes-", "vous canadien ?"), beat="Pouvez-vous faire mieux ?", meta="10 questions · 2 minutes · gratuit", cta="Faites le quiz"),
 }
 
 CSS = """
@@ -83,7 +83,7 @@ body:after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(255,2
 def card(lang, n):
     t = T[lang]
     if n == "x":
-        left = f'''<div class="q">{leaf("")}True North Pass</div>
+        left = f'''<div class="q">{leaf("")}{html.escape(t["brand"])}</div>
           <div class="head">{html.escape(t["head"][0])}<br>{html.escape(t["head"][1])}</div>
           <div class="leaves" style="margin-top:30px">{"".join(leaf("off") for _ in range(10))}</div>
           <div class="meta">{html.escape(t["meta"])}</div>'''
@@ -94,7 +94,7 @@ def card(lang, n):
           <div class="score"><b>{n}</b><i>/10</i></div>
           <div class="tier" id="tier">{html.escape(tier)}</div>
           <div class="leaves">{"".join(leaf("on" if i < n else "off") for i in range(10))}</div>'''
-        cta, sub = t["beat"], "True North Pass"
+        cta, sub = t["beat"], t["brand"]
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
       <svg class="map" viewBox="0 0 700 560"><path class="glow" d="{MAP}"/><path class="c3" d="{MAP}"/><path class="c2" d="{MAP}"/><path class="c1" d="{MAP}"/></svg>
       <div class="medal">{mascot}</div>

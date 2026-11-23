@@ -120,7 +120,7 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="${t.path}">${leaf}<span>${t.brand}</span></a>
+  <a class="brand" href="${t.path}">${leaf}<span class="bt"><b>${t.brand}</b><small>${t.tagShort ?? t.tag}</small></span></a>
   <nav><a class="lang" href="${other.path}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a><a class="btn small" href="${appHref}">${t.open}</a></nav>
 </div></header>
 <main id="main"><div class="wrap"><div class="qz">

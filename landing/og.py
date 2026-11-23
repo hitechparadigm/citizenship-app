@@ -16,7 +16,7 @@ for lang, (h, sub) in T.items():
     s, ox, oy = 7.2, 760, 130
     d.polygon([(ox + x*s, oy + y*s) for x, y in leaf], fill=(214, 52, 78))
     d.polygon([(70 + x*0.9, 64 + y*0.9) for x, y in leaf], fill=WHITE)
-    d.text((136, 66), "True North Pass", font=ImageFont.truetype(F.format("Medium"), 34), fill=WHITE)
+    d.text((136, 66), "True North Pass · " + ("Citizenship Test Prep" if lang == "en" else "Préparation à l’examen de citoyenneté"), font=ImageFont.truetype(F.format("Medium"), 30), fill=WHITE)
     size = 76 if lang == "en" else 64
     d.multiline_text((70, 190), h, font=ImageFont.truetype(F.format("Black"), size), fill=WHITE, spacing=6)
     d.multiline_text((70, 430), sub, font=ImageFont.truetype(F.format("Medium"), 32), fill=SOFT, spacing=10)

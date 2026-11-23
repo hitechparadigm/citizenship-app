@@ -171,7 +171,7 @@ export function legalPages({ S, CSS, esc, leaf, appUrl }) {
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="${t.path}">${leaf}<span>${t.brand}</span></a>
+  <a class="brand" href="${t.path}">${leaf}<span class="bt"><b>${t.brand}</b><small>${t.tagShort ?? t.tag}</small></span></a>
   <nav><a class="lang" href="${O[key]}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a></nav>
 </div></header>
 <main id="main"><div class="wrap"><article class="legal">

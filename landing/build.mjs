@@ -43,9 +43,9 @@ const RULES = {
 const S = {
   en: {
     locale: "en-CA", other: "fr", otherName: "Français", path: "/",
-    title: "Canadian Citizenship Test Practice in English and French | True North Pass",
+    title: "True North Pass — Canadian Citizenship Test Prep in English and French",
     desc: `Practise for the Canadian citizenship test with ${nQ} questions based on Discover Canada. Three free 20-question tests, no sign-up. Study in English or French.`,
-    brand: "True North Pass", open: "Open the app",
+    brand: "True North Pass", tag: "Citizenship Test Prep", open: "Open the app",
     h1: "Pass your Canadian citizenship test",
     lede: "Practice questions and short lessons based on Discover Canada, the official study guide. Study in English or French, on your phone or computer.",
     cta: "Start a free test", ctaNote: "3 tests of 20 questions. No sign-up.",
@@ -97,9 +97,9 @@ const S = {
   },
   fr: {
     locale: "fr-CA", other: "en", otherName: "English", path: "/fr/",
-    title: "Examen de citoyenneté canadienne : tests d’entraînement en français et en anglais | True North Pass",
+    title: "True North Pass — Préparation à l’examen de citoyenneté canadienne, en français et en anglais",
     desc: `Préparez l’examen de citoyenneté canadienne avec ${nQ} questions fondées sur Découvrir le Canada. Trois tests gratuits de 20 questions, sans inscription. En français ou en anglais.`,
-    brand: "True North Pass", open: "Ouvrir l’application",
+    brand: "True North Pass", tag: "Préparation à l’examen de citoyenneté", tagShort: "Préparation à la citoyenneté", open: "Ouvrir l’application",
     h1: "Réussissez votre examen de citoyenneté canadienne",
     lede: "Des questions d’entraînement et de courtes leçons fondées sur Découvrir le Canada, le guide d’étude officiel. Étudiez en français ou en anglais, sur votre téléphone ou votre ordinateur.",
     cta: "Commencer un test gratuit", ctaNote: "3 tests de 20 questions. Sans inscription.",
@@ -186,7 +186,9 @@ img,svg{display:block}
 header{padding:18px 0}
 header .wrap{display:flex;align-items:center;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.01em}
-.brand svg{width:26px;height:26px;color:var(--maple)}
+.brand svg{width:26px;height:26px;color:var(--maple);flex:none}
+.brand .bt{display:flex;flex-direction:column;line-height:1.1}
+.brand .bt small{font-weight:600;font-size:13px;color:var(--slate);letter-spacing:0;white-space:nowrap}
 header nav{margin-left:auto;display:flex;align-items:center;gap:6px}
 header .btn{white-space:nowrap}
 .lang{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--slate)}
@@ -372,7 +374,7 @@ ${CSS}</style>
 <div class="sale" id="sale" role="region" aria-label="${lang === "fr" ? "Promotion" : "Sale"}"><div class="wrap"></div></div>
 <header>
   <div class="wrap">
-    <a class="brand" href="${t.path}">${leaf}<span>${t.brand}</span></a>
+    <a class="brand" href="${t.path}">${leaf}<span class="bt"><b>${t.brand}</b><small>${t.tagShort ?? t.tag}</small></span></a>
     <nav>
       <a class="lang qa" href="${t.qaPath}">${t.qaNav}</a>
       <a class="lang" href="${otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a>
@@ -572,7 +574,7 @@ function qaPage(lang) {
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="${t.path}">${leaf}<span>${t.brand}</span></a>
+  <a class="brand" href="${t.path}">${leaf}<span class="bt"><b>${t.brand}</b><small>${t.tagShort ?? t.tag}</small></span></a>
   <nav><a class="lang" href="${other.qaPath}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a><a class="btn small open" href="${appHref}">${t.open}</a></nav>
 </div></header>
 <main id="main"><div class="wrap" style="padding:32px 0 88px">
