@@ -35,8 +35,9 @@ export const QUIZ = {
     friend: "Someone shared a score of __N__/10. Can you beat it?",
     ctaH: "Applying for citizenship?", ctaP: "The real test has 20 questions from Discover Canada, and you need 15 right to pass. Practise for free, with explanations.",
     ctaBtn: "Take a free practice test",
-    strip: "Launch offer: {p}% off Premium with code {c}", strip2: "Try Premium free for {n} days, no card needed", stripGo: "Get it", stripTrialGo: "Try it",
-    offer: "Launch offer: {p}% off Premium with code {c}.", offerUntil: "Until {d}.", offerBtn: "Get {p}% off Premium",
+    stripH: "Launch offer: Premium for {price} (regular {base})", stripP: "All {q} practice questions, timed exams like the real test, lessons and flashcards. Code {c} · until {d}.", stripGo: "Get {p}% off",
+    stripH2: "Try Premium free for {n} days", stripP2: "All {q} practice questions, timed exams like the real test, lessons and flashcards. No card needed.", stripTrialGo: "Try it free",
+    offer: "Launch offer: Premium for {price} instead of {base} with code {c}.", offerUntil: "Until {d}.", offerBtn: "Get {p}% off Premium",
     trialLine: "New accounts can also try Premium free for {n} days, no card needed.",
     note: "The “just for fun” questions are not on the citizenship test.",
     shareText: (n, tier) => `I scored ${n}/10 on “How Canadian are you?” — ${tier} 🍁`,
@@ -66,8 +67,9 @@ export const QUIZ = {
     friend: "Quelqu’un a obtenu __N__/10. Pouvez-vous faire mieux ?",
     ctaH: "Vous demandez la citoyenneté ?", ctaP: "Le vrai examen compte 20 questions tirées de Découvrir le Canada, et il faut 15 bonnes réponses pour réussir. Exercez-vous gratuitement, avec explications.",
     ctaBtn: "Faire un test gratuit",
-    strip: "Offre de lancement : {p} % de rabais sur Premium avec le code {c}", strip2: "Essayez Premium gratuitement pendant {n} jours, sans carte", stripGo: "J’en profite", stripTrialGo: "Essayer",
-    offer: "Offre de lancement : {p} % de rabais sur Premium avec le code {c}.", offerUntil: "Jusqu’au {d}.", offerBtn: "Obtenir {p} % de rabais",
+    stripH: "Offre de lancement : Premium à {price} (au lieu de {base})", stripP: "Les {q} questions d’entraînement, des examens chronométrés comme le vrai, des leçons et des cartes mémoire. Code {c} · jusqu’au {d}.", stripGo: "{p} % de rabais",
+    stripH2: "Essayez Premium gratuitement pendant {n} jours", stripP2: "Les {q} questions d’entraînement, des examens chronométrés comme le vrai, des leçons et des cartes mémoire. Sans carte.", stripTrialGo: "Essayer gratuitement",
+    offer: "Offre de lancement : Premium à {price} au lieu de {base} avec le code {c}.", offerUntil: "Jusqu’au {d}.", offerBtn: "Obtenir {p} % de rabais",
     trialLine: "Les nouveaux comptes peuvent aussi essayer Premium gratuitement pendant {n} jours, sans carte.",
     note: "Les questions « pour le plaisir » ne font pas partie de l’examen de citoyenneté.",
     shareText: (n, tier) => `J’ai obtenu ${n}/10 au quiz « À quel point êtes-vous canadien ? » : ${tier} 🍁`,
@@ -99,7 +101,7 @@ export function quizPages({ S, CSS, esc, leaf, appUrl, apiUrl, free, GUIDE }) {
     const ogTitle = score == null ? q.title : q.shareText(score, tier[1]);
     const ogImg = `${appUrl}/landing/og-quiz-${lang}-${score ?? "x"}.jpg`;
     const appHref = `/?app=1&lang=${lang}&src=quiz`;
-    const T = { ...q, shareText: undefined, tiers: q.tiers, base, lang, api: apiUrl, img: `/landing/og-quiz-${lang}-__N__.png` };
+    const T = { ...q, shareText: undefined, tiers: q.tiers, base, lang, api: apiUrl, nq: free.counts?.questions ?? free.questions.length, img: `/landing/og-quiz-${lang}-__N__.png` };
     return `<!doctype html>
 <html lang="${t.locale}">
 <head>
@@ -199,10 +201,11 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
 .cta h2{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
 .cta p{margin:0 0 18px;color:var(--slate)}
 .offer{margin-top:22px;padding-top:18px;border-top:1px dashed var(--frost)}
-.ostrip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 0;padding:14px 18px;border-radius:14px;background:#FFF4D6;border:1px solid #E9C46A;color:#3D2B05;text-decoration:none;font-weight:600;line-height:1.35}
-.ostrip .oi{font-size:22px}.ostrip span:not(.oi){flex:1;min-width:200px}
-.ostrip b{white-space:nowrap;background:var(--maple);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800}
-.ostrip:hover b,.ostrip:focus-visible b{filter:brightness(1.1)}
+.ostrip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 20px;padding:14px 18px;border-radius:14px;background:#FFF4D6;border:1px solid #E9C46A;color:#3D2B05;text-decoration:none;font-weight:600;line-height:1.35}
+.ostrip .oi{font-size:24px;align-self:flex-start}.ostrip .ot{flex:1;min-width:220px;display:flex;flex-direction:column;gap:3px}
+.ostrip .ot b{font-size:17px;font-weight:800}.ostrip .ot small{font-size:14px;font-weight:500;color:#5A4410}
+.ostrip .go{white-space:nowrap;background:var(--maple);color:#fff;border-radius:999px;padding:9px 18px;font-weight:800}
+.ostrip:hover .go,.ostrip:focus-visible .go{filter:brightness(1.1)}
 .offer p{margin:0 0 12px;color:var(--ink);font-weight:600}
 .small-note{font-size:14px;color:var(--slate);margin-top:20px}
 [hidden]{display:none!important}
@@ -260,7 +263,7 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
       </div>
       <div class="confetti" id="confetti" aria-hidden="true"></div>
     </div>
-    <a class="ostrip" id="ostrip" hidden><span class="oi" aria-hidden="true">🎁</span><span id="ostripTxt"></span><b id="ostripGo"></b></a>
+    <a class="ostrip" id="ostrip" hidden><span class="oi" aria-hidden="true">🎁</span><span class="ot"><b id="ostripH"></b><small id="ostripP"></small></span><span class="go" id="ostripGo"></span></a>
     <h2 class="shareh">${esc(q.shareH)}</h2>
     <div class="actions share">
       <button class="btn" id="nativeShare" type="button" hidden>${esc(q.share)}</button>
@@ -336,15 +339,20 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
   function showOffer(){
     if(!T.api||!window.fetch)return;
     fetch(T.api+"/pricing").then(function(r){return r.json()}).then(function(o){
-      var lines=[],q=o&&o.quizOffer;
-      if(q){lines.push(T.offer.replace("{p}",q.percentOff).replace("{c}",q.code));
+      var lines=[],q=o&&o.quizOffer,loc=T.lang==="fr"?"fr-CA":"en-CA";
+      var money=function(v){try{return new Intl.NumberFormat(loc,{style:"currency",currency:o.currency||"CAD"}).format(v)}catch(e){return "$"+v}};
+      var base=o&&o.basePrice,sale=q&&base?Math.round(base*(100-q.percentOff))/100:null;
+      var until=q&&q.expiresAt?new Date(q.expiresAt).toLocaleDateString(loc,{day:"numeric",month:"long"}):"";
+      if(q){lines.push(T.offer.replace("{price}",money(sale)).replace("{base}",money(base)).replace("{c}",q.code));
         if(q.expiresAt)lines.push(T.offerUntil.replace("{d}",new Date(q.expiresAt).toLocaleDateString(T.lang==="fr"?"fr-CA":"en-CA",{day:"numeric",month:"long"})));
         $("offerBtn").textContent=T.offerBtn.replace("{p}",q.percentOff);$("offerBtn").href="/premium?code="+encodeURIComponent(q.code)+"&src=quiz&lang="+T.lang}
       if(o&&o.trialDays>0){lines.push(T.trialLine.replace("{n}",o.trialDays));if(!q){$("offerBtn").textContent=T.ctaBtn;$("offerBtn").hidden=true}}
       if(lines.length){$("offerTxt").textContent=lines.join(" ");$("offer").hidden=false}
       // the same offer as a slim bar right under the score card, so it's seen without scrolling
-      if(q){$("ostripTxt").textContent=T.strip.replace("{p}",q.percentOff).replace("{c}",q.code)+(q.expiresAt?" · "+T.offerUntil.replace("{d}",new Date(q.expiresAt).toLocaleDateString(T.lang==="fr"?"fr-CA":"en-CA",{day:"numeric",month:"long"})).replace(/\.$/,""):"");$("ostripGo").textContent=T.stripGo;$("ostrip").href=$("offerBtn").href;$("ostrip").hidden=false}
-      else if(o&&o.trialDays>0){$("ostripTxt").textContent=T.strip2.replace("{n}",o.trialDays);$("ostripGo").textContent=T.stripTrialGo;$("ostrip").href="/premium?src=quiz&lang="+T.lang;$("ostrip").hidden=false}
+      if(q&&base){$("ostripH").textContent=T.stripH.replace("{price}",money(sale)).replace("{base}",money(base));
+        $("ostripP").textContent=T.stripP.replace("{q}",T.nq).replace("{c}",q.code).replace(until?"{d}":" · until {d}",until).replace(" · jusqu’au {d}",until?" · jusqu’au "+until:"");
+        $("ostripGo").textContent=T.stripGo.replace("{p}",q.percentOff);$("ostrip").href=$("offerBtn").href;$("ostrip").hidden=false}
+      else if(o&&o.trialDays>0){$("ostripH").textContent=T.stripH2.replace("{n}",o.trialDays);$("ostripP").textContent=T.stripP2.replace("{q}",T.nq);$("ostripGo").textContent=T.stripTrialGo;$("ostrip").href="/premium?src=quiz&lang="+T.lang;$("ostrip").hidden=false}
     }).catch(function(){});
   }
   $("start").onclick=begin;$("again").onclick=begin;
