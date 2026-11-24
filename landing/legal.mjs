@@ -39,7 +39,7 @@ function docs(lang) {
         "<b>Technical data.</b> Our servers keep error logs for 30 days. Your IP address is processed by our hosting provider for security and to limit abuse.",
       ]],
       ["What we don’t do", ["We do not show ads, sell or rent personal information, or use advertising trackers or analytics tools that follow you across sites."]],
-      ["Cookies and storage on your device", ["We use one small cookie (“app”) to remember that you opened the app, and your browser’s storage to keep your settings, progress and sign-in. Our website loads its typeface from Google Fonts, so Google receives your IP address when you visit."]],
+      ["Cookies and storage on your device", ["We use one small cookie (“app”) to remember that you’ve set up the app, and your browser’s storage to keep your settings, progress and sign-in. Our fonts are served from our own website, so visiting it doesn’t contact Google or any other third party."]],
       ["Why we use it", ["To provide the service and your account, unlock and keep track of Premium, process payments and refunds, sync your progress, prevent account sharing and abuse, answer your messages, and meet our legal and accounting obligations. We use your information only for these purposes."]],
       ["Where it is stored and who processes it", [
         "Our servers and database are on Amazon Web Services in Canada (Montreal region). The AI coach runs on Amazon Bedrock in Canadian regions.",
@@ -95,7 +95,7 @@ function docs(lang) {
         "<b>Données techniques.</b> Nos serveurs conservent les journaux d’erreurs pendant 30 jours. Votre adresse IP est traitée par notre hébergeur pour la sécurité et pour limiter les abus.",
       ]],
       ["Ce que nous ne faisons pas", ["Nous n’affichons pas de publicité, nous ne vendons ni ne louons de renseignements personnels, et nous n’utilisons pas de traceurs publicitaires ni d’outils d’analyse qui vous suivent d’un site à l’autre."]],
-      ["Témoins et stockage sur votre appareil", ["Nous utilisons un petit témoin (« app ») pour nous souvenir que vous avez ouvert l’application, et le stockage de votre navigateur pour conserver vos réglages, vos progrès et votre connexion. Notre site charge sa police de caractères depuis Google Fonts : Google reçoit donc votre adresse IP lors de votre visite."]],
+      ["Témoins et stockage sur votre appareil", ["Nous utilisons un petit témoin (« app ») pour nous souvenir que vous avez configuré l’application, et le stockage de votre navigateur pour conserver vos réglages, vos progrès et votre connexion. Nos polices de caractères sont servies par notre propre site : le visiter ne contacte ni Google ni aucun autre tiers."]],
       ["Pourquoi nous les utilisons", ["Pour fournir le service et votre compte, activer et suivre Premium, traiter les paiements et remboursements, synchroniser vos progrès, prévenir le partage de comptes et les abus, répondre à vos messages et respecter nos obligations légales et comptables. Nous n’utilisons vos renseignements qu’à ces fins."]],
       ["Où ils sont conservés et qui les traite", [
         "Nos serveurs et notre base de données sont chez Amazon Web Services au Canada (région de Montréal). L’assistant IA fonctionne sur Amazon Bedrock dans des régions canadiennes.",
@@ -157,11 +157,10 @@ export function legalPages({ S, CSS, esc, leaf, appUrl }) {
 <link rel="canonical" href="${appUrl}${L[key]}">
 <link rel="alternate" hreflang="en-CA" href="${appUrl}${LEGAL.en[key]}">
 <link rel="alternate" hreflang="fr-CA" href="${appUrl}${LEGAL.fr[key]}">
-<meta name="theme-color" content="${BRAND.primary}">
+<meta name="theme-color" content="#08111F">
 <link rel="icon" href="/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/landing/fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/landing/fonts/archivoblack.woff" as="font" type="font/woff" crossorigin>
 <style>${CSS}
 .legal{max-width:720px;padding:24px 0 80px}
 .legal h1{font-size:clamp(34px,5vw,52px);margin-bottom:8px}

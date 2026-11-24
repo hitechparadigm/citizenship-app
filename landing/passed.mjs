@@ -50,11 +50,10 @@ export function passedPages({ S, CSS, esc, leaf, appUrl }) {
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${esc(P.title(n))}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="${BRAND.primary}">
+<meta name="theme-color" content="#08111F">
 <link rel="icon" href="/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/landing/fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/landing/fonts/archivoblack.woff" as="font" type="font/woff" crossorigin>
 <style>${CSS}
 .ps{max-width:640px;margin:0 auto;padding:24px 0 80px}
 .ps h1{font-size:clamp(36px,6vw,60px);margin-bottom:16px}

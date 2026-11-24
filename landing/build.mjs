@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync as writeRaw, mkdirSync } from "node:fs";
 // localStorage; the app (same site) reads both. See app/src/lib/attribution.ts.
 const CAPTURE = `<script>try{var q=new URLSearchParams(location.search),s=(q.get("src")||q.get("utm_source")||"").toLowerCase(),c=(q.get("code")||"").toUpperCase();if(/^[a-z0-9_-]{1,30}$/.test(s)&&!localStorage.getItem("tnp_src"))localStorage.setItem("tnp_src",s);if(/^[A-Z0-9_-]{3,30}$/.test(c))localStorage.setItem("tnp_code",c)}catch(e){}</script>`;
 const writeFileSync = (f, data) => writeRaw(f, typeof data === "string" && f.endsWith(".html") ? data.replace("</head>", CAPTURE + "</head>") : data);
-import { QUIZ, quizPages } from "./quiz.mjs";
+import { QUIZ, quizPages, MAP } from "./quiz.mjs";
 export const BRAND = JSON.parse(readFileSync(new URL("../app/src/brand.json", import.meta.url), "utf8")).brand;
 import { LEGAL, legalPages, legalReady } from "./legal.mjs";
 import { passedPages } from "./passed.mjs";
@@ -66,7 +66,7 @@ const S = {
     rows: [
       ["Practice tests", "3 tests of 20 questions", `All ${nQ} questions, with explanations`],
       ["Exam simulator", false, "Unlimited: 20 random questions, 45 minutes"],
-      ["Lessons", "Lesson titles", `${nL} lessons across every chapter, with audio`],
+      ["Lessons", "First lesson of each chapter", `${nL} lessons across every chapter, with audio`],
       ["Progress", "Not saved", "Every attempt saved, with your weak chapters"],
       ["Review of mistakes", "Retry up to __N__ missed questions after each test", "Every mistake, across all your tests"],
       ["English and French", true, true],
@@ -84,9 +84,22 @@ const S = {
       ["What does Premium cost?", "__PRICE__, paid once for 12 months. There is no subscription and nothing renews automatically."],
       ["Can I use it on more than one device?", "Yes. Premium works on up to 3 devices at a time: phone, tablet or computer, on the web, iPhone and Android."],
       ["What if I don’t pass the test?", "You get 3 chances to pass. Use the exam simulator to find your weak chapters before you try again."],
+      ["Where is my data stored?", "In Canada. Your account, study progress and purchase records are stored on servers in Montreal (Amazon Web Services, Canada Central region). Card payments are handled by Stripe or PayPal, and we never see your card number."],
       ["Does it work on my phone?", "Yes. It runs in any phone or computer browser today. iPhone and Android apps are on the way."],
     ],
     finalH: "Take your first practice test",
+    eyebrow: "Citizenship test prep in English and French",
+    trust: ["Made in Canada", "Your data stays in Canada", "No ads, no trackers"],
+    homeH: "Made in Canada. Your data stays here.",
+    homeP: "Built in Canada, by Canadians, for people about to become Canadian.",
+    stamp: "Built and hosted in Canada",
+    pillars: [
+      ["Stored in Canada", "Your account, progress and purchase records are kept on servers in Montreal (Amazon Web Services, Canada Central region)."],
+      ["No ads, no trackers", "No advertising, no selling your information, and no analytics that follow you around the web. That’s why there’s no cookie banner."],
+      ["English and French", "Every question, lesson and explanation in both official languages, written from each edition of the guide."],
+      ["Your card stays private", "Payments go through Stripe or PayPal. We never see or store your card number."],
+    ],
+    privacyMore: "Read exactly what we collect", made: "Made in Canada",
     finalP: "Twenty questions, then a full review of every answer.",
     foot: "Independent study app. Not affiliated with the Government of Canada. Study notes and questions are original works based on Discover Canada (IRCC).",
     guide: "Read Discover Canada", saleEnds: "Ends",
@@ -121,7 +134,7 @@ const S = {
     rows: [
       ["Tests d’entraînement", "3 tests de 20 questions", `Les ${nQ} questions, avec explications`],
       ["Simulateur d’examen", false, "Illimité : 20 questions au hasard, 45 minutes"],
-      ["Leçons", "Titres des leçons", `${nL} leçons couvrant tous les chapitres, avec audio`],
+      ["Leçons", "La première leçon de chaque chapitre", `${nL} leçons couvrant tous les chapitres, avec audio`],
       ["Progrès", "Non enregistrés", "Chaque tentative enregistrée, avec vos chapitres faibles"],
       ["Révision des erreurs", "Reprenez jusqu’à __N__ questions manquées après chaque test", "Toutes vos erreurs, dans tous vos tests"],
       ["Français et anglais", true, true],
@@ -139,9 +152,22 @@ const S = {
       ["Combien coûte Premium?", "__PRICE__, en un seul paiement pour 12 mois. Il n’y a pas d’abonnement et rien ne se renouvelle automatiquement."],
       ["Puis-je l’utiliser sur plusieurs appareils?", "Oui. Premium fonctionne sur 3 appareils à la fois au maximum : téléphone, tablette ou ordinateur, sur le Web, iPhone et Android."],
       ["Que se passe-t-il si j’échoue à l’examen?", "Vous avez 3 chances de réussir. Le simulateur d’examen vous aide à repérer vos chapitres faibles avant de réessayer."],
+      ["Où sont stockées mes données?", "Au Canada. Votre compte, vos progrès et vos dossiers d’achat sont conservés sur des serveurs à Montréal (Amazon Web Services, région Canada-Centre). Les paiements par carte sont traités par Stripe ou PayPal, et nous ne voyons jamais votre numéro de carte."],
       ["Est-ce que ça fonctionne sur mon téléphone?", "Oui. L’application fonctionne dès maintenant dans le navigateur de tout téléphone ou ordinateur. Les applications iPhone et Android s’en viennent."],
     ],
     finalH: "Faites votre premier test d’entraînement",
+    eyebrow: "Préparation à l’examen de citoyenneté, en français et en anglais",
+    trust: ["Fait au Canada", "Vos données restent au Canada", "Ni publicité, ni pisteurs"],
+    homeH: "Fait au Canada. Vos données restent ici.",
+    homeP: "Conçu au Canada, par des Canadiens, pour les futurs Canadiens.",
+    stamp: "Conçu et hébergé au Canada",
+    pillars: [
+      ["Stockées au Canada", "Votre compte, vos progrès et vos dossiers d’achat sont conservés sur des serveurs à Montréal (Amazon Web Services, région Canada-Centre)."],
+      ["Ni publicité, ni pisteurs", "Aucune publicité, aucune vente de vos renseignements, aucun outil d’analyse qui vous suit sur le Web. C’est pourquoi il n’y a pas de bandeau de témoins."],
+      ["Français et anglais", "Chaque question, leçon et explication dans les deux langues officielles, rédigée à partir de chaque édition du guide."],
+      ["Votre carte reste privée", "Les paiements passent par Stripe ou PayPal. Nous ne voyons ni ne conservons jamais votre numéro de carte."],
+    ],
+    privacyMore: "Voir exactement ce que nous recueillons", made: "Fait au Canada",
     finalP: "Vingt questions, puis la révision complète de chaque réponse.",
     foot: "Application d’étude indépendante, sans lien avec le gouvernement du Canada. Les notes d’étude et les questions sont des œuvres originales fondées sur Découvrir le Canada (IRCC).",
     guide: "Lire Découvrir le Canada", saleEnds: "Se termine le",
@@ -168,20 +194,34 @@ const leafPts = (() => {
   return [[32, 2], ...right, ...left].map((p) => p.join(",")).join(" ");
 })();
 const leaf = `<svg viewBox="0 0 64 64" aria-hidden="true"><polygon fill="currentColor" points="${leafPts}"/></svg>`;
+const ico = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  leaf,
+  shield: ico('<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>'),
+  noeye: ico('<path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c5 0 9 5 9 7 0 .8-.6 2-1.6 3.2"/><path d="M6.2 6.2C4.1 7.7 3 9.9 3 12c0 2 4 7 9 7 1.6 0 3.1-.5 4.4-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'),
+  lang: ico('<path d="M4 5h10v7H9l-5 3z"/><path d="M14 9h6v7l-3-2h-5v-2"/>'),
+  card: ico('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/>'),
+};
 
-const CSS = `:root{
-  --snow:#F3F5F6; --paper:#FFFFFF; --ink:#18212F; --slate:#566070; --frost:#DCE1E6;
-  --maple:${BRAND.primary}; --maple-deep:${BRAND.hover}; --maple-soft:${BRAND.soft}; --maple-grad:linear-gradient(${BRAND.gradient.angle}deg,${BRAND.gradient.from},${BRAND.gradient.to}); --pass:#1E7F52; --pass-soft:#E3F2EA;
-  --f:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+// "Northern night": deep navy surfaces, snow text, pomegranate actions, aurora-gold accents.
+// Fonts are served from our own site (no Google Fonts), so visiting the website contacts no third party.
+const CSS = `@font-face{font-family:"DM Sans";src:url(/landing/fonts/dmsans.woff) format("woff");font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"Archivo Black";src:url(/landing/fonts/archivoblack.woff) format("woff");font-weight:100 1000;font-style:normal;font-display:swap}
+:root{
+  --night:#08111F; --deep:#0B1729; --snow:#08111F; --paper:#0F1B2E; --paper-2:#14243C; --ink:#EEF2F8; --slate:#A3AFC2; --frost:rgba(255,255,255,.12);
+  --maple:${BRAND.primary}; --maple-deep:${BRAND.hover}; --maple-hi:#E8506A; --maple-soft:rgba(232,80,106,.16); --maple-grad:linear-gradient(${BRAND.gradient.angle}deg,${BRAND.gradient.from},${BRAND.gradient.to});
+  --gold:#E6C470; --aurora:#3FC1A5; --pass:#4CC38A; --pass-soft:rgba(76,195,138,.15);
+  --f:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --fd:"Archivo Black","DM Sans",system-ui,sans-serif;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--snow);color:var(--ink);font:400 17px/1.6 var(--f);font-kerning:normal}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.6 var(--f);font-kerning:normal;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img,svg{display:block}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-:focus-visible{outline:3px solid var(--maple);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:6px;z-index:9}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--night);padding:8px 12px;border-radius:6px;z-index:9}
 .skip:focus{left:8px}
 
 /* sale strip (shown only when a sale is live in Admin → Pricing) */
@@ -195,31 +235,43 @@ img,svg{display:block}
 header{padding:18px 0}
 header .wrap{display:flex;align-items:center;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.01em}
-.brand svg{width:26px;height:26px;color:var(--maple);flex:none}
+.brand b{font-family:var(--fd);font-weight:400;letter-spacing:-.005em}
+.brand svg{width:26px;height:26px;color:var(--maple-hi);flex:none}
 .brand .bt{display:flex;flex-direction:column;line-height:1.1}
 .brand .bt small{font-weight:600;font-size:13px;color:var(--slate);letter-spacing:0;white-space:nowrap}
 header nav{margin-left:auto;display:flex;align-items:center;gap:6px}
 header .btn{white-space:nowrap}
 @media (max-width:520px){header .wrap{gap:8px}.brand .bt small{font-size:12px}.brand b{white-space:nowrap}header .btn.small{display:none}.lang{padding:8px 6px}}
 .lang{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--slate)}
-.lang:hover{color:var(--ink);background:var(--paper)}
+.lang:hover{color:var(--ink);background:rgba(255,255,255,.07)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:0;
   background:var(--maple);color:#fff;font:700 17px/1 var(--f);text-decoration:none;cursor:pointer}
 .btn:not(.quiet){background:var(--maple-grad)}
 .btn:hover{background:var(--maple-deep)}
 .btn.small{min-height:40px;padding:0 16px;font-size:15px;border-radius:10px}
-.btn.quiet{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--frost)}
-.btn.quiet:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:not(.quiet):not(.small){box-shadow:0 12px 28px -12px rgba(232,80,106,.65)}
+.btn.quiet{background:rgba(255,255,255,.04);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
+.btn.quiet:hover{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--ink)}
 
 /* hero */
-.hero{padding:40px 0 88px}
+/* the page opens on a northern night: the Canada outline in faint white, a maple glow and a trace of aurora */
+body{position:relative;overflow-x:hidden;background:radial-gradient(900px 520px at 88% 0,rgba(232,80,106,.20),transparent 62%) no-repeat,radial-gradient(760px 460px at 4% 160px,rgba(63,193,165,.11),transparent 60%) no-repeat,linear-gradient(180deg,#0D1C35 0,var(--night) 960px) no-repeat,var(--night)}
+.topmap{position:absolute;right:-4%;top:60px;width:min(940px,78vw);height:auto;fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.15);stroke-width:1.2;stroke-linejoin:round;pointer-events:none;z-index:0}
+header,main,footer,.sale{position:relative;z-index:1}
+.hero{padding:40px 0 96px}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
-h1{font-weight:900;font-size:clamp(40px,6.4vw,76px);line-height:.98;letter-spacing:-.035em;margin:0 0 24px;text-wrap:balance}
+.eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 18px;color:var(--gold);font-weight:700;font-size:16px}
+.eyebrow svg{width:18px;height:18px;color:var(--maple-hi)}
+h1{font-family:var(--fd);font-weight:400;font-size:clamp(36px,4.9vw,62px);line-height:1.02;letter-spacing:-.025em;margin:0 0 24px;text-wrap:balance}
+h1 .soft{color:var(--slate)}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin:28px 0 0;padding:0;list-style:none;font-size:15px;color:var(--slate)}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;flex:none;color:var(--gold)}
 .lede{font-size:20px;line-height:1.5;color:var(--slate);max-width:34em;margin:0 0 32px}
 .note{margin:12px 0 0;font-size:15px;color:var(--slate)}
 
 /* the exam slip: a live question from the free bank */
-.slip{background:var(--paper);border-radius:20px;box-shadow:0 1px 0 var(--frost),0 24px 48px -28px rgba(24,33,47,.35);overflow:hidden}
+.slip{background:linear-gradient(180deg,rgba(20,36,60,.92),rgba(15,27,46,.96));border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);overflow:hidden;backdrop-filter:blur(6px)}
 .slip-top{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--frost);font-size:15px;color:var(--slate)}
 .slip-top strong{color:var(--ink);font-weight:700}
 .slip-top .ch{margin-left:auto;text-align:right}
@@ -227,36 +279,38 @@ h1{font-weight:900;font-size:clamp(40px,6.4vw,76px);line-height:.98;letter-spaci
 .q{font-weight:700;font-size:22px;line-height:1.3;letter-spacing:-.01em;margin:0 0 18px;min-height:2.6em}
 .opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .opt{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--frost);
-  background:var(--paper);color:var(--ink);font:500 17px/1.35 var(--f);cursor:pointer}
-.opt:hover:not([disabled]){border-color:var(--ink)}
-.opt .k{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--snow);font-weight:700;font-size:14px}
+  background:rgba(255,255,255,.03);color:var(--ink);font:500 17px/1.35 var(--f);cursor:pointer}
+.opt:hover:not([disabled]){border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.06)}
+.opt .k{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.09);font-weight:700;font-size:14px}
 .opt.right{border-color:var(--pass);background:var(--pass-soft)}
 .opt.right .k{background:var(--pass);color:#fff}
 .opt.wrong{border-color:var(--maple);background:var(--maple-soft)}
-.opt.wrong .k{background:var(--maple);color:#fff}
+.opt.wrong{border-color:var(--maple-hi)}
+.opt.wrong .k{background:var(--maple-hi);color:#fff}
 .opt[disabled]{cursor:default}
 .fb{margin:16px 0 0;font-size:16px;line-height:1.5}
 .fb:empty{display:none}
 .fb strong{display:block}
-.fb .story{display:block;margin-top:12px;padding:12px 14px;border-left:3px solid #B7791F;background:#FBF6EC;border-radius:8px;font-size:15px}
-.fb .story b{display:block;color:#8A5A12;margin-bottom:2px}
+.fb .story{display:block;margin-top:12px;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(230,196,112,.08);border-radius:8px;font-size:15px}
+.fb .story b{display:block;color:var(--gold);margin-bottom:2px}
 .next{margin-top:16px}
 .next[hidden]{display:none}
 
 /* sections */
-section{padding:88px 0}
-section.band{background:var(--paper)}
-h2{font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spacing:-.025em;margin:0 0 16px;max-width:20em;text-wrap:balance}
+section{padding:96px 0}
+section.band{background:linear-gradient(180deg,var(--deep),#0A1526);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+h2{font-family:var(--fd);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;max-width:20em;text-wrap:balance}
 .sub{font-size:19px;color:var(--slate);max-width:36em;margin:0 0 48px}
 
 /* the test, in numbers: a 20-cell grid makes 15/20 visible */
 .test{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;margin:0}
 .facts div{border-top:2px solid var(--ink);padding-top:12px}
-.facts dt{font-weight:900;font-size:44px;line-height:1;letter-spacing:-.03em}
+.facts div{border-top-color:rgba(255,255,255,.35)}
+.facts dt{font-family:var(--fd);font-weight:400;font-size:44px;line-height:1;letter-spacing:-.02em;color:#fff}
 .facts dd{margin:8px 0 0;color:var(--slate)}
 .grid20{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:440px}
-.grid20 i{aspect-ratio:1;border-radius:6px;background:var(--maple)}
+.grid20 i{aspect-ratio:1;border-radius:6px;background:var(--maple-grad);box-shadow:0 0 12px -2px rgba(232,80,106,.55)}
 .grid20 i.x{background:transparent;box-shadow:inset 0 0 0 2px var(--frost)}
 .gridcap{margin:14px 0 0;font-weight:700}
 .src{display:inline-block;margin-top:28px;font-size:15px;color:var(--slate)}
@@ -266,24 +320,24 @@ h2{font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spac
 .steps li{position:relative;padding-top:64px}
 .steps li:before{counter-increment:st;content:counter(st);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;
   display:grid;place-items:center;background:var(--maple);color:#fff;font-weight:800;font-size:20px}
-.steps li:not(:last-child):after{content:"";position:absolute;top:22px;left:56px;right:-20px;height:2px;background:var(--frost)}
+.steps li:before{background:var(--maple-grad);box-shadow:0 0 0 6px rgba(232,80,106,.12)}
+.steps li:not(:last-child):after{content:"";position:absolute;top:22px;left:56px;right:-20px;height:2px;background:linear-gradient(90deg,rgba(232,80,106,.5),rgba(255,255,255,.08))}
 .steps h3{margin:0 0 8px;font-size:22px;font-weight:800;letter-spacing:-.01em}
 .steps p{margin:0;color:var(--slate)}
 
 /* plans */
-.plans{width:100%;border-collapse:collapse;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--frost)}
+.plans{width:100%;border-collapse:collapse;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 .plans th,.plans td{padding:18px 22px;text-align:left;vertical-align:top;border-bottom:1px solid var(--frost)}
-.plans thead th{vertical-align:bottom;border-bottom:2px solid var(--ink)}
-.plans thead td{width:24%;border-bottom:2px solid var(--ink)}
+.plans thead th{vertical-align:bottom;border-bottom:2px solid rgba(255,255,255,.35)}
+.plans thead td{width:24%;border-bottom:2px solid rgba(255,255,255,.35)}
 .plans thead th:nth-child(2){width:30%}
 .plans tbody th{font-weight:700}
 .plans tbody tr:last-child>*{border-bottom:0}
-.plans .col-p{background:#FDF5F6}
-.band .plans{box-shadow:inset 0 0 0 1px var(--frost)}
+.plans .col-p{background:linear-gradient(180deg,rgba(232,80,106,.14),rgba(232,80,106,.06))}
 .plan-name{font-weight:800;font-size:20px}
-.plan-price{display:block;margin-top:4px;font-weight:900;font-size:32px;letter-spacing:-.02em;line-height:1.1}
+.plan-price{display:block;margin-top:4px;font-family:var(--fd);font-weight:400;font-size:32px;letter-spacing:-.01em;line-height:1.1}
 .plan-price s{font-size:18px;font-weight:500;color:var(--slate);margin-left:6px}
-.plan-price small{display:block;font-size:14px;font-weight:500;color:var(--slate);letter-spacing:0}
+.plan-price small{font-family:var(--f);display:block;font-size:14px;font-weight:500;color:var(--slate);letter-spacing:0}
 .yes{color:var(--pass);font-weight:800}
 .no{color:var(--slate)}
 .plans-cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
@@ -291,7 +345,7 @@ h2{font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spac
 /* chapters */
 .chapters{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin:0;padding:0;list-style:none;counter-reset:ch}
 .chapters li{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--frost);font-size:19px;font-weight:500}
-.chapters li:before{counter-increment:ch;content:counter(ch);flex:none;width:2ch;font-weight:800;color:var(--maple);font-variant-numeric:tabular-nums}
+.chapters li:before{counter-increment:ch;content:counter(ch);flex:none;width:2ch;font-weight:800;color:var(--maple-hi);font-variant-numeric:tabular-nums}
 .chapters .ic{margin-left:auto;font-size:22px}
 
 /* faq */
@@ -299,22 +353,37 @@ h2{font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spac
 .faq details{border-bottom:1px solid var(--frost)}
 .faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:19px;position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";position:absolute;right:4px;top:16px;font-size:26px;font-weight:500;color:var(--maple)}
+.faq summary:after{content:"+";position:absolute;right:4px;top:16px;font-size:26px;font-weight:500;color:var(--maple-hi)}
 .faq details[open] summary:after{content:"–"}
 .faq p{margin:0 0 22px;color:var(--slate);max-width:40em}
 
-.final{background:var(--ink);color:#fff;text-align:center}
+.final{background:radial-gradient(700px 360px at 50% 110%,rgba(232,80,106,.28),transparent 70%),linear-gradient(180deg,#0B1729,#0D1C35);color:#fff;text-align:center;border-top:1px solid rgba(255,255,255,.06)}
 .final h2{margin-inline:auto}
-.final p{color:#C5CCD6;font-size:19px;margin:0 0 32px}
+.final p{color:var(--slate);font-size:19px;margin:0 0 32px}
 
-footer{padding:40px 0 56px;font-size:15px;color:var(--slate)}
+/* made in Canada, kept in Canada */
+.home{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.home .sub{margin-bottom:24px}
+.home .stamp{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(230,196,112,.1);border:1px solid rgba(230,196,112,.35);color:var(--gold);font-weight:700}
+.home .stamp svg{width:22px;height:22px;color:var(--maple-hi)}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0;padding:0;list-style:none}
+.pillars li{background:var(--paper);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px}
+.pillars h3{margin:0 0 6px;font-size:19px;font-weight:700;display:flex;align-items:flex-start;gap:10px;line-height:1.3}
+.pillars h3 svg{width:22px;height:22px;flex:none;color:var(--gold);margin-top:1px}
+.pillars p{margin:0;color:var(--slate);font-size:16px}
+.home .fine{margin:18px 0 0;font-size:14px;color:var(--slate)}
+
+footer{padding:40px 0 56px;font-size:15px;color:var(--slate);border-top:1px solid rgba(255,255,255,.06)}
+footer .made{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600}
+footer .made svg{width:16px;height:16px;color:var(--maple-hi)}
 footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:baseline}
 footer p{margin:0;max-width:52em}
 footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
 
 @media (max-width:900px){
   .hero{padding:20px 0 64px}
-  .hero .wrap,.test{grid-template-columns:1fr;gap:40px}
+  .hero .wrap,.test,.home{grid-template-columns:1fr;gap:40px}
+  .topmap{right:-35%;top:90px;width:160vw;opacity:.6}
   section{padding:64px 0}
   .chapters{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:28px}
@@ -327,6 +396,7 @@ footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
   header .open,header .qa{display:none}
   .q{font-size:20px}
   .facts dt{font-size:36px}
+  .pillars{grid-template-columns:1fr}
   /* the comparison table becomes stacked rows */
   .plans thead td{display:none}
   .plans thead th{width:auto!important;padding:16px}
@@ -370,11 +440,10 @@ function page(lang) {
 <meta property="og:locale" content="${t.locale.replace("-", "_")}">
 <meta property="og:image" content="${appUrl}/landing/og-${lang}.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="${BRAND.primary}">
+<meta name="theme-color" content="#08111F">
 <link rel="icon" href="/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/landing/fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/landing/fonts/archivoblack.woff" as="font" type="font/woff" crossorigin>
 <script type="application/ld+json">${JSON.stringify(appLd)}</script>
 <script type="application/ld+json">${JSON.stringify(faqLd)}</script>
 <style>
@@ -383,6 +452,7 @@ ${CSS}</style>
 <body>
 <a class="skip" href="#main">${lang === "fr" ? "Aller au contenu" : "Skip to content"}</a>
 <div class="sale" id="sale" role="region" aria-label="${lang === "fr" ? "Promotion" : "Sale"}"><div class="wrap"></div></div>
+<svg class="topmap" viewBox="0 0 700 560" aria-hidden="true"><path d="${MAP}"/></svg>
 <header>
   <div class="wrap">
     <a class="brand" href="${t.path}">${leaf}<span class="bt"><b>${t.brand}</b><small>${t.tagShort ?? t.tag}</small></span></a>
@@ -399,10 +469,12 @@ ${CSS}</style>
 <div class="hero">
   <div class="wrap">
     <div>
+      <p class="eyebrow">${leaf}${esc(t.eyebrow)}</p>
       <h1>${esc(t.h1)}</h1>
       <p class="lede">${esc(t.lede)}</p>
       <a class="btn" href="${appHref}">${t.cta}</a>
       <p class="note">${t.ctaNote}</p>
+      <ul class="trust">${t.trust.map((x, i) => `<li>${[ICON.leaf, ICON.shield, ICON.noeye][i]}${esc(x)}</li>`).join("")}</ul>
     </div>
     <div class="slip" id="slip" aria-labelledby="slipq">
       <div class="slip-top"><strong>${t.tryHead}</strong><span class="ch" id="slipch">${esc(chapters.find((c) => c.id === sample.chapter)?.title[lang] ?? "")}</span></div>
@@ -438,7 +510,21 @@ ${CSS}</style>
   </div>
 </section>
 
-<section class="band" aria-labelledby="h-plans">
+<section class="band" aria-labelledby="h-home">
+  <div class="wrap home">
+    <div>
+      <h2 id="h-home">${esc(t.homeH)}</h2>
+      <p class="sub">${esc(t.homeP)}</p>
+      <p class="stamp">${leaf}${esc(t.stamp)}</p>
+    </div>
+    <div>
+      <ul class="pillars">${t.pillars.map(([h, d], i) => `<li><h3>${[ICON.shield, ICON.noeye, ICON.lang, ICON.card][i]}${esc(h)}</h3><p>${esc(d)}</p></li>`).join("")}</ul>
+      ${legalReady ? `<p class="fine"><a href="${LEGAL[lang].privacy}">${esc(t.privacyMore)}</a></p>` : ""}
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-plans">
   <div class="wrap">
     <h2 id="h-plans">${t.plansH}</h2>
     <p class="sub">${t.plansP}</p>
@@ -452,7 +538,7 @@ ${CSS}</style>
   </div>
 </section>
 
-<section aria-labelledby="h-cov">
+<section class="band" aria-labelledby="h-cov">
   <div class="wrap">
     <h2 id="h-cov">${t.covH}</h2>
     <p class="sub">${t.covP}</p>
@@ -461,7 +547,7 @@ ${CSS}</style>
   </div>
 </section>
 
-<section class="band" id="faq" aria-labelledby="h-faq">
+<section id="faq" aria-labelledby="h-faq">
   <div class="wrap">
     <h2 id="h-faq">${t.faqH}</h2>
     <div class="faq">${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a).replace("__PRICE__", priceSpan)}</p></details>`).join("")}</div>
@@ -479,7 +565,7 @@ ${CSS}</style>
 
 <footer>
   <div class="wrap">
-    <p>© ${new Date().getFullYear()} ${t.brand}. ${t.foot}</p>
+    <p><span class="made">${leaf}${esc(t.made)}</span> · © ${new Date().getFullYear()} ${t.brand}. ${t.foot}</p>
     <nav><a href="${t.qaPath}">${t.qaNav}</a><a href="${QUIZ[lang].path}">${QUIZ[lang].nav}</a>${legalReady ? `<a href="${LEGAL[lang].privacy}">${LEGAL[lang].privacyNav}</a><a href="${LEGAL[lang].terms}">${LEGAL[lang].termsNav}</a>` : ""}<a href="${otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a><a href="${GUIDE[lang]}" rel="noopener">${t.guide}</a></nav>
   </div>
 </footer>
@@ -570,11 +656,10 @@ function qaPage(lang) {
 <meta property="og:description" content="${esc(t.qaDesc)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${appUrl}/landing/og-${lang}.png">
-<meta name="theme-color" content="${BRAND.primary}">
+<meta name="theme-color" content="#08111F">
 <link rel="icon" href="/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/landing/fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/landing/fonts/archivoblack.woff" as="font" type="font/woff" crossorigin>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>${CSS}
 .qa-h1{font-size:clamp(34px,5vw,56px);line-height:1.02;margin-bottom:20px}

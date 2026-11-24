@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 const BRAND = JSON.parse(readFileSync(new URL("../app/src/brand.json", import.meta.url), "utf8")).brand;
 
 // Canada outline for the result card (Lambert conformal conic, as in og-quiz.py).
-const MAP = (() => {
+export const MAP = (() => {
   const polys = JSON.parse(readFileSync(new URL("./canada.geo.json", import.meta.url), "utf8")).features[0].geometry.coordinates;
   const rad = (d) => (d * Math.PI) / 180, [p1, p2, l0, f0] = [49, 77, -96, 49].map(rad);
   const n = Math.log(Math.cos(p1) / Math.cos(p2)) / Math.log(Math.tan(Math.PI / 4 + p2 / 2) / Math.tan(Math.PI / 4 + p1 / 2));
@@ -122,11 +122,10 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${esc(ogTitle)}">
 <meta property="og:locale" content="${t.locale.replace("-", "_")}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="${BRAND.primary}">
+<meta name="theme-color" content="#08111F">
 <link rel="icon" href="/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/landing/fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/landing/fonts/archivoblack.woff" as="font" type="font/woff" crossorigin>
 <style>${CSS}
 .qz{max-width:640px;margin:0 auto;padding:16px 0 72px}
 .qz section{padding:0}
@@ -137,7 +136,7 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
 .bar i{display:block;height:100%;background:var(--maple);transition:width .3s}
 .meta{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--slate);margin:0 0 10px}
 .tag{font-weight:700;color:var(--ink)}
-.tag.fun{color:#8A5A12}
+.tag.fun{color:var(--gold)}
 .fb{min-height:0}
 .fact{display:block;margin-top:6px;color:var(--slate)}
 .actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
