@@ -68,6 +68,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   // Web: keep <html lang> in sync (screen readers, browser translation prompts, SEO).
   useEffect(() => { if (Platform.OS === "web" && typeof document !== "undefined") document.documentElement.lang = localeTag(lang); }, [lang]);
+  // Setup finished: from now on "/" opens the app for this browser.
+  useEffect(() => {
+    if (Platform.OS === "web" && typeof document !== "undefined" && settings.onboarded) document.cookie = "app=1; path=/; max-age=31536000; samesite=lax; secure";
+  }, [settings.onboarded]);
+
   // Web: enlarge the whole interface (text, buttons, spacing) in one step. Phones use the system text size.
   useEffect(() => {
     if (Platform.OS !== "web" || typeof document === "undefined") return;
@@ -97,8 +102,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         const q = new URLSearchParams(window.location.search).get("lang");
         if (s.lang === "auto" && (q === "en" || q === "fr")) { s = { ...s, lang: q }; save("settings", s); }
         captureFromUrl(); // ?src= (which channel) and ?code= (discount) from the link they opened
-        // Returning visitors go straight to the app instead of the landing page (see CloudFront function).
-        document.cookie = "app=1; path=/; max-age=31536000; samesite=lax; secure";
+        // Returning app users go straight to the app instead of the landing page (see CloudFront function), but only
+        // once they've finished setup: someone who just tried one test from the website still gets the website at "/".
+        document.cookie = s.onboarded ? "app=1; path=/; max-age=31536000; samesite=lax; secure" : "app=; path=/; max-age=0; samesite=lax; secure";
       }
       setSettingsState(s);
       const local = await load<Progress | null>("progress", null);

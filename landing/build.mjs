@@ -90,6 +90,7 @@ const S = {
     finalP: "Twenty questions, then a full review of every answer.",
     foot: "Independent study app. Not affiliated with the Government of Canada. Study notes and questions are original works based on Discover Canada (IRCC).",
     guide: "Read Discover Canada", saleEnds: "Ends",
+    launchH: "Launch offer: {p}% off Premium", launchMsg: "{now} instead of {was} with code {c}.", launchGo: "Get it",
     stepsH: "How to prepare",
     steps: [["Learn the guide", "Short lessons cover each chapter of Discover Canada. You can listen to them on the go."],
       ["Practise by chapter", "Answer questions chapter by chapter. Every answer comes with an explanation from the guide."],
@@ -144,6 +145,7 @@ const S = {
     finalP: "Vingt questions, puis la révision complète de chaque réponse.",
     foot: "Application d’étude indépendante, sans lien avec le gouvernement du Canada. Les notes d’étude et les questions sont des œuvres originales fondées sur Découvrir le Canada (IRCC).",
     guide: "Lire Découvrir le Canada", saleEnds: "Se termine le",
+    launchH: "Offre de lancement : {p} % de rabais sur Premium", launchMsg: "{now} au lieu de {was} avec le code {c}.", launchGo: "J’en profite",
     stepsH: "Comment se préparer",
     steps: [["Apprenez le guide", "De courtes leçons couvrent chaque chapitre de Découvrir le Canada. Vous pouvez les écouter partout."],
       ["Pratiquez par chapitre", "Répondez aux questions chapitre par chapitre. Chaque réponse est accompagnée d’une explication tirée du guide."],
@@ -188,6 +190,7 @@ img,svg{display:block}
 .sale .wrap{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 0;text-align:center}
 .sale b{font-weight:800}
 .sale s{opacity:.75}
+.sale .sgo{background:#fff;color:var(--maple);font-weight:800;text-decoration:none;border-radius:999px;padding:6px 14px;white-space:nowrap}
 
 header{padding:18px 0}
 header .wrap{display:flex;align-items:center;gap:16px}
@@ -483,7 +486,7 @@ ${CSS}</style>
 
 <script>
 (function(){
-  var LANG=${JSON.stringify(lang)}, API=${JSON.stringify(apiUrl)}, T=${JSON.stringify({ correct: t.correct, wrong: t.wrong, saleEnds: t.saleEnds, once: t.once, story: lang === "fr" ? "📜 L’histoire" : "📜 The story" })};
+  var LANG=${JSON.stringify(lang)}, API=${JSON.stringify(apiUrl)}, T=${JSON.stringify({ correct: t.correct, wrong: t.wrong, saleEnds: t.saleEnds, once: t.once, launchH: t.launchH, launchMsg: t.launchMsg, launchGo: t.launchGo, story: lang === "fr" ? "📜 L’histoire" : "📜 The story" })};
   var L="ABCD", $=function(id){return document.getElementById(id)};
   var money=function(n,c){return new Intl.NumberFormat(LANG+"-CA",{style:"currency",currency:c||"CAD"}).format(n)};
   var tx=function(o){return o&&(o[LANG]||o.en)||""};
@@ -528,6 +531,14 @@ ${CSS}</style>
       var end=p.sale.endsAt?" "+T.saleEnds+" "+new Date(p.sale.endsAt).toLocaleDateString(LANG+"-CA",{month:"long",day:"numeric"})+".":"";
       var s=$("sale"); s.firstChild.innerHTML="<b>"+esc(tx(p.sale.title)||("-"+p.sale.percentOff+"%"))+"</b><span>"+esc(tx(p.sale.message))+" "+esc(now)+" <s>"+esc(was)+"</s>"+esc(end)+"</span>";
       s.classList.add("on");
+    }
+    // No sale running, but a launch code is set (Admin → Pricing → Promotion): show it in the same strip.
+    else if(p.quizOffer&&p.quizOffer.percentOff<100){
+      var q=p.quizOffer, off=money(Math.round(p.basePrice*(100-q.percentOff))/100,p.currency);
+      var until=q.expiresAt?" "+T.saleEnds+" "+new Date(q.expiresAt).toLocaleDateString(LANG+"-CA",{month:"long",day:"numeric"})+".":"";
+      var href="/premium?code="+encodeURIComponent(q.code)+"&src=home-banner&lang="+LANG;
+      var s2=$("sale"); s2.firstChild.innerHTML="<b>🎁 "+esc(T.launchH.replace("{p}",q.percentOff))+"</b><span>"+esc(T.launchMsg.replace("{now}",off).replace("{was}",was).replace("{c}",q.code))+esc(until)+"</span><a class='sgo' href='"+href+"'>"+esc(T.launchGo)+"</a>";
+      s2.classList.add("on");
     }
   }).catch(function(){});
 })();
