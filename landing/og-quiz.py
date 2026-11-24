@@ -63,8 +63,8 @@ body:after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(255,2
   box-shadow:0 0 0 6px #081830,0 0 0 9px #fff,0 0 0 16px rgba(255,255,255,.12),0 30px 60px rgba(0,0,0,.55);
   display:grid;place-items:center;font-family:'Noto Color Emoji';font-size:140px;line-height:1}
 .l{position:absolute;left:68px;top:52px;width:700px}
-.q{display:flex;align-items:center;gap:12px;font:700 26px/1 Inter;color:#E6C470}
-.q svg{width:30px;height:30px;fill:%(primary)s}
+.q{display:flex;align-items:center;gap:14px;font:800 36px/1 Inter;color:#E6C470}
+.q svg{width:40px;height:40px;fill:%(primaryLight)s}
 .score{display:flex;align-items:baseline;gap:8px;font-family:Anton;line-height:.86;margin-top:22px}
 .score b{font-weight:400;font-size:250px;letter-spacing:-2px;
   background:linear-gradient(180deg,#F6DE97 0%,#D4AF5A 55%,#A9812F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -76,7 +76,7 @@ body:after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(255,2
 .leaves .off{fill:none;stroke:rgba(255,255,255,.4);stroke-width:2.6;stroke-linejoin:round}
 .cta{position:absolute;left:68px;bottom:50px;display:flex;align-items:center;gap:18px}
 .cta span{background:linear-gradient(135deg,%(gfrom)s,%(gto)s);color:#fff;font:800 24px/1 Inter;padding:15px 22px;border-radius:12px}
-.cta small{font:600 20px/1 Inter;color:rgba(255,255,255,.6)}
+.cta small{font:600 23px/1 Inter;color:rgba(255,255,255,.78)}
 .head{font-family:'Archivo Black';font-size:72px;line-height:1.02;letter-spacing:-.01em;margin-top:34px;max-width:720px}
 .meta{font:600 26px/1 Inter;color:#E6C470;margin-top:26px}
 """
@@ -118,7 +118,7 @@ def pass_card(lang, n):
       <div class="score"><b>{n}</b><i>/20</i></div>
       <div class="tier">{html.escape(t["title"])} ✓</div>
       <div class="leaves small">{"".join(leaf("on" if i < n else "off") for i in range(20))}</div>'''
-    return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}.leaves.small{{gap:6px}}.leaves.small svg{{width:28px;height:28px}}</style></head><body>
+    return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}.leaves.small{{gap:5px}}.leaves.small svg{{width:31px;height:31px}}</style></head><body>
       <svg class="map" viewBox="0 0 700 560"><path class="glow" d="{MAP}"/><path class="c3" d="{MAP}"/><path class="c2" d="{MAP}"/><path class="c1" d="{MAP}"/></svg>
       <div class="medal">🎓</div>
       <div class="l">{left}</div>
