@@ -117,6 +117,7 @@ export default function Home() {
         <View style={{ flexShrink: 1 }}>
           {!wide && <Row style={{ gap: space(2), marginBottom: space(1) }}><Text style={{ fontSize: 22 }}>🍁</Text><Text style={{ fontSize: 17, fontWeight: "800", color: c.text }}>True North Pass</Text></Row>}
           <Text accessibilityRole="header" style={{ fontSize: wide ? 30 : 26, fontWeight: "900", color: c.text, letterSpacing: -0.5 }}>{t(greetingKey())}</Text>
+          {!premium && <P sub style={{ fontSize: 16, lineHeight: 22, marginTop: space(1), maxWidth: 560 }}>{t("homeTagline")}</P>}
         </View>
         <Row style={{ gap: space(2) }}>
           {streak > 0 && <View style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: c.goldSoft }}><Text style={{ color: c.gold, fontWeight: "800" }}>🔥 {streak} {t("dayStreak")}</Text></View>}
