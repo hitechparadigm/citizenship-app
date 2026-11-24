@@ -5,6 +5,18 @@ import fun from "../content/source/fun.mjs";
 import { readFileSync } from "node:fs";
 const BRAND = JSON.parse(readFileSync(new URL("../app/src/brand.json", import.meta.url), "utf8")).brand;
 
+// Canada outline for the result card (Lambert conformal conic, as in og-quiz.py).
+const MAP = (() => {
+  const polys = JSON.parse(readFileSync(new URL("./canada.geo.json", import.meta.url), "utf8")).features[0].geometry.coordinates;
+  const rad = (d) => (d * Math.PI) / 180, [p1, p2, l0, f0] = [49, 77, -96, 49].map(rad);
+  const n = Math.log(Math.cos(p1) / Math.cos(p2)) / Math.log(Math.tan(Math.PI / 4 + p2 / 2) / Math.tan(Math.PI / 4 + p1 / 2));
+  const F = (Math.cos(p1) * Math.tan(Math.PI / 4 + p1 / 2) ** n) / n, rho = (p) => F / Math.tan(Math.PI / 4 + p / 2) ** n, r0 = rho(f0);
+  const rings = polys.map((poly) => poly[0].map(([lo, la]) => { const r = rho(rad(la)), t = n * (rad(lo) - l0); return [r * Math.sin(t), -(r0 - r * Math.cos(t))]; }));
+  const xs = rings.flat().map((p) => p[0]), ys = rings.flat().map((p) => p[1]);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), k = Math.min(700 / (Math.max(...xs) - x0), 560 / (Math.max(...ys) - y0));
+  return rings.map((r) => "M" + r.map(([x, y]) => `${((x - x0) * k).toFixed(1)},${((y - y0) * k).toFixed(1)}`).join("L") + "Z").join("");
+})();
+
 export const QUIZ = {
   en: {
     path: "/how-canadian/", nav: "How Canadian are you?",
@@ -14,7 +26,7 @@ export const QUIZ = {
     start: "Start the quiz", next: "Next question", see: "See my result", of: "of",
     tagGuide: "From the study guide", tagFun: "Just for fun",
     correct: "Correct!", wrong: "Not quite. The answer is",
-    youScored: "You scored", again: "Try again", fb: "Share on Facebook", share: "Share", copy: "Copy link", copied: "Link copied",
+    youScored: "You scored", again: "Try again", fb: "Share on Facebook", share: "Share…", copy: "Copy link", copied: "Link copied", shareH: "Share your score", saveImg: "Save image", saveHint: "For Instagram or Snapchat: save the image, then post it with the link.",
     friend: "Someone shared a score of __N__/10. Can you beat it?",
     ctaH: "Applying for citizenship?", ctaP: "The real test has 20 questions from Discover Canada, and you need 15 right to pass. Practise for free, with explanations.",
     ctaBtn: "Take a free practice test",
@@ -37,7 +49,7 @@ export const QUIZ = {
     start: "Commencer le quiz", next: "Question suivante", see: "Voir mon résultat", of: "sur",
     tagGuide: "Tirée du guide d’étude", tagFun: "Pour le plaisir",
     correct: "Bonne réponse !", wrong: "Pas tout à fait. La réponse :",
-    youScored: "Votre résultat", again: "Recommencer", fb: "Partager sur Facebook", share: "Partager", copy: "Copier le lien", copied: "Lien copié",
+    youScored: "Votre résultat", again: "Recommencer", fb: "Partager sur Facebook", share: "Partager…", copy: "Copier le lien", copied: "Lien copié", shareH: "Partagez votre résultat", saveImg: "Enregistrer l’image", saveHint: "Pour Instagram ou Snapchat : enregistrez l’image, puis publiez-la avec le lien.",
     friend: "Quelqu’un a obtenu __N__/10. Pouvez-vous faire mieux ?",
     ctaH: "Vous demandez la citoyenneté ?", ctaP: "Le vrai examen compte 20 questions tirées de Découvrir le Canada, et il faut 15 bonnes réponses pour réussir. Exercez-vous gratuitement, avec explications.",
     ctaBtn: "Faire un test gratuit",
@@ -71,7 +83,7 @@ export function quizPages({ S, CSS, esc, leaf, appUrl, free, GUIDE }) {
     const ogTitle = score == null ? q.title : q.shareText(score, tier[1]);
     const ogImg = `${appUrl}/landing/og-quiz-${lang}-${score ?? "x"}.png`;
     const appHref = `/?app=1&lang=${lang}`;
-    const T = { ...q, shareText: undefined, tiers: q.tiers, base };
+    const T = { ...q, shareText: undefined, tiers: q.tiers, base, img: `/landing/og-quiz-${lang}-__N__.png` };
     return `<!doctype html>
 <html lang="${t.locale}">
 <head>
@@ -109,9 +121,37 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
 .fb{min-height:0}
 .fact{display:block;margin-top:6px;color:var(--slate)}
 .actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
-.score{font-weight:900;font-size:clamp(84px,16vw,144px);line-height:.9;letter-spacing:-.04em;color:var(--maple);margin:6px 0 8px}
-.score small{font-size:.35em;color:var(--slate);letter-spacing:0}
-.tier{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-.02em;margin:0 0 6px}
+/* result card: same night-blue design as the share images */
+.rc{position:relative;overflow:hidden;border-radius:22px;padding:30px 32px 32px;margin:8px 0 20px;color:#fff;min-height:300px;
+  background:radial-gradient(ellipse 75% 95% at 80% 45%,#16305A 0%,#0B1C38 55%,#060F20 100%);box-shadow:0 28px 56px -28px rgba(6,15,32,.7)}
+.rc:after{content:"";position:absolute;inset:10px;border:1.5px solid rgba(255,255,255,.18);border-radius:15px;pointer-events:none}
+.rc .map{position:absolute;right:-30px;top:6px;width:460px;height:368px;fill:rgba(255,255,255,.035);stroke:rgba(255,255,255,.55);stroke-width:1.4;stroke-linejoin:round}
+.rc .medal{position:absolute;right:42px;top:50%;margin-top:-72px;width:144px;height:144px;border-radius:50%;display:grid;place-items:center;font-size:72px;line-height:1;
+  background:radial-gradient(circle at 35% 30%,#24467E,#0E2244 70%);box-shadow:0 0 0 5px #081830,0 0 0 8px #fff,0 0 0 14px rgba(255,255,255,.12),0 24px 48px rgba(0,0,0,.5)}
+.rc .body{position:relative;max-width:62%}
+.rc .lbl{display:flex;align-items:center;gap:8px;margin:0;font-weight:800;color:#E6C470}
+.rc .lbl svg{width:20px;height:20px;color:#E8506A}
+.score{font-weight:900;font-size:clamp(84px,14vw,132px);line-height:.95;letter-spacing:-.04em;margin:8px 0 4px;
+  background:linear-gradient(180deg,#F6DE97 0%,#D4AF5A 55%,#A9812F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score small{font-size:.38em;letter-spacing:0;-webkit-text-fill-color:rgba(255,255,255,.5)}
+.tier{font-size:clamp(26px,3.6vw,36px);font-weight:900;letter-spacing:-.02em;margin:0 0 6px;color:#fff}
+.rc .blurb{margin:0 0 16px;color:rgba(255,255,255,.82);font-size:18px}
+.leaves{display:flex;gap:6px;flex-wrap:wrap}
+.leaves svg{width:30px;height:30px}
+.leaves .on{fill:#E8506A;filter:drop-shadow(0 0 5px rgba(232,80,106,.6));animation:pop .35s both}
+.leaves .off{fill:none;stroke:rgba(255,255,255,.4);stroke-width:2.6;stroke-linejoin:round}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:10px;height:10px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(360px) rotate(540deg);opacity:0}}
+@media (max-width:640px){.rc{padding:24px 22px 26px}.rc .body{max-width:none}.rc .medal{width:88px;height:88px;font-size:44px;right:18px;top:24px;margin-top:0}.rc .map{width:340px;height:272px;right:-90px;opacity:.6}.score{margin-top:18px}}
+@media (prefers-reduced-motion:reduce){.leaves .on{animation:none}.confetti{display:none}}
+.shareh{font-size:20px;margin:4px 0 10px}
+.actions.share{margin-top:0}
+.btn.sb{color:#fff;background:#1B1B1F}
+.btn.sb.s-fb{background:#1877F2}.btn.sb.s-wa{background:#128C4A}.btn.sb.s-tg{background:#1F7DB8}.btn.sb.s-x{background:#000}
+.btn.sb:hover{filter:brightness(.92)}
+@media (max-width:640px){.leaves svg{width:24px;height:24px}.leaves{gap:4px}}
 .cta{margin-top:40px;padding:26px;background:var(--paper);border-radius:20px;box-shadow:0 1px 0 var(--frost)}
 .cta h2{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
 .cta p{margin:0 0 18px;color:var(--slate)}
@@ -146,16 +186,30 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
   </section>
 
   <section id="done" hidden>
-    <p class="meta">${esc(q.youScored)}</p>
-    <p class="score" id="score"></p>
-    <p class="tier" id="tier"></p>
-    <p class="lede" id="blurb" style="margin-bottom:20px"></p>
-    <div class="actions">
-      <a class="btn" id="fbShare" target="_blank" rel="noopener">${esc(q.fb)}</a>
-      <button class="btn quiet" id="nativeShare" type="button" hidden>${esc(q.share)}</button>
-      <button class="btn quiet" id="copy" type="button">${esc(q.copy)}</button>
-      <button class="btn quiet" id="again" type="button">${esc(q.again)}</button>
+    <div class="rc" id="rc">
+      <svg class="map" viewBox="0 0 700 560" aria-hidden="true"><path d="${MAP}"></path></svg>
+      <div class="medal" id="medal" aria-hidden="true"></div>
+      <div class="body">
+        <p class="lbl">${leaf}${esc(q.youScored)}</p>
+        <p class="score" id="score"></p>
+        <p class="tier" id="tier"></p>
+        <p class="blurb" id="blurb"></p>
+        <div class="leaves" id="leaves" role="img"></div>
+      </div>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
     </div>
+    <h2 class="shareh">${esc(q.shareH)}</h2>
+    <div class="actions share">
+      <button class="btn" id="nativeShare" type="button" hidden>${esc(q.share)}</button>
+      <a class="btn sb s-fb" id="fbShare" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn sb s-wa" id="waShare" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn sb s-tg" id="tgShare" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn sb s-x" id="xShare" target="_blank" rel="noopener">X</a>
+      <button class="btn quiet" id="copy" type="button">${esc(q.copy)}</button>
+      <a class="btn quiet" id="saveImg" download>${esc(q.saveImg)}</a>
+    </div>
+    <p class="small-note" style="margin-top:8px">${esc(q.saveHint)}</p>
+    <div class="actions"><button class="btn quiet" id="again" type="button">${esc(q.again)}</button></div>
     <div class="cta"><h2>${esc(q.ctaH)}</h2><p>${esc(q.ctaP)}</p><a class="btn" href="${appHref}">${esc(q.ctaBtn)}</a></div>
     <p class="small-note">${esc(q.note)}</p>
   </section>
@@ -165,7 +219,7 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
 <script>
 (function(){
   var D=${JSON.stringify(data(lang))}, T=${JSON.stringify(T)}, SHARE=${JSON.stringify(Object.fromEntries(Array.from({ length: 11 }, (_, n) => [n, q.shareText(n, tierFor(lang, n)[1])])))};
-  var L="ABCD", $=function(id){return document.getElementById(id)};
+  var L="ABCD", $=function(id){return document.getElementById(id)}, LEAF=${JSON.stringify(leaf.replace(' aria-hidden="true"', '').replace(' fill="currentColor"', ''))};
   var esc=function(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML};
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
   var qs=[], k=0, right=0, cur=null, order=[];
@@ -194,8 +248,19 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
   function finish(){
     var n=right, tier=T.tiers.filter(function(t){return n>=t[0]})[0], url=T.base+n+"/";
     $("play").hidden=true;$("done").hidden=false;
-    $("score").innerHTML=n+"<small>/10</small>";$("tier").textContent=tier[3]+" "+tier[1];$("blurb").textContent=tier[2];
-    $("fbShare").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url);
+    $("score").innerHTML=n+"<small>/10</small>";$("tier").textContent=tier[1];$("blurb").textContent=tier[2];$("medal").textContent=tier[3];
+    var lv="";for(var i=0;i<10;i++)lv+=LEAF.replace("<svg",'<svg class="'+(i<n?"on":"off")+'" style="animation-delay:'+(i*90)+'ms"');
+    $("leaves").innerHTML=lv;$("leaves").setAttribute("aria-label",n+" / 10");
+    // a short burst of confetti for good scores (skipped when the visitor prefers reduced motion)
+    var cf=$("confetti");cf.innerHTML="";
+    if(n>=6){var cols=["#E8506A","#F6DE97","#FFFFFF","#D4AF5A"];for(var j=0;j<40;j++){var e=document.createElement("i");e.style.left=(Math.random()*100)+"%";e.style.background=cols[j%4];e.style.animationDelay=(Math.random()*.6)+"s";e.style.borderRadius=j%3?"2px":"50%";cf.appendChild(e)}}
+    var u=encodeURIComponent(url), tx=encodeURIComponent(SHARE[n]);
+    $("fbShare").href="https://www.facebook.com/sharer/sharer.php?u="+u;
+    $("waShare").href="https://wa.me/?text="+encodeURIComponent(SHARE[n]+" "+url);
+    $("tgShare").href="https://t.me/share/url?url="+u+"&text="+tx;
+    $("xShare").href="https://twitter.com/intent/tweet?text="+tx+"&url="+u;
+    $("saveImg").href=T.img.replace("__N__",n);$("saveImg").setAttribute("download","true-north-pass-"+n+"-of-10.png");
+    // phones: the system share sheet reaches Instagram, Snapchat, Messenger, SMS and the rest
     if(navigator.share){$("nativeShare").hidden=false;$("nativeShare").onclick=function(){navigator.share({title:T.h1,text:SHARE[n],url:url}).catch(function(){})}}
     $("copy").onclick=function(){var s=SHARE[n]+" "+url;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){$("copy").textContent=T.copied}).catch(function(){prompt("",s)})};
     $("copy").textContent=T.copy;

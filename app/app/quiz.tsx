@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Alert, Linking, Platform, Pressable, Text, View } from "react-native";
-import { facebookShare, passedUrl, shareLink } from "../src/lib/share";
+import { copyText, facebookShare, passedImage, passedUrl, shareLink, telegramShare, whatsappShare, xShare } from "../src/lib/share";
 import { Badge, Bar, Button, Card, H1, H2, P, Ring, Row, Screen } from "../src/components/ui";
 import { StoryCard, StoryLocked } from "../src/components/story";
 import { TEST, demoMode } from "../src/config";
@@ -37,6 +37,7 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
   const [revealed, setRevealed] = useState(false);
   const [done, setDone] = useState(false);
   const [showReview, setShowReview] = useState(false);
+  const [copied, setCopied] = useState(false);
   // Stories opened in this test (question index → shown). Free users get `freeStories` per test.
   const [stories, setStories] = useState<Set<number>>(new Set());
   const startedAt = useRef(Date.now());
@@ -124,8 +125,18 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
             <P style={{ textAlign: "center" }}>{t("shareInvite")}</P>
             <Row style={{ flexWrap: "wrap", justifyContent: "center" }}>
               <Button title={t("shareResult")} onPress={() => shareLink(passedUrl(lang, score), t("sharePassed").replace("{n}", String(score)))} />
-              {Platform.OS === "web" && <Button kind="secondary" title="Facebook" onPress={() => Linking.openURL(facebookShare(passedUrl(lang, score)))} />}
             </Row>
+            <Row style={{ flexWrap: "wrap", justifyContent: "center" }}>
+              {[
+                ["Facebook", facebookShare(passedUrl(lang, score))],
+                ["WhatsApp", whatsappShare(passedUrl(lang, score), t("sharePassed").replace("{n}", String(score)))],
+                ["Telegram", telegramShare(passedUrl(lang, score), t("sharePassed").replace("{n}", String(score)))],
+                ["X", xShare(passedUrl(lang, score), t("sharePassed").replace("{n}", String(score)))],
+              ].map(([name, href]) => <Button key={name} kind="secondary" title={name} onPress={() => Linking.openURL(href)} />)}
+              <Button kind="secondary" title={copied ? t("linkCopied") : t("copyLink")} onPress={async () => { if (Platform.OS === "web") setCopied(await copyText(`${t("sharePassed").replace("{n}", String(score))} ${passedUrl(lang, score)}`)); else shareLink(passedUrl(lang, score), t("sharePassed").replace("{n}", String(score))); }} />
+              <Button kind="secondary" title={t("saveImage")} onPress={() => Linking.openURL(passedImage(lang, score))} />
+            </Row>
+            <P sub style={{ fontSize: 13, textAlign: "center" }}>{t("saveImageHint")}</P>
             <P sub style={{ fontSize: 13, textAlign: "center" }}>{t("sharePrivacy")}</P>
           </Card>
         )}

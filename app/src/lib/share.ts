@@ -17,3 +17,12 @@ export async function shareLink(url: string, text: string) {
   }
   await Share.share({ message: `${text}\n${url}`, url }).catch(() => {});
 }
+
+export const whatsappShare = (url: string, text: string) => `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`;
+export const telegramShare = (url: string, text: string) => `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+export const xShare = (url: string, text: string) => `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+/** Preview image of a passed test, to save and post on Instagram or Snapchat. */
+export const passedImage = (lang: string, score: number) => `${site()}/landing/og-pass-${lang === "fr" ? "fr" : "en"}-${score}.png`;
+export async function copyText(text: string): Promise<boolean> {
+  try { await (navigator as any).clipboard.writeText(text); return true; } catch { return false; }
+}
