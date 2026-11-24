@@ -35,6 +35,7 @@ export const QUIZ = {
     friend: "Someone shared a score of __N__/10. Can you beat it?",
     ctaH: "Applying for citizenship?", ctaP: "The real test has 20 questions from Discover Canada, and you need 15 right to pass. Practise for free, with explanations.",
     ctaBtn: "Take a free practice test",
+    strip: "Launch offer: {p}% off Premium with code {c}", strip2: "Try Premium free for {n} days, no card needed", stripGo: "Get it", stripTrialGo: "Try it",
     offer: "Launch offer: {p}% off Premium with code {c}.", offerUntil: "Until {d}.", offerBtn: "Get {p}% off Premium",
     trialLine: "New accounts can also try Premium free for {n} days, no card needed.",
     note: "The “just for fun” questions are not on the citizenship test.",
@@ -65,6 +66,7 @@ export const QUIZ = {
     friend: "Quelqu’un a obtenu __N__/10. Pouvez-vous faire mieux ?",
     ctaH: "Vous demandez la citoyenneté ?", ctaP: "Le vrai examen compte 20 questions tirées de Découvrir le Canada, et il faut 15 bonnes réponses pour réussir. Exercez-vous gratuitement, avec explications.",
     ctaBtn: "Faire un test gratuit",
+    strip: "Offre de lancement : {p} % de rabais sur Premium avec le code {c}", strip2: "Essayez Premium gratuitement pendant {n} jours, sans carte", stripGo: "J’en profite", stripTrialGo: "Essayer",
     offer: "Offre de lancement : {p} % de rabais sur Premium avec le code {c}.", offerUntil: "Jusqu’au {d}.", offerBtn: "Obtenir {p} % de rabais",
     trialLine: "Les nouveaux comptes peuvent aussi essayer Premium gratuitement pendant {n} jours, sans carte.",
     note: "Les questions « pour le plaisir » ne font pas partie de l’examen de citoyenneté.",
@@ -197,6 +199,10 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
 .cta h2{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
 .cta p{margin:0 0 18px;color:var(--slate)}
 .offer{margin-top:22px;padding-top:18px;border-top:1px dashed var(--frost)}
+.ostrip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 0;padding:14px 18px;border-radius:14px;background:#FFF4D6;border:1px solid #E9C46A;color:#3D2B05;text-decoration:none;font-weight:600;line-height:1.35}
+.ostrip .oi{font-size:22px}.ostrip span:not(.oi){flex:1;min-width:200px}
+.ostrip b{white-space:nowrap;background:var(--maple);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800}
+.ostrip:hover b,.ostrip:focus-visible b{filter:brightness(1.1)}
 .offer p{margin:0 0 12px;color:var(--ink);font-weight:600}
 .small-note{font-size:14px;color:var(--slate);margin-top:20px}
 [hidden]{display:none!important}
@@ -254,6 +260,7 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
       </div>
       <div class="confetti" id="confetti" aria-hidden="true"></div>
     </div>
+    <a class="ostrip" id="ostrip" hidden><span class="oi" aria-hidden="true">🎁</span><span id="ostripTxt"></span><b id="ostripGo"></b></a>
     <h2 class="shareh">${esc(q.shareH)}</h2>
     <div class="actions share">
       <button class="btn" id="nativeShare" type="button" hidden>${esc(q.share)}</button>
@@ -335,6 +342,9 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
         $("offerBtn").textContent=T.offerBtn.replace("{p}",q.percentOff);$("offerBtn").href="/premium?code="+encodeURIComponent(q.code)+"&src=quiz&lang="+T.lang}
       if(o&&o.trialDays>0){lines.push(T.trialLine.replace("{n}",o.trialDays));if(!q){$("offerBtn").textContent=T.ctaBtn;$("offerBtn").hidden=true}}
       if(lines.length){$("offerTxt").textContent=lines.join(" ");$("offer").hidden=false}
+      // the same offer as a slim bar right under the score card, so it's seen without scrolling
+      if(q){$("ostripTxt").textContent=T.strip.replace("{p}",q.percentOff).replace("{c}",q.code)+(q.expiresAt?" · "+T.offerUntil.replace("{d}",new Date(q.expiresAt).toLocaleDateString(T.lang==="fr"?"fr-CA":"en-CA",{day:"numeric",month:"long"})).replace(/\.$/,""):"");$("ostripGo").textContent=T.stripGo;$("ostrip").href=$("offerBtn").href;$("ostrip").hidden=false}
+      else if(o&&o.trialDays>0){$("ostripTxt").textContent=T.strip2.replace("{n}",o.trialDays);$("ostripGo").textContent=T.stripTrialGo;$("ostrip").href="/premium?src=quiz&lang="+T.lang;$("ostrip").hidden=false}
     }).catch(function(){});
   }
   $("start").onclick=begin;$("again").onclick=begin;
