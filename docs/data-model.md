@@ -1,0 +1,68 @@
+# Data model (DynamoDB single table)
+
+One table, string keys `pk` (partition) and `sk` (sort), on-demand capacity, point-in-time recovery on.
+Helpers: `backend/src/lib/db.ts` (`get`, `put`, `del`, `queryAll`, `batchPut`, `deletePartition`).
+
+```mermaid
+erDiagram
+  USER ||--o| PROFILE : "USER#sub / PROFILE"
+  USER ||--o| ENTITLEMENT : "USER#sub / ENT#premium"
+  USER ||--o| PROGRESS : "USER#sub / PROGRESS"
+  USER ||--o| DEVICES : "USER#sub / DEVICES"
+  USER ||--o| TRIAL : "USER#sub / TRIAL"
+  USER ||--o{ PURCHASE : "USER#sub / PURCHASE#iso#ref"
+  USER ||--o{ COACH_USAGE : "USER#sub / COACH, COACH#day"
+  PURCHASE }o--|| PURCHASES_LEDGER : "copied to PURCHASES"
+  PURCHASE ||--|| PAYREF : "idempotency"
+  USER }o--|| USERS_INDEX : "USERS / sub"
+  STATS }o--o{ USER : "counted per channel"
+```
+
+## User records (`pk = USER#<cognito sub>`)
+
+| sk | Written by | Fields | Notes |
+|---|---|---|---|
+| `PROFILE` | `GET /me` (first call) | email, createdAt, src | `src` = first channel (`?src=`), set once |
+| `ENT#premium` | `grantPremium`, `startTrial`, admin | active, source (`stripe`/`paypal`/`apple`/`google`/`admin`/`trial`), ref, grantedAt, expiresAt | The only Premium switch. Paid grants extend from the current end; a purchase during a trial starts now |
+| `PROGRESS` | `PUT /me/progress` | data (whole progress doc), updatedAt | Premium only; ≤ 300 KB; last write wins |
+| `DEVICES` | `checkDevice`, `removeDevice` | list[{id, name, first, last}], added[], removals[] (timestamps, last 30 days) | Max 3 active; unused 30 days drop off |
+| `TRIAL` | `startTrial` | at, expiresAt, days | One per account |
+| `PURCHASE#<iso>#<ref>` | `grantPremium` | sub, source, ref, at, expiresAt, amount, currency, email | Per-user purchase history |
+| `COACH`, `COACH#<YYYY-MM-DD>` | coach route | n | Free total / Premium daily counters |
+
+Deleting an account (`DELETE /me`) removes the whole `USER#<sub>` partition, the `USERS` and `FLAGS` entries, and the
+Cognito user. Purchase ledger entries are kept 7 years (tax). The `TRIALEMAIL` hash is kept so the trial can't be reused.
+
+## Shared partitions
+
+| pk | sk | Purpose |
+|---|---|---|
+| `USERS` | `<sub>` | Admin user list (email, createdAt, src) |
+| `PURCHASES` | `<iso>#<ref>` | Admin purchase ledger |
+| `PAYREF` | `<source>#<ref>` | Idempotency: one grant per payment (webhook retries, page refreshes) |
+| `PPORDER` | `<paypal order id>` | Expected amount/currency/code for PayPal capture checks |
+| `TRIALS` | `<iso>#<sub>` | Trial ledger (sub, at, expiresAt, days, src) |
+| `TRIALEMAIL` | `sha256(lowercased email)` | Blocks a second trial with the same email |
+| `FLAGS` | `<sub>` | Possible account sharing (≥ 8 new devices or ≥ 6 removals in 30 days) |
+| `STATS` | `src#<channel>` | Counters per channel: signups, trials, purchases, revenueCents, codes (atomic `ADD`) |
+| `STATS` | `COACH#<YYYY-MM-DD>` | AI coach usage per day: questions, inputTokens, outputTokens, free, premium |
+| `CONFIG` | `pricing` | Base price, currency, sale, coupons[], freeStories, freeMistakes, trialDays, quizCode |
+| `CONFIG` | `officials` | Who's who (office-holders), dated |
+
+## Content partitions (edited in Admin, published to S3)
+
+| pk | sk | Item |
+|---|---|---|
+| `Q` | question id | prompt{en,fr}, options[{en,fr}], correct, explanation, story, chapter, province, status (`published`/`draft`) |
+| `LESSON` | lesson id | chapter, order, title, body (Markdown), free, status |
+| `CHAPTER` | chapter id | order, title, icon |
+| `GLOSSARY` | term id | term, definition (en/fr) |
+| `FREETEST` | `free-1..3` | title, questionIds[20] |
+
+`POST /admin/publish` writes `free.json` (free tests' questions, chapters, free lessons + previews of locked ones,
+5 glossary terms, officials, counts) and `full.json` (everything) to the content bucket.
+
+## Conventions for new record types
+- Prefer a new `sk` under `USER#<sub>` for per-user data so account deletion removes it automatically.
+- Use a shared partition only for admin listings or cross-user lookups, and document retention.
+- Store ISO 8601 UTC timestamps. Store money as strings in dollars (`"10.49"`) on purchases and as integer cents in counters.

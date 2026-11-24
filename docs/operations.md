@@ -1,0 +1,84 @@
+# Operations runbook
+
+AWS account: `citizenship-prod` (in your AWS Organization), region `ca-central-1`. Profile: `citizenship-prod` (IAM Identity Center).
+Outputs of the last deploy are written to `cdk-outputs.json` (not committed).
+
+## Everyday deploys
+
+```bash
+aws sso login --profile citizenship-prod          # when the session has expired
+git pull
+
+# Backend / infrastructure (only when backend/ or infra/ changed)
+cd infra && npm run diff                           # review the change set
+npm run deploy                                     # CDK asks for approval — never auto-approve
+
+# Website + web app + admin (any change to app/, landing/, admin/)
+cd .. && node scripts/deploy-frontends.mjs --profile citizenship-prod
+```
+
+`deploy-frontends.mjs` builds the website (`landing/build.mjs` with the real URLs), exports the web app
+(`expo export`), syncs both S3 buckets and invalidates CloudFront (`/*`). Users may need a hard refresh.
+
+**After a content change** (content/source or Admin edits): Admin → **Publish content**.
+**After changing which lessons are free**: Admin → Publish content (the first lesson of each chapter is always free).
+
+## Smoke checks after a deploy
+
+```bash
+curl -s https://api.truenorthpass.ca/pricing | head -c 300        # trialDays, quizOffer, price
+curl -s -o /dev/null -w "%{http_code}\n" -X POST https://api.truenorthpass.ca/me/trial   # 401 = route exists
+curl -s https://truenorthpass.ca/en/ | grep -c "Canadian citizenship"
+curl -s -o /dev/null -w "%{http_code}\n" https://truenorthpass.ca/landing/fonts/dmsans.woff
+```
+
+## Admin tasks (admin.truenorthpass.ca, TOTP required)
+
+| Task | Where |
+|---|---|
+| Add an admin | `node scripts/make-admin.mjs you@example.com --profile citizenship-prod` (emails a temporary password) |
+| Price, sale banner, discount codes | Pricing |
+| Free trial length, quiz launch offer code | Pricing → Promotion |
+| Channel results, make a `?src=` link | Channels |
+| Give or remove Premium, reset devices | Users → open a user |
+| Possible account sharing | Dashboard (flags) |
+| Edit questions/lessons, then publish | Questions / Lessons → Publish content |
+| Who's who after an election or appointment | Who's who → Publish content |
+
+## Secrets (AWS Secrets Manager)
+
+- `PaymentSecrets` (JSON): `STRIPE_SECRET_KEY` (restricted key for live), `STRIPE_WEBHOOK_SECRET`, `PAYPAL_CLIENT_ID`,
+  `PAYPAL_SECRET`, `PAYPAL_ENV`, `REVENUECAT_WEBHOOK_AUTH`. Placeholder values hide that payment button in the app.
+- `citizenship/social` (JSON): Google and Facebook OAuth client ids/secrets (sign-in providers are only created when present).
+- The Lambda caches secrets for 5 minutes; after rotating a key, wait 5 minutes or redeploy.
+
+## Email and DNS
+
+- Outgoing email (Cognito codes): Amazon SES with DKIM CNAMEs from `cdk.json` context `sesDkimTokens`. Request SES
+  production access before launch.
+- Incoming mail for `@truenorthpass.ca`: MX → ImprovMX (free forwarding to Gmail). SPF includes ImprovMX and SES; DMARC `p=none`.
+
+## Monitoring and costs
+
+- Logs: CloudWatch log groups `ApiLogs`, `PreSignUpLogs` (1-month retention). Bedrock errors are logged as `bedrock`.
+- Budget: AWS Budgets alert to the alert email at the configured monthly budget (default $20 USD).
+- Expected baseline: about $1–3/month plus the domain renewal (yearly). Costs grow with traffic and AI coach use.
+- Lambda concurrency: new accounts can have a low quota — check Service Quotas → Lambda → Concurrent executions.
+
+## Known issues / pending setup
+
+| Item | Status | Action |
+|---|---|---|
+| AI coach | Bedrock model access not granted on the new account | AWS support case, or switch to the Anthropic API (see `docs/roadmap.md`) |
+| Google / Facebook sign-in | Not configured | Create the OAuth apps, fill `citizenship/social`, deploy |
+| Legal pages | Skipped until `landing/legal.config.json` has operator, contact email, province | Fill in, rebuild, deploy |
+| Stripe live payments | Test mode | Activate the Stripe account, put the restricted live key in `PaymentSecrets` |
+| SES | Sandbox | Request production access |
+
+## Incident checklist
+
+1. Payments not turning on Premium → CloudWatch `ApiLogs` for the webhook; check `PAYREF` and the user's `ENT#premium`;
+   in Stripe, resend the event. Grant manually from Admin → Users if needed.
+2. Site down or stale → CloudFront distribution status; re-run `deploy-frontends.mjs`; check the CloudFront Function.
+3. 404 on a new API route → it's missing from `api.addRoutes` in `infra/lib/stack.ts`.
+4. Users stuck on the device limit → Admin → Users → Reset devices.

@@ -2,8 +2,23 @@
 
 Study app for the Canadian citizenship test. One codebase runs on **web, Android and iOS**. A simple **browser admin panel** manages the content, and the whole backend runs on **AWS**.
 
-| | Free | Premium (one-time, lifetime) |
+| | Free | Premium (one-time, 12 months, up to 3 devices) |
 |---|---|---|
+| 3 full practice tests (20 questions each), no account needed | ✓ | ✓ |
+| Answers + explanations; retry up to 5 missed questions per test | ✓ | All mistakes |
+| Question of the day, Who's who, fun "How Canadian are you?" quiz | ✓ | ✓ |
+| Lessons with text-to-speech | First lesson of each chapter (+ previews) | All 16 |
+| Full bank (660 questions), exam simulator (20 random, 45 min), smart test, flashcards | — | ✓ |
+| Saved progress, readiness score, daily plan for your test date | — | ✓ |
+| English and French | ✓ | ✓ |
+
+New accounts can try Premium free for 7 days (configurable). Free users' results aren't saved on the server; the best
+score of each free test is kept on the device.
+
+**Working on this repo (people or AI agents):** start with [`AGENTS.md`](AGENTS.md), then [`docs/`](docs/README.md)
+(architecture diagrams, data model, API, operations, security, decisions) and the Kiro specs in [`.kiro/specs/`](.kiro/specs/).
+
+---|---|---|
 | 3 full practice tests (20 questions each) | ✓ | ✓ |
 | Answers + explanations after each test | ✓ | ✓ |
 | Saved progress, history, readiness score | — | ✓ |

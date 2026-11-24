@@ -1,0 +1,27 @@
+# Implementation plan: Premium access, pricing and payments
+
+- [x] 1. Pricing config and offer computation
+  - `CONFIG/pricing` with base price, sale, coupons; `computeOffer`; `/pricing` route
+  - _Requirements: 1.1, 1.2, 1.3_
+- [x] 2. Stripe Checkout with server-side amount and signed webhook
+  - _Requirements: 1.4, 3.1, 3.2_
+- [x] 3. PayPal Orders v2 with capture re-check
+  - _Requirements: 3.3_
+- [x] 4. RevenueCat webhook (constant-time shared secret)
+  - _Requirements: 3.4, 3.2_
+- [x] 5. 12-month entitlement with renewal window and idempotent grants
+  - _Requirements: 2.1, 2.2, 2.3, 2.4_
+- [x] 6. 100% codes grant without payment
+  - _Requirements: 1.5_
+- [x] 7. Three-device limit, stale devices, sharing flags, Manage devices screen
+  - _Requirements: 4.1, 4.2, 4.3, 4.4_
+- [x] 8. Free trial (`POST /me/trial`, one per account and email hash), trial UI in app
+  - _Requirements: 5.1–5.5_
+- [x] 9. Admin pricing validation and Promotion card; grant/revoke Premium; reset devices
+  - _Requirements: 6.1, 6.2_
+- [ ] 10. Make coupon use counts atomic (`UpdateCommand ADD` on a per-code counter)
+  - _Requirements: 1.2_
+- [ ] 11. Unit tests for `computeOffer`, `savePricing`, `grantPremium`, `startTrial` with a stubbed `db.ts`
+  - _Requirements: 1, 2, 5_
+- [ ] 12. Stripe live mode with a restricted key; run an end-to-end purchase
+  - _Requirements: 3.1_

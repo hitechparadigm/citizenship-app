@@ -1,0 +1,25 @@
+# Implementation plan: quiz and sharing
+
+- [x] 1. Quiz pages EN/FR with 5 guide + 5 fun questions, tags, explanations
+  - _Requirements: 1.1, 1.2, 1.4_
+- [x] 2. Fun bank grown to 121 bilingual, checked questions
+  - _Requirements: 1.3_
+- [x] 3. Ranks, mascots, result card, confetti with reduced-motion respect
+  - _Requirements: 2.1, 2.2_
+- [x] 4. Share buttons, per-score pages, friend banner, privacy (score only)
+  - _Requirements: 3.1, 3.2, 3.5, 3.7_
+- [x] 5. JPEG link previews under 300 KB; PNG for save image
+  - _Requirements: 3.3_
+- [x] 6. `?src=<network>-share` on every shared link
+  - _Requirements: 3.4_
+- [x] 7. WhatsApp via `api.whatsapp.com/send`
+  - _Requirements: 3.6_
+- [x] 8. "Canadian citizenship test prep" eyebrow and "What is True North Pass?" card
+  - _Requirements: 1.5_
+- [x] 9. Offer bar under the score card (launch code or trial), full CTA card at the bottom
+  - _Requirements: 4.1, 4.2, 4.3_
+- [x] 10. Passed-exam share pages and buttons in the app
+  - _Requirements: 5.1_
+- [ ] 11. Ukrainian version of the quiz (for community channels)
+- [ ] 12. Automated check of the fun bank format in CI
+  - _Requirements: 1.3_

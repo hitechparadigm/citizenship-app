@@ -1,0 +1,28 @@
+# Implementation plan: study app core
+
+- [x] 1. Three free tests, results, review, limited retry of mistakes
+  - _Requirements: 1.1, 1.2_
+- [x] 2. Best free-test scores on the device; Home suggests the next test
+  - _Requirements: 1.3, 2.1_
+- [x] 3. First lesson of each chapter free; locked-lesson preview page
+  - _Requirements: 1.4_
+- [x] 4. Question of the day with streak
+  - _Requirements: 1.5_
+- [x] 5. Value-first free Home; neutral test-date card; trial-aware Premium buttons
+  - _Requirements: 2.1, 2.2, 2.3_
+- [x] 6. Exam simulator, chapter practice, mistakes, smart test, flashcards, stories, lessons with audio
+  - _Requirements: 3.1, 3.2_
+- [x] 7. Server-synced progress; dashboard (readiness, countdown + plan, study next, milestones)
+  - _Requirements: 3.3_
+- [x] 8. Results: retry first, chapter-specific offer, share when passed
+  - _Requirements: 4.1, 4.2, 4.3_
+- [x] 9. `goBack()` fallback for all back/close buttons
+  - _Requirements: 5.1_
+- [x] 10. Sign in on Home (phones) and `/signin`; Settings order by sign-in state
+  - _Requirements: 5.2, 5.3_
+- [x] 11. EN/FR everywhere; web text size
+  - _Requirements: 5.4_
+- [ ] 12. Test day and oath guide (new spec needed)
+- [ ] 13. Premium audio per chapter with Amazon Polly (new spec needed)
+- [ ] 14. Full accessibility pass (screen readers, 200% zoom)
+  - _Requirements: 5.4_

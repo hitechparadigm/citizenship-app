@@ -1,0 +1,24 @@
+# Implementation plan: public website
+
+- [x] 1. Static generator, bilingual home and practice-questions pages, sitemap, robots, structured data
+  - _Requirements: 1.1–1.4, 5.3_
+- [x] 2. Sale strip and launch-offer strip from `/pricing`
+  - _Requirements: 2.1, 2.2_
+- [x] 3. Free vs Premium table reflecting the current free tier
+  - _Requirements: 2.3_
+- [x] 4. Self-hosted fonts; Google Fonts removed; privacy policy updated
+  - _Requirements: 3.2_
+- [x] 5. Trust line, "Made in Canada. Your data stays here." section with Montréal map, data FAQ
+  - _Requirements: 3.1, 3.3_
+- [x] 6. Night hero / daylight content design, maps anchored, FAQ two-column
+  - _Requirements: 5.1, 5.2_
+- [x] 7. Header Sign in, `/signin` page, phone header that never wraps
+  - _Requirements: 4.1, 4.2_
+- [x] 8. `/` shows the website until app setup is finished
+  - _Requirements: 4.3_
+- [ ] 9. Publish legal pages (fill `landing/legal.config.json`)
+  - _Requirements: 1.4, 3.4_
+- [ ] 10. Automated visual check (Playwright) at four widths, both languages; third-party request check
+  - _Requirements: 3.2, 5.1_
+- [ ] 11. Contrast audit of every text colour in night and day sections
+  - _Requirements: 5.2_
