@@ -23,7 +23,10 @@ export const QUIZ = {
     title: "How Canadian are you? Free 10-question quiz",
     h1: "How Canadian are you?",
     intro: "10 quick questions: half from the official citizenship study guide, half just for fun. It takes about 2 minutes.",
-    start: "Start the quiz", next: "Next question", see: "See my result", of: "of",
+    start: "Start the quiz", next: "Next question",
+    pills: ["10 questions", "About 2 minutes", "Free, no sign-up"], ranksH: "Which rank will you get?",
+    friendBeat: (n, tier) => `A friend scored ${n}/10 and earned ${tier}. Can you beat it?`,
+    inside: [["🍁", "5 from the official guide", "Real citizenship-test topics: rights, history, government, symbols."], ["🏒", "5 just for fun", "Poutine, the loonie, hockey legends, inventions and more."], ["🏆", "A rank to share", "Get your rank and challenge friends on WhatsApp, Facebook or Instagram."]], see: "See my result", of: "of",
     tagGuide: "From the study guide", tagFun: "Just for fun",
     correct: "Correct!", wrong: "Not quite. The answer is",
     youScored: "You scored", again: "Try again", fb: "Share on Facebook", share: "Share…", copy: "Copy link", copied: "Link copied", shareH: "Share your score", saveImg: "Save image", saveHint: "For Instagram or Snapchat: save the image, then post it with the link.",
@@ -46,7 +49,10 @@ export const QUIZ = {
     title: "À quel point êtes-vous canadien ? Quiz gratuit de 10 questions",
     h1: "À quel point êtes-vous canadien ?",
     intro: "10 questions rapides : la moitié tirées du guide officiel d’étude pour la citoyenneté, l’autre moitié juste pour le plaisir. Environ 2 minutes.",
-    start: "Commencer le quiz", next: "Question suivante", see: "Voir mon résultat", of: "sur",
+    start: "Commencer le quiz", next: "Question suivante",
+    pills: ["10 questions", "Environ 2 minutes", "Gratuit, sans inscription"], ranksH: "Quel rang obtiendrez-vous ?",
+    friendBeat: (n, tier) => `Un ami a obtenu ${n}/10 et le rang « ${tier} ». Pouvez-vous faire mieux ?`,
+    inside: [["🍁", "5 tirées du guide officiel", "Les sujets du vrai examen : droits, histoire, gouvernement, symboles."], ["🏒", "5 pour le plaisir", "La poutine, le huard, les légendes du hockey, les inventions et plus."], ["🏆", "Un rang à partager", "Obtenez votre rang et défiez vos amis sur WhatsApp, Facebook ou Instagram."]], see: "Voir mon résultat", of: "sur",
     tagGuide: "Tirée du guide d’étude", tagFun: "Pour le plaisir",
     correct: "Bonne réponse !", wrong: "Pas tout à fait. La réponse :",
     youScored: "Votre résultat", again: "Recommencer", fb: "Partager sur Facebook", share: "Partager…", copy: "Copier le lien", copied: "Lien copié", shareH: "Partagez votre résultat", saveImg: "Enregistrer l’image", saveHint: "Pour Instagram ou Snapchat : enregistrez l’image, puis publiez-la avec le lien.",
@@ -147,6 +153,31 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
 @media (max-width:640px){.rc{padding:24px 22px 26px}.rc .body{max-width:none}.rc .medal{width:88px;height:88px;font-size:44px;right:18px;top:24px;margin-top:0}.rc .map{width:340px;height:272px;right:-90px;opacity:.6}.score{margin-top:18px}}
 @media (prefers-reduced-motion:reduce){.leaves .on{animation:none}.confetti{display:none}}
 .shareh{font-size:20px;margin:4px 0 10px}
+.qz:has(#intro:not([hidden])){max-width:1040px}
+.friend{display:flex;align-items:center;gap:12px;font-size:17px}
+.friend .fm{font-size:30px;line-height:1}
+.hero-q{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:28px;align-items:center;padding:40px}
+.hero-q .map{right:auto;left:30%;width:640px;height:512px;top:-20px;opacity:.75}
+.hero-q h1{color:#fff;font-size:clamp(40px,6vw,64px);margin:10px 0 12px}
+.hero-q .blurb{font-size:19px;max-width:30em}
+.hq-text,.ranks{position:relative}
+.pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 24px;padding:0}
+.pills li{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-weight:600;font-size:14px}
+.btn.big{min-height:56px;padding:0 30px;font-size:19px;box-shadow:0 10px 24px -10px rgba(232,80,106,.8)}
+.ranks{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px 18px 10px;backdrop-filter:blur(2px)}
+.ranksh{margin:0 0 10px;font-weight:800;color:#E6C470}
+.ranks ol{list-style:none;margin:0;padding:0}
+.ranks li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid rgba(255,255,255,.1)}
+.ranks li:first-child{border-top:0}
+.ranks .rm{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:radial-gradient(circle at 35% 30%,#24467E,#0E2244 70%);box-shadow:0 0 0 2px #fff}
+.ranks .rn{flex:1;font-weight:700}
+.ranks .rs{color:#E6C470;font-weight:800;font-variant-numeric:tabular-nums}
+.inside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 16px}
+.inside div{background:var(--paper);border-radius:16px;padding:18px;box-shadow:0 1px 0 var(--frost)}
+.inside span{font-size:28px}
+.inside h2{font-size:18px;margin:8px 0 4px}
+.inside p{margin:0;color:var(--slate);font-size:15px}
+@media (max-width:760px){.hero-q{grid-template-columns:1fr;padding:26px 22px}.hero-q .map{left:10%;width:480px;height:384px}.inside{grid-template-columns:1fr}}
 .actions.share{margin-top:0}
 .btn.sb{color:#fff;background:#1B1B1F}
 .btn.sb.s-fb{background:#1877F2}.btn.sb.s-wa{background:#128C4A}.btn.sb.s-tg{background:#1F7DB8}.btn.sb.s-x{background:#000}
@@ -167,10 +198,22 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
 </div></header>
 <main id="main"><div class="wrap"><div class="qz">
   <section id="intro">
-    ${score == null ? "" : `<p class="friend">${esc(q.friend.replace("__N__", score))}</p>`}
-    <h1>${esc(q.h1)}</h1>
-    <p class="lede">${esc(q.intro)}</p>
-    <button class="btn" id="start" type="button">${esc(q.start)}</button>
+    ${score == null ? "" : `<p class="friend"><span class="fm" aria-hidden="true">${tierFor(lang, score)[3]}</span>${esc(q.friendBeat(score, tierFor(lang, score)[1]))}</p>`}
+    <div class="rc hero-q">
+      <svg class="map" viewBox="0 0 700 560" aria-hidden="true"><path d="${MAP}"></path></svg>
+      <div class="hq-text">
+        <p class="lbl">${leaf}True North Pass</p>
+        <h1>${esc(q.h1)}</h1>
+        <p class="blurb">${esc(q.intro)}</p>
+        <ul class="pills">${q.pills.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <button class="btn big" id="start" type="button">${esc(q.start)}</button>
+      </div>
+      <div class="ranks" aria-labelledby="ranksh">
+        <p class="ranksh" id="ranksh">${esc(q.ranksH)}</p>
+        <ol>${q.tiers.map(([min, name, , em], i, a) => `<li><span class="rm" aria-hidden="true">${em}</span><span class="rn">${esc(name)}</span><span class="rs">${i === 0 ? "10/10" : `${min}–${a[i - 1][0] - 1}`}</span></li>`).join("")}</ol>
+      </div>
+    </div>
+    <div class="inside">${q.inside.map(([em, h, p]) => `<div><span aria-hidden="true">${em}</span><h2>${esc(h)}</h2><p>${esc(p)}</p></div>`).join("")}</div>
     <p class="small-note">${esc(q.note)}</p>
   </section>
 
