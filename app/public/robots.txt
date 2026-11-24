@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /purchase/
 Disallow: /auth
-Sitemap: https://d31t6jtzgsj844.cloudfront.net/sitemap.xml
+Sitemap: https://truenorthpass.ca/sitemap.xml

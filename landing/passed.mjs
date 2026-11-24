@@ -46,7 +46,7 @@ export function passedPages({ S, CSS, esc, leaf, appUrl }) {
 <meta property="og:title" content="${esc(P.title(n))} 🇨🇦">
 <meta property="og:description" content="${esc(P.desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${appUrl}/landing/og-pass-${lang}-${n}.png">
+<meta property="og:image" content="${appUrl}/landing/og-pass-${lang}-${n}.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${BRAND.primary}">

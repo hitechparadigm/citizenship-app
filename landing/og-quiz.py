@@ -139,4 +139,10 @@ if __name__ == "__main__":
                 open(src, "w").write(pass_card(lang, n))
                 subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--force-device-scale-factor=1",
                                 "--window-size=1200,630", f"--screenshot={os.path.join(out, f'og-pass-{lang}-{n}.png')}", "file://" + src], check=True, capture_output=True)
+        # Link previews use a JPEG copy: WhatsApp drops preview images over ~300 KB, and these PNGs are ~500 KB.
+        # The PNGs stay for "Save image" (Instagram/Snapchat), where quality matters more than size.
+        from PIL import Image
+        for f in os.listdir(out):
+            if f.startswith(("og-quiz-", "og-pass-")) and f.endswith(".png"):
+                Image.open(os.path.join(out, f)).convert("RGB").save(os.path.join(out, f[:-4] + ".jpg"), "JPEG", quality=85, optimize=True, progressive=True)
     print("ok")

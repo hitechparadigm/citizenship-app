@@ -26,7 +26,7 @@ export const QUIZ = {
     start: "Start the quiz", next: "Next question",
     pills: ["10 questions", "About 2 minutes", "Free, no sign-up"], ranksH: "Which rank will you get?",
     friendBeat: (n, tier) => `A friend scored ${n}/10 and earned ${tier}. Can you beat it?`,
-    inside: [["🍁", "5 from the official guide", "Real citizenship-test topics: rights, history, government, symbols."], ["🏒", "5 just for fun", "Poutine, the loonie, hockey legends, inventions and more."], ["🏆", "A rank to share", "Get your rank and challenge friends on WhatsApp, Facebook or Instagram."]], see: "See my result", of: "of",
+    inside: [["🍁", "5 from the official guide", "Real citizenship-test topics: rights, history, government, symbols."], ["🏒", "5 just for fun", "Poutine, Timbits, tuques, hockey legends and more, from a bank of over 100."], ["🏆", "A rank to share", "Get your rank and challenge friends on WhatsApp, Facebook or Instagram."]], see: "See my result", of: "of",
     tagGuide: "From the study guide", tagFun: "Just for fun",
     correct: "Correct!", wrong: "Not quite. The answer is",
     youScored: "You scored", again: "Try again", fb: "Share on Facebook", share: "Share…", copy: "Copy link", copied: "Link copied", shareH: "Share your score", saveImg: "Save image", saveHint: "For Instagram or Snapchat: save the image, then post it with the link.",
@@ -52,7 +52,7 @@ export const QUIZ = {
     start: "Commencer le quiz", next: "Question suivante",
     pills: ["10 questions", "Environ 2 minutes", "Gratuit, sans inscription"], ranksH: "Quel rang obtiendrez-vous ?",
     friendBeat: (n, tier) => `Un ami a obtenu ${n}/10 et le rang « ${tier} ». Pouvez-vous faire mieux ?`,
-    inside: [["🍁", "5 tirées du guide officiel", "Les sujets du vrai examen : droits, histoire, gouvernement, symboles."], ["🏒", "5 pour le plaisir", "La poutine, le huard, les légendes du hockey, les inventions et plus."], ["🏆", "Un rang à partager", "Obtenez votre rang et défiez vos amis sur WhatsApp, Facebook ou Instagram."]], see: "Voir mon résultat", of: "sur",
+    inside: [["🍁", "5 tirées du guide officiel", "Les sujets du vrai examen : droits, histoire, gouvernement, symboles."], ["🏒", "5 pour le plaisir", "La poutine, les Timbits, les tuques, les légendes du hockey et plus, parmi plus de 100 questions."], ["🏆", "Un rang à partager", "Obtenez votre rang et défiez vos amis sur WhatsApp, Facebook ou Instagram."]], see: "Voir mon résultat", of: "sur",
     tagGuide: "Tirée du guide d’étude", tagFun: "Pour le plaisir",
     correct: "Bonne réponse !", wrong: "Pas tout à fait. La réponse :",
     youScored: "Votre résultat", again: "Recommencer", fb: "Partager sur Facebook", share: "Partager…", copy: "Copier le lien", copied: "Lien copié", shareH: "Partagez votre résultat", saveImg: "Enregistrer l’image", saveHint: "Pour Instagram ou Snapchat : enregistrez l’image, puis publiez-la avec le lien.",
@@ -87,7 +87,7 @@ export function quizPages({ S, CSS, esc, leaf, appUrl, free, GUIDE }) {
     const url = score == null ? base : `${base}${score}/`;
     const tier = score == null ? null : tierFor(lang, score);
     const ogTitle = score == null ? q.title : q.shareText(score, tier[1]);
-    const ogImg = `${appUrl}/landing/og-quiz-${lang}-${score ?? "x"}.png`;
+    const ogImg = `${appUrl}/landing/og-quiz-${lang}-${score ?? "x"}.jpg`;
     const appHref = `/?app=1&lang=${lang}`;
     const T = { ...q, shareText: undefined, tiers: q.tiers, base, img: `/landing/og-quiz-${lang}-__N__.png` };
     return `<!doctype html>
