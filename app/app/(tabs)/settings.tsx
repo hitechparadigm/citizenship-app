@@ -38,7 +38,7 @@ function Segmented<T extends string>({ value, options, onChange }: { value: T; o
 }
 
 export default function SettingsScreen() {
-  const { settings, setSettings, me, premium, t, signIn, signOut, deleteAccount, resetProgress, refreshMe, lang } = useApp();
+  const { settings, setSettings, me, premium, t, signIn, signOut, deleteAccount, resetProgress, refreshMe, lang, offer } = useApp();
   const c = useColors();
   const [date, setDate] = useState(settings.testDate ?? "");
   const [busy, setBusy] = useState(false);
@@ -52,7 +52,7 @@ export default function SettingsScreen() {
     <Screen>
       <H1>{t("settings")}</H1>
 
-      <Card style={{ gap: space(3) }}>
+      {(demoMode || me) && <Card style={{ gap: space(3) }}>
         {demoMode ? <P sub>{t("demoMode")}</P> : me ? (
           <>
             <Row style={{ alignItems: "center", gap: space(3) }}>
@@ -75,14 +75,8 @@ export default function SettingsScreen() {
               <Button kind="secondary" title={t("restore")} loading={busy} onPress={async () => { setBusy(true); try { await restore(); await refreshMe(); } finally { setBusy(false); } }} />
             )}
           </>
-        ) : (
-          <>
-            <H2>{t("account")}</H2>
-            <P sub>{t("signInWhy")}</P>
-            <Button title={t("signIn")} onPress={signIn} />
-          </>
-        )}
-      </Card>
+        ) : null}
+      </Card>}
 
       <Card style={{ gap: space(3) }}>
         <H2>{t("language")}</H2>
@@ -94,6 +88,15 @@ export default function SettingsScreen() {
           ? <Segmented value={settings.textSize ?? "m"} options={[{ v: "m", label: "A" }, { v: "l", label: "A+" }, { v: "xl", label: "A++" }]} onChange={(textSize) => setSettings({ textSize })} />
           : <P sub>{t("textSizeNative")}</P>}
       </Card>
+
+      {/* Signed out: preferences come first (that's why people open Settings); the account invitation follows. */}
+      {!demoMode && !me && (
+        <Card style={{ gap: space(3) }}>
+          <H2>{t("account")}</H2>
+          <P sub>{(offer?.trialDays ?? 0) > 0 ? t("signInWhyTrial").replace("{n}", String(offer!.trialDays)) : t("signInWhy")}</P>
+          <Button title={t("signIn")} onPress={signIn} />
+        </Card>
+      )}
 
       <Card style={{ gap: space(3) }}>
         <H2>{t("testDate")}</H2>

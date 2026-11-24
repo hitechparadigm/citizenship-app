@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { useEffect, type ReactNode } from "react";
 import { Linking, Pressable, Text, View, useWindowDimensions } from "react-native";
+import { gradientStyle } from "../../src/theme";
 import { quizUrl } from "../../src/lib/share";
 import { Badge, Button, Card, H2, LangToggle, P, Row, SaleBanner, Screen } from "../../src/components/ui";
 import { StoryCard } from "../../src/components/story";
@@ -52,8 +53,51 @@ function DailyCard() {
   );
 }
 
+/** Free users: the next thing to do — a free practice test — as the main card on Home. */
+function FreeHero({ style }: { style?: object }) {
+  const { t, content, settings, lang } = useApp();
+  const c = useColors();
+  const tests = content.freeTests;
+  if (!tests.length) return null;
+  const best = settings.freeBest ?? {};
+  const taken = tests.filter((ft) => best[ft.id] !== undefined);
+  const next = tests.find((ft) => best[ft.id] === undefined);
+  const top = taken.length ? Math.max(...taken.map((ft) => best[ft.id])) : 0;
+  const retake = [...taken].sort((a, b) => best[a.id] - best[b.id])[0];
+  const target = next ?? retake;
+  const title = !taken.length ? t("heroFirst") : next ? t("heroBest").replace("{s}", String(top)) : t("heroAllDone").replace("{s}", String(top));
+  const sub = !taken.length ? t("heroFirstSub") : next ? t("heroNext").replace("{t}", L(next.title, lang)) : t("heroRetake").replace("{t}", L(retake.title, lang));
+  return (
+    <View style={{ backgroundColor: c.brand, ...gradientStyle(), borderRadius: radius.md, padding: space(5), gap: space(3), ...style }}>
+      <Text style={{ color: c.onBrand, fontSize: 24, fontWeight: "900", lineHeight: 30 }}>{title}</Text>
+      <Text style={{ color: c.onBrand, fontSize: 16, lineHeight: 22, opacity: 0.95 }}>{sub}</Text>
+      <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/quiz", params: { mode: "free", id: target.id } })}
+        style={({ pressed }) => ({ alignSelf: "flex-start", backgroundColor: "#fff", borderRadius: 999, paddingHorizontal: 22, paddingVertical: 12, minHeight: 48, justifyContent: "center", opacity: pressed ? 0.85 : 1 })}>
+        <Text style={{ color: c.brand, fontWeight: "900", fontSize: 17 }}>{t("startW")} ›</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+/** Free users: the test date as a plain card (the countdown is free; the daily plan is Premium). */
+function TestDateCard({ style }: { style?: object }) {
+  const { t, settings } = useApp();
+  const c = useColors();
+  const days = settings.testDate ? Math.ceil((new Date(settings.testDate + "T12:00:00").getTime() - Date.now()) / 86_400_000) : null;
+  const has = days !== null && days >= 0;
+  return (
+    <Card onPress={() => router.push("/settings")} style={{ gap: space(1), ...style }}>
+      <Text style={{ fontSize: 22 }}>📅</Text>
+      <Text style={{ fontSize: 17, fontWeight: "800", color: c.text }}>{has ? t("testInDays").replace("{n}", String(days)) : t("dateQ")}</Text>
+      <P sub style={{ fontSize: 14 }}>{has ? t("changeDate") : t("dateQSub")}</P>
+    </Card>
+  );
+}
+
 export default function Home() {
-  const { t, content, settings, premium, progress, lang, ready, me } = useApp();
+  const { t, content, settings, premium, progress, lang, ready, me, offer } = useApp();
+  // Free trial: offered to signed-in accounts that can still start one, and (as a hint) to visitors who aren't signed in.
+  const trialN = me ? me.trialDays ?? 0 : offer?.trialDays ?? 0;
   const c = useColors();
   const { width } = useWindowDimensions();
   const wide = width >= 900;
@@ -97,13 +141,7 @@ export default function Home() {
         </>
       ) : (
         <>
-          {pair(
-            <Card style={{ gap: space(2), ...fl }}>
-              <H2>{t("readiness")}</H2>
-              <P sub>{t("trackTeaser")}</P>
-              <Button title={t("unlock")} onPress={() => router.push("/premium")} style={{ alignSelf: "flex-start" }} />
-            </Card>,
-            <CountdownCard style={fl} />, [2, 1])}
+          {pair(<FreeHero style={fl} />, <TestDateCard style={fl} />, [2, 1])}
           <DailyCard />
         </>
       )}
@@ -120,7 +158,7 @@ export default function Home() {
             </View>
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={{ fontSize: 17, fontWeight: "700", color: c.text }}>{L(ft.title, lang)}</Text>
-              <P sub style={{ fontSize: 14 }}>{ft.questionIds.length} {t("questionsWord")}</P>
+              <P sub style={{ fontSize: 14 }}>{ft.questionIds.length} {t("questionsWord")}{settings.freeBest?.[ft.id] !== undefined ? ` · ${t("bestW")} ${settings.freeBest[ft.id]}/${ft.questionIds.length}` : ""}</P>
             </View>
             <Text style={{ color: c.brand, fontSize: 22 }}>›</Text>
           </Row>
@@ -152,7 +190,7 @@ export default function Home() {
       {!premium && (
         <Card style={{ borderColor: c.brand, borderWidth: 1.5, gap: space(3) }}>
           <Badge text={t("premium")} />
-          <H2>{t("unlock")}</H2>
+          <H2>{t("morePremium")}</H2>
           <View style={{ gap: space(1.5) }}>
             {[
               `${total} ${t("fQuestions")}`, `🎯 ${t("retryMistakes")}`,
@@ -160,7 +198,7 @@ export default function Home() {
               t("fExam"), `🧠 ${t("smartTest")}`, `🃏 ${t("flashcards")}`, `📜 ${t("fStories")}`, t("fProgress"),
             ].map((x) => <P key={x}>✓ {x}</P>)}
           </View>
-          <Button title={t("unlock")} onPress={() => router.push("/premium")} />
+          <Button title={trialN > 0 ? `🎁 ${t("trialCta").replace("{n}", String(trialN))}` : t("seePremium")} onPress={() => router.push("/premium")} />
         </Card>
       )}
 

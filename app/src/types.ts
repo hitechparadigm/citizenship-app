@@ -1,7 +1,9 @@
 import type { Localized } from "./i18n";
 
 export interface Chapter { id: string; order: number; icon?: string; title: Localized }
-export interface Lesson { id: string; chapter: string; order: number; free?: boolean; locked?: boolean; title: Localized; body?: Localized; audioUrl?: string }
+export interface Lesson { id: string; chapter: string; order: number; free?: boolean; locked?: boolean; title: Localized; body?: Localized; audioUrl?: string;
+  /** Locked lessons (free tier): the opening paragraph, shown before the Premium offer. */
+  preview?: Localized }
 export interface Question {
   id: string; chapter: string; prompt: Localized; options: Localized[]; correct: number;
   explanation?: Localized; province?: string | null; freeSet?: number | null;
@@ -59,6 +61,8 @@ export interface Settings {
   /** Question of the day (kept on the device for everyone, free users included). */
   daily?: { date: string; qid: string; answer?: number };
   streak?: { count: number; last: string };  // consecutive days with the daily question answered
+  /** Best score on each free practice test, kept on the device (free users have no synced progress). */
+  freeBest?: Record<string, number>;
 }
 
 export interface Device { id: string; name: string; first: string; last: string; current: boolean }

@@ -1,5 +1,6 @@
 import { router } from "expo-router";
 import { Linking, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { Badge, Bar, Card, H1, LangToggle, P, Row, Screen } from "../../src/components/ui";
 import { L } from "../../src/i18n";
 import { useApp } from "../../src/store";
@@ -28,12 +29,12 @@ export default function Learn() {
             </Row>
             {premium && lessons.length > 0 && <Bar value={done / lessons.length} tone={c.good} />}
             {lessons.map((l) => (
-              <Card key={l.id} onPress={() => (premium || l.free ? router.push(`/lesson/${l.id}`) : router.push("/premium"))}
+              <Card key={l.id} onPress={() => router.push(`/lesson/${l.id}`)} accessibilityLabel={!premium && !l.free ? `${L(l.title, lang)}, ${t("premium")}` : L(l.title, lang)}
                 style={{ backgroundColor: c.bg, padding: space(3) }}>
                 <Row>
                   <Text style={{ color: progress.lessonsDone.includes(l.id) ? c.good : c.sub }}>{progress.lessonsDone.includes(l.id) ? "✓" : "○"}</Text>
                   <Text style={{ flex: 1, fontSize: 16, color: c.text }}>{L(l.title, lang)}</Text>
-                  {!premium && !l.free && <Badge text={`🔒 ${t("locked")}`} />}
+                  {!premium && !l.free && <Ionicons name="lock-closed-outline" size={18} color={c.sub} />}
                 </Row>
               </Card>
             ))}

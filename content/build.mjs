@@ -145,13 +145,29 @@ const unusedFr = Object.keys(FR).filter((p) => !seenPrompts.has(p));
 const freeTests = sets.map((ids, i) => ({ id: `free-${i + 1}`, title: { en: `Free practice test ${i + 1}`, fr: `Test gratuit ${i + 1}` }, questionIds: ids }));
 const version = new Date().toISOString();
 const countByChapter = Object.fromEntries(chapters.map((c) => [c.id, questions.filter((q) => q.chapter === c.id).length]));
-const full = { version, chapters, lessons, glossary: glossaryOut, questions, freeTests, officials, counts: { questions: questions.length, lessons: lessons.length, glossary: glossaryOut.length, byChapter: countByChapter } };
+/** Free tier: every lesson marked free, plus the first lesson of each chapter, so people can sample the whole guide. */
+function freeLessons(ls) {
+  const first = new Map();
+  for (const l of ls) if (!first.has(l.chapter) || l.order < first.get(l.chapter).order) first.set(l.chapter, l);
+  return ls.map((l) => ({ ...l, free: !!l.free || first.get(l.chapter) === l }));
+}
+/** The opening of a locked lesson (about 300 characters), shown before the Premium offer. */
+function preview(body) {
+  if (!body) return undefined;
+  return Object.fromEntries(Object.entries(body).filter(([, v]) => v).map(([k, v]) => {
+    let p = "";
+    for (const para of v.split(/\n\s*\n/)) { p = p ? `${p}\n\n${para.trim()}` : para.trim(); if (p.length >= 180) break; }
+    return [k, p.length > 320 ? p.slice(0, 300).replace(/\s+\S*$/, "") + "…" : p];
+  }));
+}
+const lessonsOut = freeLessons(lessons);
+const full = { version, chapters, lessons: lessonsOut, glossary: glossaryOut, questions, freeTests, officials, counts: { questions: questions.length, lessons: lessons.length, glossary: glossaryOut.length, byChapter: countByChapter } };
 
 const free = {
   version,
   chapters,
   // locked lessons ship as title-only stubs so the Learn tab can show what Premium contains
-  lessons: lessons.map((l) => (l.free ? l : { id: l.id, chapter: l.chapter, order: l.order, title: l.title, free: false, locked: true })),
+  lessons: lessonsOut.map((l) => (l.free ? l : { id: l.id, chapter: l.chapter, order: l.order, title: l.title, free: false, locked: true, preview: preview(l.body) })),
   glossary: glossaryOut.slice(0, 5),
   questions: questions.filter((q) => q.freeSet),
   freeTests,

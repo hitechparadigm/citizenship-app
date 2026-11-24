@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-22T21:11:38.031Z",
+  "version": "2026-11-24T06:29:39.418Z",
   "chapters": [
     {
       "id": "rights",
@@ -118,7 +118,8 @@
       "body": {
         "en": "The Charter protects **fundamental freedoms**:\n\n- freedom of conscience and religion\n- freedom of thought, belief, opinion and expression (including speech and the press)\n- freedom of peaceful assembly\n- freedom of association\n\nIt also protects **mobility rights** (live and work anywhere in Canada, leave and return freely), **Aboriginal peoples' rights**, **official language rights**, **minority language education rights** and **multiculturalism**.\n\n**Habeas corpus** means a person who is detained can challenge that detention in court.",
         "fr": "La Charte protège les **libertés fondamentales** :\n\n- la liberté de conscience et de religion\n- la liberté de pensée, de croyance, d'opinion et d'expression, y compris la liberté de parole et de presse\n- la liberté de réunion pacifique\n- la liberté d'association\n\nElle protège aussi la **liberté de circulation et d'établissement** (vivre et travailler partout au Canada, entrer au pays et en sortir librement), les **droits des peuples autochtones**, les **droits relatifs aux langues officielles** et à l'**instruction dans la langue de la minorité**, ainsi que le **multiculturalisme**.\n\nL'**habeas corpus** est le droit de contester la légalité d'une détention par l'État."
-      }
+      },
+      "free": false
     },
     {
       "id": "rights-3",
@@ -131,7 +132,8 @@
       "body": {
         "en": "Rights come with responsibilities. Know this list:\n\n- obeying the law\n- taking responsibility for yourself and your family (getting a job, taking care of family)\n- serving on a jury when called\n- voting in elections\n- helping others in the community (volunteering)\n- protecting and enjoying our heritage and environment\n\nMilitary service is **not** compulsory, but serving in the Canadian Forces, police or fire services is an honourable choice. Men and women are **equal** under the law.",
         "fr": "Les droits s'accompagnent de responsabilités. Retenez cette liste :\n\n- respecter les lois\n- répondre à ses propres besoins et à ceux de sa famille (avoir un emploi, prendre soin de sa famille)\n- faire partie d'un jury lorsqu'on vous le demande\n- voter aux élections\n- offrir de l'aide aux membres de la communauté (bénévolat)\n- protéger notre patrimoine et notre environnement\n\nLe Canada n'impose **pas** le service militaire obligatoire, mais servir dans les Forces canadiennes, la police ou les services d'incendie est un choix honorable. Les hommes et les femmes sont **égaux** devant la loi."
-      }
+      },
+      "free": false
     },
     {
       "id": "who-1",
@@ -144,7 +146,8 @@
       "body": {
         "en": "Canada was built by three founding peoples: **Aboriginal, French and British**.\n\nIndigenous peoples are recognized in three groups: **First Nations, Inuit and Métis**. \"Inuit\" means *the people* in Inuktitut. The Métis are a distinct people of mixed Indigenous and European ancestry.\n\nFrom the 1800s until the 1980s many Indigenous children were placed in **residential schools**. In **2008** Ottawa formally apologized.\n\n**English and French** are the official languages (Official Languages Act, **1969**). Acadians descend from French colonists who arrived in the Maritimes from **1604**; many were deported during the **Great Upheaval (1755–1763)**. In **2006** the House of Commons recognized that Quebecers form a nation within a united Canada.",
         "fr": "Le Canada a trois peuples fondateurs : **autochtone, français et britannique**.\n\nLes peuples autochtones forment trois groupes : les **Premières Nations, les Inuits et les Métis**. « Inuit » signifie *le peuple* en inuktitut. Les Métis sont un peuple distinct d'ascendance mixte autochtone et européenne; ils parlent le michif.\n\nDu XIXe siècle jusqu'aux années 1980, de nombreux enfants autochtones ont été placés dans des **pensionnats**. En **2008**, Ottawa a présenté des excuses officielles.\n\nL'**anglais et le français** sont les langues officielles (Loi sur les langues officielles, **1969**). Les Acadiens descendent des colons français arrivés dans les Maritimes à partir de **1604**; plus des deux tiers ont été déportés pendant le **Grand Dérangement (1755-1763)**. En **2006**, la Chambre des communes a reconnu que les Québécois forment une nation au sein d'un Canada uni."
-      }
+      },
+      "free": true
     },
     {
       "id": "history-1",
@@ -157,7 +160,8 @@
       "body": {
         "en": "- **Vikings** reached Newfoundland about 1,000 years ago (L'Anse aux Meadows).\n- **John Cabot** mapped the Atlantic shore in **1497**.\n- **Jacques Cartier** made three voyages (1534–1542) up the St. Lawrence; the word *kanata* (village) became \"Canada\".\n- **Samuel de Champlain** helped found the first European settlement north of Florida (1604) and founded **Quebec City in 1608**.\n- The **Hudson's Bay Company** received trading rights in **1670**.\n- In **1759** the British defeated the French at the **Plains of Abraham**.",
         "fr": "- Les **Vikings** ont atteint Terre-Neuve il y a environ 1 000 ans (l'Anse aux Meadows).\n- **Jean Cabot** a dressé la carte de la côte Est en **1497**.\n- **Jacques Cartier** a fait trois voyages (1534-1542) sur le Saint-Laurent; le mot iroquoien *kanata* (village) est devenu « Canada ».\n- **Pierre de Monts et Samuel de Champlain** ont fondé le premier établissement au nord de la Floride (1604); Champlain a fondé **Québec en 1608**.\n- La **Compagnie de la Baie d'Hudson** a reçu ses droits commerciaux en **1670**.\n- En **1759**, les Britanniques ont vaincu les Français aux **plaines d'Abraham**."
-      }
+      },
+      "free": true
     },
     {
       "id": "history-2",
@@ -170,7 +174,8 @@
       "body": {
         "en": "- **Quebec Act (1774):** religious freedom for Catholics, French civil law.\n- **Loyalists:** more than 40,000 people loyal to the Crown came north after the American Revolution.\n- **Constitutional Act (1791):** created Upper Canada (Ontario) and Lower Canada (Quebec).\n- **1793:** Upper Canada moved to abolish slavery; slavery ended across the British Empire in **1833**.\n- **War of 1812:** Sir Isaac Brock, Laura Secord and Charles de Salaberry defended Canada.\n- **Responsible government:** Nova Scotia first (1847–48); ministers must keep the confidence of elected members.",
         "fr": "- **Acte de Québec (1774)** : liberté religieuse pour les catholiques, droit civil français.\n- **Loyalistes** : plus de 40 000 personnes fidèles à la Couronne sont venues après la Révolution américaine.\n- **Acte constitutionnel (1791)** : création du Haut-Canada (Ontario) et du Bas-Canada (Québec).\n- **1793** : le Haut-Canada s'engage vers l'abolition de l'esclavage; l'esclavage est aboli dans tout l'Empire en **1833**.\n- **Guerre de 1812** : sir Isaac Brock, Laura Secord et Charles de Salaberry défendent le Canada.\n- **Gouvernement responsable** : d'abord en Nouvelle-Écosse (1847-1848); les ministres doivent conserver la confiance des élus."
-      }
+      },
+      "free": false
     },
     {
       "id": "history-3",
@@ -183,7 +188,8 @@
       "body": {
         "en": "On **July 1, 1867** Ontario, Quebec, Nova Scotia and New Brunswick formed the **Dominion of Canada**. Sir John A. Macdonald became the first Prime Minister; Sir Leonard Tilley suggested the word \"Dominion\".\n\nJoining dates to remember: Manitoba and NWT **1870**, BC **1871**, PEI **1873**, Yukon **1898**, Alberta and Saskatchewan **1905**, Newfoundland and Labrador **1949**, Nunavut **1999**.\n\nLouis Riel led the Métis and is seen as the founder of Manitoba. The NWMP (now RCMP) was created in **1873**. BC joined in 1871 after Ottawa promised a railway; **Donald Smith (Lord Strathcona)** drove the CPR's last spike on **November 7, 1885**. The railway was built by European and Chinese labour.",
         "fr": "Le **1er juillet 1867**, l'Ontario, le Québec, la Nouvelle-Écosse et le Nouveau-Brunswick forment le **Dominion du Canada**. Sir John A. Macdonald devient le premier premier ministre; sir Leonard Tilley a proposé le mot « Dominion ».\n\nDates d'adhésion : Manitoba et T.N.-O. **1870**, C.-B. **1871**, Î.-P.-É. **1873**, Yukon **1898**, Alberta et Saskatchewan **1905**, Terre-Neuve-et-Labrador **1949**, Nunavut **1999**.\n\nLouis Riel a mené une révolte armée à la rivière Rouge; beaucoup voient en lui le père du Manitoba. La Police à cheval du Nord-Ouest (PCNO, aujourd'hui la GRC) est créée en **1873**. La C.-B. se joint au Canada en 1871 en échange d'un chemin de fer; **Donald Smith (lord Strathcona)** pose le dernier crampon du Chemin de fer Canadien Pacifique (CFCP) le **7 novembre 1885**. Le chemin de fer a été construit par des travailleurs européens et chinois."
-      }
+      },
+      "free": false
     },
     {
       "id": "history-4",
@@ -196,7 +202,8 @@
       "body": {
         "en": "- **Vimy Ridge (April 1917):** a defining Canadian victory; about 10,000 killed or wounded.\n- **Women's vote:** Manitoba first (1916); Agnes Macphail first woman MP (1921).\n- **D-Day, June 6, 1944:** Canadians captured **Juno Beach**.\n- Canadians helped liberate **the Netherlands**.\n- **Remembrance Day (November 11):** wear a poppy; John McCrae wrote *In Flanders Fields*.",
         "fr": "- **Crête de Vimy (avril 1917)** : le Corps canadien s'en empare au prix de 10 000 morts et blessés.\n- **Droit de vote des femmes** : le Manitoba en premier (1916); Agnes Macphail, première femme députée (1921).\n- **Jour J, 6 juin 1944** : les Canadiens prennent la **plage Juno**.\n- L'Armée canadienne libère **les Pays-Bas** en 1944-1945.\n- **Jour du Souvenir (11 novembre)** : on porte le coquelicot; John McCrae a écrit *Au champ d'honneur*."
-      }
+      },
+      "free": false
     },
     {
       "id": "modern-1",
@@ -209,7 +216,8 @@
       "body": {
         "en": "During the Cold War Canada helped form **NATO** with other Western democracies and joined the U.S. in **NORAD**. Canada joined the **United Nations** and took part in the **Korean War (1950–53)**, with 500 dead and 1,000 wounded, and in many UN peacekeeping missions. Quebec's **Quiet Revolution** in the 1960s brought rapid change. The Constitution was patriated with the Charter in **1982**. **Terry Fox** began his Marathon of Hope in 1980.",
         "fr": "Pendant la guerre froide, le Canada a contribué à former l'**OTAN** avec d'autres démocraties occidentales et s'est joint aux États-Unis au sein du **NORAD**. Le Canada a adhéré aux **Nations Unies** et participé à la **guerre de Corée (1950-1953)** — 500 morts et 1 000 blessés — ainsi qu'à de nombreuses missions de maintien de la paix. Les années 1960 sont au Québec une époque de changements rapides appelée la **Révolution tranquille**. La Constitution a été modifiée en **1982** pour y enchâsser la Charte. **Terry Fox** a entrepris son marathon de l'espoir en 1980."
-      }
+      },
+      "free": true
     },
     {
       "id": "government-1",
@@ -222,7 +230,8 @@
       "body": {
         "en": "Canada is a **federal state, a parliamentary democracy and a constitutional monarchy**.\n\n- **Head of State:** the Sovereign (King Charles III), represented by the **Governor General** and, in provinces, by **Lieutenant Governors**. Territories have **Commissioners**.\n- **Head of Government:** the **Prime Minister**, who chooses Cabinet ministers.\n- **Parliament** = Sovereign + Senate + House of Commons.\n- **Senators** are appointed on the PM's advice and serve until **75**.\n- A bill needs **three readings** in both houses plus **Royal Assent**.\n- Branches: **executive, legislative, judicial**.",
         "fr": "Le Canada est un **État fédéral, une démocratie parlementaire et une monarchie constitutionnelle**.\n\n- **Chef d'État** : le souverain (le roi Charles III), représenté par le **gouverneur général** et, dans les provinces, par les **lieutenants-gouverneurs**. Les territoires ont des **commissaires**.\n- **Chef du gouvernement** : le **premier ministre**, qui choisit les ministres du Cabinet.\n- **Parlement** = souverain + Sénat + Chambre des communes.\n- Les **sénateurs** sont nommés sur l'avis du premier ministre et siègent jusqu'à **75 ans**.\n- Un projet de loi franchit **trois lectures** dans les deux Chambres, puis reçoit la **sanction royale**.\n- Pouvoirs : **exécutif, législatif, judiciaire**."
-      }
+      },
+      "free": true
     },
     {
       "id": "government-2",
@@ -235,7 +244,8 @@
       "body": {
         "en": "- **Federal:** defence, foreign policy, currency, criminal law, citizenship, interprovincial trade.\n- **Provincial:** education, health care, natural resources, property and civil rights, highways, municipal government.\n- **Shared:** agriculture and immigration.\n- **Municipal:** led by a mayor or reeve and councillors.\n\nA party with at least half the seats forms a **majority government**.",
         "fr": "- **Fédéral** : défense, politique étrangère, monnaie, droit criminel, citoyenneté, commerce interprovincial.\n- **Provincial** : éducation, santé, ressources naturelles, propriété et droits civils, routes, administrations municipales.\n- **Partagé** : agriculture et immigration.\n- **Municipal** : dirigé par un maire (ou préfet) et des conseillers.\n\nUn parti qui détient au moins la moitié des sièges forme un **gouvernement majoritaire**."
-      }
+      },
+      "free": false
     },
     {
       "id": "elections-1",
@@ -248,7 +258,8 @@
       "body": {
         "en": "- To vote you must be a **citizen**, **18 or older** on election day, and on the **voters' list**.\n- Canada is divided into **ridings** (electoral districts); each elects one **MP**.\n- The candidate with **the most votes** wins (first-past-the-post).\n- Elections are held on the **third Monday in October every four years** unless called earlier.\n- Voting is by **secret ballot**. Elections Canada mails a **voter information card**.",
         "fr": "- Pour voter, il faut être **citoyen**, avoir **18 ans ou plus** le jour du scrutin et être inscrit sur la **liste électorale**.\n- Le Canada est divisé en zones électorales appelées **circonscriptions**; chacune élit un **député**.\n- Le candidat qui obtient **le plus de votes** l'emporte.\n- Les élections ont lieu le **troisième lundi d'octobre tous les quatre ans**, sauf si une élection est déclenchée plus tôt.\n- Le **vote est secret**. Élections Canada envoie une **carte d'information de l'électeur**."
-      }
+      },
+      "free": true
     },
     {
       "id": "justice-1",
@@ -261,7 +272,8 @@
       "body": {
         "en": "Key principles: **rule of law**, **presumption of innocence**, and **due process**.\n\n- The **Supreme Court of Canada** is the highest court.\n- **Small claims court** handles disputes over small amounts.\n- The **RCMP** enforces federal laws everywhere and acts as provincial police except in **Ontario** (OPP) and **Quebec** (Sûreté du Québec).",
         "fr": "Principes clés : **primauté du droit**, **présomption d'innocence** et **application régulière de la loi**.\n\n- La **Cour suprême du Canada** est le plus haut tribunal.\n- Les **tribunaux des petites créances** règlent les litiges portant sur de petites sommes.\n- La **GRC** applique les lois fédérales partout au Canada et sert de police provinciale, sauf en **Ontario** et au **Québec**, qui ont leur propre police provinciale."
-      }
+      },
+      "free": true
     },
     {
       "id": "symbols-1",
@@ -274,7 +286,8 @@
       "body": {
         "en": "- **Flag:** first raised in **1965**. **Anthem:** *O Canada* (proclaimed 1980).\n- **Motto:** *A Mari Usque ad Mare* — from sea to sea.\n- **Sports:** hockey (winter), lacrosse (summer). Lord Stanley donated the **Stanley Cup (1892)**.\n- **Beaver** — fur-trade emblem. **Victoria Cross** — highest military honour.\n- **Holidays:** Canada Day (July 1), Vimy Day (April 9), Remembrance Day (November 11).",
         "fr": "- **Drapeau** : hissé pour la première fois en **1965**. **Hymne** : *Ô Canada* (proclamé en 1980).\n- **Devise** : *A mari usque ad mare* — d'un océan à l'autre.\n- **Sports** : le hockey (sport d'hiver national), la crosse (sport officiel de l'été). Lord Stanley a donné la **Coupe Stanley (1892)**.\n- **Castor** : emblème de la traite des fourrures. **Croix de Victoria** : plus haute distinction militaire.\n- **Fêtes** : fête du Canada (1er juillet), Jour de Vimy (9 avril), jour du Souvenir (11 novembre)."
-      }
+      },
+      "free": true
     },
     {
       "id": "economy-1",
@@ -287,7 +300,8 @@
       "body": {
         "en": "Three main industries: **service**, **manufacturing** and **natural resources**. Most Canadians (over 75%) work in services. Canada has one of the **ten largest economies** in the world. Free trade with the U.S. began in **1988**; Mexico joined in **NAFTA** in **1994**. The **United States** is Canada's largest trading partner, buying over three-quarters of its exports.",
         "fr": "Trois grands secteurs industriels : les **services**, le **secteur manufacturier** et l'**exploitation des ressources naturelles**. Plus de 75 pour 100 des travailleurs canadiens occupent un emploi dans le secteur des services. Le Canada compte parmi les **dix économies les plus importantes** de la planète. Le Canada a négocié un accord de libre-échange avec les États-Unis en **1988**; le Mexique s'est joint à l'**ALENA** en **1994**. Les **États-Unis** sont le principal partenaire commercial du Canada et achètent plus des trois quarts de ses exportations."
-      }
+      },
+      "free": true
     },
     {
       "id": "regions-1",
@@ -300,7 +314,8 @@
       "body": {
         "en": "Regions: **Atlantic, Central, Prairie, West Coast, North**. Capital of Canada: **Ottawa** (chosen 1857).\n\nProvinces and territories with their capitals:\n\n- Newfoundland and Labrador — St. John's\n- Prince Edward Island — Charlottetown\n- Nova Scotia — Halifax\n- New Brunswick — Fredericton (only officially bilingual province)\n- Quebec — Quebec City\n- Ontario — Toronto (over one-third of Canadians)\n- Manitoba — Winnipeg\n- Saskatchewan — Regina\n- Alberta — Edmonton\n- British Columbia — Victoria\n- Yukon — Whitehorse\n- Northwest Territories — Yellowknife\n- Nunavut — Iqaluit (\"Nunavut\" = our land)",
         "fr": "Régions : **Atlantique, Centre, Prairies, côte Ouest, Nord**. Capitale du Canada : **Ottawa** (choisie en 1857).\n\nProvinces et territoires, avec leur capitale :\n\n- Terre-Neuve-et-Labrador — St. John's\n- Île-du-Prince-Édouard — Charlottetown\n- Nouvelle-Écosse — Halifax\n- Nouveau-Brunswick — Fredericton (seule province officiellement bilingue)\n- Québec — Québec\n- Ontario — Toronto (plus du tiers des Canadiens)\n- Manitoba — Winnipeg\n- Saskatchewan — Regina\n- Alberta — Edmonton\n- Colombie-Britannique — Victoria\n- Yukon — Whitehorse\n- Territoires du Nord-Ouest — Yellowknife\n- Nunavut — Iqaluit (« Nunavut » = notre terre)"
-      }
+      },
+      "free": true
     }
   ],
   "glossary": [

@@ -21,7 +21,7 @@ export default function QuizRoute() {
 }
 
 function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: string }) {
-  const { content, progress, premium, lang, t, recordAttempt, offer } = useApp();
+  const { content, progress, premium, lang, t, recordAttempt, offer, settings, setSettings, me } = useApp();
   const c = useColors();
 
   const locked = !FREE_MODES.includes(mode) && !premium;
@@ -91,6 +91,8 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
       seconds: Math.round((Date.now() - startedAt.current) / 1000),
       answers: questions.map((qq, k) => ({ q: qq.id, a: answers[k] ?? -1, ok: answers[k] === qq.correct })),
     });
+    // Free tests: keep the best score on the device so Home can suggest the next step.
+    if (mode === "free" && id) setSettings({ freeBest: { ...(settings.freeBest ?? {}), [id]: Math.max(settings.freeBest?.[id] ?? 0, score) } });
   }
 
   function exit() {
@@ -140,13 +142,6 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
             <P sub style={{ fontSize: 13, textAlign: "center" }}>{t("sharePrivacy")}</P>
           </Card>
         )}
-        {!premium && (
-          <Card style={{ borderColor: c.brand, borderWidth: 1.5, gap: space(2) }}>
-            <Badge text={t("premium")} />
-            <P>{t("progressLockedDesc")}</P>
-            <Button title={t("unlock")} onPress={() => router.push("/premium")} />
-          </Card>
-        )}
         {(() => {
           // Retry the questions just missed: free users get `freeMistakes` of them, Premium gets all.
           const missed = questions.filter((qq, k) => answers[k] !== qq.correct).map((qq) => qq.id);
@@ -156,6 +151,21 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
             <Card style={{ gap: space(2) }}>
               <Button title={`🎯 ${t("retryMistakes")} (${limit})`} onPress={() => router.replace({ pathname: "/quiz", params: { mode: "retry", id: missed.slice(0, limit).join(",") } })} />
               {!premium && missed.length > 0 && <P sub style={{ fontSize: 13 }}>{t("retryFreeNote")} {limit} {t("retryFreeNote2")}</P>}
+            </Card>
+          );
+        })()}
+        {!premium && (() => {
+          // Offer tied to what they just missed: the chapters, and how many Premium questions cover them.
+          const missedCh = [...new Set(questions.filter((qq, k) => answers[k] !== qq.correct).map((qq) => qq.chapter))]
+            .map((id) => content.chapters.find((ch) => ch.id === id)).filter(Boolean).slice(0, 3) as typeof content.chapters;
+          const n = missedCh.reduce((sum, ch) => sum + (content.counts?.byChapter?.[ch.id] ?? 0), 0);
+          const trialN = me ? me.trialDays ?? 0 : offer?.trialDays ?? 0;
+          const text = missedCh.length && n ? t("resultsUpsell").replace("{ch}", missedCh.map((ch) => L(ch.title, lang)).join(", ")).replace("{n}", String(n)) : t("progressLockedDesc");
+          return (
+            <Card style={{ borderColor: c.brand, borderWidth: 1.5, gap: space(2) }}>
+              <Badge text={t("premium")} />
+              <P>{text}</P>
+              <Button title={trialN > 0 ? `🎁 ${t("trialCta").replace("{n}", String(trialN))}` : t("seePremium")} onPress={() => router.push("/premium")} />
             </Card>
           );
         })()}
