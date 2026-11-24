@@ -35,8 +35,23 @@
 /* daylight: the reading sections between the night hero and the night finale */
 .day{--ink:#14213A; --slate:#4E5A6D; --paper:#FFFFFF; --paper-2:#F2F5F9; --frost:rgba(20,33,58,.13); --line:rgba(20,33,58,.10); --line-strong:rgba(20,33,58,.55);
   --maple-hi:#B81B3B; --maple-soft:#FBE9EC; --gold:#8C6210; --pass:#1E7F52; --pass-soft:#E3F2EA; --quiet-bg:#FFFFFF; --quiet-ring:rgba(20,33,58,.2); --plan-p:#FDF3F5;
-  color:var(--ink);background:#F4F7FA;color-scheme:light}
-section.day.band{background:#E8EEF4;border-color:rgba(20,33,58,.06)}
+  color:var(--ink);color-scheme:light;
+  background:radial-gradient(760px 420px at 0 0,rgba(63,193,165,.09),transparent 62%),radial-gradient(760px 420px at 100% 100%,rgba(232,80,106,.07),transparent 62%),linear-gradient(180deg,#FFFFFF,#F2F6FA)}
+/* ice sections: a faint surveyor's dot grid over a cool gradient */
+section.day.band{border-color:rgba(20,33,58,.06);
+  background:radial-gradient(rgba(20,33,58,.09) 1px,transparent 1.3px) 0 0/24px 24px,radial-gradient(700px 400px at 100% 0,rgba(63,193,165,.10),transparent 62%),linear-gradient(180deg,#EEF3F8,#E3EAF2)}
+/* where night meets day, the snowfield rises in a gentle curve (and the finale's night sky curves back down) */
+section.rise{position:relative}
+section.rise::before{content:"";position:absolute;left:-10%;right:-10%;top:-56px;height:57px;border-radius:50%/100% 100% 0 0;background:var(--rise,#FFFFFF);pointer-events:none}
+section.rise>.wrap{position:relative}
+section.day.band.rise{--rise:#EEF3F8}
+.final,.nightband{position:relative}
+.final>.wrap,.nightband>.wrap{position:relative}
+.final::before,.nightband::before{content:"";position:absolute;left:-10%;right:-10%;top:-56px;height:57px;border-radius:50%/100% 100% 0 0;background:#0B1729;pointer-events:none}
+/* the Canada outline again, in faint navy, behind the chapter list */
+.covmap{position:relative;overflow:hidden}
+.covmap .ghost{position:absolute;right:-8%;bottom:-12%;width:min(760px,70vw);height:auto;fill:rgba(20,33,58,.025);stroke:rgba(20,33,58,.10);stroke-width:1.3;stroke-linejoin:round;pointer-events:none}
+.covmap>.wrap{position:relative}
 /* one night band mid-page, for the made-in-Canada statement */
 .nightband{background:radial-gradient(700px 420px at 12% 0,rgba(63,193,165,.12),transparent 65%),radial-gradient(700px 420px at 95% 100%,rgba(232,80,106,.16),transparent 65%),linear-gradient(180deg,#0B1729,#0D1C35);color:var(--ink)}
 .day .facts dt{color:var(--ink)}
@@ -212,6 +227,7 @@ footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
   .hero{padding:20px 0 64px}
   .hero .wrap,.test,.home{grid-template-columns:1fr;gap:40px}
   .topmap{right:-35%;top:90px;width:160vw;opacity:.6}
+  section.rise::before,.final::before,.nightband::before{top:-28px;height:29px;left:-25%;right:-25%}
   section{padding:64px 0}
   .chapters{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:28px}
