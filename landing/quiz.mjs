@@ -229,11 +229,11 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
   </section>
 
   <section id="done" hidden>
-    <div class="rc" id="rc">
+    <div class="rc" id="rc" role="group" aria-label="${esc(q.youScored)}">
       <svg class="map" viewBox="0 0 700 560" aria-hidden="true"><path d="${MAP}"></path></svg>
       <div class="medal" id="medal" aria-hidden="true"></div>
       <div class="body">
-        <p class="lbl">${leaf}${esc(q.youScored)}</p>
+        <p class="lbl">${leaf}${esc(q.h1)}</p>
         <p class="score" id="score"></p>
         <p class="tier" id="tier"></p>
         <p class="blurb" id="blurb"></p>
