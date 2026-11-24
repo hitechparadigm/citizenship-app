@@ -1,4 +1,4 @@
-import { Redirect, router } from "expo-router";
+import { Redirect } from "expo-router";
 import { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Badge, Button, H1, P, Row, Screen } from "../src/components/ui";
@@ -6,6 +6,7 @@ import { L } from "../src/i18n";
 import { useSpeech } from "../src/lib/speech";
 import { useApp } from "../src/store";
 import { useColors, radius, space } from "../src/theme";
+import { goBack } from "../src/lib/nav";
 
 const NEW_PER_SESSION = 15;
 type Card = { id: string; front: string; back: string; extra?: string; tag: string };
@@ -41,12 +42,12 @@ export default function Flashcards() {
 
   return (
     <Screen>
-      <Row><Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel={t("back")}><Text style={{ fontSize: 26, color: c.brand }}>‹</Text></Pressable><H1>{t("flashcards")}</H1></Row>
+      <Row><Pressable onPress={() => goBack("/learn")} hitSlop={12} accessibilityRole="button" accessibilityLabel={t("back")}><Text style={{ fontSize: 26, color: c.brand }}>‹</Text></Pressable><H1>{t("flashcards")}</H1></Row>
       {!card ? (
         <View style={{ alignItems: "center", gap: space(3), paddingVertical: space(10) }}>
           <Text style={{ fontSize: 48 }}>✅</Text>
           <P style={{ textAlign: "center" }}>{t("allCaughtUp")}</P>
-          <Button title={t("backHome")} onPress={() => router.back()} />
+          <Button title={t("backHome")} onPress={() => goBack("/learn")} />
         </View>
       ) : (
         <>

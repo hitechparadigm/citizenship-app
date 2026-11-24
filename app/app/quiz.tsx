@@ -10,6 +10,7 @@ import { SMART_MIN_ANSWERS, answeredCount, buildQuiz, optionOrder } from "../src
 import { useApp } from "../src/store";
 import { useColors, radius, space } from "../src/theme";
 import type { QuizMode } from "../src/types";
+import { goBack } from "../src/lib/nav";
 
 // Modes free users can open: the 3 free tests and the short chapter quizzes (built from the free questions they have).
 const FREE_MODES: QuizMode[] = ["free", "chapter", "retry"];
@@ -59,10 +60,10 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
     return <Screen><H1>{t("premium")}</H1><P>{t("progressLockedDesc")}</P><Button title={t("unlock")} onPress={() => router.replace("/premium")} /></Screen>;
   }
   if (mode === "smart" && answeredCount(progress) < SMART_MIN_ANSWERS) {
-    return <Screen><H2>🧠 {t("smartTest")}</H2><P>{t("notEnoughData")}</P><Button title={t("mockTest")} onPress={() => router.replace({ pathname: "/quiz", params: { mode: "mock" } })} /><Button kind="secondary" title={t("backHome")} onPress={() => router.back()} /></Screen>;
+    return <Screen><H2>🧠 {t("smartTest")}</H2><P>{t("notEnoughData")}</P><Button title={t("mockTest")} onPress={() => router.replace({ pathname: "/quiz", params: { mode: "mock" } })} /><Button kind="secondary" title={t("backHome")} onPress={() => goBack()} /></Screen>;
   }
   if (!questions.length) {
-    return <Screen><H2>✓</H2><P>{mode === "mistakes" ? t("noMistakes") : t("noQuestions")}</P><Button title={t("backHome")} onPress={() => router.back()} /></Screen>;
+    return <Screen><H2>✓</H2><P>{mode === "mistakes" ? t("noMistakes") : t("noQuestions")}</P><Button title={t("backHome")} onPress={() => goBack()} /></Screen>;
   }
 
   const q = questions[i];
@@ -96,8 +97,8 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
   }
 
   function exit() {
-    if (done) return router.back();
-    const go = () => router.back();
+    if (done) return goBack();
+    const go = () => goBack();
     if (Platform.OS === "web") { if (window.confirm(`${t("exitQuiz")}\n${t("exitQuizMsg")}`)) go(); }
     else Alert.alert(t("exitQuiz"), t("exitQuizMsg"), [{ text: t("cancel"), style: "cancel" }, { text: "OK", style: "destructive", onPress: go }]);
   }
@@ -182,7 +183,7 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
             </Card>
           );
         })}
-        <Button title={t("backHome")} onPress={() => router.back()} />
+        <Button title={t("backHome")} onPress={() => goBack()} />
       </Screen>
     );
   }

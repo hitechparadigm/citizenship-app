@@ -8,6 +8,7 @@ import { L } from "../src/i18n";
 import { ApiError, api } from "../src/lib/api";
 import { useApp } from "../src/store";
 import { useColors, radius, space } from "../src/theme";
+import { goBack } from "../src/lib/nav";
 
 type Msg = { role: "user" | "assistant"; text: string };
 type Allowance = { left: number; limit: number; per: "day" | "total"; premium: boolean };
@@ -62,7 +63,7 @@ export default function Coach() {
     <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1, backgroundColor: c.bg }}>
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, width: "100%", maxWidth: 720, alignSelf: "center" }}>
         <Row style={{ padding: space(4), paddingBottom: space(2) }}>
-          <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel={t("back")}><Text style={{ fontSize: 26, color: c.brand }}>‹</Text></Pressable>
+          <Pressable onPress={() => goBack()} hitSlop={12} accessibilityRole="button" accessibilityLabel={t("back")}><Text style={{ fontSize: 26, color: c.brand }}>‹</Text></Pressable>
           <H1 style={{ flex: 1, fontSize: 24 }}>💬 {t("coach")}</H1>
           {allow && <Text style={{ color: c.sub, fontSize: 13 }}>{allow.left} {allow.per === "day" ? t("coachLeftDay") : t("coachLeftFree")}</Text>}
         </Row>

@@ -6,6 +6,7 @@ import { useApp } from "../src/store";
 import { L } from "../src/i18n";
 import { useSpeech } from "../src/lib/speech";
 import { useColors, radius, space } from "../src/theme";
+import { goBack } from "../src/lib/nav";
 
 export default function Glossary() {
   const { content, premium, t, lang } = useApp();
@@ -28,7 +29,7 @@ export default function Glossary() {
 
   return (
     <Screen>
-      <Row><Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel={t("back")}><Text style={{ fontSize: 26, color: c.brand }}>‹</Text></Pressable><H1>{t("glossary")}</H1></Row>
+      <Row><Pressable onPress={() => goBack("/learn")} hitSlop={12} accessibilityRole="button" accessibilityLabel={t("back")}><Text style={{ fontSize: 26, color: c.brand }}>‹</Text></Pressable><H1>{t("glossary")}</H1></Row>
       <TextInput value={q} onChangeText={setQ} placeholder={t("search")} placeholderTextColor={c.sub} accessibilityLabel={t("search")}
         style={{ backgroundColor: c.card, borderRadius: radius.sm, borderWidth: 1, borderColor: c.border, padding: 12, fontSize: 16, color: c.text }} />
       {chapters.length > 1 && (

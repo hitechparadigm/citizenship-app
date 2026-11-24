@@ -1,4 +1,3 @@
-import { router } from "expo-router";
 import { useState } from "react";
 import { Linking, Pressable, Text, View } from "react-native";
 import { Card, H1, H2, P, Row, Screen } from "../src/components/ui";
@@ -6,6 +5,7 @@ import { PROVINCES } from "../src/data/provinces";
 import { L, localeTag } from "../src/i18n";
 import { useApp } from "../src/store";
 import { useColors, radius, space } from "../src/theme";
+import { goBack } from "../src/lib/nav";
 
 // House of Commons member search (by name, riding or postal code), in the user's language.
 const MP_SEARCH = { en: "https://www.ourcommons.ca/members/en", fr: "https://www.noscommunes.ca/members/fr" } as const;
@@ -28,7 +28,7 @@ export default function WhosWho() {
 
   return (
     <Screen>
-      <Row><Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel={t("back")}><Text style={{ fontSize: 26, color: c.brand }}>‹</Text></Pressable><H1>{t("whosWho")}</H1></Row>
+      <Row><Pressable onPress={() => goBack()} hitSlop={12} accessibilityRole="button" accessibilityLabel={t("back")}><Text style={{ fontSize: 26, color: c.brand }}>‹</Text></Pressable><H1>{t("whosWho")}</H1></Row>
       <P sub>{t("whosWhoDesc")}</P>
 
       <Card style={{ gap: space(1) }}>

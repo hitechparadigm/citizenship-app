@@ -6,6 +6,7 @@ import { Badge, Button, Card, H1, Markdown, P, Row, Screen } from "../../src/com
 import { L, localeTag } from "../../src/i18n";
 import { useApp } from "../../src/store";
 import { space, useColors } from "../../src/theme";
+import { goBack } from "../../src/lib/nav";
 
 
 export default function LessonScreen() {
@@ -16,14 +17,14 @@ export default function LessonScreen() {
   const lesson = content.lessons.find((l) => l.id === id);
   useEffect(() => () => { Speech.stop(); }, []);
 
-  if (!lesson) return <Screen><H1>404</H1><Button title={t("backHome")} onPress={() => router.back()} /></Screen>;
+  if (!lesson) return <Screen><H1>404</H1><Button title={t("backHome")} onPress={() => goBack("/learn")} /></Screen>;
   // Locked (free tier): show the opening of the lesson, then the offer, instead of a bare paywall.
   if ((!premium && !lesson.free) || lesson.locked) {
     const trialN = me ? me.trialDays ?? 0 : offer?.trialDays ?? 0;
     const pv = L(lesson.preview, lang);
     return (
       <Screen>
-        <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel="Back"><Text style={{ fontSize: 26, color: c.brand }}>‹</Text></Pressable>
+        <Pressable onPress={() => goBack("/learn")} hitSlop={12} accessibilityRole="button" accessibilityLabel="Back"><Text style={{ fontSize: 26, color: c.brand }}>‹</Text></Pressable>
         <H1>{L(lesson.title, lang)}</H1>
         {!!pv && <><P sub>{t("lessonPreviewNote")}</P><Markdown text={pv} /></>}
         <Card style={{ borderColor: c.brand, borderWidth: 1.5, gap: space(3) }}>
@@ -49,7 +50,7 @@ export default function LessonScreen() {
   return (
     <Screen>
       <Row style={{ justifyContent: "space-between" }}>
-        <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel="Back"><Text style={{ fontSize: 26, color: c.brand }}>‹</Text></Pressable>
+        <Pressable onPress={() => goBack("/learn")} hitSlop={12} accessibilityRole="button" accessibilityLabel="Back"><Text style={{ fontSize: 26, color: c.brand }}>‹</Text></Pressable>
         <Pressable onPress={listen} accessibilityRole="button" style={{ backgroundColor: c.good, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 8 }}>
           <Text style={{ color: "#fff", fontWeight: "700" }}>{speaking ? `■ ${t("stop")}` : `🔊 ${t("listen")}`}</Text>
         </Pressable>
