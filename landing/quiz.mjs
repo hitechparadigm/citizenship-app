@@ -299,7 +299,7 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
     if(n>=6){var cols=["#E8506A","#F6DE97","#FFFFFF","#D4AF5A"];for(var j=0;j<40;j++){var e=document.createElement("i");e.style.left=(Math.random()*100)+"%";e.style.background=cols[j%4];e.style.animationDelay=(Math.random()*.6)+"s";e.style.borderRadius=j%3?"2px":"50%";cf.appendChild(e)}}
     var u=encodeURIComponent(url), tx=encodeURIComponent(SHARE[n]);
     $("fbShare").href="https://www.facebook.com/sharer/sharer.php?u="+u;
-    $("waShare").href="https://wa.me/?text="+encodeURIComponent(SHARE[n]+" "+url);
+    $("waShare").href="https://api.whatsapp.com/send?text="+encodeURIComponent(SHARE[n]+" "+url);
     $("tgShare").href="https://t.me/share/url?url="+u+"&text="+tx;
     $("xShare").href="https://twitter.com/intent/tweet?text="+tx+"&url="+u;
     $("saveImg").href=T.img.replace("__N__",n);$("saveImg").setAttribute("download","true-north-pass-"+n+"-of-10.png");
