@@ -59,7 +59,7 @@ export function Badge({ text, tone = "brand" }: { text: string; tone?: "brand" |
   const c = useColors();
   const map = { brand: [c.brandSoft, c.brand], good: [c.goodSoft, c.good], bad: [c.badSoft, c.bad], gold: [c.brandSoft, c.gold] } as const;
   const [bg, fg] = map[tone];
-  return <View style={{ alignSelf: "flex-start", backgroundColor: bg, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }}><Text style={{ color: fg, fontSize: 12, fontWeight: "700" }}>{text}</Text></View>;
+  return <View style={{ alignSelf: "flex-start", backgroundColor: bg, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }}><Text style={{ color: fg, fontSize: 13, fontWeight: "700" }}>{text}</Text></View>;
 }
 
 export function Bar({ value, tone }: { value: number; tone?: string }) {
@@ -79,7 +79,7 @@ export function Ring({ pct, size = 96, label }: { pct: number; size?: number; la
     <View accessibilityLabel={`${label ?? ""} ${pct}%`}
       style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 8, borderColor: tone, backgroundColor: pct >= 75 ? c.goodSoft : c.brandSoft, alignItems: "center", justifyContent: "center" }}>
       <Text style={{ fontSize: size / 4, fontWeight: "800", color: c.text }}>{pct}%</Text>
-      {label ? <Text style={{ fontSize: 11, color: c.sub }}>{label}</Text> : null}
+      {label ? <Text style={{ fontSize: 13, color: c.sub }}>{label}</Text> : null}
     </View>
   );
 }

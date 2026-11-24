@@ -107,7 +107,7 @@ export default function Coach() {
               <Button title={t("send")} onPress={() => send()} disabled={!input.trim() || busy || !!out} style={{ paddingHorizontal: space(4) }} />
             </Row>
           )}
-          <Text style={{ color: c.sub, fontSize: 11, textAlign: "center" }}>{t("coachDisclaimer")}</Text>
+          <Text style={{ color: c.sub, fontSize: 13, textAlign: "center" }}>{t("coachDisclaimer")}</Text>
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>

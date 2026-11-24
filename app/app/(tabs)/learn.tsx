@@ -22,7 +22,7 @@ export default function Learn() {
             <Row>
               <Text style={{ fontSize: 28 }}>{ch.icon ?? "📘"}</Text>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 13, color: c.sub, fontWeight: "600" }}>{ch.order}</Text>
+                <Text style={{ fontSize: 14, color: c.sub, fontWeight: "600" }}>{t("chapterWord")} {ch.order}</Text>
                 <Text style={{ fontSize: 18, fontWeight: "700", color: c.text }}>{L(ch.title, lang)}</Text>
               </View>
             </Row>

@@ -120,7 +120,7 @@ export default function Premium() {
           {(offer?.methods?.paypal ?? true) && <Button kind={(offer?.methods?.card ?? true) ? "secondary" : "primary"} title={t("payPaypal")} loading={busy === "paypal"} onPress={() => run("paypal", () => pay("paypal"))} />}
           {offer?.methods && !offer.methods.card && !offer.methods.paypal
             ? <P sub style={{ textAlign: "center" }}>{t("payComingSoon")}</P>
-            : <P sub style={{ textAlign: "center", fontSize: 12 }}>{t("secureCheckout")}</P>}
+            : <P sub style={{ textAlign: "center", fontSize: 13 }}>{t("secureCheckout")}</P>}
         </>
       ) : (
         <>

@@ -50,6 +50,8 @@ export interface Progress {
 export interface Settings {
   lang: "auto" | "en" | "fr" | "uk";   // "auto" = follow the phone/browser language
   theme: "system" | "light" | "dark";
+  /** Text and UI size on the web (phones follow the system text size). */
+  textSize?: "m" | "l" | "xl";
   testDate?: string;      // ISO date
   reminderHour?: number;  // 0-23, undefined = off
   onboarded?: boolean;    // first-run setup finished or skipped

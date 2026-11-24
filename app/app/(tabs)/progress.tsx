@@ -39,7 +39,7 @@ export default function ProgressScreen() {
           {[[exams.length, t("attempts")], [`${avg}%`, t("avgScore")], [passed, t("passedTests")]].map(([v, l]) => (
             <View key={String(l)} style={{ alignItems: "center" }}>
               <Text style={{ fontSize: 22, fontWeight: "800", color: c.text }}>{v}</Text>
-              <Text style={{ fontSize: 12, color: c.sub }}>{l}</Text>
+              <Text style={{ fontSize: 13, color: c.sub }}>{l}</Text>
             </View>
           ))}
         </Row>

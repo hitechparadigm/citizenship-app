@@ -34,10 +34,10 @@ export function Ring({ value, size = 140 }: { value: number; size?: number }) {
     <View accessible accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: value }} style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}>
       <Svg width={size} height={size} viewBox="0 0 148 148" style={{ position: "absolute" }}>
         <Circle cx={74} cy={74} r={r} fill="none" stroke={c.border} strokeWidth={14} />
-        <Circle cx={74} cy={74} r={r} fill="none" stroke={c.brand} strokeWidth={14} strokeLinecap="round"
-          strokeDasharray={`${(len * Math.min(100, Math.max(0, value))) / 100} ${len}`} transform="rotate(-90 74 74)" />
-        {/* the 75% pass mark */}
-        <Line x1={2} y1={74} x2={20} y2={74} stroke={c.text} strokeWidth={3} />
+        {value > 0 && <Circle cx={74} cy={74} r={r} fill="none" stroke={c.brand} strokeWidth={14} strokeLinecap="round"
+          strokeDasharray={`${(len * Math.min(100, value)) / 100} ${len}`} transform="rotate(-90 74 74)" />}
+        {/* the 75% pass mark: a notch across the track at 9 o'clock */}
+        <Line x1={6} y1={74} x2={22} y2={74} stroke={c.text} strokeWidth={3} strokeLinecap="round" />
       </Svg>
       <Text style={{ fontSize: size * 0.23, fontWeight: "900", color: c.text }}>{value}%</Text>
     </View>
@@ -49,7 +49,7 @@ function Stat({ big, of, label }: { big: string | number; of?: string | number; 
   return (
     <View style={{ flexGrow: 1, flexBasis: 110 }}>
       <Text style={{ fontSize: 22, fontWeight: "800", color: c.text }}>{big}{of !== undefined && <Text style={{ fontSize: 14, color: c.sub, fontWeight: "600" }}> / {of}</Text>}</Text>
-      <Text style={{ fontSize: 13, color: c.sub }}>{label}</Text>
+      <Text style={{ fontSize: 14, color: c.sub }}>{label}</Text>
     </View>
   );
 }

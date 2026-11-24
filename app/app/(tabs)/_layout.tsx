@@ -1,24 +1,31 @@
 import { Tabs, router } from "expo-router";
 import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import { Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { LangToggle } from "../../src/components/ui";
 import { localeTag } from "../../src/i18n";
 import { useApp } from "../../src/store";
 import { gradientStyle, useColors, radius, space } from "../../src/theme";
 
-const GLYPH: Record<string, string> = { index: "⌂", learn: "📖", tests: "✓", progress: "📈", settings: "⚙︎" };
-const icon = (glyph: string) => ({ color }: { color: string }) => <Text style={{ fontSize: 20, color }}>{glyph}</Text>;
+type IconName = keyof typeof Ionicons.glyphMap;
+const ICON: Record<string, [IconName, IconName]> = {
+  index: ["home-outline", "home"], learn: ["book-outline", "book"], tests: ["checkbox-outline", "checkbox"],
+  progress: ["stats-chart-outline", "stats-chart"], settings: ["settings-outline", "settings"],
+  glossary: ["text-outline", "text"], coach: ["chatbubble-ellipses-outline", "chatbubble-ellipses"], whoswho: ["business-outline", "business"],
+};
+const icon = (name: string) => ({ color, focused, size }: { color: string; focused: boolean; size: number }) =>
+  <Ionicons name={ICON[name][focused ? 1 : 0]} size={Math.max(24, size)} color={color} />;
 /** Wide screens (laptops, tablets in landscape) get a sidebar instead of bottom tabs. */
 const WIDE = 900;
 
-function NavItem({ label, glyph, active, onPress }: { label: string; glyph: string; active?: boolean; onPress: () => void }) {
+function NavItem({ label, name, active, onPress }: { label: string; name: string; active?: boolean; onPress: () => void }) {
   const c = useColors();
   return (
     <Pressable accessibilityRole="link" accessibilityState={{ selected: !!active }} onPress={onPress}
       style={({ hovered }: any) => ({ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 11, paddingHorizontal: 12, borderRadius: 10,
         backgroundColor: active ? c.brandSoft : hovered ? c.bg : "transparent" })}>
-      <Text style={{ width: 22, textAlign: "center", fontSize: 18, color: active ? c.brand : c.sub }}>{glyph}</Text>
-      <Text style={{ fontSize: 15, fontWeight: active ? "800" : "500", color: active ? c.brand : c.text }}>{label}</Text>
+      <Ionicons name={ICON[name]?.[active ? 1 : 0] ?? "ellipse-outline"} size={22} color={active ? c.brand : c.sub} />
+      <Text style={{ fontSize: 16, fontWeight: active ? "800" : "500", color: active ? c.brand : c.text }}>{label}</Text>
     </Pressable>
   );
 }
@@ -34,18 +41,18 @@ function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
           <Text style={{ fontSize: 24 }}>🍁</Text>
           <View>
             <Text style={{ fontSize: 17, fontWeight: "800", color: c.text }}>True North Pass</Text>
-            <Text style={{ fontSize: 12.5, fontWeight: "600", color: c.sub }}>{lang === "fr" ? "Préparation à la citoyenneté" : "Citizenship Test Prep"}</Text>
+            <Text style={{ fontSize: 13, fontWeight: "600", color: c.sub }}>{lang === "fr" ? "Préparation à la citoyenneté" : "Citizenship Test Prep"}</Text>
           </View>
         </Pressable>
         <View accessibilityRole="menu" style={{ gap: 2 }}>
           {state.routes.map((route, i) => (
-            <NavItem key={route.key} label={String(descriptors[route.key].options.title ?? route.name)} glyph={GLYPH[route.name] ?? "•"}
+            <NavItem key={route.key} label={String(descriptors[route.key].options.title ?? route.name)} name={route.name}
               active={state.index === i} onPress={() => navigation.navigate(route.name)} />
           ))}
           <View style={{ height: 1, backgroundColor: c.border, marginVertical: space(2) }} />
-          <NavItem label={t("glossary")} glyph="🔤" onPress={() => router.push("/glossary")} />
-          <NavItem label={t("coach")} glyph="💬" onPress={() => router.push("/coach")} />
-          <NavItem label={t("whosWho")} glyph="🏛️" onPress={() => router.push("/whoswho")} />
+          <NavItem label={t("glossary")} name="glossary" onPress={() => router.push("/glossary")} />
+          <NavItem label={t("coach")} name="coach" onPress={() => router.push("/coach")} />
+          <NavItem label={t("whosWho")} name="whoswho" onPress={() => router.push("/whoswho")} />
         </View>
         <View style={{ marginTop: "auto", gap: space(3) }}>
           {premium ? (
@@ -79,14 +86,15 @@ export default function TabsLayout() {
         tabBarPosition: wide ? "left" : "bottom",
         tabBarActiveTintColor: c.brand,
         tabBarInactiveTintColor: c.sub,
-        tabBarStyle: { backgroundColor: c.card, borderTopColor: c.border, height: 64, paddingTop: 6, paddingBottom: 8 },
-        tabBarLabelStyle: { fontSize: 12, fontWeight: "600" },
+        tabBarStyle: { backgroundColor: c.card, borderTopColor: c.border, height: 72, paddingTop: 8, paddingBottom: 10 },
+        tabBarLabelStyle: { fontSize: 13, fontWeight: "700", marginTop: 2 },
+        tabBarItemStyle: { minHeight: 48 },
       }}>
-      <Tabs.Screen name="index" options={{ title: t("home"), tabBarIcon: icon(GLYPH.index) }} />
-      <Tabs.Screen name="learn" options={{ title: t("learn"), tabBarIcon: icon(GLYPH.learn) }} />
-      <Tabs.Screen name="tests" options={{ title: t("tests"), tabBarIcon: icon(GLYPH.tests) }} />
-      <Tabs.Screen name="progress" options={{ title: t("progress"), tabBarIcon: icon(GLYPH.progress) }} />
-      <Tabs.Screen name="settings" options={{ title: t("settings"), tabBarIcon: icon(GLYPH.settings) }} />
+      <Tabs.Screen name="index" options={{ title: t("home"), tabBarIcon: icon("index") }} />
+      <Tabs.Screen name="learn" options={{ title: t("learn"), tabBarIcon: icon("learn") }} />
+      <Tabs.Screen name="tests" options={{ title: t("tests"), tabBarIcon: icon("tests") }} />
+      <Tabs.Screen name="progress" options={{ title: t("progress"), tabBarIcon: icon("progress") }} />
+      <Tabs.Screen name="settings" options={{ title: t("settings"), tabBarIcon: icon("settings") }} />
     </Tabs>
   );
 }

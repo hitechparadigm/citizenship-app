@@ -56,6 +56,10 @@ export default function SettingsScreen() {
         <Segmented value={settings.lang} options={[{ v: "auto" as const, label: t("auto") }, ...languages.map((l) => ({ v: l.code, label: l.label }))]} onChange={(lang) => setSettings({ lang })} />
         <H2>{t("theme")}</H2>
         <Segmented value={settings.theme} options={[{ v: "system", label: t("system") }, { v: "light", label: t("light") }, { v: "dark", label: t("dark") }]} onChange={(theme) => setSettings({ theme })} />
+        <H2>{t("textSize")}</H2>
+        {Platform.OS === "web"
+          ? <Segmented value={settings.textSize ?? "m"} options={[{ v: "m", label: "A" }, { v: "l", label: "A+" }, { v: "xl", label: "A++" }]} onChange={(textSize) => setSettings({ textSize })} />
+          : <P sub>{t("textSizeNative")}</P>}
       </Card>
 
       <Card style={{ gap: space(3) }}>
@@ -112,8 +116,8 @@ export default function SettingsScreen() {
       {premium && <Button kind="ghost" title={t("resetProgress")} onPress={() => confirm(t("resetProgress"), t("resetConfirm"), resetProgress)} />}
 
       <View style={{ gap: space(1) }}>
-        <P sub style={{ fontSize: 12, textAlign: "center" }}>{t("disclaimer")}</P>
-        <P sub style={{ fontSize: 12, textAlign: "center" }}>{t("originalWork")}</P>
+        <P sub style={{ fontSize: 13, textAlign: "center" }}>{t("disclaimer")}</P>
+        <P sub style={{ fontSize: 13, textAlign: "center" }}>{t("originalWork")}</P>
         {!!config.webUrl && (
           <Row style={{ justifyContent: "center", gap: space(4) }}>
             <Text style={{ color: c.brand, fontSize: 13 }} accessibilityRole="link" onPress={() => Linking.openURL(`${config.webUrl}${lang === "fr" ? "/fr/confidentialite/" : "/privacy/"}`)}>{t("privacy")}</Text>

@@ -67,6 +67,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   // Web: keep <html lang> in sync (screen readers, browser translation prompts, SEO).
   useEffect(() => { if (Platform.OS === "web" && typeof document !== "undefined") document.documentElement.lang = localeTag(lang); }, [lang]);
+  // Web: enlarge the whole interface (text, buttons, spacing) in one step. Phones use the system text size.
+  useEffect(() => {
+    if (Platform.OS !== "web" || typeof document === "undefined") return;
+    const z = { m: 1, l: 1.15, xl: 1.3 }[settings.textSize ?? "m"];
+    (document.documentElement.style as any).zoom = z === 1 ? "" : String(z);
+  }, [settings.textSize]);
 
   const refreshMe = useCallback(async (): Promise<Me | null> => {
     if (demoMode) return null;

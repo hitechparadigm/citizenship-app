@@ -60,6 +60,7 @@ export default function Home() {
 
   const total = content.counts?.questions ?? content.questions.length;
   const streak = settings.streak && settings.streak.last >= today(new Date(Date.now() - 86_400_000)) ? settings.streak.count : 0;
+  const fl = wide ? { flex: 1 } : undefined; // cards fill their grid cell on wide screens only
   const pair = (a: ReactNode, b: ReactNode, ratio: [number, number] = [1, 1]) => wide
     ? <Row style={{ alignItems: "stretch", gap: space(4) }}><View style={{ flex: ratio[0] }}>{a}</View><View style={{ flex: ratio[1], gap: space(4) }}>{b}</View></Row>
     : <>{a}{b}</>;
@@ -87,8 +88,8 @@ export default function Home() {
 
       {premium ? (
         <>
-          {pair(<ReadinessCard style={{ flex: 1 }} />, <CountdownCard style={{ flex: 1 }} />, [2, 1])}
-          {pair(<StudyNextCard style={{ flex: 1 }} />, <ExamCard style={{ flex: 1 }} />)}
+          {pair(<ReadinessCard style={fl} />, <CountdownCard style={fl} />, [2, 1])}
+          {pair(<StudyNextCard style={fl} />, <ExamCard style={fl} />)}
           {wide
             ? pair(<ChaptersCard />, <><DailyCard /><MilestonesCard /></>, [2, 1])
             : <><ChaptersCard limit={5} /><MilestonesCard /><DailyCard /></>}
@@ -96,12 +97,12 @@ export default function Home() {
       ) : (
         <>
           {pair(
-            <Card style={{ gap: space(2), flex: 1 }}>
+            <Card style={{ gap: space(2), ...fl }}>
               <H2>{t("readiness")}</H2>
               <P sub>{t("trackTeaser")}</P>
               <Button title={t("unlock")} onPress={() => router.push("/premium")} style={{ alignSelf: "flex-start" }} />
             </Card>,
-            <CountdownCard style={{ flex: 1 }} />, [2, 1])}
+            <CountdownCard style={fl} />, [2, 1])}
           <DailyCard />
         </>
       )}
@@ -151,7 +152,7 @@ export default function Home() {
         </Card>
       )}
 
-      <P sub style={{ fontSize: 12, textAlign: "center" }}>{t("disclaimer")}</P>
+      <P sub style={{ fontSize: 13, textAlign: "center" }}>{t("disclaimer")}</P>
     </Screen>
   );
 }
