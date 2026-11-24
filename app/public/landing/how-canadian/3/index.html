@@ -29,8 +29,19 @@
   --maple:#A8172F; --maple-deep:#8C1227; --maple-hi:#E8506A; --maple-soft:rgba(232,80,106,.16); --maple-grad:linear-gradient(135deg,#BC1C38,#760F24);
   --gold:#E6C470; --aurora:#3FC1A5; --pass:#4CC38A; --pass-soft:rgba(76,195,138,.15);
   --f:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --fd:"Archivo Black","DM Sans",system-ui,sans-serif;
+  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.35); --quiet-bg:rgba(255,255,255,.04); --quiet-ring:rgba(255,255,255,.22); --plan-p:linear-gradient(180deg,rgba(232,80,106,.14),rgba(232,80,106,.06));
   color-scheme:dark;
 }
+/* daylight: the reading sections between the night hero and the night finale */
+.day{--ink:#14213A; --slate:#4E5A6D; --paper:#FFFFFF; --paper-2:#F2F5F9; --frost:rgba(20,33,58,.13); --line:rgba(20,33,58,.10); --line-strong:rgba(20,33,58,.55);
+  --maple-hi:#B81B3B; --maple-soft:#FBE9EC; --gold:#8C6210; --pass:#1E7F52; --pass-soft:#E3F2EA; --quiet-bg:#FFFFFF; --quiet-ring:rgba(20,33,58,.2); --plan-p:#FDF3F5;
+  color:var(--ink);background:#F4F7FA;color-scheme:light}
+section.day.band{background:#E8EEF4;border-color:rgba(20,33,58,.06)}
+/* one night band mid-page, for the made-in-Canada statement */
+.nightband{background:radial-gradient(700px 420px at 12% 0,rgba(63,193,165,.12),transparent 65%),radial-gradient(700px 420px at 95% 100%,rgba(232,80,106,.16),transparent 65%),linear-gradient(180deg,#0B1729,#0D1C35);color:var(--ink)}
+.day .facts dt{color:var(--ink)}
+.day .stamp{background:#FFF6DF;border-color:#E9C46A}
+.day .pillars li{box-shadow:0 1px 2px rgba(20,33,58,.06)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.6 var(--f);font-kerning:normal;-webkit-font-smoothing:antialiased}
@@ -67,8 +78,8 @@ header .btn{white-space:nowrap}
 .btn:hover{background:var(--maple-deep)}
 .btn.small{min-height:40px;padding:0 16px;font-size:15px;border-radius:10px}
 .btn:not(.quiet):not(.small){box-shadow:0 12px 28px -12px rgba(232,80,106,.65)}
-.btn.quiet{background:rgba(255,255,255,.04);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
-.btn.quiet:hover{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.quiet{background:var(--quiet-bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--quiet-ring)}
+.btn.quiet:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 
 /* hero */
 /* the page opens on a northern night: the Canada outline in faint white, a maple glow and a trace of aurora */
@@ -123,7 +134,7 @@ h2{font-family:var(--fd);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-h
 .test{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;margin:0}
 .facts div{border-top:2px solid var(--ink);padding-top:12px}
-.facts div{border-top-color:rgba(255,255,255,.35)}
+.facts div{border-top-color:var(--line-strong)}
 .facts dt{font-family:var(--fd);font-weight:400;font-size:44px;line-height:1;letter-spacing:-.02em;color:#fff}
 .facts dd{margin:8px 0 0;color:var(--slate)}
 .grid20{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:440px}
@@ -138,19 +149,19 @@ h2{font-family:var(--fd);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-h
 .steps li:before{counter-increment:st;content:counter(st);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;
   display:grid;place-items:center;background:var(--maple);color:#fff;font-weight:800;font-size:20px}
 .steps li:before{background:var(--maple-grad);box-shadow:0 0 0 6px rgba(232,80,106,.12)}
-.steps li:not(:last-child):after{content:"";position:absolute;top:22px;left:56px;right:-20px;height:2px;background:linear-gradient(90deg,rgba(232,80,106,.5),rgba(255,255,255,.08))}
+.steps li:not(:last-child):after{content:"";position:absolute;top:22px;left:56px;right:-20px;height:2px;background:linear-gradient(90deg,rgba(232,80,106,.55),var(--line))}
 .steps h3{margin:0 0 8px;font-size:22px;font-weight:800;letter-spacing:-.01em}
 .steps p{margin:0;color:var(--slate)}
 
 /* plans */
-.plans{width:100%;border-collapse:collapse;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.plans{width:100%;border-collapse:collapse;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--frost)}
 .plans th,.plans td{padding:18px 22px;text-align:left;vertical-align:top;border-bottom:1px solid var(--frost)}
-.plans thead th{vertical-align:bottom;border-bottom:2px solid rgba(255,255,255,.35)}
-.plans thead td{width:24%;border-bottom:2px solid rgba(255,255,255,.35)}
+.plans thead th{vertical-align:bottom;border-bottom:2px solid var(--line-strong)}
+.plans thead td{width:24%;border-bottom:2px solid var(--line-strong)}
 .plans thead th:nth-child(2){width:30%}
 .plans tbody th{font-weight:700}
 .plans tbody tr:last-child>*{border-bottom:0}
-.plans .col-p{background:linear-gradient(180deg,rgba(232,80,106,.14),rgba(232,80,106,.06))}
+.plans .col-p{background:var(--plan-p)}
 .plan-name{font-weight:800;font-size:20px}
 .plan-price{display:block;margin-top:4px;font-family:var(--fd);font-weight:400;font-size:32px;letter-spacing:-.01em;line-height:1.1}
 .plan-price s{font-size:18px;font-weight:500;color:var(--slate);margin-left:6px}
@@ -184,7 +195,7 @@ h2{font-family:var(--fd);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-h
 .home .stamp{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(230,196,112,.1);border:1px solid rgba(230,196,112,.35);color:var(--gold);font-weight:700}
 .home .stamp svg{width:22px;height:22px;color:var(--maple-hi)}
 .pillars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0;padding:0;list-style:none}
-.pillars li{background:var(--paper);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px}
+.pillars li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
 .pillars h3{margin:0 0 6px;font-size:19px;font-weight:700;display:flex;align-items:flex-start;gap:10px;line-height:1.3}
 .pillars h3 svg{width:22px;height:22px;flex:none;color:var(--gold);margin-top:1px}
 .pillars p{margin:0;color:var(--slate);font-size:16px}

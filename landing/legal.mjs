@@ -176,7 +176,7 @@ export function legalPages({ S, CSS, esc, leaf, appUrl }) {
   <a class="brand" href="${t.path}">${leaf}<span class="bt"><b>${t.brand}</b><small>${t.tagShort ?? t.tag}</small></span></a>
   <nav><a class="lang" href="${O[key]}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a></nav>
 </div></header>
-<main id="main"><div class="wrap"><article class="legal">
+<main id="main" class="day"><div class="wrap"><article class="legal">
   <h1>${esc(title)}</h1>
   <p class="date">${L.updated} : ${date}</p>
   ${sections.map(([h, ps]) => `<h2>${esc(h)}</h2>${ps.map((p) => `<p>${p}</p>`).join("")}`).join("\n  ")}
