@@ -9,6 +9,7 @@ import { ChaptersCard, CountdownCard, ExamCard, MilestonesCard, ReadinessCard, S
 import { L } from "../../src/i18n";
 import { SMART_MIN_ANSWERS, answeredCount, chapterMastery, dailyQuestion, readiness, today, weakChapters } from "../../src/lib/quiz";
 import { useApp } from "../../src/store";
+import { demoMode } from "../../src/config";
 import { useColors, radius, space } from "../../src/theme";
 
 /** Question of the day — free for everyone, one per day, with a streak. */
@@ -119,6 +120,11 @@ export default function Home() {
         </View>
         <Row style={{ gap: space(2) }}>
           {streak > 0 && <View style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: c.goldSoft }}><Text style={{ color: c.gold, fontWeight: "800" }}>🔥 {streak} {t("dayStreak")}</Text></View>}
+          {!wide && !me && !demoMode && (
+            <Pressable accessibilityRole="button" onPress={() => router.push("/signin")} style={{ paddingHorizontal: 14, paddingVertical: 8, minHeight: 40, justifyContent: "center", borderRadius: 999, borderWidth: 1.5, borderColor: c.border }}>
+              <Text style={{ color: c.text, fontWeight: "700" }}>{t("signIn")}</Text>
+            </Pressable>
+          )}
           {!wide && <LangToggle />}
         </Row>
       </Row>

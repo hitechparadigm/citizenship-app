@@ -6,6 +6,8 @@ import { readFileSync } from "node:fs";
 const BRAND = JSON.parse(readFileSync(new URL("../app/src/brand.json", import.meta.url), "utf8")).brand;
 
 // Canada outline for the result card (Lambert conformal conic, as in og-quiz.py).
+// PROJECT(lon, lat) places a point in the same 700×560 frame (used for the Montreal marker on the home page).
+export let PROJECT = () => [0, 0];
 export const MAP = (() => {
   const polys = JSON.parse(readFileSync(new URL("./canada.geo.json", import.meta.url), "utf8")).features[0].geometry.coordinates;
   const rad = (d) => (d * Math.PI) / 180, [p1, p2, l0, f0] = [49, 77, -96, 49].map(rad);
@@ -14,6 +16,7 @@ export const MAP = (() => {
   const rings = polys.map((poly) => poly[0].map(([lo, la]) => { const r = rho(rad(la)), t = n * (rad(lo) - l0); return [r * Math.sin(t), -(r0 - r * Math.cos(t))]; }));
   const xs = rings.flat().map((p) => p[0]), ys = rings.flat().map((p) => p[1]);
   const x0 = Math.min(...xs), y0 = Math.min(...ys), k = Math.min(700 / (Math.max(...xs) - x0), 560 / (Math.max(...ys) - y0));
+  PROJECT = (lo, la) => { const r = rho(rad(la)), t = n * (rad(lo) - l0), x = r * Math.sin(t), y = -(r0 - r * Math.cos(t)); return [+((x - x0) * k).toFixed(1), +((y - y0) * k).toFixed(1)]; };
   return rings.map((r) => "M" + r.map(([x, y]) => `${((x - x0) * k).toFixed(1)},${((y - y0) * k).toFixed(1)}`).join("L") + "Z").join("");
 })();
 

@@ -41,20 +41,17 @@
 /* ice sections: a faint surveyor's dot grid over a cool gradient */
 section.day.band{border-color:rgba(20,33,58,.06);
   background:radial-gradient(rgba(20,33,58,.09) 1px,transparent 1.3px) 0 0/24px 24px,radial-gradient(700px 400px at 100% 0,rgba(63,193,165,.10),transparent 62%),linear-gradient(180deg,#EEF3F8,#E3EAF2)}
-/* where night meets day, the snowfield rises in a gentle curve (and the finale's night sky curves back down) */
-section.rise{position:relative}
-section.rise::before{content:"";position:absolute;left:-10%;right:-10%;top:-56px;height:57px;border-radius:50%/100% 100% 0 0;background:var(--rise,#FFFFFF);pointer-events:none}
-section.rise>.wrap{position:relative}
-section.day.band.rise{--rise:#EEF3F8}
-.final,.nightband{position:relative}
-.final>.wrap,.nightband>.wrap{position:relative}
-.final::before,.nightband::before{content:"";position:absolute;left:-10%;right:-10%;top:-56px;height:57px;border-radius:50%/100% 100% 0 0;background:#0B1729;pointer-events:none}
+/* where night meets day: a straight edge with a fine maple-to-gold line */
+.nightband,.final{position:relative}
+.nightband>.wrap,.final>.wrap{position:relative}
+.nightband::before,.nightband::after,.final::before{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,80,106,.7) 30%,rgba(230,196,112,.8) 70%,transparent);pointer-events:none}
+.nightband::before,.final::before{top:0}.nightband::after{bottom:0}
 /* the Canada outline again, in faint navy, behind the chapter list */
 .covmap{position:relative;overflow:hidden}
-.covmap .ghost{position:absolute;right:-8%;bottom:-12%;width:min(760px,70vw);height:auto;fill:rgba(20,33,58,.025);stroke:rgba(20,33,58,.10);stroke-width:1.3;stroke-linejoin:round;pointer-events:none}
+.covmap .ghost{position:absolute;right:max(-8%,calc(50% - 560px - 220px));bottom:-12%;width:min(720px,66vw);height:auto;fill:rgba(20,33,58,.025);stroke:rgba(20,33,58,.10);stroke-width:1.3;stroke-linejoin:round;pointer-events:none}
 .covmap>.wrap{position:relative}
 /* one night band mid-page, for the made-in-Canada statement */
-.nightband{background:radial-gradient(700px 420px at 12% 0,rgba(63,193,165,.12),transparent 65%),radial-gradient(700px 420px at 95% 100%,rgba(232,80,106,.16),transparent 65%),linear-gradient(180deg,#0B1729,#0D1C35);color:var(--ink)}
+.nightband{background:radial-gradient(520px 300px at 18% 45%,rgba(63,193,165,.10),transparent 70%),radial-gradient(560px 320px at 85% 60%,rgba(232,80,106,.12),transparent 70%),linear-gradient(180deg,#0B1729,#0D1C35);color:var(--ink)}
 .day .facts dt{color:var(--ink)}
 .day .stamp{background:#FFF6DF;border-color:#E9C46A}
 .day .pillars li{box-shadow:0 1px 2px rgba(20,33,58,.06)}
@@ -86,7 +83,11 @@ header .wrap{display:flex;align-items:center;gap:16px}
 header nav{margin-left:auto;display:flex;align-items:center;gap:6px}
 header .btn{white-space:nowrap}
 @media (max-width:520px){header .wrap{gap:8px}.brand .bt small{font-size:12px}.brand b{white-space:nowrap}header .btn.small{display:none}.lang{padding:8px 6px}}
-.lang{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--slate)}
+.lang{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--slate);white-space:nowrap}
+.lang.signin{color:var(--ink);font-weight:700}
+.lang .short{display:none}
+@media (max-width:520px){.lang .full{display:none}.lang .short{display:inline}}
+@media (max-width:400px){header .wrap{gap:4px}.brand{gap:8px;font-size:16px}.brand svg{width:22px;height:22px}.brand .bt small{font-size:11px}.lang{padding:8px 4px}}
 .lang:hover{color:var(--ink);background:rgba(255,255,255,.07)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:0;
   background:var(--maple);color:#fff;font:700 17px/1 var(--f);text-decoration:none;cursor:pointer}
@@ -100,7 +101,7 @@ header .btn{white-space:nowrap}
 /* hero */
 /* the page opens on a northern night: the Canada outline in faint white, a maple glow and a trace of aurora */
 body{position:relative;overflow-x:hidden;background:radial-gradient(900px 520px at 88% 0,rgba(232,80,106,.20),transparent 62%) no-repeat,radial-gradient(760px 460px at 4% 160px,rgba(63,193,165,.11),transparent 60%) no-repeat,linear-gradient(180deg,#0D1C35 0,var(--night) 960px) no-repeat,var(--night)}
-.topmap{position:absolute;right:-4%;top:60px;width:min(940px,78vw);height:auto;fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.15);stroke-width:1.2;stroke-linejoin:round;pointer-events:none;z-index:0}
+.topmap{position:absolute;right:max(-4%,calc(50% - 560px - 160px));top:60px;width:min(940px,78vw);height:auto;fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.15);stroke-width:1.2;stroke-linejoin:round;pointer-events:none;z-index:0}
 header,main,footer,.sale{position:relative;z-index:1}
 .hero{padding:40px 0 96px}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
@@ -193,6 +194,8 @@ h2{font-family:var(--fd);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-h
 .chapters .ic{margin-left:auto;font-size:22px}
 
 /* faq */
+.faqgrid{display:grid;grid-template-columns:.8fr 1.6fr;gap:64px;align-items:start}
+.faqgrid h2{position:sticky;top:32px}
 .faq{max-width:760px}
 .faq details{border-bottom:1px solid var(--frost)}
 .faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:19px;position:relative}
@@ -201,7 +204,7 @@ h2{font-family:var(--fd);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-h
 .faq details[open] summary:after{content:"–"}
 .faq p{margin:0 0 22px;color:var(--slate);max-width:40em}
 
-.final{background:radial-gradient(700px 360px at 50% 110%,rgba(232,80,106,.28),transparent 70%),linear-gradient(180deg,#0B1729,#0D1C35);color:#fff;text-align:center;border-top:1px solid rgba(255,255,255,.06)}
+.final{background:radial-gradient(560px 240px at 50% 62%,rgba(232,80,106,.24),transparent 72%),linear-gradient(180deg,#0B1729,#0D1C35);color:#fff;text-align:center;border-top:1px solid rgba(255,255,255,.06)}
 .final h2{margin-inline:auto}
 .final p{color:var(--slate);font-size:19px;margin:0 0 32px}
 
@@ -216,6 +219,16 @@ h2{font-family:var(--fd);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-h
 .pillars h3 svg{width:22px;height:22px;flex:none;color:var(--gold);margin-top:1px}
 .pillars p{margin:0;color:var(--slate);font-size:16px}
 .home .fine{margin:18px 0 0;font-size:14px;color:var(--slate)}
+.datamap{position:relative;margin:32px 0 0;max-width:330px}
+.datamap svg{width:100%;height:auto;display:block;overflow:visible}
+.datamap .land{fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.32);stroke-width:1.3;stroke-linejoin:round}
+.datamap .pin{fill:var(--gold)}
+.datamap .halo{fill:none;stroke:var(--gold);stroke-width:2;opacity:.55;transform-origin:var(--px) var(--py);transform-box:view-box}
+.datamap figcaption{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--slate)}
+.datamap figcaption b{color:var(--ink);font-weight:700}
+.datamap figcaption i{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+@media (prefers-reduced-motion:no-preference){.datamap .halo{animation:ping 2.4s ease-out infinite}}
+@keyframes ping{0%{transform:scale(.4);opacity:.8}100%{transform:scale(2.4);opacity:0}}
 
 footer{padding:40px 0 56px;font-size:15px;color:var(--slate);border-top:1px solid rgba(255,255,255,.06)}
 footer .made{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600}
@@ -226,9 +239,9 @@ footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
 
 @media (max-width:900px){
   .hero{padding:20px 0 64px}
-  .hero .wrap,.test,.home{grid-template-columns:1fr;gap:40px}
+  .hero .wrap,.test,.home,.faqgrid{grid-template-columns:1fr;gap:40px}
+  .faqgrid{gap:8px}.faqgrid h2{position:static}
   .topmap{right:-35%;top:90px;width:160vw;opacity:.6}
-  section.rise::before,.final::before,.nightband::before{top:-28px;height:29px;left:-25%;right:-25%}
   section{padding:64px 0}
   .chapters{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:28px}
@@ -267,7 +280,8 @@ footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
     <nav>
       <a class="lang qa" href="/fr/questions-pratique/">Questions d’entraînement</a>
       <a class="lang qa" href="/fr/quiz-canadien/">Quiz canadien</a>
-      <a class="lang" href="/" hreflang="en" lang="en">English</a>
+      <a class="lang" href="/" hreflang="en" lang="en" aria-label="English"><span class="full">English</span><span class="short" aria-hidden="true">EN</span></a>
+      <a class="lang signin" href="/signin?app=1&lang=fr">Connexion</a>
       <a class="btn small open" href="/?app=1&lang=fr">Ouvrir l’application</a>
     </nav>
   </div>
@@ -296,7 +310,7 @@ footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
   </div>
 </div>
 
-<section class="day band rise" aria-labelledby="h-test">
+<section class="day band" aria-labelledby="h-test">
   <div class="wrap test">
     <div>
       <h2 id="h-test">Sachez à quoi vous attendre</h2>
@@ -324,6 +338,14 @@ footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
       <h2 id="h-home">Fait au Canada. Vos données restent ici.</h2>
       <p class="sub">Conçu au Canada, par des Canadiens, pour les futurs Canadiens.</p>
       <p class="stamp"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon fill="currentColor" points="32,2 35,10 40,8 38,21 46,13 48,17 57,15 53,26 60,29 46,39 48,44 34,41.5 33.3,58 30.700000000000003,58 30,41.5 16,44 18,39 4,29 11,26 7,15 16,17 18,13 26,21 24,8 29,10"/></svg>Conçu et hébergé au Canada</p>
+      <figure class="datamap">
+        <svg viewBox="0 0 700 560" role="img" aria-label="Vos données sont ici" style="--px:495.7px;--py:482.8px">
+          <path class="land" d="M576.3,429.9L583.2,428.1L590.7,423.3L589.5,430.6L586.8,433.2L573.3,434.0L569.0,431.0L570.1,425.6L576.3,429.9ZM573.6,390.8L569.9,393.2L557.8,395.3L547.4,393.6L549.6,391.1L561.3,388.4L572.1,388.8L573.6,390.8ZM39.1,426.2L34.1,425.9L23.5,413.8L23.3,408.3L18.4,400.3L18.8,396.2L12.0,389.7L12.7,381.6L14.9,379.2L21.4,386.1L25.1,390.4L31.7,395.5L32.3,401.0L33.3,408.8L38.9,417.7L39.1,426.2ZM603.4,345.4L605.6,358.4L607.6,351.3L614.1,350.2L614.4,355.9L623.0,354.2L624.2,349.1L633.8,346.9L637.8,356.6L641.4,350.8L646.8,355.7L654.4,360.6L659.0,372.5L655.9,375.6L649.4,377.4L644.1,367.2L641.0,367.4L639.5,383.5L634.7,386.5L636.2,377.3L627.0,379.9L619.4,386.3L604.2,396.0L600.8,393.4L602.9,386.2L597.5,385.3L599.3,374.2L594.5,351.1L594.4,341.7L597.6,333.7L601.1,331.8L602.0,335.8L603.4,345.4ZM6.9,322.7L13.9,325.9L3.7,337.6L4.0,350.6L1.2,348.8L0.3,340.9L1.1,334.1L0.0,328.3L2.0,322.6L4.8,319.2L6.9,322.7ZM384.2,282.2L383.7,289.6L380.7,289.2L378.1,285.7L378.2,284.8L379.5,280.3L382.0,279.9L384.2,282.2ZM366.8,278.9L361.3,287.6L356.9,288.2L354.9,284.9L358.2,278.0L366.3,276.4L366.8,278.9ZM340.6,244.2L342.6,249.8L345.1,247.3L348.9,250.1L355.8,253.4L363.1,256.0L365.0,262.0L368.9,260.1L374.0,263.3L370.0,268.6L360.3,267.6L355.8,262.4L351.5,270.4L344.3,278.7L341.1,271.4L333.3,273.8L337.4,266.6L336.6,256.1L336.5,243.8L340.6,244.2ZM383.8,213.1L378.5,215.5L375.4,209.7L375.2,201.9L379.0,198.8L383.8,201.1L385.7,206.4L385.7,208.4L383.8,213.1ZM283.2,203.4L280.3,208.0L273.8,203.9L269.9,205.2L263.7,198.9L268.1,195.0L271.5,189.4L276.2,193.3L279.0,195.7L280.4,198.3L283.2,203.4ZM307.0,197.1L308.1,210.7L313.5,199.7L320.2,207.5L320.0,217.5L326.0,225.8L329.9,215.5L331.6,203.6L329.5,189.1L336.1,189.0L343.2,189.5L350.7,194.6L352.6,201.0L350.6,208.7L355.6,214.9L356.5,221.3L348.4,232.6L341.5,236.0L335.4,233.0L334.9,239.8L331.3,251.7L330.5,257.6L325.1,267.4L316.9,269.2L312.8,275.2L313.1,283.8L306.2,286.0L299.3,297.1L292.9,312.4L290.6,322.9L290.6,338.4L300.8,340.3L304.5,352.6L308.5,362.6L318.4,359.2L332.4,363.7L340.3,367.9L346.4,373.5L356.3,375.8L365.1,380.0L377.7,378.5L386.1,378.0L387.4,389.7L392.7,402.4L401.8,415.8L417.1,425.3L422.3,419.4L422.9,404.8L413.2,385.3L406.0,379.9L416.3,370.5L421.9,359.1L423.0,348.9L419.8,340.6L411.8,331.2L400.8,323.9L404.6,308.2L398.4,297.5L390.6,278.2L393.8,274.0L404.9,274.3L411.4,273.5L415.0,268.5L422.0,270.7L432.0,275.1L435.7,279.1L446.7,275.6L451.0,285.9L459.9,300.4L466.5,299.6L474.4,304.6L480.2,293.5L479.2,277.4L480.2,269.9L490.5,277.9L506.7,288.2L521.7,298.0L523.5,306.7L535.9,308.0L545.8,310.8L558.0,306.9L564.5,307.6L573.6,315.1L579.7,313.0L585.3,315.2L594.8,327.1L592.9,334.8L590.7,342.2L581.8,354.1L578.8,369.4L567.4,379.0L549.7,385.8L538.2,391.9L530.6,396.9L528.3,408.9L520.6,419.3L516.0,441.2L511.1,457.2L517.6,452.0L523.9,429.4L536.1,410.9L547.4,403.5L557.6,405.7L554.3,417.9L563.9,429.6L571.6,437.4L585.9,437.4L598.7,427.5L598.7,409.3L604.6,417.4L612.5,418.4L607.1,432.5L592.5,450.7L586.6,460.4L581.4,474.7L574.1,477.3L568.4,466.9L578.2,448.7L564.6,456.4L555.6,462.8L546.4,458.5L538.3,441.4L532.8,439.6L528.1,444.3L523.8,442.3L521.4,454.7L523.0,465.8L522.3,473.0L519.3,476.5L516.7,478.4L517.0,481.9L500.1,488.5L486.1,493.7L482.7,497.5L475.8,510.4L474.9,511.8L473.5,518.0L464.5,520.7L455.0,523.5L451.1,526.9L453.4,529.1L455.5,533.0L455.7,534.4L444.3,544.7L434.4,549.4L424.1,559.4L421.5,560.0L417.5,558.5L416.0,556.8L415.9,555.3L417.1,550.0L420.3,541.4L421.4,532.6L416.9,521.2L412.1,509.3L400.9,504.9L401.6,502.3L399.9,500.9L397.3,501.4L395.0,499.6L393.9,496.5L392.3,498.2L389.7,498.2L390.0,496.8L387.6,495.8L386.1,492.4L378.1,489.3L369.9,485.9L360.2,481.9L351.0,478.1L343.3,482.9L340.3,483.3L328.8,480.8L321.5,483.1L312.4,479.4L303.0,477.6L296.7,477.0L293.8,474.8L292.1,467.3L289.1,467.4L289.1,472.6L270.5,472.6L239.8,471.2L209.4,468.1L182.7,464.1L156.3,458.8L130.6,452.4L104.3,444.5L95.9,441.7L70.9,432.5L47.4,422.5L46.3,422.0L36.5,402.6L33.5,394.5L22.2,382.3L23.8,369.4L28.8,362.7L22.5,352.6L26.7,342.4L23.4,329.1L26.8,323.1L33.8,319.7L38.0,312.3L31.6,298.4L33.6,281.6L35.1,271.2L33.2,262.6L32.6,255.5L33.6,247.8L25.6,247.3L15.8,249.3L16.4,238.6L16.4,231.2L13.7,224.2L9.0,219.7L58.2,162.3L90.3,124.7L94.9,132.7L96.8,142.4L100.1,146.4L106.7,144.3L113.7,144.2L118.6,149.4L127.6,148.2L135.7,149.2L135.6,155.6L140.1,154.5L144.1,149.5L146.1,152.2L147.4,166.4L156.9,161.0L153.1,170.4L159.2,170.9L162.4,168.0L167.2,171.0L171.7,178.8L180.4,187.3L185.9,191.6L190.6,192.2L195.0,200.6L186.4,204.9L194.3,210.2L207.8,212.1L212.5,210.8L216.1,219.7L222.8,214.2L218.9,207.7L222.9,203.8L228.8,204.3L232.8,203.6L236.2,207.3L240.1,215.2L245.8,214.8L254.0,221.6L262.0,220.1L269.3,220.8L269.0,212.5L273.4,210.3L281.0,214.9L280.9,227.5L284.1,216.9L288.1,217.2L290.0,203.8L284.8,195.6L279.4,190.3L279.9,175.5L284.8,165.7L290.4,167.8L294.9,173.5L301.8,188.2L298.2,195.0L307.0,197.1ZM211.5,139.6L207.8,145.0L217.4,143.5L221.1,151.5L227.1,145.8L229.7,150.9L230.4,164.5L233.5,159.4L233.3,145.3L237.1,144.0L240.5,146.8L244.0,152.9L244.7,166.2L244.8,175.7L251.3,183.2L258.9,190.3L257.9,196.1L250.2,196.4L252.6,201.8L250.6,206.5L242.1,203.5L234.5,198.7L229.0,198.6L219.3,201.4L206.9,200.6L198.2,199.6L197.4,192.8L192.2,187.5L187.8,187.6L185.7,175.8L189.1,175.4L196.4,175.4L202.4,177.8L208.7,177.1L201.2,171.8L191.8,169.9L185.9,167.6L185.4,162.2L196.7,160.4L190.3,158.5L184.6,152.6L191.4,144.4L195.9,140.3L208.4,135.9L211.5,139.6ZM249.0,143.4L244.3,151.7L239.8,141.5L241.4,139.8L246.5,140.1L249.0,143.4ZM357.3,138.1L358.7,141.5L354.6,142.4L350.4,143.3L346.7,146.2L345.4,145.7L339.5,139.9L338.5,135.1L340.0,133.8L348.8,132.9L357.3,138.1ZM318.2,146.4L322.6,154.2L324.4,142.9L332.8,135.6L342.5,147.7L344.0,156.3L350.9,150.5L353.1,144.3L363.6,148.2L371.1,152.3L373.6,157.7L380.0,152.0L387.3,158.3L399.2,158.9L405.0,162.1L414.4,171.5L409.1,180.9L423.3,183.7L431.7,182.7L444.0,189.9L451.5,186.5L454.8,195.4L454.1,213.6L445.4,211.8L432.0,204.3L426.5,208.8L429.1,216.0L437.7,220.5L447.3,222.5L451.0,224.5L460.5,234.4L463.2,243.8L454.7,244.1L436.6,241.0L449.1,247.8L458.4,252.1L461.4,255.8L443.9,258.3L428.8,256.5L419.6,253.2L420.2,248.9L409.6,245.7L399.6,242.5L400.9,246.1L385.7,253.2L379.8,250.1L380.7,239.7L390.5,236.4L400.8,231.1L397.4,227.3L397.0,220.4L398.8,205.9L395.4,200.9L392.0,197.3L382.7,193.8L372.0,192.5L373.9,188.4L366.7,181.9L362.6,182.4L357.9,179.0L356.5,183.4L348.9,187.1L331.9,187.5L321.8,185.2L314.3,184.1L310.1,179.8L314.0,173.3L307.9,173.9L305.3,160.5L307.2,148.2L310.5,142.3L319.7,137.4L318.2,146.4ZM265.2,139.3L269.5,142.4L276.3,141.0L277.3,144.9L273.5,151.3L279.4,157.2L278.5,169.2L271.4,174.3L267.3,173.0L264.7,167.7L255.3,156.5L255.9,152.2L263.8,154.6L260.2,145.5L265.2,139.3ZM292.7,154.1L288.7,164.3L284.0,163.9L281.4,152.1L281.5,145.4L283.4,139.6L287.1,135.9L294.8,136.1L302.1,138.8L297.3,151.2L292.7,154.1ZM179.5,153.1L166.5,154.5L166.9,148.2L161.2,137.6L165.3,133.3L172.2,125.8L179.0,119.2L179.3,110.2L191.4,113.4L195.1,117.9L203.7,121.9L205.8,126.8L207.9,133.5L202.2,135.2L189.9,140.8L181.7,147.7L179.5,153.1ZM289.9,124.4L288.2,129.7L283.0,128.8L278.7,125.2L280.6,119.1L285.4,115.4L288.5,120.1L289.9,124.4ZM273.7,100.7L275.9,107.1L275.8,114.1L274.0,124.1L268.1,125.2L264.5,122.8L265.2,114.9L259.5,115.5L260.4,105.0L263.8,105.7L269.0,101.4L273.4,102.4L273.7,100.7ZM242.1,104.1L242.4,109.1L245.7,107.4L249.0,108.5L248.6,115.2L245.5,121.2L233.4,121.1L223.2,124.7L217.8,123.5L218.6,119.1L227.2,115.3L211.6,112.4L207.8,108.5L216.5,97.4L220.5,94.7L228.0,101.7L231.7,111.0L237.3,113.3L235.5,99.5L239.4,95.3L242.3,97.5L242.1,104.1ZM285.6,95.6L289.1,99.9L295.3,99.5L298.4,103.8L298.0,109.0L302.1,111.7L304.5,114.7L309.1,114.8L314.2,115.2L319.0,111.4L325.5,109.0L331.0,108.7L335.8,112.8L338.0,118.1L336.7,122.1L332.1,126.2L327.3,125.5L317.4,129.4L310.1,130.7L304.1,129.7L294.2,126.1L292.6,118.7L291.9,112.0L288.4,106.2L281.7,104.6L278.0,100.4L279.3,94.8L285.6,95.6ZM223.1,78.8L219.4,88.6L215.6,92.4L212.6,92.0L204.9,95.3L199.2,95.3L196.3,90.8L196.3,90.8L205.3,83.6L214.4,77.6L218.6,79.4L223.1,78.8ZM288.0,89.7L286.6,90.2L281.1,89.4L280.3,85.5L286.1,85.7L288.3,88.2L288.0,89.7ZM240.3,82.8L234.0,85.3L230.9,79.9L234.4,76.3L238.7,76.0L242.1,79.0L240.3,82.8ZM244.5,70.9L240.6,72.8L236.1,71.7L236.7,69.8L240.4,66.5L241.7,67.4L244.5,70.9ZM282.0,82.5L277.8,85.3L275.5,82.0L274.5,76.8L274.5,71.0L278.0,71.7L279.5,72.6L282.8,77.5L282.0,82.5ZM270.2,78.4L271.0,84.2L266.4,82.3L262.2,77.4L256.1,76.2L259.3,72.4L256.5,68.7L257.1,63.4L261.9,65.9L268.6,71.7L270.2,78.4ZM304.0,58.6L307.7,62.6L304.7,67.3L301.0,78.2L296.2,79.7L290.3,78.3L287.1,72.8L287.0,67.7L288.9,64.0L284.2,64.2L281.4,59.6L279.9,53.3L281.5,47.0L283.1,42.7L285.3,41.7L284.3,38.5L289.3,37.6L292.6,44.9L296.7,47.6L300.8,49.7L304.0,58.6ZM327.8,1.2L332.5,0.2L336.7,0.0L341.5,1.7L343.4,5.1L342.4,12.8L339.3,17.6L339.0,21.3L343.1,19.2L342.3,29.2L340.7,34.3L341.4,46.4L337.5,50.5L336.9,53.7L330.0,57.6L334.0,58.2L333.0,61.1L337.3,66.9L336.2,72.2L333.1,77.2L333.3,82.8L330.3,87.8L331.5,90.7L336.5,88.8L337.5,92.0L331.4,102.1L322.3,100.3L313.4,104.1L308.4,103.1L302.3,103.1L301.3,96.6L306.5,92.9L303.8,83.3L305.5,82.1L314.1,86.8L308.8,78.7L303.9,76.7L305.4,71.1L309.6,67.1L309.5,62.2L305.1,57.4L303.0,50.4L309.5,50.0L311.7,51.1L314.2,45.3L308.8,44.8L301.0,47.0L296.4,42.7L294.0,37.2L291.2,33.2L290.4,28.4L293.1,25.5L295.4,24.8L298.9,22.0L300.8,16.3L303.2,16.6L305.9,20.2L305.7,12.3L307.5,9.5L310.1,7.2L315.0,5.2L316.4,6.4L320.2,2.4L324.0,1.9L327.8,1.2Z"/>
+          <circle class="halo" cx="495.7" cy="482.8" r="12"/>
+          <circle class="pin" cx="495.7" cy="482.8" r="7"/>
+        </svg>
+        <figcaption><i aria-hidden="true"></i><span>Vos données sont ici: <b>Montréal</b></span></figcaption>
+      </figure>
     </div>
     <div>
       <ul class="pillars"><li><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Stockées au Canada</h3><p>Votre compte, vos progrès et vos dossiers d’achat sont conservés sur des serveurs à Montréal (Amazon Web Services, région Canada-Centre).</p></li><li><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c5 0 9 5 9 7 0 .8-.6 2-1.6 3.2"/><path d="M6.2 6.2C4.1 7.7 3 9.9 3 12c0 2 4 7 9 7 1.6 0 3.1-.5 4.4-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>Ni publicité, ni pisteurs</h3><p>Aucune publicité, aucune vente de vos renseignements, aucun outil d’analyse qui vous suit sur le Web. C’est pourquoi il n’y a pas de bandeau de témoins.</p></li><li><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h10v7H9l-5 3z"/><path d="M14 9h6v7l-3-2h-5v-2"/></svg>Français et anglais</h3><p>Chaque question, leçon et explication dans les deux langues officielles, rédigée à partir de chaque édition du guide.</p></li><li><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/></svg>Votre carte reste privée</h3><p>Les paiements passent par Stripe ou PayPal. Nous ne voyons ni ne conservons jamais votre numéro de carte.</p></li></ul>
@@ -332,7 +354,7 @@ footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="day rise" aria-labelledby="h-plans">
+<section class="day" aria-labelledby="h-plans">
   <div class="wrap">
     <h2 id="h-plans">Commencez gratuitement. Débloquez tout quand vous êtes prêt.</h2>
     <p class="sub">Aucun abonnement. Un seul paiement pour 12 mois de Premium, amplement le temps de réussir.</p>
@@ -357,7 +379,7 @@ footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
 </section>
 
 <section class="day" id="faq" aria-labelledby="h-faq">
-  <div class="wrap">
+  <div class="wrap faqgrid">
     <h2 id="h-faq">Questions fréquentes</h2>
     <div class="faq"><details><summary>Est-ce l’examen officiel?</summary><p>Non. Il s’agit d’une application d’étude indépendante, sans lien avec Immigration, Réfugiés et Citoyenneté Canada (IRCC) ni avec le gouvernement du Canada. Le seul guide d’étude officiel est Découvrir le Canada, offert gratuitement sur canada.ca.</p></details><details><summary>D’où viennent les questions?</summary><p>Chaque question est rédigée à partir de Découvrir le Canada, l’édition française officielle du guide, avec ses propres termes. Ce ne sont pas des traductions automatiques.</p></details><details><summary>Puis-je passer du français à l’anglais?</summary><p>Oui, en tout temps. L’application s’ouvre dans la langue de votre téléphone ou de votre navigateur, et un seul geste suffit pour changer.</p></details><details><summary>Faut-il créer un compte?</summary><p>Pas pour les tests gratuits. Premium demande un compte pour que votre achat et vos progrès vous suivent sur vos autres appareils.</p></details><details><summary>Combien coûte Premium?</summary><p><span data-price>14,99 $</span>, en un seul paiement pour 12 mois. Il n’y a pas d’abonnement et rien ne se renouvelle automatiquement.</p></details><details><summary>Puis-je l’utiliser sur plusieurs appareils?</summary><p>Oui. Premium fonctionne sur 3 appareils à la fois au maximum : téléphone, tablette ou ordinateur, sur le Web, iPhone et Android.</p></details><details><summary>Que se passe-t-il si j’échoue à l’examen?</summary><p>Vous avez 3 chances de réussir. Le simulateur d’examen vous aide à repérer vos chapitres faibles avant de réessayer.</p></details><details><summary>Où sont stockées mes données?</summary><p>Au Canada. Votre compte, vos progrès et vos dossiers d’achat sont conservés sur des serveurs à Montréal (Amazon Web Services, région Canada-Centre). Les paiements par carte sont traités par Stripe ou PayPal, et nous ne voyons jamais votre numéro de carte.</p></details><details><summary>Est-ce que ça fonctionne sur mon téléphone?</summary><p>Oui. L’application fonctionne dès maintenant dans le navigateur de tout téléphone ou ordinateur. Les applications iPhone et Android s’en viennent.</p></details></div>
   </div>

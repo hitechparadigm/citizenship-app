@@ -9,7 +9,8 @@ import { readFileSync, writeFileSync as writeRaw, mkdirSync } from "node:fs";
 // localStorage; the app (same site) reads both. See app/src/lib/attribution.ts.
 const CAPTURE = `<script>try{var q=new URLSearchParams(location.search),s=(q.get("src")||q.get("utm_source")||"").toLowerCase(),c=(q.get("code")||"").toUpperCase();if(/^[a-z0-9_-]{1,30}$/.test(s)&&!localStorage.getItem("tnp_src"))localStorage.setItem("tnp_src",s);if(/^[A-Z0-9_-]{3,30}$/.test(c))localStorage.setItem("tnp_code",c)}catch(e){}</script>`;
 const writeFileSync = (f, data) => writeRaw(f, typeof data === "string" && f.endsWith(".html") ? data.replace("</head>", CAPTURE + "</head>") : data);
-import { QUIZ, quizPages, MAP } from "./quiz.mjs";
+import { QUIZ, quizPages, MAP, PROJECT } from "./quiz.mjs";
+const MTL = PROJECT(-73.5673, 45.5017); // Montreal, where the data is stored (AWS ca-central-1)
 export const BRAND = JSON.parse(readFileSync(new URL("../app/src/brand.json", import.meta.url), "utf8")).brand;
 import { LEGAL, legalPages, legalReady } from "./legal.mjs";
 import { passedPages } from "./passed.mjs";
@@ -99,7 +100,7 @@ const S = {
       ["English and French", "Every question, lesson and explanation in both official languages, written from each edition of the guide."],
       ["Your card stays private", "Payments go through Stripe or PayPal. We never see or store your card number."],
     ],
-    privacyMore: "Read exactly what we collect", made: "Made in Canada",
+    privacyMore: "Read exactly what we collect", made: "Made in Canada", dataHere: "Your data lives here", signIn: "Sign in",
     finalP: "Twenty questions, then a full review of every answer.",
     foot: "Independent study app. Not affiliated with the Government of Canada. Study notes and questions are original works based on Discover Canada (IRCC).",
     guide: "Read Discover Canada", saleEnds: "Ends",
@@ -167,7 +168,7 @@ const S = {
       ["Français et anglais", "Chaque question, leçon et explication dans les deux langues officielles, rédigée à partir de chaque édition du guide."],
       ["Votre carte reste privée", "Les paiements passent par Stripe ou PayPal. Nous ne voyons ni ne conservons jamais votre numéro de carte."],
     ],
-    privacyMore: "Voir exactement ce que nous recueillons", made: "Fait au Canada",
+    privacyMore: "Voir exactement ce que nous recueillons", made: "Fait au Canada", dataHere: "Vos données sont ici", signIn: "Connexion",
     finalP: "Vingt questions, puis la révision complète de chaque réponse.",
     foot: "Application d’étude indépendante, sans lien avec le gouvernement du Canada. Les notes d’étude et les questions sont des œuvres originales fondées sur Découvrir le Canada (IRCC).",
     guide: "Lire Découvrir le Canada", saleEnds: "Se termine le",
@@ -223,20 +224,17 @@ const CSS = `@font-face{font-family:"DM Sans";src:url(/landing/fonts/dmsans.woff
 /* ice sections: a faint surveyor's dot grid over a cool gradient */
 section.day.band{border-color:rgba(20,33,58,.06);
   background:radial-gradient(rgba(20,33,58,.09) 1px,transparent 1.3px) 0 0/24px 24px,radial-gradient(700px 400px at 100% 0,rgba(63,193,165,.10),transparent 62%),linear-gradient(180deg,#EEF3F8,#E3EAF2)}
-/* where night meets day, the snowfield rises in a gentle curve (and the finale's night sky curves back down) */
-section.rise{position:relative}
-section.rise::before{content:"";position:absolute;left:-10%;right:-10%;top:-56px;height:57px;border-radius:50%/100% 100% 0 0;background:var(--rise,#FFFFFF);pointer-events:none}
-section.rise>.wrap{position:relative}
-section.day.band.rise{--rise:#EEF3F8}
-.final,.nightband{position:relative}
-.final>.wrap,.nightband>.wrap{position:relative}
-.final::before,.nightband::before{content:"";position:absolute;left:-10%;right:-10%;top:-56px;height:57px;border-radius:50%/100% 100% 0 0;background:#0B1729;pointer-events:none}
+/* where night meets day: a straight edge with a fine maple-to-gold line */
+.nightband,.final{position:relative}
+.nightband>.wrap,.final>.wrap{position:relative}
+.nightband::before,.nightband::after,.final::before{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,80,106,.7) 30%,rgba(230,196,112,.8) 70%,transparent);pointer-events:none}
+.nightband::before,.final::before{top:0}.nightband::after{bottom:0}
 /* the Canada outline again, in faint navy, behind the chapter list */
 .covmap{position:relative;overflow:hidden}
-.covmap .ghost{position:absolute;right:-8%;bottom:-12%;width:min(760px,70vw);height:auto;fill:rgba(20,33,58,.025);stroke:rgba(20,33,58,.10);stroke-width:1.3;stroke-linejoin:round;pointer-events:none}
+.covmap .ghost{position:absolute;right:max(-8%,calc(50% - 560px - 220px));bottom:-12%;width:min(720px,66vw);height:auto;fill:rgba(20,33,58,.025);stroke:rgba(20,33,58,.10);stroke-width:1.3;stroke-linejoin:round;pointer-events:none}
 .covmap>.wrap{position:relative}
 /* one night band mid-page, for the made-in-Canada statement */
-.nightband{background:radial-gradient(700px 420px at 12% 0,rgba(63,193,165,.12),transparent 65%),radial-gradient(700px 420px at 95% 100%,rgba(232,80,106,.16),transparent 65%),linear-gradient(180deg,#0B1729,#0D1C35);color:var(--ink)}
+.nightband{background:radial-gradient(520px 300px at 18% 45%,rgba(63,193,165,.10),transparent 70%),radial-gradient(560px 320px at 85% 60%,rgba(232,80,106,.12),transparent 70%),linear-gradient(180deg,#0B1729,#0D1C35);color:var(--ink)}
 .day .facts dt{color:var(--ink)}
 .day .stamp{background:#FFF6DF;border-color:#E9C46A}
 .day .pillars li{box-shadow:0 1px 2px rgba(20,33,58,.06)}
@@ -268,7 +266,11 @@ header .wrap{display:flex;align-items:center;gap:16px}
 header nav{margin-left:auto;display:flex;align-items:center;gap:6px}
 header .btn{white-space:nowrap}
 @media (max-width:520px){header .wrap{gap:8px}.brand .bt small{font-size:12px}.brand b{white-space:nowrap}header .btn.small{display:none}.lang{padding:8px 6px}}
-.lang{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--slate)}
+.lang{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--slate);white-space:nowrap}
+.lang.signin{color:var(--ink);font-weight:700}
+.lang .short{display:none}
+@media (max-width:520px){.lang .full{display:none}.lang .short{display:inline}}
+@media (max-width:400px){header .wrap{gap:4px}.brand{gap:8px;font-size:16px}.brand svg{width:22px;height:22px}.brand .bt small{font-size:11px}.lang{padding:8px 4px}}
 .lang:hover{color:var(--ink);background:rgba(255,255,255,.07)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:0;
   background:var(--maple);color:#fff;font:700 17px/1 var(--f);text-decoration:none;cursor:pointer}
@@ -282,7 +284,7 @@ header .btn{white-space:nowrap}
 /* hero */
 /* the page opens on a northern night: the Canada outline in faint white, a maple glow and a trace of aurora */
 body{position:relative;overflow-x:hidden;background:radial-gradient(900px 520px at 88% 0,rgba(232,80,106,.20),transparent 62%) no-repeat,radial-gradient(760px 460px at 4% 160px,rgba(63,193,165,.11),transparent 60%) no-repeat,linear-gradient(180deg,#0D1C35 0,var(--night) 960px) no-repeat,var(--night)}
-.topmap{position:absolute;right:-4%;top:60px;width:min(940px,78vw);height:auto;fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.15);stroke-width:1.2;stroke-linejoin:round;pointer-events:none;z-index:0}
+.topmap{position:absolute;right:max(-4%,calc(50% - 560px - 160px));top:60px;width:min(940px,78vw);height:auto;fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.15);stroke-width:1.2;stroke-linejoin:round;pointer-events:none;z-index:0}
 header,main,footer,.sale{position:relative;z-index:1}
 .hero{padding:40px 0 96px}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
@@ -375,6 +377,8 @@ h2{font-family:var(--fd);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-h
 .chapters .ic{margin-left:auto;font-size:22px}
 
 /* faq */
+.faqgrid{display:grid;grid-template-columns:.8fr 1.6fr;gap:64px;align-items:start}
+.faqgrid h2{position:sticky;top:32px}
 .faq{max-width:760px}
 .faq details{border-bottom:1px solid var(--frost)}
 .faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:19px;position:relative}
@@ -383,7 +387,7 @@ h2{font-family:var(--fd);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-h
 .faq details[open] summary:after{content:"–"}
 .faq p{margin:0 0 22px;color:var(--slate);max-width:40em}
 
-.final{background:radial-gradient(700px 360px at 50% 110%,rgba(232,80,106,.28),transparent 70%),linear-gradient(180deg,#0B1729,#0D1C35);color:#fff;text-align:center;border-top:1px solid rgba(255,255,255,.06)}
+.final{background:radial-gradient(560px 240px at 50% 62%,rgba(232,80,106,.24),transparent 72%),linear-gradient(180deg,#0B1729,#0D1C35);color:#fff;text-align:center;border-top:1px solid rgba(255,255,255,.06)}
 .final h2{margin-inline:auto}
 .final p{color:var(--slate);font-size:19px;margin:0 0 32px}
 
@@ -398,6 +402,16 @@ h2{font-family:var(--fd);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-h
 .pillars h3 svg{width:22px;height:22px;flex:none;color:var(--gold);margin-top:1px}
 .pillars p{margin:0;color:var(--slate);font-size:16px}
 .home .fine{margin:18px 0 0;font-size:14px;color:var(--slate)}
+.datamap{position:relative;margin:32px 0 0;max-width:330px}
+.datamap svg{width:100%;height:auto;display:block;overflow:visible}
+.datamap .land{fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.32);stroke-width:1.3;stroke-linejoin:round}
+.datamap .pin{fill:var(--gold)}
+.datamap .halo{fill:none;stroke:var(--gold);stroke-width:2;opacity:.55;transform-origin:var(--px) var(--py);transform-box:view-box}
+.datamap figcaption{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--slate)}
+.datamap figcaption b{color:var(--ink);font-weight:700}
+.datamap figcaption i{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+@media (prefers-reduced-motion:no-preference){.datamap .halo{animation:ping 2.4s ease-out infinite}}
+@keyframes ping{0%{transform:scale(.4);opacity:.8}100%{transform:scale(2.4);opacity:0}}
 
 footer{padding:40px 0 56px;font-size:15px;color:var(--slate);border-top:1px solid rgba(255,255,255,.06)}
 footer .made{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600}
@@ -408,9 +422,9 @@ footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
 
 @media (max-width:900px){
   .hero{padding:20px 0 64px}
-  .hero .wrap,.test,.home{grid-template-columns:1fr;gap:40px}
+  .hero .wrap,.test,.home,.faqgrid{grid-template-columns:1fr;gap:40px}
+  .faqgrid{gap:8px}.faqgrid h2{position:static}
   .topmap{right:-35%;top:90px;width:160vw;opacity:.6}
-  section.rise::before,.final::before,.nightband::before{top:-28px;height:29px;left:-25%;right:-25%}
   section{padding:64px 0}
   .chapters{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:28px}
@@ -486,7 +500,8 @@ ${CSS}</style>
     <nav>
       <a class="lang qa" href="${t.qaPath}">${t.qaNav}</a>
       <a class="lang qa" href="${QUIZ[lang].path}">${lang === "fr" ? "Quiz canadien" : "Fun quiz"}</a>
-      <a class="lang" href="${otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a>
+      <a class="lang" href="${otherHref}" hreflang="${t.other}" lang="${t.other}" aria-label="${t.otherName}"><span class="full">${t.otherName}</span><span class="short" aria-hidden="true">${t.other.toUpperCase()}</span></a>
+      <a class="lang signin" href="/signin?app=1&lang=${lang}">${t.signIn}</a>
       <a class="btn small open" href="${appHref}">${t.open}</a>
     </nav>
   </div>
@@ -515,7 +530,7 @@ ${CSS}</style>
   </div>
 </div>
 
-<section class="day band rise" aria-labelledby="h-test">
+<section class="day band" aria-labelledby="h-test">
   <div class="wrap test">
     <div>
       <h2 id="h-test">${t.testH}</h2>
@@ -543,6 +558,14 @@ ${CSS}</style>
       <h2 id="h-home">${esc(t.homeH)}</h2>
       <p class="sub">${esc(t.homeP)}</p>
       <p class="stamp">${leaf}${esc(t.stamp)}</p>
+      <figure class="datamap">
+        <svg viewBox="0 0 700 560" role="img" aria-label="${esc(t.dataHere)}" style="--px:${MTL[0]}px;--py:${MTL[1]}px">
+          <path class="land" d="${MAP}"/>
+          <circle class="halo" cx="${MTL[0]}" cy="${MTL[1]}" r="12"/>
+          <circle class="pin" cx="${MTL[0]}" cy="${MTL[1]}" r="7"/>
+        </svg>
+        <figcaption><i aria-hidden="true"></i><span>${esc(t.dataHere)}: <b>Montréal</b></span></figcaption>
+      </figure>
     </div>
     <div>
       <ul class="pillars">${t.pillars.map(([h, d], i) => `<li><h3>${[ICON.shield, ICON.noeye, ICON.lang, ICON.card][i]}${esc(h)}</h3><p>${esc(d)}</p></li>`).join("")}</ul>
@@ -551,7 +574,7 @@ ${CSS}</style>
   </div>
 </section>
 
-<section class="day rise" aria-labelledby="h-plans">
+<section class="day" aria-labelledby="h-plans">
   <div class="wrap">
     <h2 id="h-plans">${t.plansH}</h2>
     <p class="sub">${t.plansP}</p>
@@ -576,7 +599,7 @@ ${CSS}</style>
 </section>
 
 <section class="day" id="faq" aria-labelledby="h-faq">
-  <div class="wrap">
+  <div class="wrap faqgrid">
     <h2 id="h-faq">${t.faqH}</h2>
     <div class="faq">${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a).replace("__PRICE__", priceSpan)}</p></details>`).join("")}</div>
   </div>
