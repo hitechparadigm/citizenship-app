@@ -37,7 +37,7 @@ export interface Attempt {
   id: string; mode: QuizMode; at: string; score: number; total: number; seconds: number;
   answers: { q: string; a: number; ok: boolean }[];
 }
-export type QuizMode = "free" | "mock" | "chapter" | "mistakes" | "marathon" | "smart" | "retry";
+export type QuizMode = "free" | "mock" | "chapter" | "mistakes" | "marathon" | "smart" | "retry" | "province";
 
 /** Saved only for Premium users (locally + synced to the server). */
 export interface Progress {

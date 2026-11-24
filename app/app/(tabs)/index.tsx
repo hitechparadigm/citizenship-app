@@ -5,7 +5,7 @@ import { gradientStyle } from "../../src/theme";
 import { quizUrl } from "../../src/lib/share";
 import { Badge, Button, Card, H2, LangToggle, P, Row, SaleBanner, Screen } from "../../src/components/ui";
 import { StoryCard } from "../../src/components/story";
-import { ChaptersCard, CountdownCard, ExamCard, MilestonesCard, ReadinessCard, StudyNextCard, greetingKey } from "../../src/components/dashboard";
+import { ChaptersCard, CountdownCard, ExamCard, MilestonesCard, ProvinceCard, ReadinessCard, StudyNextCard, greetingKey } from "../../src/components/dashboard";
 import { L } from "../../src/i18n";
 import { SMART_MIN_ANSWERS, answeredCount, chapterMastery, dailyQuestion, readiness, today, weakChapters } from "../../src/lib/quiz";
 import { useApp } from "../../src/store";
@@ -181,6 +181,8 @@ export default function Home() {
           <Text style={{ color: c.brand, fontSize: 22 }}>›</Text>
         </Row>
       </Card>
+
+      <ProvinceCard />
 
       <Card onPress={() => router.push("/whoswho")}>
         <Row>

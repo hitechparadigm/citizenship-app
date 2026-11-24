@@ -27,7 +27,17 @@ after the user has done something useful.
 2. THE SYSTEM SHALL tie the offer to what was missed: "You missed questions on <chapters>. Premium has <n> questions on these chapters…".
 3. WHEN a 20-question test is passed THE SYSTEM SHALL offer to share the result (score only).
 
-## Requirement 5: Navigation and accounts
+## Requirement 5: Your province or territory
+**User story:** As a learner, I want to practise questions about where I live, because one may come up on my test.
+
+#### Acceptance criteria
+1. WHEN a learner has chosen a province or territory THE SYSTEM SHALL offer a free "Your province" set: capital, region (one of the guide's five), who heads the government, who represents the Crown (Lieutenant Governor) or, in territories, the federal government (Commissioner), the legislature's name, and the current Premier and Lieutenant Governor/Commissioner by name.
+2. THE SYSTEM SHALL generate the named questions from the published Who's who, show its "as of" date in the explanation, and omit a named question when the name isn't published.
+3. WHILE Premium, THE SYSTEM SHALL include at most one question about the learner's province in each exam simulation and smart test.
+4. THE SYSTEM SHALL say that a province question may come up and that the official guide covers Canada as a whole.
+5. IF no province is chosen THEN THE SYSTEM SHALL invite the learner to choose one (Who's who).
+
+## Requirement 6: Navigation and accounts
 1. WHEN a screen is opened directly from a link (no history) THE SYSTEM SHALL make its back/close button go Home (Learn for lessons, glossary, flashcards).
 2. WHEN a signed-out user is on Home on a phone THE SYSTEM SHALL show a Sign in button; `/signin` SHALL offer one button and return Home.
 3. THE SYSTEM SHALL put language, theme and text size first in Settings for signed-out users, and the account card first for signed-in users (with Sign out).

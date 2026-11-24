@@ -3,6 +3,7 @@ import { Text, View } from "react-native";
 import { Badge, Card, H1, H2, P, Row, Screen } from "../../src/components/ui";
 import { L } from "../../src/i18n";
 import { chapterMastery } from "../../src/lib/quiz";
+import { ProvinceCard } from "../../src/components/dashboard";
 import { useApp } from "../../src/store";
 import { useColors, space } from "../../src/theme";
 
@@ -33,6 +34,8 @@ export default function Tests() {
           <Row><Text style={{ fontSize: 22 }}>📝</Text><Text style={{ flex: 1, fontSize: 17, fontWeight: "600", color: c.text }}>{L(ft.title, lang)}</Text><Badge text={t("free")} tone="good" /></Row>
         </Card>
       ))}
+
+      <ProvinceCard />
 
       <H2 style={{ marginTop: space(2) }}>{t("premium")}</H2>
       <Tile icon="⏱️" title={t("mockTest")} desc={t("mockDesc")} onPress={() => premiumOnly("/quiz", { mode: "mock" })} />

@@ -18,7 +18,7 @@ serverless backend complete it, all on **AWS in Montreal (ca-central-1)**. Built
 | Review of mistakes | Up to 5 per test | Every mistake |
 | Progress and readiness score | Best scores on the device | Saved and synced |
 | Smart test, flashcards, stories, AI coach | — | ✓ |
-| Question of the day, Who's who, fun quiz | ✓ | ✓ |
+| Question of the day, Who's who, "Your province" practice, fun quiz | ✓ | ✓ |
 | English and French | ✓ | ✓ |
 
 **Premium** is a one-time payment (CAD $14.99 base) for **12 months**, on up to **3 devices**. No subscription.

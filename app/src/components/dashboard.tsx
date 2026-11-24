@@ -11,6 +11,8 @@ import { gradientStyle, useColors, radius, space } from "../theme";
 import { Button, Card, H2, P, Row } from "./ui";
 import { config, TEST } from "../config";
 import type { Progress } from "../types";
+import { PROVINCES } from "../data/provinces";
+import { provinceQuestions } from "../lib/province";
 
 type SeenRight = { seen: number; right: number };
 const statsOf = (p: Progress): SeenRight[] => Object.values(p.stats) as SeenRight[];
@@ -212,4 +214,24 @@ export function MilestonesCard({ style }: { style?: ViewStyle }) {
 export function greetingKey(): Key {
   const h = new Date().getHours();
   return h < 12 ? "goodMorning" : h < 18 ? "goodAfternoon" : "goodEvening";
+}
+
+/** "Your province" practice set (free for everyone). Without a province, it opens Who's who to choose one. */
+export function ProvinceCard() {
+  const { t, content, settings, lang } = useApp();
+  const c = useColors();
+  const p = PROVINCES.find((x) => x.code === settings.province);
+  const n = p ? provinceQuestions(content, p.code).length : 0;
+  return (
+    <Card onPress={() => (p ? router.push({ pathname: "/quiz", params: { mode: "province", id: p.code } }) : router.push("/whoswho"))} accessibilityLabel={p ? t("provTitle").replace("{p}", L(p.name, lang)) : t("provTitleNone")}>
+      <Row>
+        <Text style={{ fontSize: 26 }}>📍</Text>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={{ fontSize: 17, fontWeight: "700", color: c.text }}>{p ? t("provTitle").replace("{p}", L(p.name, lang)) : t("provTitleNone")}</Text>
+          <P sub style={{ fontSize: 14 }}>{p ? t(p.territory ? "provSubTerr" : "provSub").replace("{n}", String(n)) : t("provPick")}</P>
+        </View>
+        <Text style={{ color: c.brand, fontSize: 22 }}>›</Text>
+      </Row>
+    </Card>
+  );
 }

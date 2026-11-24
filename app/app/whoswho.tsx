@@ -1,6 +1,7 @@
+import { router } from "expo-router";
 import { useState } from "react";
 import { Linking, Pressable, Text, View } from "react-native";
-import { Card, H1, H2, P, Row, Screen } from "../src/components/ui";
+import { Card, H1, H2, P, Row, Screen, Button } from "../src/components/ui";
 import { PROVINCES } from "../src/data/provinces";
 import { L, localeTag } from "../src/i18n";
 import { useApp } from "../src/store";
@@ -59,6 +60,8 @@ export default function WhosWho() {
             <Line role={t("premier")} name={local?.premier} />
             <Line role={prov.territory ? t("commissioner") : t("ltGov")} name={local?.crown} />
             <Line role={lang === "fr" ? "Capitale" : "Capital"} name={L(prov.capital, lang)} />
+            <P sub style={{ fontSize: 13, marginTop: space(2) }}>{t("provNote")}</P>
+            <Button title={`📍 ${t("provPractise")}`} onPress={() => router.push({ pathname: "/quiz", params: { mode: "province", id: prov.code } })} style={{ marginTop: space(2) }} />
           </View>
         ) : null}
       </Card>

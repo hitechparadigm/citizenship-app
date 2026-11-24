@@ -23,7 +23,7 @@ The only official source is *Discover Canada* (IRCC). The app is independent and
 | Lessons | 1 sample lesson (Admin "free" flag) + a preview of every other lesson | All 16 lessons, with audio |
 | Mistakes | Retry up to `freeMistakes` (default 5) after each test | Every mistake, across all tests |
 | Progress | Not saved (best free-test scores kept on the device) | Saved and synced, readiness score, daily plan |
-| Extras | Question of the day, Who's who, glossary sample, fun quiz | Flashcards, smart test, stories, AI study coach |
+| Extras | Question of the day, Who's who, "Your province" practice set, glossary sample, fun quiz | Flashcards, smart test, stories, AI study coach |
 
 - Premium lasts 365 days; buying again within 30 days of the end adds 12 months to the end date.
 - Up to 3 devices at once (devices unused for 30 days drop off).

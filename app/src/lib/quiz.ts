@@ -1,5 +1,6 @@
 import type { Content, Progress, Question, QuizMode } from "../types";
 import { TEST } from "../config";
+import { provinceQuestions } from "./province";
 
 function shuffle<T>(a: T[]): T[] {
   const x = [...a];
@@ -32,9 +33,21 @@ function mockTest(c: Content, p?: Progress): Question[] {
   return shuffle([...picked, ...weightedPick(rest, Math.max(0, TEST.questions - picked.length), p)]).slice(0, TEST.questions);
 }
 
-export function buildQuiz(c: Content, mode: QuizMode, arg: string | undefined, p?: Progress): Question[] {
-  const byId = new Map(c.questions.map((q) => [q.id, q]));
+/** One question about the learner's province replaces a random question (exam simulator and smart test). */
+function withProvince(qs: Question[], prov: Question[]): Question[] {
+  if (!prov.length || !qs.length) return qs;
+  const out = [...qs];
+  out[Math.floor(Math.random() * out.length)] = prov[Math.floor(Math.random() * prov.length)];
+  return out;
+}
+
+/** `province` is the learner's two-letter code (Settings); it adds province questions where they belong. */
+export function buildQuiz(c: Content, mode: QuizMode, arg: string | undefined, p?: Progress, province?: string): Question[] {
+  const prov = provinceQuestions(c, province);
+  const byId = new Map([...c.questions, ...prov].map((q) => [q.id, q]));
   switch (mode) {
+    case "province": // "Your province" practice set (free for everyone)
+      return shuffle(provinceQuestions(c, arg ?? province));
     case "free": {
       const t = c.freeTests.find((f) => f.id === arg) ?? c.freeTests[0];
       return t.questionIds.map((id) => byId.get(id)!).filter(Boolean);
@@ -43,7 +56,7 @@ export function buildQuiz(c: Content, mode: QuizMode, arg: string | undefined, p
       // Free users only have the free questions of each chapter in their bundle, so this is their short chapter quiz.
       return weightedPick(c.questions.filter((q) => q.chapter === arg), 15, p);
     case "smart":
-      return smartTest(c, p);
+      return withProvince(smartTest(c, p), prov);
     case "retry": // the questions just missed in a test (ids passed by the results screen)
       return (arg ?? "").split(",").map((id) => byId.get(id)!).filter(Boolean);
     case "mistakes": {
@@ -54,7 +67,7 @@ export function buildQuiz(c: Content, mode: QuizMode, arg: string | undefined, p
       return shuffle(c.questions);
     case "mock":
     default:
-      return mockTest(c, p);
+      return withProvince(mockTest(c, p), prov);
   }
 }
 

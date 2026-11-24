@@ -17,12 +17,16 @@
 - [x] 8. Results: retry first, chapter-specific offer, share when passed
   - _Requirements: 4.1, 4.2, 4.3_
 - [x] 9. `goBack()` fallback for all back/close buttons
-  - _Requirements: 5.1_
+  - _Requirements: 6.1_
 - [x] 10. Sign in on Home (phones) and `/signin`; Settings order by sign-in state
-  - _Requirements: 5.2, 5.3_
+  - _Requirements: 6.2, 6.3_
 - [x] 11. EN/FR everywhere; web text size
-  - _Requirements: 5.4_
-- [ ] 12. Test day and oath guide (new spec needed)
-- [ ] 13. Premium audio per chapter with Amazon Polly (new spec needed)
-- [ ] 14. Full accessibility pass (screen readers, 200% zoom)
-  - _Requirements: 5.4_
+  - _Requirements: 6.4_
+- [x] 12. "Your province" set generated from Who's who (`app/src/lib/province.ts`), free; one province question in Premium exams and smart tests; entry points on Home, Tests and Who's who
+  - _Requirements: 5.1–5.5_
+- [ ] 12b. Add guide facts per province from the "Canada's Regions" chapter (economy, landmarks) as reviewed content
+  - _Requirements: 5.1_
+- [ ] 13. Test day and oath guide (new spec needed)
+- [ ] 14. Premium audio per chapter with Amazon Polly (new spec needed)
+- [ ] 15. Full accessibility pass (screen readers, 200% zoom)
+  - _Requirements: 6.4_

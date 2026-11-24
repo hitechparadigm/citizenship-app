@@ -13,7 +13,7 @@ import type { QuizMode } from "../src/types";
 import { goBack } from "../src/lib/nav";
 
 // Modes free users can open: the 3 free tests and the short chapter quizzes (built from the free questions they have).
-const FREE_MODES: QuizMode[] = ["free", "chapter", "retry"];
+const FREE_MODES: QuizMode[] = ["free", "chapter", "retry", "province"];
 
 /** A fresh quiz per set of params (e.g. "Review my mistakes" replaces a finished test with a new one). */
 export default function QuizRoute() {
@@ -28,7 +28,7 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
   const locked = !FREE_MODES.includes(mode) && !premium;
   const exam = mode === "mock";   // real-test rules: timer on, answers revealed at the end
   const questions = useMemo(
-    () => (locked ? [] : buildQuiz(content, mode, id ?? chapter, progress)),
+    () => (locked ? [] : buildQuiz(content, mode, id ?? chapter, progress, settings.province)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [mode, id, chapter],
   );
