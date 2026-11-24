@@ -107,6 +107,24 @@ def card(lang, n):
       <script>var e=document.getElementById("tier");if(e){{var s=50;while(e.scrollWidth>720&&s>30){{s-=2;e.style.fontSize=s+"px"}}}}</script>
       </body></html>'''
 
+PASS = {
+  "en": dict(q="Practice citizenship test", title="Practice test passed", beat="Practise free", brand=T["en"]["brand"]),
+  "fr": dict(q="Examen blanc de citoyenneté", title="Examen blanc réussi", beat="Exercez-vous gratuitement", brand=T["fr"]["brand"]),
+}
+
+def pass_card(lang, n):
+    t = PASS[lang]
+    left = f'''<div class="q">{leaf("")}{html.escape(t["q"])}</div>
+      <div class="score"><b>{n}</b><i>/20</i></div>
+      <div class="tier">{html.escape(t["title"])} ✓</div>
+      <div class="leaves small">{"".join(leaf("on" if i < n else "off") for i in range(20))}</div>'''
+    return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}.leaves.small{{gap:6px}}.leaves.small svg{{width:28px;height:28px}}</style></head><body>
+      <svg class="map" viewBox="0 0 700 560"><path class="glow" d="{MAP}"/><path class="c3" d="{MAP}"/><path class="c2" d="{MAP}"/><path class="c1" d="{MAP}"/></svg>
+      <div class="medal">🎓</div>
+      <div class="l">{left}</div>
+      <div class="cta"><span>{html.escape(t["beat"])}</span><small>{html.escape(t["brand"])}</small></div>
+      </body></html>'''
+
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         for lang in T:
@@ -116,4 +134,9 @@ if __name__ == "__main__":
                 dst = os.path.join(out, f"og-quiz-{lang}-{n}.png")
                 subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--force-device-scale-factor=1",
                                 "--window-size=1200,630", f"--screenshot={dst}", "file://" + src], check=True, capture_output=True)
+            for n in range(15, 21):
+                src = os.path.join(tmp, f"pass-{lang}-{n}.html")
+                open(src, "w").write(pass_card(lang, n))
+                subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--force-device-scale-factor=1",
+                                "--window-size=1200,630", f"--screenshot={os.path.join(out, f'og-pass-{lang}-{n}.png')}", "file://" + src], check=True, capture_output=True)
     print("ok")

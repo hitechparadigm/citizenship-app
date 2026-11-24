@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Alert, Platform, Pressable, Text, View } from "react-native";
+import { Alert, Linking, Platform, Pressable, Text, View } from "react-native";
+import { facebookShare, passedUrl, shareLink } from "../src/lib/share";
 import { Badge, Bar, Button, Card, H1, H2, P, Ring, Row, Screen } from "../src/components/ui";
 import { StoryCard, StoryLocked } from "../src/components/story";
 import { TEST, demoMode } from "../src/config";
@@ -118,6 +119,16 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
           <H1 style={{ textAlign: "center" }}>{passed ? `🎉 ${t("passed")}` : t("failed")}</H1>
           <P sub style={{ textAlign: "center" }}>{t("needed")}</P>
         </View>
+        {passed && questions.length === TEST.questions && (
+          <Card style={{ gap: space(2), alignItems: "center" }}>
+            <P style={{ textAlign: "center" }}>{t("shareInvite")}</P>
+            <Row style={{ flexWrap: "wrap", justifyContent: "center" }}>
+              <Button title={t("shareResult")} onPress={() => shareLink(passedUrl(lang, score), t("sharePassed").replace("{n}", String(score)))} />
+              {Platform.OS === "web" && <Button kind="secondary" title="Facebook" onPress={() => Linking.openURL(facebookShare(passedUrl(lang, score)))} />}
+            </Row>
+            <P sub style={{ fontSize: 13, textAlign: "center" }}>{t("sharePrivacy")}</P>
+          </Card>
+        )}
         {!premium && (
           <Card style={{ borderColor: c.brand, borderWidth: 1.5, gap: space(2) }}>
             <Badge text={t("premium")} />

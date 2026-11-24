@@ -84,7 +84,7 @@ export class CitizenshipStack extends cdk.Stack {
         `if(u==='/practice-questions'||u==='/practice-questions/'){r.uri='/landing/practice-questions/index.html';return r;}` +
         `if(u==='/fr/questions-pratique'||u==='/fr/questions-pratique/'){r.uri='/landing/fr/questions-pratique/index.html';return r;}` +
         `if(/^\\/(privacy|terms|data-deletion|fr\\/confidentialite|fr\\/conditions|fr\\/suppression-des-donnees)\\/?$/.test(u)){r.uri='/landing'+u.replace(/\\/$/,'')+'/index.html';return r;}` +
-        `var m=u.match(/^\\/(how-canadian|fr\\/quiz-canadien)(\\/(10|[0-9]))?\\/?$/);if(m){r.uri='/landing/'+m[1]+(m[3]?'/'+m[3]:'')+'/index.html';return r;}` +
+        `var m=u.match(/^\\/(how-canadian|fr\\/quiz-canadien|passed|fr\\/reussi)(\\/(1[0-9]|20|[0-9]))?\\/?$/);if(m){r.uri='/landing/'+m[1]+(m[3]?'/'+m[3]:'')+'/index.html';return r;}` +
         `if(u.indexOf('.')===-1){r.uri='/index.html';}return r;}`),
     });
     // ── Custom domain (optional): truenorthpass.ca, www., admin., api., auth., adminauth. ──

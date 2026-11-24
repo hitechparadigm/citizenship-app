@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { QUIZ, quizPages } from "./quiz.mjs";
 export const BRAND = JSON.parse(readFileSync(new URL("../app/src/brand.json", import.meta.url), "utf8")).brand;
 import { LEGAL, legalPages, legalReady } from "./legal.mjs";
+import { passedPages } from "./passed.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -379,6 +380,7 @@ ${CSS}</style>
     <a class="brand" href="${t.path}">${leaf}<span class="bt"><b>${t.brand}</b><small>${t.tagShort ?? t.tag}</small></span></a>
     <nav>
       <a class="lang qa" href="${t.qaPath}">${t.qaNav}</a>
+      <a class="lang qa" href="${QUIZ[lang].path}">${lang === "fr" ? "Quiz canadien" : "Fun quiz"}</a>
       <a class="lang" href="${otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a>
       <a class="btn small open" href="${appHref}">${t.open}</a>
     </nav>
@@ -600,7 +602,7 @@ mkdirSync(join(outDir, "practice-questions"), { recursive: true }); mkdirSync(jo
 writeFileSync(join(outDir, "practice-questions/index.html"), qaPage("en"));
 writeFileSync(join(outDir, "fr/questions-pratique/index.html"), qaPage("fr"));
 if (!legalReady) console.warn("⚠ Legal pages skipped: fill in landing/legal.config.json (operator, contactEmail, province).");
-for (const [p, html] of [...quizPages({ S, CSS, esc, leaf, appUrl, free, GUIDE }), ...legalPages({ S, CSS, esc, leaf, appUrl })]) {
+for (const [p, html] of [...quizPages({ S, CSS, esc, leaf, appUrl, free, GUIDE }), ...legalPages({ S, CSS, esc, leaf, appUrl }), ...passedPages({ S, CSS, esc, leaf, appUrl })]) {
   mkdirSync(join(outDir, p), { recursive: true });
   writeFileSync(join(outDir, p, "index.html"), html);
 }

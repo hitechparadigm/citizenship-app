@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { useEffect, type ReactNode } from "react";
-import { Pressable, Text, View, useWindowDimensions } from "react-native";
+import { Linking, Pressable, Text, View, useWindowDimensions } from "react-native";
+import { quizUrl } from "../../src/lib/share";
 import { Badge, Button, Card, H2, LangToggle, P, Row, SaleBanner, Screen } from "../../src/components/ui";
 import { StoryCard } from "../../src/components/story";
 import { ChaptersCard, CountdownCard, ExamCard, MilestonesCard, ReadinessCard, StudyNextCard, greetingKey } from "../../src/components/dashboard";
@@ -125,6 +126,17 @@ export default function Home() {
           </Row>
         </Card>
       ))}
+
+      <Card onPress={() => Linking.openURL(quizUrl(lang))} accessibilityLabel={t("quizCardTitle")}>
+        <Row>
+          <Text style={{ fontSize: 26 }}>🫎</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontSize: 17, fontWeight: "700", color: c.text }}>{t("quizCardTitle")}</Text>
+            <P sub style={{ fontSize: 14 }}>{t("quizCardSub")}</P>
+          </View>
+          <Text style={{ color: c.brand, fontSize: 22 }}>›</Text>
+        </Row>
+      </Card>
 
       <Card onPress={() => router.push("/whoswho")}>
         <Row>
