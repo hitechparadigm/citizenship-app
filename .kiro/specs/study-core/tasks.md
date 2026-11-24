@@ -4,7 +4,7 @@
   - _Requirements: 1.1, 1.2_
 - [x] 2. Best free-test scores on the device; Home suggests the next test
   - _Requirements: 1.3, 2.1_
-- [x] 3. First lesson of each chapter free; locked-lesson preview page
+- [x] 3. Sample lesson free (Admin "free" flag); preview page for every locked lesson
   - _Requirements: 1.4_
 - [x] 4. Question of the day with streak
   - _Requirements: 1.5_

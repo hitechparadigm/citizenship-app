@@ -20,7 +20,7 @@ fileMatchPattern: ["content/**", "app/src/data/**", "admin/**"]
 
 ## Free tier selection (in the build and in Publish)
 - 3 free tests of 20 questions, chosen round-robin across chapters so each covers every topic.
-- Lessons: any lesson marked `free`, plus the first lesson of each chapter. Locked lessons ship a ~300-character preview.
+- Lessons: only lessons marked `free` in Admin (one sample by default). Every locked lesson ships a ~300-character preview.
 - Glossary: first 5 entries.
 
 ## Style

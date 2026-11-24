@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-24T06:29:39.418Z",
+  "version": "2026-11-24T11:59:56.226Z",
   "chapters": [
     {
       "id": "rights",
@@ -147,7 +147,7 @@
         "en": "Canada was built by three founding peoples: **Aboriginal, French and British**.\n\nIndigenous peoples are recognized in three groups: **First Nations, Inuit and Métis**. \"Inuit\" means *the people* in Inuktitut. The Métis are a distinct people of mixed Indigenous and European ancestry.\n\nFrom the 1800s until the 1980s many Indigenous children were placed in **residential schools**. In **2008** Ottawa formally apologized.\n\n**English and French** are the official languages (Official Languages Act, **1969**). Acadians descend from French colonists who arrived in the Maritimes from **1604**; many were deported during the **Great Upheaval (1755–1763)**. In **2006** the House of Commons recognized that Quebecers form a nation within a united Canada.",
         "fr": "Le Canada a trois peuples fondateurs : **autochtone, français et britannique**.\n\nLes peuples autochtones forment trois groupes : les **Premières Nations, les Inuits et les Métis**. « Inuit » signifie *le peuple* en inuktitut. Les Métis sont un peuple distinct d'ascendance mixte autochtone et européenne; ils parlent le michif.\n\nDu XIXe siècle jusqu'aux années 1980, de nombreux enfants autochtones ont été placés dans des **pensionnats**. En **2008**, Ottawa a présenté des excuses officielles.\n\nL'**anglais et le français** sont les langues officielles (Loi sur les langues officielles, **1969**). Les Acadiens descendent des colons français arrivés dans les Maritimes à partir de **1604**; plus des deux tiers ont été déportés pendant le **Grand Dérangement (1755-1763)**. En **2006**, la Chambre des communes a reconnu que les Québécois forment une nation au sein d'un Canada uni."
       },
-      "free": true
+      "free": false
     },
     {
       "id": "history-1",
@@ -161,7 +161,7 @@
         "en": "- **Vikings** reached Newfoundland about 1,000 years ago (L'Anse aux Meadows).\n- **John Cabot** mapped the Atlantic shore in **1497**.\n- **Jacques Cartier** made three voyages (1534–1542) up the St. Lawrence; the word *kanata* (village) became \"Canada\".\n- **Samuel de Champlain** helped found the first European settlement north of Florida (1604) and founded **Quebec City in 1608**.\n- The **Hudson's Bay Company** received trading rights in **1670**.\n- In **1759** the British defeated the French at the **Plains of Abraham**.",
         "fr": "- Les **Vikings** ont atteint Terre-Neuve il y a environ 1 000 ans (l'Anse aux Meadows).\n- **Jean Cabot** a dressé la carte de la côte Est en **1497**.\n- **Jacques Cartier** a fait trois voyages (1534-1542) sur le Saint-Laurent; le mot iroquoien *kanata* (village) est devenu « Canada ».\n- **Pierre de Monts et Samuel de Champlain** ont fondé le premier établissement au nord de la Floride (1604); Champlain a fondé **Québec en 1608**.\n- La **Compagnie de la Baie d'Hudson** a reçu ses droits commerciaux en **1670**.\n- En **1759**, les Britanniques ont vaincu les Français aux **plaines d'Abraham**."
       },
-      "free": true
+      "free": false
     },
     {
       "id": "history-2",
@@ -217,7 +217,7 @@
         "en": "During the Cold War Canada helped form **NATO** with other Western democracies and joined the U.S. in **NORAD**. Canada joined the **United Nations** and took part in the **Korean War (1950–53)**, with 500 dead and 1,000 wounded, and in many UN peacekeeping missions. Quebec's **Quiet Revolution** in the 1960s brought rapid change. The Constitution was patriated with the Charter in **1982**. **Terry Fox** began his Marathon of Hope in 1980.",
         "fr": "Pendant la guerre froide, le Canada a contribué à former l'**OTAN** avec d'autres démocraties occidentales et s'est joint aux États-Unis au sein du **NORAD**. Le Canada a adhéré aux **Nations Unies** et participé à la **guerre de Corée (1950-1953)** — 500 morts et 1 000 blessés — ainsi qu'à de nombreuses missions de maintien de la paix. Les années 1960 sont au Québec une époque de changements rapides appelée la **Révolution tranquille**. La Constitution a été modifiée en **1982** pour y enchâsser la Charte. **Terry Fox** a entrepris son marathon de l'espoir en 1980."
       },
-      "free": true
+      "free": false
     },
     {
       "id": "government-1",
@@ -231,7 +231,7 @@
         "en": "Canada is a **federal state, a parliamentary democracy and a constitutional monarchy**.\n\n- **Head of State:** the Sovereign (King Charles III), represented by the **Governor General** and, in provinces, by **Lieutenant Governors**. Territories have **Commissioners**.\n- **Head of Government:** the **Prime Minister**, who chooses Cabinet ministers.\n- **Parliament** = Sovereign + Senate + House of Commons.\n- **Senators** are appointed on the PM's advice and serve until **75**.\n- A bill needs **three readings** in both houses plus **Royal Assent**.\n- Branches: **executive, legislative, judicial**.",
         "fr": "Le Canada est un **État fédéral, une démocratie parlementaire et une monarchie constitutionnelle**.\n\n- **Chef d'État** : le souverain (le roi Charles III), représenté par le **gouverneur général** et, dans les provinces, par les **lieutenants-gouverneurs**. Les territoires ont des **commissaires**.\n- **Chef du gouvernement** : le **premier ministre**, qui choisit les ministres du Cabinet.\n- **Parlement** = souverain + Sénat + Chambre des communes.\n- Les **sénateurs** sont nommés sur l'avis du premier ministre et siègent jusqu'à **75 ans**.\n- Un projet de loi franchit **trois lectures** dans les deux Chambres, puis reçoit la **sanction royale**.\n- Pouvoirs : **exécutif, législatif, judiciaire**."
       },
-      "free": true
+      "free": false
     },
     {
       "id": "government-2",
@@ -259,7 +259,7 @@
         "en": "- To vote you must be a **citizen**, **18 or older** on election day, and on the **voters' list**.\n- Canada is divided into **ridings** (electoral districts); each elects one **MP**.\n- The candidate with **the most votes** wins (first-past-the-post).\n- Elections are held on the **third Monday in October every four years** unless called earlier.\n- Voting is by **secret ballot**. Elections Canada mails a **voter information card**.",
         "fr": "- Pour voter, il faut être **citoyen**, avoir **18 ans ou plus** le jour du scrutin et être inscrit sur la **liste électorale**.\n- Le Canada est divisé en zones électorales appelées **circonscriptions**; chacune élit un **député**.\n- Le candidat qui obtient **le plus de votes** l'emporte.\n- Les élections ont lieu le **troisième lundi d'octobre tous les quatre ans**, sauf si une élection est déclenchée plus tôt.\n- Le **vote est secret**. Élections Canada envoie une **carte d'information de l'électeur**."
       },
-      "free": true
+      "free": false
     },
     {
       "id": "justice-1",
@@ -273,7 +273,7 @@
         "en": "Key principles: **rule of law**, **presumption of innocence**, and **due process**.\n\n- The **Supreme Court of Canada** is the highest court.\n- **Small claims court** handles disputes over small amounts.\n- The **RCMP** enforces federal laws everywhere and acts as provincial police except in **Ontario** (OPP) and **Quebec** (Sûreté du Québec).",
         "fr": "Principes clés : **primauté du droit**, **présomption d'innocence** et **application régulière de la loi**.\n\n- La **Cour suprême du Canada** est le plus haut tribunal.\n- Les **tribunaux des petites créances** règlent les litiges portant sur de petites sommes.\n- La **GRC** applique les lois fédérales partout au Canada et sert de police provinciale, sauf en **Ontario** et au **Québec**, qui ont leur propre police provinciale."
       },
-      "free": true
+      "free": false
     },
     {
       "id": "symbols-1",
@@ -287,7 +287,7 @@
         "en": "- **Flag:** first raised in **1965**. **Anthem:** *O Canada* (proclaimed 1980).\n- **Motto:** *A Mari Usque ad Mare* — from sea to sea.\n- **Sports:** hockey (winter), lacrosse (summer). Lord Stanley donated the **Stanley Cup (1892)**.\n- **Beaver** — fur-trade emblem. **Victoria Cross** — highest military honour.\n- **Holidays:** Canada Day (July 1), Vimy Day (April 9), Remembrance Day (November 11).",
         "fr": "- **Drapeau** : hissé pour la première fois en **1965**. **Hymne** : *Ô Canada* (proclamé en 1980).\n- **Devise** : *A mari usque ad mare* — d'un océan à l'autre.\n- **Sports** : le hockey (sport d'hiver national), la crosse (sport officiel de l'été). Lord Stanley a donné la **Coupe Stanley (1892)**.\n- **Castor** : emblème de la traite des fourrures. **Croix de Victoria** : plus haute distinction militaire.\n- **Fêtes** : fête du Canada (1er juillet), Jour de Vimy (9 avril), jour du Souvenir (11 novembre)."
       },
-      "free": true
+      "free": false
     },
     {
       "id": "economy-1",
@@ -301,7 +301,7 @@
         "en": "Three main industries: **service**, **manufacturing** and **natural resources**. Most Canadians (over 75%) work in services. Canada has one of the **ten largest economies** in the world. Free trade with the U.S. began in **1988**; Mexico joined in **NAFTA** in **1994**. The **United States** is Canada's largest trading partner, buying over three-quarters of its exports.",
         "fr": "Trois grands secteurs industriels : les **services**, le **secteur manufacturier** et l'**exploitation des ressources naturelles**. Plus de 75 pour 100 des travailleurs canadiens occupent un emploi dans le secteur des services. Le Canada compte parmi les **dix économies les plus importantes** de la planète. Le Canada a négocié un accord de libre-échange avec les États-Unis en **1988**; le Mexique s'est joint à l'**ALENA** en **1994**. Les **États-Unis** sont le principal partenaire commercial du Canada et achètent plus des trois quarts de ses exportations."
       },
-      "free": true
+      "free": false
     },
     {
       "id": "regions-1",
@@ -315,7 +315,7 @@
         "en": "Regions: **Atlantic, Central, Prairie, West Coast, North**. Capital of Canada: **Ottawa** (chosen 1857).\n\nProvinces and territories with their capitals:\n\n- Newfoundland and Labrador — St. John's\n- Prince Edward Island — Charlottetown\n- Nova Scotia — Halifax\n- New Brunswick — Fredericton (only officially bilingual province)\n- Quebec — Quebec City\n- Ontario — Toronto (over one-third of Canadians)\n- Manitoba — Winnipeg\n- Saskatchewan — Regina\n- Alberta — Edmonton\n- British Columbia — Victoria\n- Yukon — Whitehorse\n- Northwest Territories — Yellowknife\n- Nunavut — Iqaluit (\"Nunavut\" = our land)",
         "fr": "Régions : **Atlantique, Centre, Prairies, côte Ouest, Nord**. Capitale du Canada : **Ottawa** (choisie en 1857).\n\nProvinces et territoires, avec leur capitale :\n\n- Terre-Neuve-et-Labrador — St. John's\n- Île-du-Prince-Édouard — Charlottetown\n- Nouvelle-Écosse — Halifax\n- Nouveau-Brunswick — Fredericton (seule province officiellement bilingue)\n- Québec — Québec\n- Ontario — Toronto (plus du tiers des Canadiens)\n- Manitoba — Winnipeg\n- Saskatchewan — Regina\n- Alberta — Edmonton\n- Colombie-Britannique — Victoria\n- Yukon — Whitehorse\n- Territoires du Nord-Ouest — Yellowknife\n- Nunavut — Iqaluit (« Nunavut » = notre terre)"
       },
-      "free": true
+      "free": false
     }
   ],
   "glossary": [

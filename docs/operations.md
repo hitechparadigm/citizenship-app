@@ -21,7 +21,7 @@ cd .. && node scripts/deploy-frontends.mjs --profile citizenship-prod
 (`expo export`), syncs both S3 buckets and invalidates CloudFront (`/*`). Users may need a hard refresh.
 
 **After a content change** (content/source or Admin edits): Admin → **Publish content**.
-**After changing which lessons are free**: Admin → Publish content (the first lesson of each chapter is always free).
+**After changing which lessons are free** (the "free" checkbox in Admin → Lessons): Admin → Publish content.
 
 ## Smoke checks after a deploy
 

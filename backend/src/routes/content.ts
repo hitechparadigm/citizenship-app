@@ -21,11 +21,9 @@ export async function getFull(ev: Event) {
   return json(200, { url });
 }
 
-/** Free tier: every lesson marked free, plus the first lesson of each chapter, so people can sample the whole guide. */
+/** Free tier: only lessons ticked "free" in Admin → Lessons (one sample by default). Every other lesson ships a preview. */
 function freeLessons(ls: any[]) {
-  const first = new Map<string, any>();
-  for (const l of ls) if (!first.has(l.chapter) || l.order < first.get(l.chapter).order) first.set(l.chapter, l);
-  return ls.map((l: any) => ({ ...l, free: !!l.free || first.get(l.chapter) === l }));
+  return ls.map((l: any) => ({ ...l, free: !!l.free }));
 }
 /** The opening of a locked lesson (about 300 characters), shown before the Premium offer. */
 function preview(body: Record<string, string> | undefined) {

@@ -9,7 +9,7 @@ after the user has done something useful.
 1. THE SYSTEM SHALL offer 3 fixed free tests of 20 questions, each covering every chapter, without sign-in.
 2. WHEN a free test ends THE SYSTEM SHALL show the score, pass/fail at 15/20, a review of every answer, and a retry of up to `freeMistakes` missed questions.
 3. THE SYSTEM SHALL keep each free test's best score on the device and SHALL suggest the next free test on Home.
-4. THE SYSTEM SHALL show the first lesson of every chapter in full; WHEN a free user opens a locked lesson THE SYSTEM SHALL show its opening and then the Premium offer.
+4. THE SYSTEM SHALL show lessons marked free in Admin (one sample by default) in full; WHEN a free user opens a locked lesson THE SYSTEM SHALL show its opening and then the Premium offer.
 5. THE SYSTEM SHALL offer a question of the day with a streak, free for everyone.
 
 ## Requirement 2: Home for free users (value first)
