@@ -1,0 +1,10 @@
+{
+  "hosted-zone:account=318073674129:domainName=truenorthpass.ca:region=us-east-1": {
+    "Id": "/hostedzone/Z0032125TWG5PUFYQRE",
+    "Name": "truenorthpass.ca."
+  },
+  "hosted-zone:account=318073674129:domainName=truenorthpass.ca:region=ca-central-1": {
+    "Id": "/hostedzone/Z0032125TWG5PUFYQRE",
+    "Name": "truenorthpass.ca."
+  }
+}
