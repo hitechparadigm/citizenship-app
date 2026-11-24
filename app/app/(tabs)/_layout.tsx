@@ -31,7 +31,7 @@ function NavItem({ label, name, active, onPress }: { label: string; name: string
 }
 
 function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
-  const { t, me, premium, lang } = useApp();
+  const { t, me, premium, lang, signIn, signOut } = useApp();
   const c = useColors();
   const until = me?.premiumUntil ? new Date(me.premiumUntil).toLocaleDateString(localeTag(lang), { day: "numeric", month: "long", year: "numeric" }) : null;
   return (
@@ -55,6 +55,24 @@ function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
           <NavItem label={t("whosWho")} name="whoswho" onPress={() => router.push("/whoswho")} />
         </View>
         <View style={{ marginTop: "auto", gap: space(3) }}>
+          {me ? (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+              <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c.brandSoft, alignItems: "center", justifyContent: "center" }}>
+                <Text style={{ color: c.brand, fontWeight: "900" }}>{(me.email ?? "?").charAt(0).toUpperCase()}</Text>
+              </View>
+              <Text style={{ flex: 1, fontSize: 13, color: c.sub }} numberOfLines={1}>{me.email}</Text>
+              <Pressable accessibilityRole="button" accessibilityLabel={t("signOut")} onPress={signOut} hitSlop={8}
+                style={{ flexDirection: "row", alignItems: "center", gap: 4, padding: 6 }}>
+                <Ionicons name="log-out-outline" size={20} color={c.text} />
+                <Text style={{ fontSize: 13, fontWeight: "700", color: c.text }}>{t("signOut")}</Text>
+              </Pressable>
+            </View>
+          ) : (
+            <Pressable accessibilityRole="button" onPress={() => signIn()} style={{ flexDirection: "row", alignItems: "center", gap: 8, padding: space(3), borderRadius: radius.sm, borderWidth: 1.5, borderColor: c.border }}>
+              <Ionicons name="log-in-outline" size={20} color={c.text} />
+              <Text style={{ fontWeight: "700", color: c.text }}>{t("signIn")}</Text>
+            </Pressable>
+          )}
           {premium ? (
             <Pressable onPress={() => router.push("/devices")} style={{ padding: space(3), borderRadius: radius.sm, backgroundColor: c.bg, gap: 2 }}>
               <Text style={{ fontWeight: "800", color: c.text }}>⭐ Premium</Text>

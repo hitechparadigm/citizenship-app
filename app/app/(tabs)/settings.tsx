@@ -1,5 +1,6 @@
 import { router } from "expo-router";
-import { useState } from "react";
+import { createElement, useState } from "react";
+import { Ionicons } from "@expo/vector-icons";
 import { Alert, Linking, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Button, Card, H1, H2, P, Row, Screen } from "../../src/components/ui";
 import { config, demoMode } from "../../src/config";
@@ -52,6 +53,38 @@ export default function SettingsScreen() {
       <H1>{t("settings")}</H1>
 
       <Card style={{ gap: space(3) }}>
+        {demoMode ? <P sub>{t("demoMode")}</P> : me ? (
+          <>
+            <Row style={{ alignItems: "center", gap: space(3) }}>
+              <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.brandSoft, alignItems: "center", justifyContent: "center" }}>
+                <Text style={{ color: c.brand, fontWeight: "900", fontSize: 18 }}>{(me.email ?? "?").charAt(0).toUpperCase()}</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 13, color: c.sub }}>{t("signedInAs")}</Text>
+                <Text style={{ fontSize: 16, fontWeight: "700", color: c.text }} numberOfLines={1}>{me.email}</Text>
+                <Text style={{ fontSize: 14, color: c.sub }}>{premium ? "⭐ Premium" : me.deviceLimit ? `⭐ Premium · ${t("deviceLimitTitle")}` : t("freePlan")}{me.entitled && me.premiumUntil ? ` · ${t("premiumUntil")} ${new Date(me.premiumUntil).toLocaleDateString(localeTag(lang), { day: "numeric", month: "long", year: "numeric" })}` : ""}</Text>
+              </View>
+              <Pressable accessibilityRole="button" onPress={signOut} style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 999, borderWidth: 1.5, borderColor: c.border, minHeight: 44 }}>
+                <Ionicons name="log-out-outline" size={20} color={c.text} />
+                <Text style={{ color: c.text, fontWeight: "700" }}>{t("signOut")}</Text>
+              </Pressable>
+            </Row>
+            {me.entitled && <Button kind={me.deviceLimit ? "primary" : "secondary"} title={t("manageDevices")} onPress={() => router.push("/devices")} />}
+            {!premium && !me.entitled && <Button title={t("unlock")} onPress={() => router.push("/premium")} />}
+            {Platform.OS !== "web" && (
+              <Button kind="secondary" title={t("restore")} loading={busy} onPress={async () => { setBusy(true); try { await restore(); await refreshMe(); } finally { setBusy(false); } }} />
+            )}
+          </>
+        ) : (
+          <>
+            <H2>{t("account")}</H2>
+            <P sub>{t("signInWhy")}</P>
+            <Button title={t("signIn")} onPress={signIn} />
+          </>
+        )}
+      </Card>
+
+      <Card style={{ gap: space(3) }}>
         <H2>{t("language")}</H2>
         <Segmented value={settings.lang} options={[{ v: "auto" as const, label: t("auto") }, ...languages.map((l) => ({ v: l.code, label: l.label }))]} onChange={(lang) => setSettings({ lang })} />
         <H2>{t("theme")}</H2>
@@ -64,9 +97,15 @@ export default function SettingsScreen() {
 
       <Card style={{ gap: space(3) }}>
         <H2>{t("testDate")}</H2>
-        <TextInput value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" placeholderTextColor={c.sub} inputMode="numeric"
-          onBlur={() => setSettings({ testDate: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : undefined })}
-          style={{ borderWidth: 1, borderColor: c.border, borderRadius: radius.sm, padding: 12, fontSize: 17, color: c.text }} />
+        {Platform.OS === "web"
+          ? createElement("input", {
+              type: "date", value: date, min: new Date().toISOString().slice(0, 10), "aria-label": t("testDate"),
+              onChange: (e: any) => { const v = e.target.value; setDate(v); setSettings({ testDate: /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined }); },
+              style: { border: `1px solid ${c.border}`, borderRadius: radius.sm, padding: 12, fontSize: 17, color: c.text, background: c.card, fontFamily: "inherit" },
+            })
+          : <TextInput value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" placeholderTextColor={c.sub} inputMode="numeric"
+              onBlur={() => setSettings({ testDate: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : undefined })}
+              style={{ borderWidth: 1, borderColor: c.border, borderRadius: radius.sm, padding: 12, fontSize: 17, color: c.text }} />}
         {remindersSupported && (
           <>
             <H2>{t("reminders")}</H2>
@@ -81,25 +120,6 @@ export default function SettingsScreen() {
         )}
       </Card>
 
-      <Card style={{ gap: space(3) }}>
-        <H2>{t("account")}</H2>
-        {demoMode ? <P sub>{t("demoMode")}</P> : me ? (
-          <>
-            <P>{me.email}</P>
-            <P sub>{premium ? "⭐ Premium" : me.deviceLimit ? `⭐ Premium · ${t("deviceLimitTitle")}` : t("freePlan")}</P>
-            {me.entitled && me.premiumUntil && <P sub>{t("premiumUntil")} {new Date(me.premiumUntil).toLocaleDateString(localeTag(lang), { day: "numeric", month: "long", year: "numeric" })}</P>}
-            {me.entitled && <Button kind={me.deviceLimit ? "primary" : "secondary"} title={`📱 ${t("manageDevices")}`} onPress={() => router.push("/devices")} />}
-            {!premium && !me.entitled && <Button title={t("unlock")} onPress={() => router.push("/premium")} />}
-            {Platform.OS !== "web" && (
-              <Button kind="secondary" title={t("restore")} loading={busy} onPress={async () => { setBusy(true); try { await restore(); await refreshMe(); } finally { setBusy(false); } }} />
-            )}
-            <Button kind="secondary" title={t("signOut")} onPress={signOut} />
-            <Button kind="ghost" title={t("deleteAccount")} onPress={() => confirm(t("deleteAccount"), t("deleteConfirm"), deleteAccount)} />
-          </>
-        ) : (
-          <Button title={t("signIn")} onPress={signIn} />
-        )}
-      </Card>
 
       <Card onPress={() => router.push("/whoswho")}><Row><Text style={{ flex: 1, fontSize: 17, color: c.text }}>{t("yourProvince")}{settings.province ? ` · ${settings.province}` : ""}</Text><Text style={{ color: c.brand }}>›</Text></Row></Card>
       <Card onPress={() => router.push("/glossary")}><Row><Text style={{ flex: 1, fontSize: 17, color: c.text }}>{t("glossary")}</Text><Text style={{ color: c.brand }}>›</Text></Row></Card>
@@ -113,7 +133,12 @@ export default function SettingsScreen() {
         <LinkRow label="IRCC — canada.ca" onPress={() => Linking.openURL(lang === "fr" ? "https://www.canada.ca/fr/immigration-refugies-citoyennete.html" : "https://www.canada.ca/en/immigration-refugees-citizenship.html")} />
       </Card>
 
-      {premium && <Button kind="ghost" title={t("resetProgress")} onPress={() => confirm(t("resetProgress"), t("resetConfirm"), resetProgress)} />}
+      {!!me && (
+        <View style={{ gap: space(1), alignItems: "center" }}>
+          {premium && <Button kind="ghost" title={t("resetProgress")} onPress={() => confirm(t("resetProgress"), t("resetConfirm"), resetProgress)} />}
+          <Button kind="ghost" title={t("deleteAccount")} onPress={() => confirm(t("deleteAccount"), t("deleteConfirm"), deleteAccount)} />
+        </View>
+      )}
 
       <View style={{ gap: space(1) }}>
         <P sub style={{ fontSize: 13, textAlign: "center" }}>{t("disclaimer")}</P>
