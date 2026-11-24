@@ -23,6 +23,8 @@ export const QUIZ = {
     title: "How Canadian are you? Free 10-question quiz",
     h1: "How Canadian are you?",
     intro: "10 quick questions: half from the official citizenship study guide, half just for fun. It takes about 2 minutes.",
+    eyebrow: "True North Pass · Canadian citizenship test prep",
+    aboutH: "What is True North Pass?", aboutP: "A study app for the Canadian citizenship test. Practise with questions based on the official guide, Discover Canada, in English or French, with an explanation after every answer. Three full practice tests are free, no sign-up needed.",
     start: "Start the quiz", next: "Next question",
     pills: ["10 questions", "About 2 minutes", "Free, no sign-up"], ranksH: "Which rank will you get?",
     friendBeat: (n, tier) => `A friend scored ${n}/10 and earned ${tier}. Can you beat it?`,
@@ -51,6 +53,8 @@ export const QUIZ = {
     title: "À quel point êtes-vous canadien ? Quiz gratuit de 10 questions",
     h1: "À quel point êtes-vous canadien ?",
     intro: "10 questions rapides : la moitié tirées du guide officiel d’étude pour la citoyenneté, l’autre moitié juste pour le plaisir. Environ 2 minutes.",
+    eyebrow: "True North Pass · Préparation à l’examen de citoyenneté",
+    aboutH: "Qu’est-ce que True North Pass ?", aboutP: "Une application pour préparer l’examen de citoyenneté canadienne. Exercez-vous avec des questions fondées sur le guide officiel, Découvrir le Canada, en français ou en anglais, avec une explication après chaque réponse. Trois examens blancs complets sont gratuits, sans inscription.",
     start: "Commencer le quiz", next: "Question suivante",
     pills: ["10 questions", "Environ 2 minutes", "Gratuit, sans inscription"], ranksH: "Quel rang obtiendrez-vous ?",
     friendBeat: (n, tier) => `Un ami a obtenu ${n}/10 et le rang « ${tier} ». Pouvez-vous faire mieux ?`,
@@ -120,7 +124,8 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>${CSS}
-.qz{max-width:640px;margin:0 auto;padding:24px 0 72px}
+.qz{max-width:640px;margin:0 auto;padding:16px 0 72px}
+.qz section{padding:0}
 .qz h1{font-size:clamp(38px,6vw,64px);margin-bottom:16px}
 .qz .lede{margin-bottom:28px}
 .friend{background:var(--paper);border-left:4px solid var(--maple);border-radius:10px;padding:14px 16px;margin:0 0 24px;font-weight:700}
@@ -140,8 +145,8 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
 .rc .medal{position:absolute;right:42px;top:50%;margin-top:-72px;width:144px;height:144px;border-radius:50%;display:grid;place-items:center;font-size:72px;line-height:1;
   background:radial-gradient(circle at 35% 30%,#24467E,#0E2244 70%);box-shadow:0 0 0 5px #081830,0 0 0 8px #fff,0 0 0 14px rgba(255,255,255,.12),0 24px 48px rgba(0,0,0,.5)}
 .rc .body{position:relative;max-width:62%}
-.rc .lbl{display:flex;align-items:center;gap:8px;margin:0;font-weight:800;color:#E6C470}
-.rc .lbl svg{width:20px;height:20px;color:#E8506A}
+.rc .lbl{display:flex;align-items:flex-start;gap:8px;line-height:1.35;margin:0;font-weight:800;color:#E6C470}
+.rc .lbl svg{width:20px;height:20px;flex-shrink:0;margin-top:1px;color:#E8506A}
 .score{font-weight:900;font-size:clamp(84px,14vw,132px);line-height:.95;letter-spacing:-.04em;margin:8px 0 4px;
   background:linear-gradient(180deg,#F6DE97 0%,#D4AF5A 55%,#A9812F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .score small{font-size:.38em;letter-spacing:0;-webkit-text-fill-color:rgba(255,255,255,.5)}
@@ -209,7 +214,7 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
     <div class="rc hero-q">
       <svg class="map" viewBox="0 0 700 560" aria-hidden="true"><path d="${MAP}"></path></svg>
       <div class="hq-text">
-        <p class="lbl">${leaf}True North Pass</p>
+        <p class="lbl">${leaf}${esc(q.eyebrow)}</p>
         <h1>${esc(q.h1)}</h1>
         <p class="blurb">${esc(q.intro)}</p>
         <ul class="pills">${q.pills.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
@@ -221,6 +226,7 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
       </div>
     </div>
     <div class="inside">${q.inside.map(([em, h, p]) => `<div><span aria-hidden="true">${em}</span><h2>${esc(h)}</h2><p>${esc(p)}</p></div>`).join("")}</div>
+    <div class="cta about"><h2>${esc(q.aboutH)}</h2><p>${esc(q.aboutP)}</p><a class="btn" href="${appHref}">${esc(q.ctaBtn)}</a></div>
     <p class="small-note">${esc(q.note)}</p>
   </section>
 
