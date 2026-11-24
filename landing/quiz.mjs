@@ -107,6 +107,7 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${ogImg}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${esc(ogTitle)}">
 <meta property="og:locale" content="${t.locale.replace("-", "_")}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${BRAND.primary}">
