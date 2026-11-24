@@ -35,6 +35,7 @@ function docs(lang) {
         "<b>Purchases.</b> The amount, date, payment method type, transaction number and email. Card and bank details are handled by Stripe, PayPal, Apple or Google. We never see or store them.",
         "<b>Devices.</b> Premium works on up to 3 devices. For that, each device gets a random identifier and a label such as “Chrome · Windows”, with the date it was last used.",
         "<b>AI study coach.</b> The questions you type to the coach are sent to an AI model to write the answer. We count how many questions you ask. We do not keep the conversations.",
+        "<b>How you found us.</b> If you arrived through a link with a campaign name (for example ?src=telegram), your browser remembers that name and we save it with your account when you sign up. We use it only to count which places bring us customers.",
         "<b>Technical data.</b> Our servers keep error logs for 30 days. Your IP address is processed by our hosting provider for security and to limit abuse.",
       ]],
       ["What we don’t do", ["We do not show ads, sell or rent personal information, or use advertising trackers or analytics tools that follow you across sites."]],
@@ -44,7 +45,7 @@ function docs(lang) {
         "Our servers and database are on Amazon Web Services in Canada (Montreal region). The AI coach runs on Amazon Bedrock in Canadian regions.",
         "We rely on these service providers, each bound to protect your information: Amazon Web Services (hosting, sign-in, AI), Stripe and PayPal (web payments), Apple, Google and RevenueCat (in-app purchases), and Google and Facebook (if you choose to sign in with them). Some of them may process information outside Canada, for example in the United States, where it may be accessible to authorities under local law.",
       ]],
-      ["How long we keep it", ["Account and study data: until you delete your account. Purchase records: 7 years, for tax purposes. Server logs: 30 days. Device entries: removed after 30 days without use. Backups: up to 35 days."]],
+      ["How long we keep it", ["Account and study data: until you delete your account. Purchase records: 7 years, for tax purposes. Server logs: 30 days. Device entries: removed after 30 days without use. Free trial: if you used it, we keep a one-way coded (hashed) form of your email after your account is deleted, so the trial can't be used twice; it can't be turned back into your email. Backups: up to 35 days."]],
       ["Your rights", [
         `You can access, correct or delete your information, and withdraw your consent, at any time. Delete your account in the app (Settings → Delete account) or see <a href="${L.deletion}">how to delete your data</a>. For anything else, write to ${m}. We answer within 30 days.`,
         "If you are not satisfied with our answer, you can complain to the Office of the Privacy Commissioner of Canada (priv.gc.ca) or, in Quebec, the Commission d’accès à l’information (cai.gouv.qc.ca).",
@@ -90,6 +91,7 @@ function docs(lang) {
         "<b>Achats.</b> Le montant, la date, le type de paiement, le numéro de transaction et le courriel. Les données de carte et de compte bancaire sont traitées par Stripe, PayPal, Apple ou Google. Nous ne les voyons ni ne les conservons jamais.",
         "<b>Appareils.</b> Premium fonctionne sur 3 appareils au maximum. Pour cela, chaque appareil reçoit un identifiant aléatoire et un nom comme « Chrome · Windows », avec la date de dernière utilisation.",
         "<b>Assistant d’étude IA.</b> Les questions que vous écrivez à l’assistant sont envoyées à un modèle d’IA pour rédiger la réponse. Nous comptons le nombre de questions posées. Nous ne conservons pas les conversations.",
+        "<b>Comment vous nous avez trouvés.</b> Si vous êtes arrivé par un lien portant un nom de campagne (par exemple ?src=telegram), votre navigateur retient ce nom et nous l’enregistrons avec votre compte à l’inscription. Il sert uniquement à compter quels endroits nous amènent des clients.",
         "<b>Données techniques.</b> Nos serveurs conservent les journaux d’erreurs pendant 30 jours. Votre adresse IP est traitée par notre hébergeur pour la sécurité et pour limiter les abus.",
       ]],
       ["Ce que nous ne faisons pas", ["Nous n’affichons pas de publicité, nous ne vendons ni ne louons de renseignements personnels, et nous n’utilisons pas de traceurs publicitaires ni d’outils d’analyse qui vous suivent d’un site à l’autre."]],
@@ -99,7 +101,7 @@ function docs(lang) {
         "Nos serveurs et notre base de données sont chez Amazon Web Services au Canada (région de Montréal). L’assistant IA fonctionne sur Amazon Bedrock dans des régions canadiennes.",
         "Nous faisons appel à ces fournisseurs, tenus de protéger vos renseignements : Amazon Web Services (hébergement, connexion, IA), Stripe et PayPal (paiements Web), Apple, Google et RevenueCat (achats intégrés), ainsi que Google et Facebook (si vous choisissez de vous connecter avec eux). Certains peuvent traiter des renseignements à l’extérieur du Canada, par exemple aux États-Unis, où les autorités peuvent y avoir accès selon les lois locales.",
       ]],
-      ["Durée de conservation", ["Compte et données d’étude : jusqu’à la suppression de votre compte. Dossiers d’achat : 7 ans, pour des raisons fiscales. Journaux des serveurs : 30 jours. Appareils : retirés après 30 jours sans utilisation. Sauvegardes : jusqu’à 35 jours."]],
+      ["Durée de conservation", ["Compte et données d’étude : jusqu’à la suppression de votre compte. Dossiers d’achat : 7 ans, pour des raisons fiscales. Journaux des serveurs : 30 jours. Appareils : retirés après 30 jours sans utilisation. Essai gratuit : si vous l’avez utilisé, nous gardons une forme codée à sens unique (hachée) de votre courriel après la suppression de votre compte, pour que l’essai ne serve qu’une fois; elle ne permet pas de retrouver votre courriel. Sauvegardes : jusqu’à 35 jours."]],
       ["Vos droits", [
         `Vous pouvez en tout temps accéder à vos renseignements, les faire corriger ou supprimer, et retirer votre consentement. Supprimez votre compte dans l’application (Réglages → Supprimer le compte) ou consultez <a href="${L.deletion}">comment supprimer vos données</a>. Pour toute autre demande, écrivez à ${m}. Nous répondons dans un délai de 30 jours.`,
         "Si notre réponse ne vous satisfait pas, vous pouvez porter plainte auprès du Commissariat à la protection de la vie privée du Canada (priv.gc.ca) ou, au Québec, de la Commission d’accès à l’information (cai.gouv.qc.ca).",

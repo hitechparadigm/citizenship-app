@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { captureFromUrl, getSrc } from "./lib/attribution";
 import { Platform } from "react-native";
 import type { Attempt, Content, Me, Progress, Settings } from "./types";
 import { Key, Lang, detectLang, localeTag, translate } from "./i18n";
@@ -79,7 +80,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const token = await auth.getIdToken();
     if (!token) { setMe(null); return null; }
     try {
-      const m = await api<Me>("/me", { auth: true });
+      const src = getSrc(); // only used by the server the first time it sees this account
+      const m = await api<Me>(`/me${src ? `?src=${encodeURIComponent(src)}` : ""}`, { auth: true });
       setMe(m);
       if (Platform.OS !== "web") { await initPurchases(m.sub); setStorePremium(await storeHasPremium()); }
       return m;
@@ -94,6 +96,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         // Arriving from the landing page (/?app=1&lang=fr): adopt its language once, if the user hasn't chosen one.
         const q = new URLSearchParams(window.location.search).get("lang");
         if (s.lang === "auto" && (q === "en" || q === "fr")) { s = { ...s, lang: q }; save("settings", s); }
+        captureFromUrl(); // ?src= (which channel) and ?code= (discount) from the link they opened
         // Returning visitors go straight to the app instead of the landing page (see CloudFront function).
         document.cookie = "app=1; path=/; max-age=31536000; samesite=lax; secure";
       }

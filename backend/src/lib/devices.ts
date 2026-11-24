@@ -59,10 +59,10 @@ export async function checkDevice(ev: Event, sub: string): Promise<{ ok: boolean
 /** Premium status for this request: an active entitlement AND an allowed device. */
 export async function premiumHere(ev: Event, sub: string) {
   const ent = await getEntitlement(sub);
-  if (!ent.active) return { premium: false, entitled: false, expiresAt: ent.expiresAt, deviceLimit: false, devices: [] as (Device & { current: boolean })[] };
+  if (!ent.active) return { premium: false, entitled: false, expiresAt: ent.expiresAt, trial: ent.trial, deviceLimit: false, devices: [] as (Device & { current: boolean })[] };
   const d = await checkDevice(ev, sub);
   return {
-    premium: d.ok, entitled: true, expiresAt: ent.expiresAt, deviceLimit: !d.ok,
+    premium: d.ok, entitled: true, expiresAt: ent.expiresAt, trial: ent.trial, deviceLimit: !d.ok,
     devices: d.doc.list.map((x) => ({ ...x, current: x.id === d.current })),
   };
 }

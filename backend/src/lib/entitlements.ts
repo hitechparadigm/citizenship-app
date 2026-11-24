@@ -1,4 +1,6 @@
+import { createHash } from "node:crypto";
 import { get, put } from "./db";
+import { bump, userSrc } from "./attribution";
 
 /** Premium lasts 12 months from purchase. Buying again extends it from the current end date. */
 export const PREMIUM_DAYS = 365;
@@ -8,17 +10,18 @@ export const RENEW_WINDOW_DAYS = 30;
 export interface Entitlement {
   pk: string; sk: string;
   active: boolean;
-  source: "stripe" | "paypal" | "apple" | "google" | "admin";
+  source: "stripe" | "paypal" | "apple" | "google" | "admin" | "trial";
   ref?: string;            // payment / transaction id
   grantedAt: string;
   expiresAt?: string | null; // null = no end date (older grants)
 }
 
-export async function getEntitlement(sub: string): Promise<{ active: boolean; expiresAt: string | null }> {
+export async function getEntitlement(sub: string): Promise<{ active: boolean; expiresAt: string | null; trial: boolean }> {
   const e = await get<Entitlement>(`USER#${sub}`, "ENT#premium");
-  if (!e?.active) return { active: false, expiresAt: e?.expiresAt ?? null };
+  const trial = e?.source === "trial";
+  if (!e?.active) return { active: false, expiresAt: e?.expiresAt ?? null, trial };
   const active = !e.expiresAt || new Date(e.expiresAt).getTime() > Date.now();
-  return { active, expiresAt: e.expiresAt ?? null };
+  return { active, expiresAt: e.expiresAt ?? null, trial };
 }
 
 export async function isPremium(sub: string): Promise<boolean> {
@@ -28,7 +31,7 @@ export async function isPremium(sub: string): Promise<boolean> {
 /** True when the user already has Premium that is not close to ending (so a new purchase is not needed). */
 export async function blocksPurchase(sub: string): Promise<boolean> {
   const e = await getEntitlement(sub);
-  if (!e.active) return false;
+  if (!e.active || e.trial) return false; // a trial never blocks buying the real thing
   if (!e.expiresAt) return true;
   return new Date(e.expiresAt).getTime() - Date.now() > RENEW_WINDOW_DAYS * 86_400_000;
 }
@@ -44,7 +47,8 @@ export async function grantPremium(
   if (once) return { expiresAt: once.expiresAt, fresh: false };
   const now = new Date();
   const current = await getEntitlement(sub);
-  const from = current.active && current.expiresAt && new Date(current.expiresAt) > now ? new Date(current.expiresAt) : now;
+  // Paid time adds to paid time; buying during a free trial starts the 12 months now (the trial days are not added on).
+  const from = current.active && !current.trial && current.expiresAt && new Date(current.expiresAt) > now ? new Date(current.expiresAt) : now;
   const expiresAt = new Date(from.getTime() + PREMIUM_DAYS * 86_400_000).toISOString();
   const at = now.toISOString();
   await put({ pk: `USER#${sub}`, sk: "ENT#premium", active: true, source, ref, grantedAt: at, expiresAt });
@@ -52,7 +56,32 @@ export async function grantPremium(
   await put({ pk: `USER#${sub}`, sk: `PURCHASE#${at}#${ref}`, ...record });
   await put({ pk: "PURCHASES", sk: `${at}#${ref}`, ...record });
   await put({ pk: "PAYREF", sk: `${source}#${ref}`, sub, expiresAt, at });
+  const src = await userSrc(sub);
+  const cents = Math.round(Number(purchase?.amount ?? 0) * 100) || 0;
+  await bump(src, cents > 0 ? { purchases: 1, revenueCents: cents } : { codes: 1 });
   return { expiresAt, fresh: true };
+}
+
+/** One free trial per account, and per email address (kept after an account is deleted, as a hash only). */
+const emailKey = (email: string) => createHash("sha256").update(email.trim().toLowerCase()).digest("hex");
+
+export async function trialUsed(sub: string, email?: string): Promise<boolean> {
+  if (await get(`USER#${sub}`, "TRIAL")) return true;
+  if (await get(`USER#${sub}`, "ENT#premium")) return true; // has had Premium (paid, code or trial) before
+  return !!email && !!(await get("TRIALEMAIL", emailKey(email)));
+}
+
+export async function startTrial(sub: string, days: number, email?: string) {
+  const now = new Date();
+  const expiresAt = new Date(now.getTime() + days * 86_400_000).toISOString();
+  const at = now.toISOString();
+  const src = await userSrc(sub);
+  await put({ pk: `USER#${sub}`, sk: "ENT#premium", active: true, source: "trial", ref: `trial-${at}`, grantedAt: at, expiresAt });
+  await put({ pk: `USER#${sub}`, sk: "TRIAL", at, expiresAt, days });
+  if (email) await put({ pk: "TRIALEMAIL", sk: emailKey(email), at });
+  await put({ pk: "TRIALS", sk: `${at}#${sub}`, sub, at, expiresAt, days, src });
+  await bump(src, { trials: 1 });
+  return { expiresAt };
 }
 
 export async function revokePremium(sub: string, reason: string) {

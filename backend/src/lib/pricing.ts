@@ -30,20 +30,25 @@ export interface Pricing {
   freeStories?: number;
   /** Missed questions a free user can retry after each free test. */
   freeMistakes?: number;
+  /** Free Premium trial length for new accounts, in days (0 = no trial). One trial per account and per email. */
+  trialDays?: number;
+  /** Discount code advertised on the fun-quiz result page (must be one of the coupons; empty = no offer shown). */
+  quizCode?: string | null;
   updatedAt?: string;
 }
 
 const KEY = { pk: "CONFIG", sk: "pricing" };
 export const DEFAULT_FREE_STORIES = 4;
 export const DEFAULT_FREE_MISTAKES = 5;
+export const DEFAULT_TRIAL_DAYS = 7;
 let cache: { at: number; value: Pricing } | undefined;
 
 export async function getPricing(fresh = false): Promise<Pricing> {
   if (!fresh && cache && Date.now() - cache.at < 30_000) return cache.value;
   const item = await get<Pricing & { pk: string; sk: string }>(KEY.pk, KEY.sk);
   const value: Pricing = item
-    ? { currency: item.currency, basePrice: Number(item.basePrice), description: item.description, sale: item.sale, coupons: item.coupons ?? [], freeStories: item.freeStories ?? DEFAULT_FREE_STORIES, freeMistakes: item.freeMistakes ?? DEFAULT_FREE_MISTAKES, updatedAt: item.updatedAt }
-    : { currency: process.env.PRICE_CURRENCY || "CAD", basePrice: Number(process.env.PRICE_AMOUNT || "14.99"), coupons: [], freeStories: DEFAULT_FREE_STORIES, freeMistakes: DEFAULT_FREE_MISTAKES };
+    ? { currency: item.currency, basePrice: Number(item.basePrice), description: item.description, sale: item.sale, coupons: item.coupons ?? [], freeStories: item.freeStories ?? DEFAULT_FREE_STORIES, freeMistakes: item.freeMistakes ?? DEFAULT_FREE_MISTAKES, trialDays: item.trialDays ?? DEFAULT_TRIAL_DAYS, quizCode: item.quizCode ?? null, updatedAt: item.updatedAt }
+    : { currency: process.env.PRICE_CURRENCY || "CAD", basePrice: Number(process.env.PRICE_AMOUNT || "14.99"), coupons: [], freeStories: DEFAULT_FREE_STORIES, freeMistakes: DEFAULT_FREE_MISTAKES, trialDays: DEFAULT_TRIAL_DAYS, quizCode: null };
   cache = { at: Date.now(), value };
   return value;
 }
@@ -53,6 +58,10 @@ export async function savePricing(p: Pricing) {
   if (p.sale && !(p.sale.percentOff >= 0 && p.sale.percentOff < 100)) throw new Error("sale.percentOff must be 0–99");
   if (p.freeStories !== undefined && !(Number.isInteger(p.freeStories) && p.freeStories >= -1 && p.freeStories <= 20)) throw new Error("freeStories must be -1 (all) or 0–20");
   if (p.freeMistakes !== undefined && !(Number.isInteger(p.freeMistakes) && p.freeMistakes >= 0 && p.freeMistakes <= 20)) throw new Error("freeMistakes must be 0–20");
+  if (p.trialDays !== undefined && !(Number.isInteger(p.trialDays) && p.trialDays >= 0 && p.trialDays <= 30)) throw new Error("trialDays must be 0–30 (0 = no trial)");
+  if (p.quizCode) p.quizCode = p.quizCode.trim().toUpperCase();
+  if (p.quizCode && !(p.coupons ?? []).some((c) => c.code.toUpperCase() === p.quizCode)) throw new Error(`Quiz offer code ${p.quizCode} must be one of the discount codes below`);
+  if (!p.quizCode) p.quizCode = null;
   for (const c of p.coupons ?? []) {
     if (!/^[A-Z0-9_-]{3,30}$/.test(c.code)) throw new Error(`Invalid code "${c.code}" (3–30 letters/digits)`);
     if (!(c.percentOff > 0 && c.percentOff <= 100)) throw new Error(`Code ${c.code}: percentOff must be 1–100`);
@@ -100,7 +109,16 @@ export function computeOffer(p: Pricing, code?: string) {
     description: p.description ?? null,
     freeStories: p.freeStories ?? DEFAULT_FREE_STORIES,
     freeMistakes: p.freeMistakes ?? DEFAULT_FREE_MISTAKES,
+    trialDays: p.trialDays ?? DEFAULT_TRIAL_DAYS,
+    quizOffer: quizOffer(p),
   };
+}
+
+/** The discount shown on the fun-quiz result page, only while its code is valid (active, not expired, uses left). */
+function quizOffer(p: Pricing) {
+  const c = p.quizCode ? p.coupons.find((x) => x.code === p.quizCode) : undefined;
+  if (!c || !couponIsValid(c) || c.percentOff >= 100) return null;
+  return { code: c.code, percentOff: c.percentOff, expiresAt: c.expiresAt ?? null };
 }
 
 export async function recordCouponUse(code: string | null | undefined) {

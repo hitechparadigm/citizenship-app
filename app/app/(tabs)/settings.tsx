@@ -62,7 +62,7 @@ export default function SettingsScreen() {
               <View style={{ flex: 1 }}>
                 <Text style={{ fontSize: 13, color: c.sub }}>{t("signedInAs")}</Text>
                 <Text style={{ fontSize: 16, fontWeight: "700", color: c.text }} numberOfLines={1}>{me.email}</Text>
-                <Text style={{ fontSize: 14, color: c.sub }}>{premium ? "⭐ Premium" : me.deviceLimit ? `⭐ Premium · ${t("deviceLimitTitle")}` : t("freePlan")}{me.entitled && me.premiumUntil ? ` · ${t("premiumUntil")} ${new Date(me.premiumUntil).toLocaleDateString(localeTag(lang), { day: "numeric", month: "long", year: "numeric" })}` : ""}</Text>
+                <Text style={{ fontSize: 14, color: c.sub }}>{premium ? "⭐ Premium" : me.deviceLimit ? `⭐ Premium · ${t("deviceLimitTitle")}` : t("freePlan")}{me.entitled && me.premiumUntil ? ` · ${t(me.trial ? "trialUntil" : "premiumUntil")} ${new Date(me.premiumUntil).toLocaleDateString(localeTag(lang), { day: "numeric", month: "long", year: "numeric" })}` : ""}</Text>
               </View>
               <Pressable accessibilityRole="button" onPress={signOut} style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 999, borderWidth: 1.5, borderColor: c.border, minHeight: 44 }}>
                 <Ionicons name="log-out-outline" size={20} color={c.text} />

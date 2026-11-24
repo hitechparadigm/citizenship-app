@@ -70,6 +70,10 @@ export interface Me {
   entitled?: boolean;
   /** When Premium ends (ISO date); null = no end date. */
   premiumUntil?: string | null;
+  /** The current Premium is the free trial. */
+  trial?: boolean;
+  /** Length of the free trial this account can still start (0 = none available). */
+  trialDays?: number;
   /** Premium is active on 3 other devices; the user must remove one to use it here. */
   deviceLimit?: boolean;
   devices?: Device[];

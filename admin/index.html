@@ -183,12 +183,33 @@ const views = {
       ${(P.coupons || []).map((c, i) => couponRow(c, i)).join("")}</tbody></table>
       <p><button class="btn sec" onclick="addCoupon()">+ Add code</button></p></div>
 
+    <div class="card"><h3>Promotion</h3>
+      <div class="row2"><div><label>Free trial for new accounts (days)</label><input id="prTrial" type="number" min="0" max="30" value="${P.trialDays ?? 7}" /></div>
+      <div><p class="muted" style="margin-top:22px">Signed-in users who have never had Premium get a <b>Try Premium free</b> button. One trial per account and per email, no card needed. When it ends they're back on the free version. <b>0</b> = no trial.</p></div></div>
+      <div class="row2"><div><label>Launch offer on the fun-quiz result</label><input id="prQuiz" placeholder="e.g. QUIZ30" value="${esc(P.quizCode || "")}" style="text-transform:uppercase" /></div>
+      <div><p class="muted" style="margin-top:22px">One of the discount codes above (not a 100% code). Quiz players see "Launch offer: 30% off Premium with code QUIZ30" and a button that opens Premium with the code filled in. It disappears by itself when the code expires, runs out or is switched off. Leave empty for no offer.</p></div></div></div>
+
     <div class="card"><h3>Free tier</h3>
       <div class="row2"><div><label>Story cards per free test</label><input id="prStories" type="number" min="-1" max="20" value="${P.freeStories ?? 4}" /></div>
       <div><p class="muted" style="margin-top:22px">How many "story" cards a free user can open in each free test (wrong answers open one automatically). After that they see "Continue the story with Premium". <b>-1</b> = all stories free, <b>0</b> = none.</p></div></div>
       <div class="row2"><div><label>Missed questions to retry after a free test</label><input id="prMistakes" type="number" min="0" max="20" value="${P.freeMistakes ?? 5}" /></div>
       <div><p class="muted" style="margin-top:22px">After each free test, free users can retry up to this many of the questions they missed. Premium reviews every mistake across all tests. <b>0</b> = Premium only.</p></div></div></div>
     <p><button class="btn" onclick="savePricing()">Save pricing</button> <span id="prMsg" class="muted"></span></p>`;
+  },
+
+  async Channels() {
+    const rows = await api("/admin/channels");
+    const tot = rows.reduce((a, r) => ({ signups: a.signups + r.signups, trials: a.trials + r.trials, purchases: a.purchases + r.purchases, revenue: a.revenue + r.revenue, codes: a.codes + r.codes }), { signups: 0, trials: 0, purchases: 0, revenue: 0, codes: 0 });
+    const pct = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "—");
+    return `<div class="card"><h3>Channels</h3><p class="muted">Where customers came from: the <code>?src=</code> on the first link they opened. Counted from when this was switched on (no earlier data). <b>direct</b> = no channel. <b>…-share</b> = a friend's shared quiz result (wa = WhatsApp, fb = Facebook, tg = Telegram). <b>quiz</b> = came to the fun quiz without a channel, then went to the app.</p>
+      <table><thead><tr><th>Channel</th><th>Sign-ups</th><th>Trials</th><th>Purchases</th><th>Buy rate</th><th>Revenue</th><th>Free codes</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr><td><b>${esc(r.src)}</b></td><td>${r.signups}</td><td>${r.trials}</td><td>${r.purchases}</td><td>${pct(r.purchases, r.signups)}</td><td>$${r.revenue.toFixed(2)}</td><td>${r.codes}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">No data yet. Share links with ?src= (below) and check back.</td></tr>`}
+      ${rows.length ? `<tr><td><b>Total</b></td><td><b>${tot.signups}</b></td><td><b>${tot.trials}</b></td><td><b>${tot.purchases}</b></td><td><b>${pct(tot.purchases, tot.signups)}</b></td><td><b>$${tot.revenue.toFixed(2)}</b></td><td><b>${tot.codes}</b></td></tr>` : ""}
+      </tbody></table></div>
+    <div class="card"><h3>Make a channel link</h3><p class="muted">Use a different name for each place you post. Letters, digits, - and _ only.</p>
+      <div class="row2"><div><label>Page</label><select id="chPage"><option value="/how-canadian/">Fun quiz (EN)</option><option value="/fr/quiz-canadien/">Fun quiz (FR)</option><option value="/">Home page (EN)</option><option value="/fr/">Home page (FR)</option><option value="/practice-questions/">Practice questions (EN)</option></select></div>
+      <div><label>Channel name</label><input id="chSrc" placeholder="e.g. telegram, fb-ukrcanada, linc-winnipeg" oninput="chLink()" /></div></div>
+      <p><code id="chOut" style="font-size:15px"></code> <button class="btn sec" onclick="navigator.clipboard.writeText($('#chOut').textContent);toast('Copied')">Copy</button></p></div>`;
   },
 
   async "Who's who"() {
@@ -252,6 +273,8 @@ window.couponRow = (c, i) => `<tr data-i="${i}">
   <td><input class="cpAct" type="checkbox" ${c.active !== false ? "checked" : ""} style="width:auto" /></td>
   <td><input class="cpNote" value="${esc(c.note)}" /></td>
   <td><button class="btn ghost" onclick="this.closest('tr').remove()">✕</button></td></tr>`;
+window.chLink = () => { const s = ($("#chSrc").value || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "-").slice(0, 30); $("#chOut").textContent = (C.appUrl || "https://truenorthpass.ca").replace(/\/$/, "") + $("#chPage").value + (s ? "?src=" + s : ""); };
+document.addEventListener("change", (e) => { if (e.target && e.target.id === "chPage") window.chLink(); });
 window.addCoupon = () => $("#cpBody").insertAdjacentHTML("beforeend", couponRow({ code: "", percentOff: 20, active: true }, Date.now()));
 const formLang = (prefix) => { const o = {}; LANGS.forEach((l) => { const el = document.querySelector(`[name="${prefix}.${l}"]`); if (el && el.value.trim()) o[l] = el.value.trim(); }); return o; };
 const setLang = (prefix, obj) => LANGS.forEach((l) => { const el = document.querySelector(`[name="${prefix}.${l}"]`); if (el && obj?.[l]) el.value = obj[l]; });
@@ -268,7 +291,9 @@ window.savePricing = async () => {
   const body = { currency: $("#prCur").value.trim().toUpperCase() || "CAD", basePrice: Number($("#prBase").value), description: formLang("prDesc"),
     sale: { active: $("#slActive").checked, percentOff: Number($("#slPct").value) || 0, startsAt: iso($("#slStart").value), endsAt: iso($("#slEnd").value), title: formLang("slTitle"), message: formLang("slMsg") },
     coupons, freeStories: $("#prStories") ? Number($("#prStories").value) : old.freeStories,
-    freeMistakes: $("#prMistakes") ? Number($("#prMistakes").value) : old.freeMistakes };
+    freeMistakes: $("#prMistakes") ? Number($("#prMistakes").value) : old.freeMistakes,
+    trialDays: $("#prTrial") ? Number($("#prTrial").value) : old.trialDays,
+    quizCode: $("#prQuiz") ? ($("#prQuiz").value.trim().toUpperCase() || null) : old.quizCode };
   try { window._pricing = await api("/admin/pricing", { method: "PUT", body }); $("#prMsg").textContent = "Saved ✓ — live in the app within a minute"; toast("Pricing saved"); }
   catch (e) { $("#prMsg").textContent = e.message; }
 };

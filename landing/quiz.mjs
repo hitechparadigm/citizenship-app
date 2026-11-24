@@ -33,6 +33,8 @@ export const QUIZ = {
     friend: "Someone shared a score of __N__/10. Can you beat it?",
     ctaH: "Applying for citizenship?", ctaP: "The real test has 20 questions from Discover Canada, and you need 15 right to pass. Practise for free, with explanations.",
     ctaBtn: "Take a free practice test",
+    offer: "Launch offer: {p}% off Premium with code {c}.", offerUntil: "Until {d}.", offerBtn: "Get {p}% off Premium",
+    trialLine: "New accounts can also try Premium free for {n} days, no card needed.",
     note: "The “just for fun” questions are not on the citizenship test.",
     shareText: (n, tier) => `I scored ${n}/10 on “How Canadian are you?” — ${tier} 🍁`,
     ogDesc: "Take the free 10-question quiz and share your score.",
@@ -59,6 +61,8 @@ export const QUIZ = {
     friend: "Quelqu’un a obtenu __N__/10. Pouvez-vous faire mieux ?",
     ctaH: "Vous demandez la citoyenneté ?", ctaP: "Le vrai examen compte 20 questions tirées de Découvrir le Canada, et il faut 15 bonnes réponses pour réussir. Exercez-vous gratuitement, avec explications.",
     ctaBtn: "Faire un test gratuit",
+    offer: "Offre de lancement : {p} % de rabais sur Premium avec le code {c}.", offerUntil: "Jusqu’au {d}.", offerBtn: "Obtenir {p} % de rabais",
+    trialLine: "Les nouveaux comptes peuvent aussi essayer Premium gratuitement pendant {n} jours, sans carte.",
     note: "Les questions « pour le plaisir » ne font pas partie de l’examen de citoyenneté.",
     shareText: (n, tier) => `J’ai obtenu ${n}/10 au quiz « À quel point êtes-vous canadien ? » : ${tier} 🍁`,
     ogDesc: "Faites le quiz gratuit de 10 questions et partagez votre résultat.",
@@ -74,7 +78,7 @@ export const QUIZ = {
 
 export const tierFor = (lang, n) => QUIZ[lang].tiers.find(([min]) => n >= min);
 
-export function quizPages({ S, CSS, esc, leaf, appUrl, free, GUIDE }) {
+export function quizPages({ S, CSS, esc, leaf, appUrl, apiUrl, free, GUIDE }) {
   const guide = free.questions.filter((q) => !q.type && q.options.length === 4);
   const data = (lang) => ({
     fun: fun.map(([pe, pf, opts, [fe, ff]]) => ({ p: lang === "fr" ? pf : pe, a: opts.map(([e, f]) => (lang === "fr" ? f : e)), f: lang === "fr" ? ff : fe })),
@@ -88,8 +92,8 @@ export function quizPages({ S, CSS, esc, leaf, appUrl, free, GUIDE }) {
     const tier = score == null ? null : tierFor(lang, score);
     const ogTitle = score == null ? q.title : q.shareText(score, tier[1]);
     const ogImg = `${appUrl}/landing/og-quiz-${lang}-${score ?? "x"}.jpg`;
-    const appHref = `/?app=1&lang=${lang}`;
-    const T = { ...q, shareText: undefined, tiers: q.tiers, base, img: `/landing/og-quiz-${lang}-__N__.png` };
+    const appHref = `/?app=1&lang=${lang}&src=quiz`;
+    const T = { ...q, shareText: undefined, tiers: q.tiers, base, lang, api: apiUrl, img: `/landing/og-quiz-${lang}-__N__.png` };
     return `<!doctype html>
 <html lang="${t.locale}">
 <head>
@@ -187,6 +191,8 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
 .cta{margin-top:40px;padding:26px;background:var(--paper);border-radius:20px;box-shadow:0 1px 0 var(--frost)}
 .cta h2{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
 .cta p{margin:0 0 18px;color:var(--slate)}
+.offer{margin-top:22px;padding-top:18px;border-top:1px dashed var(--frost)}
+.offer p{margin:0 0 12px;color:var(--ink);font-weight:600}
 .small-note{font-size:14px;color:var(--slate);margin-top:20px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -254,7 +260,8 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
     </div>
     <p class="small-note" style="margin-top:8px">${esc(q.saveHint)}</p>
     <div class="actions"><button class="btn quiet" id="again" type="button">${esc(q.again)}</button></div>
-    <div class="cta"><h2>${esc(q.ctaH)}</h2><p>${esc(q.ctaP)}</p><a class="btn" href="${appHref}">${esc(q.ctaBtn)}</a></div>
+    <div class="cta"><h2>${esc(q.ctaH)}</h2><p>${esc(q.ctaP)}</p><a class="btn" href="${appHref}">${esc(q.ctaBtn)}</a>
+      <div class="offer" id="offer" hidden><p id="offerTxt"></p><a class="btn quiet" id="offerBtn"></a></div></div>
     <p class="small-note">${esc(q.note)}</p>
   </section>
 </div></div></main>
@@ -298,17 +305,31 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
     // a short burst of confetti for good scores (skipped when the visitor prefers reduced motion)
     var cf=$("confetti");cf.innerHTML="";
     if(n>=6){var cols=["#E8506A","#F6DE97","#FFFFFF","#D4AF5A"];for(var j=0;j<40;j++){var e=document.createElement("i");e.style.left=(Math.random()*100)+"%";e.style.background=cols[j%4];e.style.animationDelay=(Math.random()*.6)+"s";e.style.borderRadius=j%3?"2px":"50%";cf.appendChild(e)}}
-    var u=encodeURIComponent(url), tx=encodeURIComponent(SHARE[n]);
-    $("fbShare").href="https://www.facebook.com/sharer/sharer.php?u="+u;
-    $("waShare").href="https://api.whatsapp.com/send?text="+encodeURIComponent(SHARE[n]+" "+url);
-    $("tgShare").href="https://t.me/share/url?url="+u+"&text="+tx;
-    $("xShare").href="https://twitter.com/intent/tweet?text="+tx+"&url="+u;
+    // each shared link names its network (?src=wa-share…), so Admin → Channels shows which shares bring people
+    var at=function(s){return url+"?src="+s}, tx=encodeURIComponent(SHARE[n]);
+    $("fbShare").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(at("fb-share"));
+    $("waShare").href="https://api.whatsapp.com/send?text="+encodeURIComponent(SHARE[n]+" "+at("wa-share"));
+    $("tgShare").href="https://t.me/share/url?url="+encodeURIComponent(at("tg-share"))+"&text="+tx;
+    $("xShare").href="https://twitter.com/intent/tweet?text="+tx+"&url="+encodeURIComponent(at("x-share"));
     $("saveImg").href=T.img.replace("__N__",n);$("saveImg").setAttribute("download","true-north-pass-"+n+"-of-10.png");
     // phones: the system share sheet reaches Instagram, Snapchat, Messenger, SMS and the rest
-    if(navigator.share){$("nativeShare").hidden=false;$("nativeShare").onclick=function(){navigator.share({title:T.h1,text:SHARE[n],url:url}).catch(function(){})}}
-    $("copy").onclick=function(){var s=SHARE[n]+" "+url;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){$("copy").textContent=T.copied}).catch(function(){prompt("",s)})};
+    if(navigator.share){$("nativeShare").hidden=false;$("nativeShare").onclick=function(){navigator.share({title:T.h1,text:SHARE[n],url:at("app-share")}).catch(function(){})}}
+    $("copy").onclick=function(){var s=SHARE[n]+" "+at("link-share");(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){$("copy").textContent=T.copied}).catch(function(){prompt("",s)})};
     $("copy").textContent=T.copy;
+    showOffer();
     window.scrollTo(0,0);
+  }
+  // Launch offer and free trial, as set in Admin → Pricing (shown only while the code is valid)
+  function showOffer(){
+    if(!T.api||!window.fetch)return;
+    fetch(T.api+"/pricing").then(function(r){return r.json()}).then(function(o){
+      var lines=[],q=o&&o.quizOffer;
+      if(q){lines.push(T.offer.replace("{p}",q.percentOff).replace("{c}",q.code));
+        if(q.expiresAt)lines.push(T.offerUntil.replace("{d}",new Date(q.expiresAt).toLocaleDateString(T.lang==="fr"?"fr-CA":"en-CA",{day:"numeric",month:"long"})));
+        $("offerBtn").textContent=T.offerBtn.replace("{p}",q.percentOff);$("offerBtn").href="/premium?code="+encodeURIComponent(q.code)+"&src=quiz&lang="+T.lang}
+      if(o&&o.trialDays>0){lines.push(T.trialLine.replace("{n}",o.trialDays));if(!q){$("offerBtn").textContent=T.ctaBtn;$("offerBtn").hidden=true}}
+      if(lines.length){$("offerTxt").textContent=lines.join(" ");$("offer").hidden=false}
+    }).catch(function(){});
   }
   $("start").onclick=begin;$("again").onclick=begin;
   $("next").onclick=function(){if(k===9)finish();else{k++;show()}};

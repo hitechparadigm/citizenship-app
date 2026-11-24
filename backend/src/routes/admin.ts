@@ -105,6 +105,15 @@ export async function flags() {
   return json(200, (await queryAll("FLAGS")).map(clean));
 }
 
+/** Results per channel (the ?src= on the link people first opened), best first. "direct" = no channel. */
+export async function channels() {
+  const rows = (await queryAll<Record<string, any>>("STATS")).filter((r) => String(r.sk).startsWith("src#"))
+    .map((r) => ({ src: String(r.sk).slice(4), signups: Number(r.signups ?? 0), trials: Number(r.trials ?? 0), purchases: Number(r.purchases ?? 0),
+      revenue: Number(r.revenueCents ?? 0) / 100, codes: Number(r.codes ?? 0), updatedAt: r.updatedAt ?? null }))
+    .sort((a, b) => b.revenue - a.revenue || b.purchases - a.purchases || b.signups - a.signups);
+  return json(200, rows);
+}
+
 /** Clears a user's device list (they can then sign in again on up to 3 devices) and removes the flag. */
 export async function clearDevices(_ev: Event, sub: string) {
   await resetDevices(sub);

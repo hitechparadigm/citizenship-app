@@ -4,7 +4,11 @@
 // "/" serves landing/index.html to new visitors, "/fr/" serves landing/fr/index.html (see the CloudFront function in infra).
 // Chapter list and question count come from the bundled free.json; the live price, sale and sample questions
 // are fetched in the browser so the page never shows a stale price.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync as writeRaw, mkdirSync } from "node:fs";
+// Every page remembers ?src= (which channel sent the visitor; first visit wins) and ?code= (a discount code) in
+// localStorage; the app (same site) reads both. See app/src/lib/attribution.ts.
+const CAPTURE = `<script>try{var q=new URLSearchParams(location.search),s=(q.get("src")||q.get("utm_source")||"").toLowerCase(),c=(q.get("code")||"").toUpperCase();if(/^[a-z0-9_-]{1,30}$/.test(s)&&!localStorage.getItem("tnp_src"))localStorage.setItem("tnp_src",s);if(/^[A-Z0-9_-]{3,30}$/.test(c))localStorage.setItem("tnp_code",c)}catch(e){}</script>`;
+const writeFileSync = (f, data) => writeRaw(f, typeof data === "string" && f.endsWith(".html") ? data.replace("</head>", CAPTURE + "</head>") : data);
 import { QUIZ, quizPages } from "./quiz.mjs";
 export const BRAND = JSON.parse(readFileSync(new URL("../app/src/brand.json", import.meta.url), "utf8")).brand;
 import { LEGAL, legalPages, legalReady } from "./legal.mjs";
@@ -603,7 +607,7 @@ mkdirSync(join(outDir, "practice-questions"), { recursive: true }); mkdirSync(jo
 writeFileSync(join(outDir, "practice-questions/index.html"), qaPage("en"));
 writeFileSync(join(outDir, "fr/questions-pratique/index.html"), qaPage("fr"));
 if (!legalReady) console.warn("⚠ Legal pages skipped: fill in landing/legal.config.json (operator, contactEmail, province).");
-for (const [p, html] of [...quizPages({ S, CSS, esc, leaf, appUrl, free, GUIDE }), ...legalPages({ S, CSS, esc, leaf, appUrl }), ...passedPages({ S, CSS, esc, leaf, appUrl })]) {
+for (const [p, html] of [...quizPages({ S, CSS, esc, leaf, appUrl, apiUrl, free, GUIDE }), ...legalPages({ S, CSS, esc, leaf, appUrl }), ...passedPages({ S, CSS, esc, leaf, appUrl })]) {
   mkdirSync(join(outDir, p), { recursive: true });
   writeFileSync(join(outDir, p, "index.html"), html);
 }

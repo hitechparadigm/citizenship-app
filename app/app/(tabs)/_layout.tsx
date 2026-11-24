@@ -76,12 +76,13 @@ function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
           {premium ? (
             <Pressable onPress={() => router.push("/devices")} style={{ padding: space(3), borderRadius: radius.sm, backgroundColor: c.bg, gap: 2 }}>
               <Text style={{ fontWeight: "800", color: c.text }}>⭐ Premium</Text>
-              {until && <Text style={{ fontSize: 13, color: c.sub }}>{t("premiumUntil")} {until}</Text>}
+              {until && <Text style={{ fontSize: 13, color: c.sub }}>{t(me?.trial ? "trialUntil" : "premiumUntil")} {until}</Text>}
               {!!me?.devices && <Text style={{ fontSize: 13, color: c.sub }}>{me.devices.length} / 3 · {t("devices")}</Text>}
             </Pressable>
           ) : (
             <Pressable onPress={() => router.push("/premium")} style={{ padding: space(3), borderRadius: radius.sm, backgroundColor: c.brand, ...gradientStyle(), gap: 2 }}>
               <Text style={{ fontWeight: "800", color: c.onBrand }}>⭐ {t("unlock")}</Text>
+              {!!me?.trialDays && <Text style={{ fontSize: 13, color: c.onBrand }}>🎁 {t("trialCta").replace("{n}", String(me.trialDays))}</Text>}
             </Pressable>
           )}
           <View style={{ alignSelf: "flex-start" }}><LangToggle /></View>
