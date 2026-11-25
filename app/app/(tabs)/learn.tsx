@@ -8,7 +8,7 @@ import { demoMode } from "../../src/config";
 import { useColors, space } from "../../src/theme";
 
 export default function Learn() {
-  const { content, settings, premium, progress, t, lang } = useApp();
+  const { content, settings, premium, progress, t, lang, offer } = useApp();
   const c = useColors();
   const chapters = [...content.chapters].sort((a, b) => a.order - b.order);
 
@@ -46,7 +46,7 @@ export default function Learn() {
       })}
       <Card onPress={() => router.push("/glossary")}><Row><Text style={{ fontSize: 22 }}>🔤</Text><Text style={{ fontSize: 17, fontWeight: "600", color: c.text, flex: 1 }}>{t("glossary")}</Text><Text style={{ color: c.brand }}>›</Text></Row></Card>
       <Card onPress={() => router.push(premium ? "/flashcards" : "/premium")}><Row><Text style={{ fontSize: 22 }}>🃏</Text><Text style={{ fontSize: 17, fontWeight: "600", color: c.text, flex: 1 }}>{t("flashcards")}</Text>{premium ? <Text style={{ color: c.brand }}>›</Text> : <Badge text="🔒" />}</Row></Card>
-      {!demoMode && <Card onPress={() => router.push("/coach")}><Row><Text style={{ fontSize: 22 }}>💬</Text><View style={{ flex: 1 }}><Text style={{ fontSize: 17, fontWeight: "600", color: c.text }}>{t("coach")}</Text><P sub style={{ fontSize: 13 }}>{t("coachIntro")}</P></View><Text style={{ color: c.brand }}>›</Text></Row></Card>}
+      {!demoMode && offer?.coach && <Card onPress={() => router.push("/coach")}><Row><Text style={{ fontSize: 22 }}>💬</Text><View style={{ flex: 1 }}><Text style={{ fontSize: 17, fontWeight: "600", color: c.text }}>{t("coach")}</Text><P sub style={{ fontSize: 13 }}>{t("coachIntro")}</P></View><Text style={{ color: c.brand }}>›</Text></Row></Card>}
       <Card onPress={() => router.push("/whoswho")}><Row><Text style={{ fontSize: 22 }}>🏛️</Text><Text style={{ fontSize: 17, fontWeight: "600", color: c.text, flex: 1 }}>{t("whosWho")}</Text><Text style={{ color: c.brand }}>›</Text></Row></Card>
       <P sub style={{ fontSize: 13 }} >
         <Text onPress={() => Linking.openURL(lang === "fr" ? "https://www.canada.ca/fr/immigration-refugies-citoyennete/organisation/publications-guides/decouvrir-canada.html" : "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada.html")} style={{ color: c.brand, textDecorationLine: "underline" }}>{t("officialGuide")} ↗</Text>

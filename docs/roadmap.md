@@ -10,8 +10,8 @@ any item below.
 - [ ] End-to-end test with a new account: quiz → offer → sign-up → trial → purchase; check Admin → Channels.
 
 ## Next
-- [ ] **AI coach unblock:** Bedrock model access, or switch to the Anthropic API behind the same route (data-residency
-      wording in the privacy policy must change if requests leave Canada).
+- [x] **AI coach:** Anthropic API behind the same route (lib/llm.ts), whole guide sent with prompt caching, answers in the
+  learner's language, "Explain my mistakes" after a test. Owner step: add `ANTHROPIC_API_KEY` to the PaymentSecrets secret.
 - [ ] **Test day and oath guide:** what to bring, what happens, the oath text — bilingual, from official IRCC pages.
 - [ ] **Premium audio per chapter:** Amazon Polly (fr-CA Liam/Gabrielle, en-CA voices) narrating our own lessons; cached MP3s in S3.
 - [ ] **Exact coupon counts:** atomic `ADD` on coupon uses instead of read-modify-write (rare over-use under load).

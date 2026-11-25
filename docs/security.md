@@ -14,7 +14,7 @@ This page lists the public claims the product makes, what makes each one true, a
 | Free trial: one per person | Hash of the lowercased email kept in `TRIALEMAIL` after account deletion (disclosed in the privacy policy) | — |
 | Channel name saved at sign-up | `PROFILE.src` (disclosed in the privacy policy) | — |
 
-Payment processors (Stripe, PayPal, Apple, Google, RevenueCat) and Amazon Bedrock are disclosed in the privacy policy.
+Payment processors (Stripe, PayPal, Apple, Google, RevenueCat) and the AI coach's model provider (Anthropic API, or Amazon Bedrock as a fallback) are disclosed in the privacy policy and the website FAQ. The coach sends only the learner's question and our study material (no name, email or account id), and conversations are not stored.
 CloudFront caches public static files at edge locations worldwide; it does not store user data.
 
 ## Controls

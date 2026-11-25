@@ -15,7 +15,9 @@ type Allowance = { left: number; limit: number; per: "day" | "total"; premium: b
 
 /** AI study coach. Answers only from our study material (see backend/src/routes/coach.ts). Opened from the Learn tab or a quiz answer. */
 export default function Coach() {
-  const { questionId } = useLocalSearchParams<{ questionId?: string }>();
+  const { questionId, ids } = useLocalSearchParams<{ questionId?: string; ids?: string }>();
+  // "Explain my mistakes" from a test's results: up to 10 question ids.
+  const reviewIds = (ids ?? "").split(",").filter(Boolean).slice(0, 10);
   const { me, signIn, lang, t, content } = useApp();
   const c = useColors();
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -30,7 +32,7 @@ export default function Coach() {
     if (!me || demoMode) return;
     api<Allowance>("/coach", { auth: true }).then(setAllow).catch(() => setError(t("coachUnavailable")));
   }, [me, t]);
-  useEffect(() => { if (q && !input && !msgs.length) setInput(t("coachAboutQ")); }, [q, t]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!input && !msgs.length) { if (reviewIds.length) setInput(t("coachExplainAsk")); else if (q) setInput(t("coachAboutQ")); } }, [q, t, ids]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function send(text = input) {
     const clean = text.trim();
@@ -38,7 +40,7 @@ export default function Coach() {
     const next: Msg[] = [...msgs, { role: "user", text: clean }];
     setMsgs(next); setInput(""); setBusy(true); setError(null);
     try {
-      const r = await api<{ reply: string } & Allowance>("/coach", { method: "POST", auth: true, body: { messages: next, lang, questionId } });
+      const r = await api<{ reply: string } & Allowance>("/coach", { method: "POST", auth: true, body: { messages: next, lang, questionId, questionIds: reviewIds } });
       setMsgs([...next, { role: "assistant", text: r.reply }]);
       setAllow({ left: r.left, limit: r.limit, per: r.per, premium: r.premium });
     } catch (e) {
@@ -76,6 +78,11 @@ export default function Coach() {
               <Text style={{ color: c.good, fontWeight: "700" }}>✓ {L(q.options[q.correct], lang)}</Text>
             </View>
           )}
+          {reviewIds.length > 0 && !msgs.length && (
+            <View style={{ backgroundColor: c.brandSoft, borderRadius: radius.md, padding: space(3) }}>
+              <Text style={{ color: c.brand, fontWeight: "700" }}>{(reviewIds.length === 1 ? t("coachExplain1") : t("coachExplain").replace("{n}", String(reviewIds.length)))}</Text>
+            </View>
+          )}
           {!msgs.length && <P sub>{t("coachIntro")}</P>}
           {!msgs.length && !q && me && !out && [t("coachS1"), t("coachS2"), t("coachS3")].map((s) => (
             <Pressable key={s} accessibilityRole="button" onPress={() => send(s)}
@@ -97,7 +104,7 @@ export default function Coach() {
         <View style={{ padding: space(4), paddingTop: space(2), gap: space(2), borderTopWidth: 1, borderTopColor: c.border, backgroundColor: c.bg }}>
           {demoMode ? <P sub>{t("coachUnavailable")}</P> : !me ? (
             <>
-              <P>{t("coachSignIn")}</P>
+              <P>{reviewIds.length ? t("coachExplainSignIn") : t("coachSignIn")}</P>
               <Button title={t("signIn")} onPress={signIn} />
             </>
           ) : (

@@ -2,6 +2,7 @@
 // Apple/Google in-app purchases. No SDKs: plain fetch keeps the Lambda tiny.
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { blocksPurchase, grantPremium, revokePremium } from "../lib/entitlements";
+import { coachAvailable } from "../lib/llm";
 import { computeOffer, getPricing, recordCouponUse } from "../lib/pricing";
 import { get, put } from "../lib/db";
 import { Event, HttpError, body, claims, json, rawBody, userId } from "../lib/http";
@@ -13,7 +14,7 @@ const PRODUCT = { en: "True North Pass — Premium (12 months)", fr: "True North
 /** Public: current price, live sale and (optionally) a discount code check. */
 export async function pricing(ev: Event) {
   const code = ev.queryStringParameters?.code;
-  return { ...json(200, { ...computeOffer(await getPricing(), code), methods: await payMethods() }), headers: { "content-type": "application/json", "cache-control": code ? "no-store" : "public, max-age=60" } };
+  return { ...json(200, { ...computeOffer(await getPricing(), code), methods: await payMethods(), coach: await coachAvailable() }), headers: { "content-type": "application/json", "cache-control": code ? "no-store" : "public, max-age=60" } };
 }
 
 /** Which web checkouts are set up. Placeholder keys count as "not set up", so the app hides that button. */

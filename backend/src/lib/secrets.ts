@@ -8,6 +8,7 @@ export interface Secrets {
   PAYPAL_SECRET?: string;
   PAYPAL_ENV?: "sandbox" | "live";
   REVENUECAT_WEBHOOK_AUTH?: string;
+  ANTHROPIC_API_KEY?: string; // AI coach (lib/llm.ts). Added by hand in the console; not in the CDK template.
 }
 
 let cache: { at: number; value: Secrets } | undefined;

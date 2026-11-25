@@ -60,7 +60,7 @@ curl -s -o /dev/null -w "%{http_code}\n" https://truenorthpass.ca/landing/fonts/
 
 ## Monitoring and costs
 
-- Logs: CloudWatch log groups `ApiLogs`, `PreSignUpLogs` (1-month retention). Bedrock errors are logged as `bedrock`.
+- Logs: CloudWatch log groups `ApiLogs`, `PreSignUpLogs` (1-month retention). Coach model errors are logged as `anthropic <status>` or `bedrock`.
 - Budget: AWS Budgets alert to the alert email at the configured monthly budget (default $20 USD).
 - Expected baseline: about $1–3/month plus the domain renewal (yearly). Costs grow with traffic and AI coach use.
 - Lambda concurrency: new accounts can have a low quota — check Service Quotas → Lambda → Concurrent executions.
@@ -69,7 +69,7 @@ curl -s -o /dev/null -w "%{http_code}\n" https://truenorthpass.ca/landing/fonts/
 
 | Item | Status | Action |
 |---|---|---|
-| AI coach | Bedrock model access not granted on the new account | AWS support case, or switch to the Anthropic API (see `docs/roadmap.md`) |
+| AI coach hidden or "unavailable" | No `ANTHROPIC_API_KEY` in the PaymentSecrets secret (and no `bedrockModel`), or the key is wrong/out of credit | Add or fix the key in Secrets Manager → PaymentSecrets (takes effect within 5 minutes). CloudWatch logs show `anthropic <status>` |
 | Google / Facebook sign-in | Not configured | Create the OAuth apps, fill `citizenship/social`, deploy |
 | Legal pages | Skipped until `landing/legal.config.json` has operator, contact email, province | Fill in, rebuild, deploy |
 | Stripe live payments | Test mode | Activate the Stripe account, put the restricted live key in `PaymentSecrets` |

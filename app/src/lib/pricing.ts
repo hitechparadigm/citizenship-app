@@ -12,6 +12,8 @@ export interface Offer {
   freeMistakes?: number;
   /** Web checkouts that are set up on the server (missing = assume both, for older servers). */
   methods?: { card: boolean; paypal: boolean };
+  /** The AI coach has a model configured (Anthropic API or Bedrock). Missing/false = hide the coach. */
+  coach?: boolean;
   /** Free trial length for new accounts (0 = none). */
   trialDays?: number;
   /** Discount advertised on the fun-quiz result page, while its code is valid. */

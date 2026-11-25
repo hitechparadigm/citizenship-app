@@ -150,7 +150,13 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
           if (!missed.length || limit <= 0) return null;
           return (
             <Card style={{ gap: space(2) }}>
-              <Button title={`🎯 ${t("retryMistakes")} (${limit})`} onPress={() => router.replace({ pathname: "/quiz", params: { mode: "retry", id: missed.slice(0, limit).join(",") } })} />
+              {offer?.coach && !demoMode && (
+                <>
+                  <Button title={`💬 ${(missed.length === 1 ? t("coachExplain1") : t("coachExplain").replace("{n}", String(Math.min(missed.length, 10))))}`} onPress={() => router.push({ pathname: "/coach", params: { ids: missed.slice(0, 10).join(",") } })} />
+                  <P sub style={{ fontSize: 13 }}>{me ? t("coachExplainNote") : t("coachExplainSignIn")}</P>
+                </>
+              )}
+              <Button kind={offer?.coach && !demoMode ? "secondary" : "primary"} title={`🎯 ${t("retryMistakes")} (${limit})`} onPress={() => router.replace({ pathname: "/quiz", params: { mode: "retry", id: missed.slice(0, limit).join(",") } })} />
               {!premium && missed.length > 0 && <P sub style={{ fontSize: 13 }}>{t("retryFreeNote")} {limit} {t("retryFreeNote2")}</P>}
             </Card>
           );
@@ -243,7 +249,7 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
             {q.explanation && <P>{L(q.explanation, lang)}</P>}
           </Card>
           {storySlot(i, wrong)}
-          {wrong && !demoMode && (
+          {wrong && !demoMode && offer?.coach && (
             <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/coach", params: { questionId: q.id } })} style={{ alignSelf: "flex-start", paddingVertical: space(1) }}>
               <Text style={{ color: c.brand, fontWeight: "700" }}>💬 {t("askAboutThis")} ›</Text>
             </Pressable>

@@ -31,7 +31,7 @@ function NavItem({ label, name, active, onPress }: { label: string; name: string
 }
 
 function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
-  const { t, me, premium, lang, signIn, signOut } = useApp();
+  const { t, me, premium, lang, signIn, signOut, offer } = useApp();
   const c = useColors();
   const until = me?.premiumUntil ? new Date(me.premiumUntil).toLocaleDateString(localeTag(lang), { day: "numeric", month: "long", year: "numeric" }) : null;
   return (
@@ -51,7 +51,7 @@ function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
           ))}
           <View style={{ height: 1, backgroundColor: c.border, marginVertical: space(2) }} />
           <NavItem label={t("glossary")} name="glossary" onPress={() => router.push("/glossary")} />
-          <NavItem label={t("coach")} name="coach" onPress={() => router.push("/coach")} />
+          {offer?.coach && <NavItem label={t("coach")} name="coach" onPress={() => router.push("/coach")} />}
           <NavItem label={t("whosWho")} name="whoswho" onPress={() => router.push("/whoswho")} />
         </View>
         <View style={{ marginTop: "auto", gap: space(3) }}>
