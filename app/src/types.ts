@@ -52,6 +52,8 @@ export interface Progress {
 export interface Settings {
   lang: "auto" | "en" | "fr" | "uk";   // "auto" = follow the phone/browser language
   theme: "system" | "light" | "dark";
+  /** 2 = night look is the default (older saved settings get migrated once). */
+  themeV?: number;
   /** Text and UI size on the web (phones follow the system text size). */
   textSize?: "m" | "l" | "xl";
   testDate?: string;      // ISO date

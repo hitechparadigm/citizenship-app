@@ -52,7 +52,7 @@ export const useApp = () => {
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [content, setContent] = useState<Content>(bundledContent);
-  const [settings, setSettingsState] = useState<Settings>({ lang: "auto", theme: "system" });
+  const [settings, setSettingsState] = useState<Settings>({ lang: "auto", theme: "dark", themeV: 2 });
   const deviceLocales = useLocales(); // re-renders when the user changes the phone/browser language
   const lang: Lang = settings.lang === "auto" ? detectLang(deviceLocales) : settings.lang;
   const [me, setMe] = useState<Me | null>(null);
@@ -96,7 +96,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   // Boot: settings → cached content → session → premium content + progress
   useEffect(() => {
     (async () => {
-      let s = await load<Settings>("settings", { lang: "auto", theme: "system" });
+      let s = await load<Settings>("settings", { lang: "auto", theme: "dark", themeV: 2 });
+      // v2: the night look became the default. Move people still on the old "system" default to it, once.
+      if (!s.themeV) { s = { ...s, theme: s.theme === "system" ? "dark" : s.theme, themeV: 2 }; save("settings", s); }
       if (Platform.OS === "web" && typeof window !== "undefined") {
         // Arriving from the landing page (/?app=1&lang=fr): adopt its language once, if the user hasn't chosen one.
         const q = new URLSearchParams(window.location.search).get("lang");

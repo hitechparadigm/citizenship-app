@@ -1,7 +1,7 @@
 import React from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextStyle, View, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { gradientStyle, useColors, radius, space } from "../theme";
+import { backdropStyle, gradientStyle, useColors, useScheme, radius, space } from "../theme";
 import { useApp } from "../store";
 import { languages } from "../i18n";
 import { money } from "../lib/pricing";
@@ -9,9 +9,10 @@ import { money } from "../lib/pricing";
 /** `footer` stays pinned at the bottom (outside the scroll), for a screen's main action. */
 export function Screen({ children, scroll = true, padded = true, maxWidth = 720, footer }: { children: React.ReactNode; scroll?: boolean; padded?: boolean; maxWidth?: number; footer?: React.ReactNode }) {
   const c = useColors();
+  const scheme = useScheme();
   const inner = <View style={[{ width: "100%", maxWidth, alignSelf: "center" }, padded && { padding: space(4), gap: space(4) }]}>{children}</View>;
   return (
-    <SafeAreaView edges={footer ? ["top", "bottom"] : ["top"]} style={{ flex: 1, backgroundColor: c.bg }}>
+    <SafeAreaView edges={footer ? ["top", "bottom"] : ["top"]} style={{ flex: 1, backgroundColor: c.bg, ...backdropStyle(scheme) }}>
       {scroll ? <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: footer ? space(4) : space(10) }}>{inner}</ScrollView> : inner}
       {footer && (
         <View style={{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border, backgroundColor: c.bg }}>

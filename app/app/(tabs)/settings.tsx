@@ -82,7 +82,7 @@ export default function SettingsScreen() {
         <H2>{t("language")}</H2>
         <Segmented value={settings.lang} options={[{ v: "auto" as const, label: t("auto") }, ...languages.map((l) => ({ v: l.code, label: l.label }))]} onChange={(lang) => setSettings({ lang })} />
         <H2>{t("theme")}</H2>
-        <Segmented value={settings.theme} options={[{ v: "system", label: t("system") }, { v: "light", label: t("light") }, { v: "dark", label: t("dark") }]} onChange={(theme) => setSettings({ theme })} />
+        <Segmented value={settings.theme} options={[{ v: "dark", label: t("dark") }, { v: "light", label: t("light") }, { v: "system", label: t("system") }]} onChange={(theme) => setSettings({ theme })} />
         <H2>{t("textSize")}</H2>
         {Platform.OS === "web"
           ? <Segmented value={settings.textSize ?? "m"} options={[{ v: "m", label: "A" }, { v: "l", label: "A+" }, { v: "xl", label: "A++" }]} onChange={(textSize) => setSettings({ textSize })} />
