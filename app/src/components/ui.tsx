@@ -29,13 +29,18 @@ export function P({ children, sub, style }: { children: React.ReactNode; sub?: b
   return <Text style={[{ fontSize: 16, lineHeight: 23, color: sub ? c.sub : c.text }, style]}>{children}</Text>;
 }
 
+/** Pressable state on web includes `hovered` (react-native-web); native never sets it. */
+type PState = { pressed: boolean; hovered?: boolean };
+/** A soft lift for hover on web. No transition, so it's fine with reduced motion. */
+const lift = (color: string): ViewStyle => ({ shadowColor: color, shadowOpacity: 0.22, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, transform: [{ translateY: -1 }] });
+
 export function Card({ children, onPress, style, accessibilityLabel }: { children: React.ReactNode; onPress?: () => void; style?: ViewStyle; accessibilityLabel?: string }) {
   const c = useColors();
   const base: ViewStyle = { backgroundColor: c.card, borderRadius: radius.md, padding: space(4), borderWidth: StyleSheet.hairlineWidth, borderColor: c.border };
   if (!onPress) return <View style={[base, style]}>{children}</View>;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress}
-      style={({ pressed }) => [base, style, pressed && { opacity: 0.85, transform: [{ scale: 0.99 }] }]}>
+      style={(st) => { const { pressed, hovered } = st as PState; return [base, style, hovered && !pressed && { borderColor: c.brand, ...lift("#000") }, pressed && { opacity: 0.85, transform: [{ scale: 0.99 }] }]; }}>
       {children}
     </Pressable>
   );
@@ -49,7 +54,15 @@ export function Button({ title, onPress, kind = "primary", disabled, loading, st
   const fg = kind === "primary" ? c.onBrand : c.brand;
   return (
     <Pressable accessibilityRole="button" disabled={disabled || loading} onPress={onPress}
-      style={({ pressed }) => [{ minHeight: 52, borderRadius: radius.md, paddingHorizontal: space(5), alignItems: "center", justifyContent: "center", backgroundColor: bg, opacity: disabled ? 0.45 : pressed ? 0.85 : 1 }, kind === "primary" && gradientStyle(), style]}>
+      style={(st) => {
+        const { pressed, hovered } = st as PState;
+        const hover = hovered && !pressed && !disabled && !loading;
+        return [{ minHeight: 52, borderRadius: radius.md, paddingHorizontal: space(5), alignItems: "center", justifyContent: "center", backgroundColor: bg, borderWidth: 1.5, borderColor: "transparent", opacity: disabled ? 0.45 : pressed ? 0.85 : 1 },
+          kind === "primary" && gradientStyle(), style,
+          hover && kind === "primary" && { opacity: 0.93, ...lift(c.brand) },
+          hover && kind === "secondary" && { borderColor: c.brand },
+          hover && kind === "ghost" && { backgroundColor: c.brandSoft }];
+      }}>
       {loading ? <ActivityIndicator color={fg} /> : <Text style={{ color: fg, fontSize: 17, fontWeight: "700" }}>{title}</Text>}
     </Pressable>
   );
