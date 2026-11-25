@@ -8,18 +8,35 @@ import { useApp } from "../../src/store";
 import { useColors, space } from "../../src/theme";
 
 export default function ProgressScreen() {
-  const { content, progress, premium, settings, t, lang } = useApp();
+  const { content, progress, premium, settings, t, lang, me, offer } = useApp();
   const c = useColors();
 
   if (!premium) {
+    // Free users: their free-test best scores (kept on this device), then what Premium adds.
+    const best = settings.freeBest ?? {};
+    const trialN = me ? me.trialDays ?? 0 : offer?.trialDays ?? 0;
     return (
       <Screen>
         <H1>{t("progress")}</H1>
-        <Card style={{ gap: space(3), alignItems: "center", paddingVertical: space(8) }}>
-          <Text style={{ fontSize: 48 }}>📈</Text>
+        <Card style={{ gap: space(3) }}>
+          <H2>{t("freeScores")}</H2>
+          {content.freeTests.map((ft) => {
+            const s = best[ft.id];
+            return (
+              <Card key={ft.id} onPress={() => router.push({ pathname: "/quiz", params: { mode: "free", id: ft.id } })} style={{ backgroundColor: c.bg, padding: space(3) }}>
+                <Row>
+                  <Text style={{ flex: 1, fontSize: 16, fontWeight: "600", color: c.text }}>{L(ft.title, lang)}</Text>
+                  <Text style={{ fontWeight: "800", color: s === undefined ? c.sub : s >= TEST.passMark ? c.good : c.bad }}>{s === undefined ? t("notTaken") : `${s}/${TEST.questions}`}</Text>
+                </Row>
+              </Card>
+            );
+          })}
+        </Card>
+        <Card style={{ gap: space(3), alignItems: "center", paddingVertical: space(6) }}>
+          <Text style={{ fontSize: 40 }}>📈</Text>
           <H2 style={{ textAlign: "center" }}>{t("progressLocked")}</H2>
           <P sub style={{ textAlign: "center" }}>{t("progressLockedDesc")}</P>
-          <Button title={t("unlock")} onPress={() => router.push("/premium")} style={{ alignSelf: "stretch" }} />
+          <Button title={trialN > 0 ? `🎁 ${t("trialCta").replace("{n}", String(trialN))}` : t("seePremium")} onPress={() => router.push("/premium")} style={{ alignSelf: "stretch" }} />
         </Card>
       </Screen>
     );

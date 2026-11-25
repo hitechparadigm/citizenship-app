@@ -191,8 +191,19 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
   // ── Question ──────────────────────────────────────────
   const mm = String(Math.floor(left / 60)).padStart(2, "0"), ss = String(left % 60).padStart(2, "0");
   const wrong = revealed && picked !== q.correct;
+  // The main action is pinned to the bottom so it never scrolls away under the explanation and story.
+  const footer = (
+    <>
+      <Row>
+        {exam && i > 0 && <Button kind="secondary" title="‹" onPress={() => setI(i - 1)} style={{ width: 64 }} />}
+        <Button style={{ flex: 1 }} disabled={picked === null && !exam} title={i === questions.length - 1 ? t("finish") : t("next")}
+          onPress={() => (exam || revealed ? next() : undefined)} />
+      </Row>
+      {exam && <P sub style={{ textAlign: "center", fontSize: 13 }}>{answers.filter((a) => a !== null).length}/{questions.length} {t("answered")}</P>}
+    </>
+  );
   return (
-    <Screen>
+    <Screen footer={footer}>
       <Row style={{ justifyContent: "space-between" }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={exit} hitSlop={12}><Text style={{ fontSize: 24, color: c.sub }}>✕</Text></Pressable>
         <Text style={{ color: c.sub, fontWeight: "600" }}>{t("question")} {i + 1} {t("of")} {questions.length}</Text>
@@ -239,13 +250,6 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
           )}
         </View>
       )}
-
-      <Row style={{ marginTop: space(2) }}>
-        {exam && i > 0 && <Button kind="secondary" title="‹" onPress={() => setI(i - 1)} style={{ width: 64 }} />}
-        <Button style={{ flex: 1 }} disabled={picked === null && !exam} title={i === questions.length - 1 ? t("finish") : t("next")}
-          onPress={() => (exam || revealed ? next() : undefined)} />
-      </Row>
-      {exam && <P sub style={{ textAlign: "center", fontSize: 13 }}>{answers.filter((a) => a !== null).length}/{questions.length} {t("answered")}</P>}
     </Screen>
   );
 }

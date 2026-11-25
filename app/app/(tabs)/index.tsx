@@ -73,7 +73,7 @@ function FreeHero({ style }: { style?: object }) {
       <Text style={{ color: c.onBrand, fontSize: 24, fontWeight: "900", lineHeight: 30 }}>{title}</Text>
       <Text style={{ color: c.onBrand, fontSize: 16, lineHeight: 22, opacity: 0.95 }}>{sub}</Text>
       <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/quiz", params: { mode: "free", id: target.id } })}
-        style={({ pressed }) => ({ alignSelf: "flex-start", backgroundColor: "#fff", borderRadius: 999, paddingHorizontal: 22, paddingVertical: 12, minHeight: 48, justifyContent: "center", opacity: pressed ? 0.85 : 1 })}>
+        style={(st) => { const { pressed, hovered } = st as { pressed: boolean; hovered?: boolean }; return { alignSelf: "flex-start", backgroundColor: "#fff", borderRadius: 999, paddingHorizontal: 22, paddingVertical: 12, minHeight: 48, justifyContent: "center", opacity: pressed ? 0.85 : 1, ...(hovered && !pressed ? { shadowColor: "#000", shadowOpacity: 0.25, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, transform: [{ translateY: -1 }] } : {}) }; }}>
         <Text style={{ color: c.brand, fontWeight: "900", fontSize: 17 }}>{t("startW")} ›</Text>
       </Pressable>
     </View>

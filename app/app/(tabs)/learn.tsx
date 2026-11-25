@@ -15,6 +15,7 @@ export default function Learn() {
   return (
     <Screen>
       <Row style={{ justifyContent: "space-between" }}><H1>{t("learn")}</H1><LangToggle /></Row>
+      {!premium && <P sub>{t("learnFreeNote")}</P>}
       {chapters.map((ch) => {
         const lessons = content.lessons.filter((l) => l.chapter === ch.id).sort((a, b) => a.order - b.order);
         const done = lessons.filter((l) => progress.lessonsDone.includes(l.id)).length;
@@ -35,6 +36,7 @@ export default function Learn() {
                   <Text style={{ color: progress.lessonsDone.includes(l.id) ? c.good : c.sub }}>{progress.lessonsDone.includes(l.id) ? "✓" : "○"}</Text>
                   <Text style={{ flex: 1, fontSize: 16, color: c.text }}>{L(l.title, lang)}</Text>
                   {!premium && !l.free && <Ionicons name="lock-closed-outline" size={18} color={c.sub} />}
+                  {!premium && l.free && <Badge text={t("free")} tone="good" />}
                 </Row>
               </Card>
             ))}

@@ -104,7 +104,7 @@ export default function SettingsScreen() {
           ? createElement("input", {
               type: "date", value: date, min: new Date().toISOString().slice(0, 10), "aria-label": t("testDate"),
               onChange: (e: any) => { const v = e.target.value; setDate(v); setSettings({ testDate: /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined }); },
-              style: { border: `1px solid ${c.border}`, borderRadius: radius.sm, padding: 12, fontSize: 17, color: c.text, background: c.card, fontFamily: "inherit" },
+              style: { border: `1px solid ${c.border}`, borderRadius: radius.sm, padding: 12, fontSize: 17, color: c.text, background: c.card, fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', minHeight: 48, boxSizing: "border-box", width: "100%" },
             })
           : <TextInput value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" placeholderTextColor={c.sub} inputMode="numeric"
               onBlur={() => setSettings({ testDate: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : undefined })}
