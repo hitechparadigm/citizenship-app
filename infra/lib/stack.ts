@@ -220,8 +220,8 @@ export class CitizenshipStack extends cdk.Stack {
       oAuth: {
         flows: { authorizationCodeGrant: true },
         scopes: [cognito.OAuthScope.OPENID, cognito.OAuthScope.EMAIL, cognito.OAuthScope.PROFILE],
-        callbackUrls: [...new Set([`${appUrl}/auth`, `${webCf}/auth`, ...(site ? [`https://www.${site}/auth`] : [])])].concat(["http://localhost:8081/auth", "citizenship://auth"]),
-        logoutUrls: [...new Set([`${appUrl}/`, `${webCf}/`, ...(site ? [`https://www.${site}/`] : [])])].concat(["http://localhost:8081/", "citizenship://"]),
+        callbackUrls: [...new Set([`${appUrl}/auth`, `${webCf}/auth`, ...(site ? [`https://www.${site}/auth`] : [])])].concat(["http://localhost:8081/auth", "truenorthpass://auth", "citizenship://auth"]),
+        logoutUrls: [...new Set([`${appUrl}/`, `${webCf}/`, ...(site ? [`https://www.${site}/`] : [])])].concat(["http://localhost:8081/", "truenorthpass://", "citizenship://"]),
       },
       supportedIdentityProviders: idpNames,
       refreshTokenValidity: cdk.Duration.days(365),

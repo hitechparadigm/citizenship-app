@@ -2,19 +2,33 @@
   "expo": {
     "name": "True North Pass",
     "slug": "citizenship-test-prep",
-    "scheme": "citizenship",
+    "scheme": "truenorthpass",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
     "ios": {
-      "bundleIdentifier": "ca.citizenshipprep.app",
+      "bundleIdentifier": "ca.truenorthpass.app",
       "supportsTablet": true,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true
       }
     },
     "android": {
-      "package": "ca.citizenshipprep.app"
+      "package": "ca.truenorthpass.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "monochromeImage": "./assets/adaptive-icon-mono.png",
+        "backgroundColor": "#A8172F"
+      },
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -28,7 +42,10 @@
       "expo-web-browser",
       [
         "expo-notifications",
-        {}
+        {
+          "icon": "./assets/adaptive-icon-mono.png",
+          "color": "#A8172F"
+        }
       ],
       [
         "expo-localization",
@@ -45,7 +62,16 @@
           }
         }
       ],
-      "expo-font"
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "backgroundColor": "#08111F"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false

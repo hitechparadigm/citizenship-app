@@ -1,5 +1,5 @@
 // Cognito managed login (Hosted UI) with Authorization Code + PKCE.
-// Works on web (popup/redirect to /auth) and native (in-app browser, citizenship:// scheme).
+// Works on web (popup/redirect to /auth) and native (in-app browser, truenorthpass:// scheme).
 import * as AuthSession from "expo-auth-session";
 import * as WebBrowser from "expo-web-browser";
 import { config } from "../config";
@@ -17,7 +17,7 @@ const discovery: AuthSession.DiscoveryDocument = {
   endSessionEndpoint: `${config.authDomain}/logout`,
 };
 
-export const redirectUri = AuthSession.makeRedirectUri({ scheme: "citizenship", path: "auth" });
+export const redirectUri = AuthSession.makeRedirectUri({ scheme: "truenorthpass", path: "auth" });
 
 function fromResponse(r: AuthSession.TokenResponse, prevRefresh?: string): Tokens {
   return {
