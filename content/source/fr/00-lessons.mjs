@@ -1,34 +1,58 @@
 // Leçons et glossaire en français — notes d'étude originales fondées sur « Découvrir le Canada ».
 export const lessonsFr = {
   "rights-1": { title: "D'où viennent les droits des Canadiens", body:
-`Les libertés canadiennes reposent sur des siècles de tradition. Deux grands piliers :
-
-- **La Magna Carta (1215)**, ou Grande Charte des libertés, signée en Angleterre : même les dirigeants doivent respecter la loi.
-- **La Charte canadienne des droits et libertés (1982)**, enchâssée dans la Constitution. Elle commence ainsi : le Canada est fondé sur des principes qui reconnaissent la suprématie de Dieu et la primauté du droit.
-
-En 1867, l'Acte de l'Amérique du Nord britannique énonce l'engagement envers **la paix, l'ordre et le bon gouvernement** — une expression à retenir pour l'examen.` },
-  "rights-2": { title: "Les libertés protégées par la Charte", body:
-`La Charte protège les **libertés fondamentales** :
-
-- la liberté de conscience et de religion
-- la liberté de pensée, de croyance, d'opinion et d'expression, y compris la liberté de parole et de presse
-- la liberté de réunion pacifique
-- la liberté d'association
-
-Elle protège aussi la **liberté de circulation et d'établissement** (vivre et travailler partout au Canada, entrer au pays et en sortir librement), les **droits des peuples autochtones**, les **droits relatifs aux langues officielles** et à l'**instruction dans la langue de la minorité**, ainsi que le **multiculturalisme**.
-
-L'**habeas corpus** est le droit de contester la légalité d'une détention par l'État.` },
+`Les droits et les responsabilités des Canadiens viennent de notre histoire. Le droit canadien les garantit, et ils reflètent nos traditions, notre identité et nos valeurs communes.
+**Les règles juridiques du Canada ont plusieurs sources :**
+- les lois adoptées par le **Parlement** et les **assemblées législatives provinciales**
+- la **common law** anglaise
+- le **code civil de la France**
+- la **tradition constitutionnelle non écrite** héritée de la **Grande-Bretagne**
+Ensemble, elles préservent une tradition de **liberté ordonnée** vieille d'environ **800 ans**. Elle remonte à la **Magna Carta**, signée en Angleterre en **1215** et aussi appelée **Grande Charte des libertés**.
+L'**habeas corpus** est le droit de contester une **détention illégale par l'État**. Il vient de la **common law** britannique, et non du code civil de la France.
+La **primauté du droit** est un principe fondateur du Canada. Les individus et les gouvernements sont régis par des lois, et non par des mesures arbitraires. **Aucune personne ni aucun groupe n'est au-dessus des lois**, pas même le gouvernement.
+**« La paix, l'ordre et le bon gouvernement »** : ces mots clés viennent du premier document constitutionnel du Canada, l'**Acte de l'Amérique du Nord britannique de 1867** (aujourd'hui la **Loi constitutionnelle de 1867**). Nos institutions demeurent attachées à ces valeurs.
+**Conseil pour l'examen :** retenez les quatre sources du droit, l'année 1215, et que l'habeas corpus vient de la common law.` },
+  "rights-2": { title: "La Charte des droits et libertés", body:
+`En **1982**, la Constitution du Canada a été modifiée pour y inclure la **Charte canadienne des droits et libertés**. La **reine Elizabeth II** a proclamé la Constitution modifiée à **Ottawa**.
+La Charte commence ainsi : **« Attendu que le Canada est fondé sur des principes qui reconnaissent la suprématie de Dieu et la primauté du droit »**. Ces mots soulignent l'importance des traditions religieuses pour la société canadienne, ainsi que la dignité et la valeur de chaque personne.
+**Les libertés fondamentales.** La Charte résume quatre libertés qui font partie de notre longue tradition :
+- la liberté de **conscience et de religion**
+- la liberté de **pensée, de croyance, d'opinion et d'expression**, y compris la liberté de **parole** et de **presse**
+- la liberté de **réunion pacifique**
+- la liberté d'**association**
+**D'autres droits importants de la Charte :**
+- **La liberté de circulation et d'établissement :** vivre et travailler n'importe où au Canada, **entrer au Canada et en sortir librement**, et **demander un passeport**.
+- **Les droits des peuples autochtones :** les droits garantis par la Charte ne portent **aucunement atteinte** aux **droits acquis par traité ou autres** des peuples autochtones.
+- **Les droits relatifs aux langues officielles** et **à l'instruction dans la langue de la minorité :** **le français et l'anglais ont un statut égal** au Parlement et dans l'ensemble du gouvernement fédéral.
+- **Le multiculturalisme :** une caractéristique fondamentale de l'identité et du patrimoine canadiens. Les Canadiens respectent le pluralisme et s'efforcent de vivre en harmonie.
+**Conseil pour l'examen :** la Charte date de **1982**, et non de 1867. Ne pas payer d'impôts n'est pas une liberté.` },
   "rights-3": { title: "Les responsabilités des citoyens", body:
-`Les droits s'accompagnent de responsabilités. Retenez cette liste :
-
-- respecter les lois
-- répondre à ses propres besoins et à ceux de sa famille (avoir un emploi, prendre soin de sa famille)
-- faire partie d'un jury lorsqu'on vous le demande
-- voter aux élections
-- offrir de l'aide aux membres de la communauté (bénévolat)
-- protéger notre patrimoine et notre environnement
-
-Le Canada n'impose **pas** le service militaire obligatoire, mais servir dans les Forces canadiennes, la police ou les services d'incendie est un choix honorable. Les hommes et les femmes sont **égaux** devant la loi.` },
+`Au Canada, les droits s'accompagnent de responsabilités. Le guide en nomme six :
+- **Respecter les lois.** C'est la primauté du droit : les lois régissent les individus et les gouvernements, et personne n'est au-dessus d'elles.
+- **Répondre à ses propres besoins et à ceux de sa famille.** Avoir un emploi, prendre soin de sa famille et travailler selon ses capacités sont des valeurs canadiennes importantes. Le travail apporte dignité et estime de soi, et contribue à la prospérité du Canada.
+- **Faire partie d'un jury.** Lorsqu'on vous le demande, **la loi vous oblige à le faire**. Ce n'est pas facultatif. Le système judiciaire repose sur des jurys impartiaux formés de citoyens; c'est donc aussi un privilège.
+- **Voter aux élections.** Voter est à la fois **un droit et une responsabilité**, aux élections **fédérales, provinciales ou territoriales, et locales**.
+- **Offrir de l'aide aux membres de la communauté.** Des millions de Canadiens font du bénévolat sans être payés : aider des personnes dans le besoin, prêter main-forte à l'école de son enfant, travailler dans une **banque alimentaire** ou un autre organisme de bienfaisance, ou aider les nouveaux arrivants à s'intégrer. Le bénévolat permet aussi d'acquérir des compétences et de se faire des amis et des relations.
+- **Protéger notre patrimoine et notre environnement.** **Chaque citoyen** a un rôle à jouer : **éviter le gaspillage et la pollution**, et protéger le **patrimoine naturel, culturel et architectural** du pays pour les générations à venir. Ce n'est pas seulement le travail du gouvernement.
+**Conseil pour l'examen :** faire partie d'un jury est une obligation légale, et voter est à la fois un droit et une responsabilité.` },
+  "rights-4": { title: "Défendre le Canada et l'égalité", body:
+`**Défendre le Canada**
+Le Canada n'impose **pas de service militaire obligatoire**. Servir dans les **Forces canadiennes régulières** (la Marine, l'Armée de terre et la Force aérienne) est toutefois une noble façon de contribuer au pays et un excellent choix de carrière.
+D'autres façons de servir :
+- la **Réserve**, à temps partiel : Réserve navale, Milice ou Réserve aérienne
+- les **Cadets**, où les jeunes acquièrent discipline, sens des responsabilités et compétences
+- la **Garde côtière**, ou les services d'urgence comme la **police** ou les **pompiers**
+En protégeant votre communauté, vous suivez les traces des Canadiens qui ont fait des sacrifices pour notre pays.
+**L'égalité entre les femmes et les hommes**
+Au Canada, **les hommes et les femmes sont égaux devant la loi**. L'ouverture du Canada exclut les pratiques culturelles qui tolèrent la **violence conjugale**, les **« meurtres d'honneur »**, la **mutilation sexuelle des femmes**, les **mariages forcés** ou d'autres actes de violence fondée sur le sexe. Ce sont des **crimes sévèrement punis** en vertu des lois pénales du Canada.
+**Conseil pour l'examen :** le service militaire n'est pas obligatoire, et on peut aussi servir dans la Garde côtière, la police ou chez les pompiers.` },
+  "rights-5": { title: "Le serment de citoyenneté", body:
+`Lors de la cérémonie de citoyenneté, les nouveaux citoyens **prêtent le serment de citoyenneté**, **signent le formulaire du serment** et reçoivent leur **certificat de citoyenneté**.
+**Pourquoi jurer fidélité à une personne?** Les Canadiens jurent fidélité au **souverain** (le roi ou la reine), qui les représente tous, plutôt qu'à un document, à un drapeau ou à un territoire. Dans notre monarchie constitutionnelle, le souverain incarne tout cela : il personnifie le Canada, tout comme le Canada le personnifie.
+**Le serment aujourd'hui :**
+Je jure (ou j'affirme solennellement) que je serai fidèle et porterai sincère allégeance à **Sa Majesté le roi Charles Trois, Roi du Canada**, à ses héritiers et successeurs, que j'observerai fidèlement les lois du Canada, y compris la Constitution, qui reconnaît et confirme les **droits ancestraux ou issus de traités des Premières Nations, des Inuits et des Métis**, et que je remplirai loyalement mes obligations de citoyen canadien.
+**À noter :** les exemplaires imprimés du guide montrent encore le serment à la reine Elizabeth II. Depuis 2022, le souverain est le **roi Charles III**, et le serment le nomme.
+**Conseil pour l'examen :** on peut **jurer ou affirmer solennellement**. Le serment est prêté au **roi du Canada**, et non au drapeau ou à la Constitution.` },
   "who-1": { title: "Peuples autochtones, francophones et anglophones", body:
 `Le Canada a trois peuples fondateurs : **autochtone, français et britannique**.
 

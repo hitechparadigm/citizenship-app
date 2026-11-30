@@ -67,7 +67,7 @@ const S = {
     rows: [
       ["Practice tests", "3 tests of 20 questions", `All ${nQ} questions, with explanations`],
       ["Exam simulator", false, "Unlimited: 20 random questions, 45 minutes"],
-      ["Lessons", "A sample lesson, plus a preview of every lesson", `${nL} lessons across every chapter, with audio`],
+      ["Lessons", "The whole first chapter and the first lesson of every chapter", `${nL} lessons across every chapter, with audio`],
       ["Progress", "Not saved", "Every attempt saved, with your weak chapters"],
       ["Review of mistakes", "Retry up to __N__ missed questions after each test", "Every mistake, across all your tests"],
       ["English and French", true, true],
@@ -135,7 +135,7 @@ const S = {
     rows: [
       ["Tests d’entraînement", "3 tests de 20 questions", `Les ${nQ} questions, avec explications`],
       ["Simulateur d’examen", false, "Illimité : 20 questions au hasard, 45 minutes"],
-      ["Leçons", "Une leçon d’essai, plus un aperçu de chaque leçon", `${nL} leçons couvrant tous les chapitres, avec audio`],
+      ["Leçons", "Tout le premier chapitre et la première leçon de chaque chapitre", `${nL} leçons couvrant tous les chapitres, avec audio`],
       ["Progrès", "Non enregistrés", "Chaque tentative enregistrée, avec vos chapitres faibles"],
       ["Révision des erreurs", "Reprenez jusqu’à __N__ questions manquées après chaque test", "Toutes vos erreurs, dans tous vos tests"],
       ["Français et anglais", true, true],

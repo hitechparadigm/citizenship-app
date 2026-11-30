@@ -117,16 +117,22 @@ export function Markdown({ text }: { text: string }) {
         part.startsWith("**") ? <Text key={i} style={{ fontWeight: "700" }}>{part.slice(2, -2)}</Text> : part.replace(/\*([^*]+)\*/g, "$1"))}
     </Text>
   );
+  // Each line is its own paragraph; consecutive "- " lines form one bullet list. Blank lines are ignored.
+  const blocks: string[][] = [];
+  for (const line of text.split("\n").map((l) => l.trim()).filter(Boolean)) {
+    const prev = blocks[blocks.length - 1];
+    if (line.startsWith("- ") && prev?.[0].startsWith("- ")) prev.push(line);
+    else blocks.push([line]);
+  }
   return (
     <View style={{ gap: space(3) }}>
-      {text.split(/\n\s*\n/).map((block, bi) => {
-        const lines = block.split("\n");
-        if (lines.every((l) => l.trim().startsWith("- "))) {
+      {blocks.map((lines, bi) => {
+        if (lines[0].startsWith("- ")) {
           return <View key={bi} style={{ gap: space(1.5) }}>{lines.map((l, li) => (
-            <Row key={li} style={{ alignItems: "flex-start", gap: space(2) }}><Text style={{ color: c.brand, fontSize: 17, lineHeight: 27 }}>•</Text><View style={{ flex: 1 }}>{inline(l.trim().slice(2), li)}</View></Row>
+            <Row key={li} style={{ alignItems: "flex-start", gap: space(2) }}><Text style={{ color: c.brand, fontSize: 17, lineHeight: 27 }}>•</Text><View style={{ flex: 1 }}>{inline(l.slice(2), li)}</View></Row>
           ))}</View>;
         }
-        return inline(block.replace(/\n/g, " "), bi);
+        return inline(lines[0], bi);
       })}
     </View>
   );

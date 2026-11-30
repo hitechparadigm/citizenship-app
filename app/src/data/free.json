@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-24T11:59:56.226Z",
+  "version": "2026-11-30T22:30:29.677Z",
   "chapters": [
     {
       "id": "rights",
@@ -103,68 +103,92 @@
         "fr": "D'où viennent les droits des Canadiens"
       },
       "body": {
-        "en": "Canadian freedoms rest on centuries of tradition. Two big building blocks:\n\n- **Magna Carta (1215)** — the English charter that started the idea that even rulers must obey the law.\n- **The Charter of Rights and Freedoms (1982)** — added to the Constitution and begins by recognizing the supremacy of God and the rule of law.\n\nThe Constitution Act, 1867 describes the goal of **\"Peace, Order and Good Government\"**, a phrase worth remembering for the test.",
-        "fr": "Les libertés canadiennes reposent sur des siècles de tradition. Deux grands piliers :\n\n- **La Magna Carta (1215)**, ou Grande Charte des libertés, signée en Angleterre : même les dirigeants doivent respecter la loi.\n- **La Charte canadienne des droits et libertés (1982)**, enchâssée dans la Constitution. Elle commence ainsi : le Canada est fondé sur des principes qui reconnaissent la suprématie de Dieu et la primauté du droit.\n\nEn 1867, l'Acte de l'Amérique du Nord britannique énonce l'engagement envers **la paix, l'ordre et le bon gouvernement** — une expression à retenir pour l'examen."
+        "en": "Canadians' rights and responsibilities grew out of our history. Canadian law protects them, and they reflect the traditions, identity and values Canadians share.\n**Canadian law has several sources:**\n- laws passed by **Parliament** and the **provincial legislatures**\n- **English common law**\n- the **civil code of France**\n- the **unwritten constitution** Canada inherited from **Great Britain**\nTogether they protect a tradition of **ordered liberty** about **800 years old**. It goes back to **Magna Carta**, signed in England in **1215** and also called the **Great Charter of Freedoms**.\n**Habeas corpus** is the right to challenge **unlawful detention by the state**. It comes from **English common law**, not from the French civil code.\n**The rule of law** is one of Canada's founding principles. Laws, not arbitrary decisions, govern both people and governments. **No person or group is above the law**, including the government.\n**\"Peace, Order and Good Government\"** is a key phrase in Canada's first constitutional document, the **British North America Act of 1867** (today called the **Constitution Act, 1867**). Canada's institutions are committed to these three ideas.\n**Test tip:** know the four sources of law, the year 1215, and that habeas corpus comes from English common law.",
+        "fr": "Les droits et les responsabilités des Canadiens viennent de notre histoire. Le droit canadien les garantit, et ils reflètent nos traditions, notre identité et nos valeurs communes.\n**Les règles juridiques du Canada ont plusieurs sources :**\n- les lois adoptées par le **Parlement** et les **assemblées législatives provinciales**\n- la **common law** anglaise\n- le **code civil de la France**\n- la **tradition constitutionnelle non écrite** héritée de la **Grande-Bretagne**\nEnsemble, elles préservent une tradition de **liberté ordonnée** vieille d'environ **800 ans**. Elle remonte à la **Magna Carta**, signée en Angleterre en **1215** et aussi appelée **Grande Charte des libertés**.\nL'**habeas corpus** est le droit de contester une **détention illégale par l'État**. Il vient de la **common law** britannique, et non du code civil de la France.\nLa **primauté du droit** est un principe fondateur du Canada. Les individus et les gouvernements sont régis par des lois, et non par des mesures arbitraires. **Aucune personne ni aucun groupe n'est au-dessus des lois**, pas même le gouvernement.\n**« La paix, l'ordre et le bon gouvernement »** : ces mots clés viennent du premier document constitutionnel du Canada, l'**Acte de l'Amérique du Nord britannique de 1867** (aujourd'hui la **Loi constitutionnelle de 1867**). Nos institutions demeurent attachées à ces valeurs.\n**Conseil pour l'examen :** retenez les quatre sources du droit, l'année 1215, et que l'habeas corpus vient de la common law."
       }
     },
     {
       "id": "rights-2",
       "chapter": "rights",
       "order": 2,
+      "free": true,
       "title": {
-        "en": "Freedoms protected by the Charter",
-        "fr": "Les libertés protégées par la Charte"
+        "en": "The Charter of Rights and Freedoms",
+        "fr": "La Charte des droits et libertés"
       },
-      "free": false,
-      "locked": true,
-      "preview": {
-        "en": "The Charter protects **fundamental freedoms**:\n\n- freedom of conscience and religion\n- freedom of thought, belief, opinion and expression (including speech and the press)\n- freedom of peaceful assembly\n- freedom of association",
-        "fr": "La Charte protège les **libertés fondamentales** :\n\n- la liberté de conscience et de religion\n- la liberté de pensée, de croyance, d'opinion et d'expression, y compris la liberté de parole et de presse\n- la liberté de réunion pacifique\n- la liberté d'association"
+      "body": {
+        "en": "In **1982** the Constitution of Canada was changed to include the **Canadian Charter of Rights and Freedoms**. **Queen Elizabeth II** proclaimed the amended Constitution in **Ottawa**.\nThe Charter opens with these words: **\"Whereas Canada is founded upon principles that recognize the supremacy of God and the rule of law.\"** They show how much religious traditions matter in Canadian society, and the dignity and worth of every person.\n**Fundamental freedoms.** The Charter sums up four freedoms that are part of Canada's long tradition:\n- freedom of **conscience and religion**\n- freedom of **thought, belief, opinion and expression**, including freedom of **speech** and of the **press**\n- freedom of **peaceful assembly**\n- freedom of **association**\n**Other important Charter rights:**\n- **Mobility rights:** live and work anywhere in Canada, **enter and leave the country freely**, and **apply for a passport**.\n- **Aboriginal peoples' rights:** the rights in the Charter do **not take away** from any **treaty or other rights** of Aboriginal peoples.\n- **Official language rights** and **minority language educational rights:** **English and French have equal status** in Parliament and throughout the federal government.\n- **Multiculturalism:** a basic part of Canada's heritage and identity. Canadians respect pluralism and work to live in harmony.\n**Test tip:** the Charter dates from **1982**, not 1867. Not paying taxes is not a freedom.",
+        "fr": "En **1982**, la Constitution du Canada a été modifiée pour y inclure la **Charte canadienne des droits et libertés**. La **reine Elizabeth II** a proclamé la Constitution modifiée à **Ottawa**.\nLa Charte commence ainsi : **« Attendu que le Canada est fondé sur des principes qui reconnaissent la suprématie de Dieu et la primauté du droit »**. Ces mots soulignent l'importance des traditions religieuses pour la société canadienne, ainsi que la dignité et la valeur de chaque personne.\n**Les libertés fondamentales.** La Charte résume quatre libertés qui font partie de notre longue tradition :\n- la liberté de **conscience et de religion**\n- la liberté de **pensée, de croyance, d'opinion et d'expression**, y compris la liberté de **parole** et de **presse**\n- la liberté de **réunion pacifique**\n- la liberté d'**association**\n**D'autres droits importants de la Charte :**\n- **La liberté de circulation et d'établissement :** vivre et travailler n'importe où au Canada, **entrer au Canada et en sortir librement**, et **demander un passeport**.\n- **Les droits des peuples autochtones :** les droits garantis par la Charte ne portent **aucunement atteinte** aux **droits acquis par traité ou autres** des peuples autochtones.\n- **Les droits relatifs aux langues officielles** et **à l'instruction dans la langue de la minorité :** **le français et l'anglais ont un statut égal** au Parlement et dans l'ensemble du gouvernement fédéral.\n- **Le multiculturalisme :** une caractéristique fondamentale de l'identité et du patrimoine canadiens. Les Canadiens respectent le pluralisme et s'efforcent de vivre en harmonie.\n**Conseil pour l'examen :** la Charte date de **1982**, et non de 1867. Ne pas payer d'impôts n'est pas une liberté."
       }
     },
     {
       "id": "rights-3",
       "chapter": "rights",
       "order": 3,
+      "free": true,
       "title": {
         "en": "Responsibilities of citizens",
         "fr": "Les responsabilités des citoyens"
       },
-      "free": false,
-      "locked": true,
-      "preview": {
-        "en": "Rights come with responsibilities. Know this list:\n\n- obeying the law\n- taking responsibility for yourself and your family (getting a job, taking care of family)\n- serving on a jury when called\n- voting in elections\n- helping others in the community (volunteering)\n- protecting and enjoying our heritage and environment",
-        "fr": "Les droits s'accompagnent de responsabilités. Retenez cette liste :\n\n- respecter les lois\n- répondre à ses propres besoins et à ceux de sa famille (avoir un emploi, prendre soin de sa famille)\n- faire partie d'un jury lorsqu'on vous le demande\n- voter aux élections\n- offrir de l'aide aux membres de…"
+      "body": {
+        "en": "In Canada, rights come with responsibilities. The guide lists six:\n- **Obeying the law.** This follows from the rule of law: laws govern people and governments, and no one is above them.\n- **Taking responsibility for yourself and your family.** Getting a job, caring for your family and working hard in line with your abilities are important Canadian values. Work brings personal dignity and self-respect, and it helps Canada prosper.\n- **Serving on a jury.** When you are called, **the law requires you to serve**. It is not voluntary. The justice system depends on impartial juries made up of citizens, so serving is also a privilege.\n- **Voting in elections.** Voting is both a **right and a responsibility**, in **federal, provincial or territorial, and local** elections.\n- **Helping others in the community.** Millions of Canadians volunteer without pay. Examples: helping people in need, helping at your child's school, working at a **food bank** or other charity, or helping newcomers settle in. Volunteering also builds skills, friendships and contacts.\n- **Protecting and enjoying our heritage and environment.** **Every citizen** has a part to play: **avoid waste and pollution**, and protect Canada's **natural, cultural and architectural heritage** for future generations. It is not only the government's job.\n**Test tip:** jury duty is a legal requirement, and voting is both a right and a responsibility.",
+        "fr": "Au Canada, les droits s'accompagnent de responsabilités. Le guide en nomme six :\n- **Respecter les lois.** C'est la primauté du droit : les lois régissent les individus et les gouvernements, et personne n'est au-dessus d'elles.\n- **Répondre à ses propres besoins et à ceux de sa famille.** Avoir un emploi, prendre soin de sa famille et travailler selon ses capacités sont des valeurs canadiennes importantes. Le travail apporte dignité et estime de soi, et contribue à la prospérité du Canada.\n- **Faire partie d'un jury.** Lorsqu'on vous le demande, **la loi vous oblige à le faire**. Ce n'est pas facultatif. Le système judiciaire repose sur des jurys impartiaux formés de citoyens; c'est donc aussi un privilège.\n- **Voter aux élections.** Voter est à la fois **un droit et une responsabilité**, aux élections **fédérales, provinciales ou territoriales, et locales**.\n- **Offrir de l'aide aux membres de la communauté.** Des millions de Canadiens font du bénévolat sans être payés : aider des personnes dans le besoin, prêter main-forte à l'école de son enfant, travailler dans une **banque alimentaire** ou un autre organisme de bienfaisance, ou aider les nouveaux arrivants à s'intégrer. Le bénévolat permet aussi d'acquérir des compétences et de se faire des amis et des relations.\n- **Protéger notre patrimoine et notre environnement.** **Chaque citoyen** a un rôle à jouer : **éviter le gaspillage et la pollution**, et protéger le **patrimoine naturel, culturel et architectural** du pays pour les générations à venir. Ce n'est pas seulement le travail du gouvernement.\n**Conseil pour l'examen :** faire partie d'un jury est une obligation légale, et voter est à la fois un droit et une responsabilité."
+      }
+    },
+    {
+      "id": "rights-4",
+      "chapter": "rights",
+      "order": 4,
+      "free": true,
+      "title": {
+        "en": "Defending Canada and equality",
+        "fr": "Défendre le Canada et l'égalité"
+      },
+      "body": {
+        "en": "**Defending Canada**\nCanada has **no compulsory military service**. Joining the **regular Canadian Forces** (navy, army and air force) is still a noble way to serve the country and a good career.\nOther ways to serve:\n- the **part-time reserves**: navy reserve, militia and air reserve\n- the **cadets**, where young people learn discipline, responsibility and skills\n- the **Coast Guard**, or emergency services such as a **police force** or **fire department**\nPeople who protect their community follow Canadians before them who made sacrifices for the country.\n**The equality of women and men**\nIn Canada, **men and women are equal under the law**. Canada's openness does not extend to cultural practices that tolerate **spousal abuse**, **\"honour killings\"**, **female genital mutilation**, **forced marriage** or other gender-based violence. These are **crimes**, and Canada's criminal laws **punish them severely**.\n**Test tip:** military service is not compulsory, and you can also serve in the Coast Guard, police or fire department.",
+        "fr": "**Défendre le Canada**\nLe Canada n'impose **pas de service militaire obligatoire**. Servir dans les **Forces canadiennes régulières** (la Marine, l'Armée de terre et la Force aérienne) est toutefois une noble façon de contribuer au pays et un excellent choix de carrière.\nD'autres façons de servir :\n- la **Réserve**, à temps partiel : Réserve navale, Milice ou Réserve aérienne\n- les **Cadets**, où les jeunes acquièrent discipline, sens des responsabilités et compétences\n- la **Garde côtière**, ou les services d'urgence comme la **police** ou les **pompiers**\nEn protégeant votre communauté, vous suivez les traces des Canadiens qui ont fait des sacrifices pour notre pays.\n**L'égalité entre les femmes et les hommes**\nAu Canada, **les hommes et les femmes sont égaux devant la loi**. L'ouverture du Canada exclut les pratiques culturelles qui tolèrent la **violence conjugale**, les **« meurtres d'honneur »**, la **mutilation sexuelle des femmes**, les **mariages forcés** ou d'autres actes de violence fondée sur le sexe. Ce sont des **crimes sévèrement punis** en vertu des lois pénales du Canada.\n**Conseil pour l'examen :** le service militaire n'est pas obligatoire, et on peut aussi servir dans la Garde côtière, la police ou chez les pompiers."
+      }
+    },
+    {
+      "id": "rights-5",
+      "chapter": "rights",
+      "order": 5,
+      "free": true,
+      "title": {
+        "en": "The Oath of Citizenship",
+        "fr": "Le serment de citoyenneté"
+      },
+      "body": {
+        "en": "At the citizenship ceremony, new citizens **take the Oath of Citizenship**, **sign the oath form** and receive their **citizenship certificate**.\n**Why we swear to a person.** Canadians pledge loyalty to the **Sovereign** (the King or Queen), who represents all Canadians. They do not pledge loyalty to a document, a flag or a territory. In a constitutional monarchy, the Sovereign stands for all of these: Canada is personified by the Sovereign, and the Sovereign by Canada.\n**The oath today:**\nI swear (or affirm) that I will be faithful and bear true allegiance to **His Majesty King Charles the Third, King of Canada**, His Heirs and Successors, and that I will faithfully observe the laws of Canada, including the Constitution, which recognizes and affirms the **Aboriginal and treaty rights of First Nations, Inuit and Métis peoples**, and fulfil my duties as a Canadian citizen.\n**Note:** printed copies of the guide still show the oath to Queen Elizabeth II. Since 2022 the Sovereign is **King Charles III**, and the oath names him.\n**Test tip:** you can **swear or affirm**. The oath is to the **King of Canada**, not to the flag or the Constitution.",
+        "fr": "Lors de la cérémonie de citoyenneté, les nouveaux citoyens **prêtent le serment de citoyenneté**, **signent le formulaire du serment** et reçoivent leur **certificat de citoyenneté**.\n**Pourquoi jurer fidélité à une personne?** Les Canadiens jurent fidélité au **souverain** (le roi ou la reine), qui les représente tous, plutôt qu'à un document, à un drapeau ou à un territoire. Dans notre monarchie constitutionnelle, le souverain incarne tout cela : il personnifie le Canada, tout comme le Canada le personnifie.\n**Le serment aujourd'hui :**\nJe jure (ou j'affirme solennellement) que je serai fidèle et porterai sincère allégeance à **Sa Majesté le roi Charles Trois, Roi du Canada**, à ses héritiers et successeurs, que j'observerai fidèlement les lois du Canada, y compris la Constitution, qui reconnaît et confirme les **droits ancestraux ou issus de traités des Premières Nations, des Inuits et des Métis**, et que je remplirai loyalement mes obligations de citoyen canadien.\n**À noter :** les exemplaires imprimés du guide montrent encore le serment à la reine Elizabeth II. Depuis 2022, le souverain est le **roi Charles III**, et le serment le nomme.\n**Conseil pour l'examen :** on peut **jurer ou affirmer solennellement**. Le serment est prêté au **roi du Canada**, et non au drapeau ou à la Constitution."
       }
     },
     {
       "id": "who-1",
       "chapter": "who",
       "order": 1,
+      "free": true,
       "title": {
         "en": "Indigenous peoples, French and English",
         "fr": "Peuples autochtones, francophones et anglophones"
       },
-      "free": false,
-      "locked": true,
-      "preview": {
-        "en": "Canada was built by three founding peoples: **Aboriginal, French and British**.\n\nIndigenous peoples are recognized in three groups: **First Nations, Inuit and Métis**. \"Inuit\" means *the people* in Inuktitut. The Métis are a distinct people of mixed Indigenous and European ancestry.",
-        "fr": "Le Canada a trois peuples fondateurs : **autochtone, français et britannique**.\n\nLes peuples autochtones forment trois groupes : les **Premières Nations, les Inuits et les Métis**. « Inuit » signifie *le peuple* en inuktitut. Les Métis sont un peuple distinct d'ascendance mixte autochtone et…"
+      "body": {
+        "en": "Canada was built by three founding peoples: **Aboriginal, French and British**.\n\nIndigenous peoples are recognized in three groups: **First Nations, Inuit and Métis**. \"Inuit\" means *the people* in Inuktitut. The Métis are a distinct people of mixed Indigenous and European ancestry.\n\nFrom the 1800s until the 1980s many Indigenous children were placed in **residential schools**. In **2008** Ottawa formally apologized.\n\n**English and French** are the official languages (Official Languages Act, **1969**). Acadians descend from French colonists who arrived in the Maritimes from **1604**; many were deported during the **Great Upheaval (1755–1763)**. In **2006** the House of Commons recognized that Quebecers form a nation within a united Canada.",
+        "fr": "Le Canada a trois peuples fondateurs : **autochtone, français et britannique**.\n\nLes peuples autochtones forment trois groupes : les **Premières Nations, les Inuits et les Métis**. « Inuit » signifie *le peuple* en inuktitut. Les Métis sont un peuple distinct d'ascendance mixte autochtone et européenne; ils parlent le michif.\n\nDu XIXe siècle jusqu'aux années 1980, de nombreux enfants autochtones ont été placés dans des **pensionnats**. En **2008**, Ottawa a présenté des excuses officielles.\n\nL'**anglais et le français** sont les langues officielles (Loi sur les langues officielles, **1969**). Les Acadiens descendent des colons français arrivés dans les Maritimes à partir de **1604**; plus des deux tiers ont été déportés pendant le **Grand Dérangement (1755-1763)**. En **2006**, la Chambre des communes a reconnu que les Québécois forment une nation au sein d'un Canada uni."
       }
     },
     {
       "id": "history-1",
       "chapter": "history",
       "order": 1,
+      "free": true,
       "title": {
         "en": "Explorers and New France",
         "fr": "Explorateurs et Nouvelle-France"
       },
-      "free": false,
-      "locked": true,
-      "preview": {
-        "en": "- **Vikings** reached Newfoundland about 1,000 years ago (L'Anse aux Meadows).\n- **John Cabot** mapped the Atlantic shore in **1497**.\n- **Jacques Cartier** made three voyages (1534–1542) up the St. Lawrence; the word *kanata* (village) became \"Canada\".\n- **Samuel de Champlain** helped found the…",
-        "fr": "- Les **Vikings** ont atteint Terre-Neuve il y a environ 1 000 ans (l'Anse aux Meadows).\n- **Jean Cabot** a dressé la carte de la côte Est en **1497**.\n- **Jacques Cartier** a fait trois voyages (1534-1542) sur le Saint-Laurent; le mot iroquoien *kanata* (village) est devenu « Canada ».\n- **Pierre…"
+      "body": {
+        "en": "- **Vikings** reached Newfoundland about 1,000 years ago (L'Anse aux Meadows).\n- **John Cabot** mapped the Atlantic shore in **1497**.\n- **Jacques Cartier** made three voyages (1534–1542) up the St. Lawrence; the word *kanata* (village) became \"Canada\".\n- **Samuel de Champlain** helped found the first European settlement north of Florida (1604) and founded **Quebec City in 1608**.\n- The **Hudson's Bay Company** received trading rights in **1670**.\n- In **1759** the British defeated the French at the **Plains of Abraham**.",
+        "fr": "- Les **Vikings** ont atteint Terre-Neuve il y a environ 1 000 ans (l'Anse aux Meadows).\n- **Jean Cabot** a dressé la carte de la côte Est en **1497**.\n- **Jacques Cartier** a fait trois voyages (1534-1542) sur le Saint-Laurent; le mot iroquoien *kanata* (village) est devenu « Canada ».\n- **Pierre de Monts et Samuel de Champlain** ont fondé le premier établissement au nord de la Floride (1604); Champlain a fondé **Québec en 1608**.\n- La **Compagnie de la Baie d'Hudson** a reçu ses droits commerciaux en **1670**.\n- En **1759**, les Britanniques ont vaincu les Français aux **plaines d'Abraham**."
       }
     },
     {
@@ -216,30 +240,28 @@
       "id": "modern-1",
       "chapter": "modern",
       "order": 1,
+      "free": true,
       "title": {
         "en": "Canada after 1945",
         "fr": "Le Canada après 1945"
       },
-      "free": false,
-      "locked": true,
-      "preview": {
-        "en": "During the Cold War Canada helped form **NATO** with other Western democracies and joined the U.S. in **NORAD**. Canada joined the **United Nations** and took part in the **Korean War (1950–53)**, with 500 dead and 1,000 wounded, and in many UN peacekeeping missions. Quebec's **Quiet Revolution**…",
-        "fr": "Pendant la guerre froide, le Canada a contribué à former l'**OTAN** avec d'autres démocraties occidentales et s'est joint aux États-Unis au sein du **NORAD**. Le Canada a adhéré aux **Nations Unies** et participé à la **guerre de Corée (1950-1953)** — 500 morts et 1 000 blessés — ainsi qu'à de…"
+      "body": {
+        "en": "During the Cold War Canada helped form **NATO** with other Western democracies and joined the U.S. in **NORAD**. Canada joined the **United Nations** and took part in the **Korean War (1950–53)**, with 500 dead and 1,000 wounded, and in many UN peacekeeping missions. Quebec's **Quiet Revolution** in the 1960s brought rapid change. The Constitution was patriated with the Charter in **1982**. **Terry Fox** began his Marathon of Hope in 1980.",
+        "fr": "Pendant la guerre froide, le Canada a contribué à former l'**OTAN** avec d'autres démocraties occidentales et s'est joint aux États-Unis au sein du **NORAD**. Le Canada a adhéré aux **Nations Unies** et participé à la **guerre de Corée (1950-1953)** — 500 morts et 1 000 blessés — ainsi qu'à de nombreuses missions de maintien de la paix. Les années 1960 sont au Québec une époque de changements rapides appelée la **Révolution tranquille**. La Constitution a été modifiée en **1982** pour y enchâsser la Charte. **Terry Fox** a entrepris son marathon de l'espoir en 1980."
       }
     },
     {
       "id": "government-1",
       "chapter": "government",
       "order": 1,
+      "free": true,
       "title": {
         "en": "Parliament, the Crown and the PM",
         "fr": "Le Parlement, la Couronne et le premier ministre"
       },
-      "free": false,
-      "locked": true,
-      "preview": {
-        "en": "Canada is a **federal state, a parliamentary democracy and a constitutional monarchy**.\n\n- **Head of State:** the Sovereign (King Charles III), represented by the **Governor General** and, in provinces, by **Lieutenant Governors**. Territories have **Commissioners**.\n- **Head of Government:** the…",
-        "fr": "Le Canada est un **État fédéral, une démocratie parlementaire et une monarchie constitutionnelle**.\n\n- **Chef d'État** : le souverain (le roi Charles III), représenté par le **gouverneur général** et, dans les provinces, par les **lieutenants-gouverneurs**. Les territoires ont des **commissaires**.…"
+      "body": {
+        "en": "Canada is a **federal state, a parliamentary democracy and a constitutional monarchy**.\n\n- **Head of State:** the Sovereign (King Charles III), represented by the **Governor General** and, in provinces, by **Lieutenant Governors**. Territories have **Commissioners**.\n- **Head of Government:** the **Prime Minister**, who chooses Cabinet ministers.\n- **Parliament** = Sovereign + Senate + House of Commons.\n- **Senators** are appointed on the PM's advice and serve until **75**.\n- A bill needs **three readings** in both houses plus **Royal Assent**.\n- Branches: **executive, legislative, judicial**.",
+        "fr": "Le Canada est un **État fédéral, une démocratie parlementaire et une monarchie constitutionnelle**.\n\n- **Chef d'État** : le souverain (le roi Charles III), représenté par le **gouverneur général** et, dans les provinces, par les **lieutenants-gouverneurs**. Les territoires ont des **commissaires**.\n- **Chef du gouvernement** : le **premier ministre**, qui choisit les ministres du Cabinet.\n- **Parlement** = souverain + Sénat + Chambre des communes.\n- Les **sénateurs** sont nommés sur l'avis du premier ministre et siègent jusqu'à **75 ans**.\n- Un projet de loi franchit **trois lectures** dans les deux Chambres, puis reçoit la **sanction royale**.\n- Pouvoirs : **exécutif, législatif, judiciaire**."
       }
     },
     {
@@ -261,75 +283,70 @@
       "id": "elections-1",
       "chapter": "elections",
       "order": 1,
+      "free": true,
       "title": {
         "en": "Voting in federal elections",
         "fr": "Voter aux élections fédérales"
       },
-      "free": false,
-      "locked": true,
-      "preview": {
-        "en": "- To vote you must be a **citizen**, **18 or older** on election day, and on the **voters' list**.\n- Canada is divided into **ridings** (electoral districts); each elects one **MP**.\n- The candidate with **the most votes** wins (first-past-the-post).\n- Elections are held on the **third Monday in…",
-        "fr": "- Pour voter, il faut être **citoyen**, avoir **18 ans ou plus** le jour du scrutin et être inscrit sur la **liste électorale**.\n- Le Canada est divisé en zones électorales appelées **circonscriptions**; chacune élit un **député**.\n- Le candidat qui obtient **le plus de votes** l'emporte.\n- Les…"
+      "body": {
+        "en": "- To vote you must be a **citizen**, **18 or older** on election day, and on the **voters' list**.\n- Canada is divided into **ridings** (electoral districts); each elects one **MP**.\n- The candidate with **the most votes** wins (first-past-the-post).\n- Elections are held on the **third Monday in October every four years** unless called earlier.\n- Voting is by **secret ballot**. Elections Canada mails a **voter information card**.",
+        "fr": "- Pour voter, il faut être **citoyen**, avoir **18 ans ou plus** le jour du scrutin et être inscrit sur la **liste électorale**.\n- Le Canada est divisé en zones électorales appelées **circonscriptions**; chacune élit un **député**.\n- Le candidat qui obtient **le plus de votes** l'emporte.\n- Les élections ont lieu le **troisième lundi d'octobre tous les quatre ans**, sauf si une élection est déclenchée plus tôt.\n- Le **vote est secret**. Élections Canada envoie une **carte d'information de l'électeur**."
       }
     },
     {
       "id": "justice-1",
       "chapter": "justice",
       "order": 1,
+      "free": true,
       "title": {
         "en": "Courts and police",
         "fr": "Les tribunaux et la police"
       },
-      "free": false,
-      "locked": true,
-      "preview": {
-        "en": "Key principles: **rule of law**, **presumption of innocence**, and **due process**.\n\n- The **Supreme Court of Canada** is the highest court.\n- **Small claims court** handles disputes over small amounts.\n- The **RCMP** enforces federal laws everywhere and acts as provincial police except in…",
-        "fr": "Principes clés : **primauté du droit**, **présomption d'innocence** et **application régulière de la loi**.\n\n- La **Cour suprême du Canada** est le plus haut tribunal.\n- Les **tribunaux des petites créances** règlent les litiges portant sur de petites sommes.\n- La **GRC** applique les lois…"
+      "body": {
+        "en": "Key principles: **rule of law**, **presumption of innocence**, and **due process**.\n\n- The **Supreme Court of Canada** is the highest court.\n- **Small claims court** handles disputes over small amounts.\n- The **RCMP** enforces federal laws everywhere and acts as provincial police except in **Ontario** (OPP) and **Quebec** (Sûreté du Québec).",
+        "fr": "Principes clés : **primauté du droit**, **présomption d'innocence** et **application régulière de la loi**.\n\n- La **Cour suprême du Canada** est le plus haut tribunal.\n- Les **tribunaux des petites créances** règlent les litiges portant sur de petites sommes.\n- La **GRC** applique les lois fédérales partout au Canada et sert de police provinciale, sauf en **Ontario** et au **Québec**, qui ont leur propre police provinciale."
       }
     },
     {
       "id": "symbols-1",
       "chapter": "symbols",
       "order": 1,
+      "free": true,
       "title": {
         "en": "Symbols, holidays and sports",
         "fr": "Symboles, fêtes et sports"
       },
-      "free": false,
-      "locked": true,
-      "preview": {
-        "en": "- **Flag:** first raised in **1965**. **Anthem:** *O Canada* (proclaimed 1980).\n- **Motto:** *A Mari Usque ad Mare* — from sea to sea.\n- **Sports:** hockey (winter), lacrosse (summer). Lord Stanley donated the **Stanley Cup (1892)**.\n- **Beaver** — fur-trade emblem. **Victoria Cross** — highest…",
-        "fr": "- **Drapeau** : hissé pour la première fois en **1965**. **Hymne** : *Ô Canada* (proclamé en 1980).\n- **Devise** : *A mari usque ad mare* — d'un océan à l'autre.\n- **Sports** : le hockey (sport d'hiver national), la crosse (sport officiel de l'été). Lord Stanley a donné la **Coupe Stanley (1892)**.…"
+      "body": {
+        "en": "- **Flag:** first raised in **1965**. **Anthem:** *O Canada* (proclaimed 1980).\n- **Motto:** *A Mari Usque ad Mare* — from sea to sea.\n- **Sports:** hockey (winter), lacrosse (summer). Lord Stanley donated the **Stanley Cup (1892)**.\n- **Beaver** — fur-trade emblem. **Victoria Cross** — highest military honour.\n- **Holidays:** Canada Day (July 1), Vimy Day (April 9), Remembrance Day (November 11).",
+        "fr": "- **Drapeau** : hissé pour la première fois en **1965**. **Hymne** : *Ô Canada* (proclamé en 1980).\n- **Devise** : *A mari usque ad mare* — d'un océan à l'autre.\n- **Sports** : le hockey (sport d'hiver national), la crosse (sport officiel de l'été). Lord Stanley a donné la **Coupe Stanley (1892)**.\n- **Castor** : emblème de la traite des fourrures. **Croix de Victoria** : plus haute distinction militaire.\n- **Fêtes** : fête du Canada (1er juillet), Jour de Vimy (9 avril), jour du Souvenir (11 novembre)."
       }
     },
     {
       "id": "economy-1",
       "chapter": "economy",
       "order": 1,
+      "free": true,
       "title": {
         "en": "How Canada earns its living",
         "fr": "L'économie du Canada"
       },
-      "free": false,
-      "locked": true,
-      "preview": {
-        "en": "Three main industries: **service**, **manufacturing** and **natural resources**. Most Canadians (over 75%) work in services. Canada has one of the **ten largest economies** in the world. Free trade with the U.S. began in **1988**; Mexico joined in **NAFTA** in **1994**. The **United States** is…",
-        "fr": "Trois grands secteurs industriels : les **services**, le **secteur manufacturier** et l'**exploitation des ressources naturelles**. Plus de 75 pour 100 des travailleurs canadiens occupent un emploi dans le secteur des services. Le Canada compte parmi les **dix économies les plus importantes** de la…"
+      "body": {
+        "en": "Three main industries: **service**, **manufacturing** and **natural resources**. Most Canadians (over 75%) work in services. Canada has one of the **ten largest economies** in the world. Free trade with the U.S. began in **1988**; Mexico joined in **NAFTA** in **1994**. The **United States** is Canada's largest trading partner, buying over three-quarters of its exports.",
+        "fr": "Trois grands secteurs industriels : les **services**, le **secteur manufacturier** et l'**exploitation des ressources naturelles**. Plus de 75 pour 100 des travailleurs canadiens occupent un emploi dans le secteur des services. Le Canada compte parmi les **dix économies les plus importantes** de la planète. Le Canada a négocié un accord de libre-échange avec les États-Unis en **1988**; le Mexique s'est joint à l'**ALENA** en **1994**. Les **États-Unis** sont le principal partenaire commercial du Canada et achètent plus des trois quarts de ses exportations."
       }
     },
     {
       "id": "regions-1",
       "chapter": "regions",
       "order": 1,
+      "free": true,
       "title": {
         "en": "Five regions, 13 capitals",
         "fr": "Cinq régions, treize capitales"
       },
-      "free": false,
-      "locked": true,
-      "preview": {
-        "en": "Regions: **Atlantic, Central, Prairie, West Coast, North**. Capital of Canada: **Ottawa** (chosen 1857).\n\nProvinces and territories with their capitals:\n\n- Newfoundland and Labrador — St. John's\n- Prince Edward Island — Charlottetown\n- Nova Scotia — Halifax\n- New Brunswick — Fredericton (only…",
-        "fr": "Régions : **Atlantique, Centre, Prairies, côte Ouest, Nord**. Capitale du Canada : **Ottawa** (choisie en 1857).\n\nProvinces et territoires, avec leur capitale :\n\n- Terre-Neuve-et-Labrador — St. John's\n- Île-du-Prince-Édouard — Charlottetown\n- Nouvelle-Écosse — Halifax\n- Nouveau-Brunswick —…"
+      "body": {
+        "en": "Regions: **Atlantic, Central, Prairie, West Coast, North**. Capital of Canada: **Ottawa** (chosen 1857).\n\nProvinces and territories with their capitals:\n\n- Newfoundland and Labrador — St. John's\n- Prince Edward Island — Charlottetown\n- Nova Scotia — Halifax\n- New Brunswick — Fredericton (only officially bilingual province)\n- Quebec — Quebec City\n- Ontario — Toronto (over one-third of Canadians)\n- Manitoba — Winnipeg\n- Saskatchewan — Regina\n- Alberta — Edmonton\n- British Columbia — Victoria\n- Yukon — Whitehorse\n- Northwest Territories — Yellowknife\n- Nunavut — Iqaluit (\"Nunavut\" = our land)",
+        "fr": "Régions : **Atlantique, Centre, Prairies, côte Ouest, Nord**. Capitale du Canada : **Ottawa** (choisie en 1857).\n\nProvinces et territoires, avec leur capitale :\n\n- Terre-Neuve-et-Labrador — St. John's\n- Île-du-Prince-Édouard — Charlottetown\n- Nouvelle-Écosse — Halifax\n- Nouveau-Brunswick — Fredericton (seule province officiellement bilingue)\n- Québec — Québec\n- Ontario — Toronto (plus du tiers des Canadiens)\n- Manitoba — Winnipeg\n- Saskatchewan — Regina\n- Alberta — Edmonton\n- Colombie-Britannique — Victoria\n- Yukon — Whitehorse\n- Territoires du Nord-Ouest — Yellowknife\n- Nunavut — Iqaluit (« Nunavut » = notre terre)"
       }
     }
   ],
@@ -2893,7 +2910,7 @@
   },
   "counts": {
     "questions": 660,
-    "lessons": 16,
+    "lessons": 18,
     "glossary": 102,
     "byChapter": {
       "rights": 37,

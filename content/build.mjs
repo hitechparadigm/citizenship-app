@@ -2,7 +2,7 @@
 //   node content/build.mjs
 // Outputs:
 //   content/dist/seed.json        full content (for DynamoDB seeding via scripts/seed.mjs)
-//   app/src/data/free.json        free bundle shipped inside the app (3 free tests + chapter list + 1 free lesson)
+//   app/src/data/free.json        free bundle shipped inside the app (3 free tests + chapter list + free lessons)
 import { writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -145,7 +145,7 @@ const unusedFr = Object.keys(FR).filter((p) => !seenPrompts.has(p));
 const freeTests = sets.map((ids, i) => ({ id: `free-${i + 1}`, title: { en: `Free practice test ${i + 1}`, fr: `Test gratuit ${i + 1}` }, questionIds: ids }));
 const version = new Date().toISOString();
 const countByChapter = Object.fromEntries(chapters.map((c) => [c.id, questions.filter((q) => q.chapter === c.id).length]));
-/** Free tier: only lessons ticked "free" in Admin → Lessons (one sample by default). Every other lesson ships a preview. */
+/** Free tier: only lessons ticked "free" in Admin → Lessons (by default the whole Rights and Responsibilities chapter and the first lesson of every chapter). Every other lesson ships a preview. */
 function freeLessons(ls) {
   return ls.map((l) => ({ ...l, free: !!l.free }));
 }
