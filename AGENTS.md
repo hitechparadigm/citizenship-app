@@ -36,6 +36,9 @@ node content/build.mjs
 node landing/build.mjs https://truenorthpass.ca https://api.truenorthpass.ca
 python3 landing/og.py && python3 landing/og-quiz.py   # share images (needs Chrome + fonts)
 
+# One-time per clone: enforce one deploy at a time on push (docs/ci-cd.md)
+git config core.hooksPath .githooks
+
 # Type checks
 cd app && npx tsc --noEmit
 cd backend && npx tsc --noEmit

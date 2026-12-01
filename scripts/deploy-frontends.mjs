@@ -54,6 +54,9 @@ if (!args.includes("--skip-app")) {
     run(`node landing/build.mjs ${out.AppUrl} ${out.ApiUrl}`, root,
       { LANDING_PUBLIC_DIR: join(root, "app", "dist"), ...(cfg.noindex ? { LANDING_NOINDEX: "1" } : {}) });
   }
+  // Which commit is live: read by scripts/push-guard.sh to know the previous pipeline run has finished.
+  const sha = process.env.GITHUB_SHA || execSync("git rev-parse HEAD", { cwd: root, encoding: "utf8" }).trim();
+  writeFileSync(join(root, "app", "dist", "version.json"), JSON.stringify({ sha, env, deployedAt: new Date().toISOString() }) + "\n");
   run(`aws s3 sync dist s3://${out.WebBucketName} --delete${awsArgs}`, join(root, "app"));
   run(`aws cloudfront create-invalidation --distribution-id ${out.WebDistributionId} --paths "/*"${awsArgs}`);
 }

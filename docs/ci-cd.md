@@ -12,6 +12,12 @@ Actions → **Deploy prod** → Run workflow → type `deploy`. Without that, pr
 Why manual: GitHub's *required reviewers* need a paid plan for private repositories. On GitHub Team, add yourself as
 a required reviewer of `production` and the manual step can become an approval inside the Deploy run.
 
+**Pushing is serialized.** GitHub runs one deploy at a time (`concurrency: deploy` in both workflows). On top of that,
+`.githooks/pre-push` runs `scripts/push-guard.sh`: a push to `main` is refused while a dev stack is changing or while the
+last pushed commit isn't live on dev yet (each deploy publishes `/version.json` with its commit). Enable the hook once
+per clone: `git config core.hooksPath .githooks`. Local `npm run deploy:*` / `ci:*` refuse to start while that
+environment is mid-deploy.
+
 `sh scripts/deploy-status.sh dev|prod` shows whether a deploy is running or failed, from AWS (no GitHub access needed).
 
 `scripts/smoke.sh <web> <api>` checks the website, free content, pricing API, that `/me` needs sign-in, and that an

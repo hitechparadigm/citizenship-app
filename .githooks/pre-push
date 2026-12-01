@@ -1,0 +1,6 @@
+#!/bin/sh
+# Only pushes to main trigger deploys; other branches push freely.
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = "refs/heads/main" ] && exec sh scripts/push-guard.sh
+done
+exit 0

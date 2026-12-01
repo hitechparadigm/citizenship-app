@@ -6,10 +6,14 @@
     "synth:prod": "cdk synth -c env=prod --profile citizenship-prod",
     "diff:dev": "cdk diff -c env=dev --profile citizenship-dev",
     "diff:prod": "cdk diff -c env=prod --profile citizenship-prod",
+    "predeploy:dev": "sh ../scripts/deploy-status.sh dev >/dev/null || (echo 'A dev deploy is running or failed: sh scripts/deploy-status.sh dev' && exit 1)",
     "deploy:dev": "cdk deploy --all -c env=dev --profile citizenship-dev --outputs-file ../cdk-outputs.dev.json",
+    "predeploy:prod": "sh ../scripts/deploy-status.sh prod >/dev/null || (echo 'A prod deploy is running or failed: sh scripts/deploy-status.sh prod' && exit 1)",
     "deploy:prod": "cdk deploy --all -c env=prod --profile citizenship-prod --outputs-file ../cdk-outputs.prod.json",
     "typecheck": "tsc --noEmit",
+    "preci:dev": "sh ../scripts/deploy-status.sh dev >/dev/null || (echo 'A dev deploy is running or failed: sh scripts/deploy-status.sh dev' && exit 1)",
     "ci:dev": "cdk deploy CitizenshipCi -c env=dev -c ciOnly=true --profile citizenship-dev",
+    "preci:prod": "sh ../scripts/deploy-status.sh prod >/dev/null || (echo 'A prod deploy is running or failed: sh scripts/deploy-status.sh prod' && exit 1)",
     "ci:prod": "cdk deploy CitizenshipCi -c env=prod -c ciOnly=true --profile citizenship-prod"
   },
   "dependencies": {
