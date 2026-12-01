@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01T01:33:41.233Z",
+  "version": "2026-12-01T22:36:57.822Z",
   "chapters": [
     {
       "id": "rights",
@@ -168,14 +168,104 @@
       "chapter": "who",
       "order": 1,
       "title": {
-        "en": "Indigenous peoples, French and English",
-        "fr": "Peuples autochtones, francophones et anglophones"
+        "en": "A strong, free country and its three founding peoples",
+        "fr": "Un pays fort et libre et ses trois peuples fondateurs"
       },
       "free": false,
       "locked": true,
       "preview": {
-        "en": "Canada was built by three founding peoples: **Aboriginal, French and British**.\n\nIndigenous peoples are recognized in three groups: **First Nations, Inuit and Métis**. \"Inuit\" means *the people* in Inuktitut. The Métis are a distinct people of mixed Indigenous and European ancestry.",
-        "fr": "Le Canada a trois peuples fondateurs : **autochtone, français et britannique**.\n\nLes peuples autochtones forment trois groupes : les **Premières Nations, les Inuits et les Métis**. « Inuit » signifie *le peuple* en inuktitut. Les Métis sont un peuple distinct d'ascendance mixte autochtone et…"
+        "en": "Canada is known around the world as a **strong and free country**, and Canadians are proud of their own identity.\n**What makes Canada distinct:**\n- It holds the **oldest continuous constitutional tradition in the world**.\n- It is the **only constitutional monarchy in North America**.\n- Its…",
+        "fr": "Le Canada est connu dans le monde entier comme un **pays fort et libre**, et les Canadiens sont fiers de leur identité propre.\n**Ce qui distingue le Canada :**\n- Il a hérité de la **plus ancienne tradition constitutionnelle continue du monde**.\n- C'est la **seule monarchie constitutionnelle…"
+      }
+    },
+    {
+      "id": "who-2",
+      "chapter": "who",
+      "order": 2,
+      "title": {
+        "en": "Aboriginal peoples: origins, rights and residential schools",
+        "fr": "Les peuples autochtones : origines, droits et pensionnats"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Origins.** The ancestors of Aboriginal peoples are believed to have come from **Asia many thousands of years ago**. They were well settled here long before European explorers arrived. First Nations cultures were rooted in religious beliefs about their bond with the **Creator**, the natural world…",
+        "fr": "**Origines.** On croit que les ancêtres des peuples autochtones sont venus d'**Asie il y a plusieurs milliers d'années**. Ils étaient établis ici bien avant l'arrivée des explorateurs européens. Les cultures des Premières Nations étaient enracinées dans des croyances religieuses liées à leur…"
+      }
+    },
+    {
+      "id": "who-3",
+      "chapter": "who",
+      "order": 3,
+      "title": {
+        "en": "First Nations, Inuit and Métis",
+        "fr": "Premières Nations, Inuits et Métis"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "The term **Aboriginal peoples** now covers **three distinct groups: First Nations, Inuit and Métis**.\n**First Nations**\n- \"Indian\" is the older word for all Aboriginal people who are **not Inuit or Métis**.\n- The term **\"First Nations\"** began to be used in the **1970s**.\n- About **half** of First…",
+        "fr": "Le terme **peuples autochtones** désigne aujourd'hui **trois groupes distincts : les Premières Nations, les Inuits et les Métis**.\n**Premières Nations**\n- Le mot « indien » désigne tous les peuples autochtones **sauf les Inuits et les Métis**.\n- Depuis les **années 1970**, on les appelle aussi les…"
+      }
+    },
+    {
+      "id": "who-4",
+      "chapter": "who",
+      "order": 4,
+      "title": {
+        "en": "English and French: Canada's official languages",
+        "fr": "Le français et l'anglais : les langues officielles"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "Canadian society comes largely from the **English-speaking and French-speaking Christian civilizations** that settlers brought from Europe. **English and French** shape daily life for most people. They are Canada's **two official languages**.\n**Services.** The federal government is **required by…",
+        "fr": "La société canadienne est issue en grande partie des civilisations chrétiennes **anglophone et francophone** amenées d'Europe par les colons. Le **français et l'anglais** définissent la réalité quotidienne de la plupart des gens. Ce sont les **deux langues officielles** du Canada.\n**Services.** Le…"
+      }
+    },
+    {
+      "id": "who-5",
+      "chapter": "who",
+      "order": 5,
+      "title": {
+        "en": "Acadians and Quebecers",
+        "fr": "Les Acadiens et les Québécois"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Acadians**\n- They are the **descendants of French colonists** who began settling in what are now the **Maritime provinces** in **1604**.\n- Between **1755 and 1763**, during the war between Britain and France, **more than two-thirds** of the Acadians were **deported** from their homeland.\n- This…",
+        "fr": "**Les Acadiens**\n- Ce sont les **descendants de colons français** établis dès **1604** dans ce qu'on appelle aujourd'hui les **Maritimes**.\n- De **1755 à 1763**, pendant la guerre entre la Grande-Bretagne et la France, **plus des deux tiers** des Acadiens ont été **déportés** hors de leur patrie.\n-…"
+      }
+    },
+    {
+      "id": "who-6",
+      "chapter": "who",
+      "order": 6,
+      "title": {
+        "en": "English Canadians and becoming Canadian",
+        "fr": "Les Canadiens anglais et devenir Canadien"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Why \"English Canadians\"?** The basic way of life in English-speaking areas was set by **hundreds of thousands of English, Welsh, Scottish and Irish settlers, soldiers and migrants**. They arrived from the **1600s to the 20th century**. Generations of pioneers and builders of British origin, along…",
+        "fr": "**Pourquoi « Canadiens anglais » ?** Le mode de vie dans les régions anglophones a été largement défini par des **centaines de milliers de colons, de soldats et d'immigrants anglais, gallois, écossais et irlandais**. Ils sont arrivés entre le **dix-septième siècle et le vingtième siècle**. Des…"
+      }
+    },
+    {
+      "id": "who-7",
+      "chapter": "who",
+      "order": 7,
+      "title": {
+        "en": "Diversity in Canada",
+        "fr": "La diversité au Canada"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Born in Canada.** Most Canadians **were born in Canada**, and this has been true **since the 1800s**. Canada is still called a **land of immigrants** because millions of newcomers over 200 years helped build and defend our way of life.\n**Many groups, one identity.** The largest groups named in…",
+        "fr": "**Nés au Canada.** Depuis les **années 1800**, la majorité des Canadiens **sont nés au Canada**. On parle pourtant souvent d'une **terre d'immigration**, parce que des millions de nouveaux arrivants ont contribué en deux siècles à construire et à défendre notre mode de vie.\n**Plusieurs groupes, une…"
       }
     },
     {
@@ -183,14 +273,14 @@
       "chapter": "history",
       "order": 1,
       "title": {
-        "en": "Explorers and New France",
-        "fr": "Explorateurs et Nouvelle-France"
+        "en": "First peoples and the first Europeans",
+        "fr": "Les premiers peuples et les premiers Européens"
       },
       "free": false,
       "locked": true,
       "preview": {
-        "en": "- **Vikings** reached Newfoundland about 1,000 years ago (L'Anse aux Meadows).\n- **John Cabot** mapped the Atlantic shore in **1497**.\n- **Jacques Cartier** made three voyages (1534–1542) up the St. Lawrence; the word *kanata* (village) became \"Canada\".\n- **Samuel de Champlain** helped found the…",
-        "fr": "- Les **Vikings** ont atteint Terre-Neuve il y a environ 1 000 ans (l'Anse aux Meadows).\n- **Jean Cabot** a dressé la carte de la côte Est en **1497**.\n- **Jacques Cartier** a fait trois voyages (1534-1542) sur le Saint-Laurent; le mot iroquoien *kanata* (village) est devenu « Canada ».\n- **Pierre…"
+        "en": "Indigenous peoples (the guide says \"Aboriginal peoples\") lived in every region long before Europeans came. Their ancestors are believed to have come from Asia many thousands of years ago.\n**Why \"Indians\"?** The first explorers thought they had reached the East Indies, so they used that name.\n**Ways…",
+        "fr": "Les peuples autochtones occupaient toutes les régions bien avant l'arrivée des Européens. On croit que leurs ancêtres sont venus d'Asie il y a plusieurs milliers d'années.\n**Pourquoi « Indiens »?** Les premiers explorateurs croyaient avoir atteint les Indes orientales, d'où ce nom.\n**Modes de vie…"
       }
     },
     {
@@ -198,14 +288,14 @@
       "chapter": "history",
       "order": 2,
       "title": {
-        "en": "From Loyalists to responsible government",
-        "fr": "Des loyalistes au gouvernement responsable"
+        "en": "New France and the struggle for a continent",
+        "fr": "La Nouvelle-France et la lutte pour un continent"
       },
       "free": false,
       "locked": true,
       "preview": {
-        "en": "- **Quebec Act (1774):** religious freedom for Catholics, French civil law.\n- **Loyalists:** more than 40,000 people loyal to the Crown came north after the American Revolution.\n- **Constitutional Act (1791):** created Upper Canada (Ontario) and Lower Canada (Quebec).\n- **1793:** Upper Canada moved…",
-        "fr": "- **Acte de Québec (1774)** : liberté religieuse pour les catholiques, droit civil français.\n- **Loyalistes** : plus de 40 000 personnes fidèles à la Couronne sont venues après la Révolution américaine.\n- **Acte constitutionnel (1791)** : création du Haut-Canada (Ontario) et du Bas-Canada (Québec).…"
+        "en": "**Founding New France**\n- In **1604**, **Pierre de Monts** and **Samuel de Champlain** founded the **first European settlement north of Florida**. It was first on **St. Croix Island**, then at **Port-Royal** in Acadia (now Nova Scotia).\n- In **1608**, **Champlain** built a fortress at what is now…",
+        "fr": "**La fondation de la Nouvelle-France**\n- En **1604**, **Pierre de Monts** et **Samuel de Champlain** fondent le **premier établissement européen au nord de la Floride**, d'abord à l'**île Sainte-Croix**, puis à **Port-Royal**, en Acadie (aujourd'hui en Nouvelle-Écosse).\n- En **1608**, **Champlain**…"
       }
     },
     {
@@ -213,14 +303,14 @@
       "chapter": "history",
       "order": 3,
       "title": {
-        "en": "Confederation and expansion",
-        "fr": "La Confédération et l'expansion"
+        "en": "Loyalists, elected assemblies and the end of slavery",
+        "fr": "Les loyalistes, les assemblées élues et l'abolition de l'esclavage"
       },
       "free": false,
       "locked": true,
       "preview": {
-        "en": "On **July 1, 1867** Ontario, Quebec, Nova Scotia and New Brunswick formed the **Dominion of Canada**. Sir John A. Macdonald became the first Prime Minister; Sir Leonard Tilley suggested the word \"Dominion\".",
-        "fr": "Le **1er juillet 1867**, l'Ontario, le Québec, la Nouvelle-Écosse et le Nouveau-Brunswick forment le **Dominion du Canada**. Sir John A. Macdonald devient le premier premier ministre; sir Leonard Tilley a proposé le mot « Dominion »."
+        "en": "**Loyalists**\n- In **1776**, the 13 British colonies south of Quebec declared independence and formed the **United States**.\n- More than **40,000 Loyalists** (people loyal to the Crown) fled the American Revolution. They settled in **Nova Scotia and Quebec**. They came from many origins and faiths,…",
+        "fr": "**Les loyalistes**\n- En **1776**, les treize colonies britanniques au sud du Québec proclament leur indépendance et forment les **États-Unis**.\n- Plus de **40 000 loyalistes** (fidèles à la Couronne) fuient la Révolution américaine et s'établissent en **Nouvelle-Écosse et au Québec**. Ils sont de…"
       }
     },
     {
@@ -228,14 +318,89 @@
       "chapter": "history",
       "order": 4,
       "title": {
-        "en": "The World Wars",
-        "fr": "Les guerres mondiales"
+        "en": "The War of 1812",
+        "fr": "La guerre de 1812"
       },
       "free": false,
       "locked": true,
       "preview": {
-        "en": "- **Vimy Ridge (April 1917):** a defining Canadian victory; about 10,000 killed or wounded.\n- **Women's vote:** Manitoba first (1916); Agnes Macphail first woman MP (1921).\n- **D-Day, June 6, 1944:** Canadians captured **Juno Beach**.\n- Canadians helped liberate **the Netherlands**.\n- **Remembrance…",
-        "fr": "- **Crête de Vimy (avril 1917)** : le Corps canadien s'en empare au prix de 10 000 morts et blessés.\n- **Droit de vote des femmes** : le Manitoba en premier (1916); Agnes Macphail, première femme députée (1921).\n- **Jour J, 6 juin 1944** : les Canadiens prennent la **plage Juno**.\n- L'Armée…"
+        "en": "**Why the war began.** After the Battle of **Trafalgar** (1805), the Royal Navy ruled the seas while Britain fought Napoleon. This led to American resentment at British interference with their shipping. The Americans also thought Canada would be easy to conquer, so the United States invaded in…",
+        "fr": "**Les causes de la guerre.** Après la bataille de **Trafalgar** (1805), la Royal Navy domine la mer pendant que la Grande-Bretagne résiste à Napoléon. Les Britanniques s'ingèrent alors dans le commerce maritime des Américains, ce qui les irrite. Convaincus qu'il sera facile de s'emparer du Canada,…"
+      }
+    },
+    {
+      "id": "history-5",
+      "chapter": "history",
+      "order": 5,
+      "title": {
+        "en": "Responsible government and Confederation",
+        "fr": "Le gouvernement responsable et la Confédération"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Rebellions of 1837–38.** Reformers in Upper and Lower Canada felt progress toward full democracy was too slow. Armed rebellions near Montreal and in Toronto lacked public support and were defeated. Some rebels were hanged or exiled.\n**Lord Durham**, an English reformer, reported on the…",
+        "fr": "**Les rébellions de 1837 et 1838.** Les réformateurs du Haut-Canada et du Bas-Canada jugent les progrès vers la démocratie trop lents. Les rébellions armées près de Montréal et à Toronto n'ont pas l'appui de la population et sont défaites. Certains rebelles sont pendus ou exilés.\n**Lord Durham**,…"
+      }
+    },
+    {
+      "id": "history-6",
+      "chapter": "history",
+      "order": 6,
+      "title": {
+        "en": "Expanding west: Riel, the Mounties and the railway",
+        "fr": "L'expansion vers l'Ouest : Riel, la police montée et le chemin de fer"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Provinces and territories join**\n- **1870:** Manitoba and the Northwest Territories\n- **1871:** British Columbia\n- **1873:** Prince Edward Island\n- **1880:** Arctic Islands transferred to the Northwest Territories\n- **1898:** Yukon Territory\n- **1905:** Alberta and Saskatchewan\n- **1949:**…",
+        "fr": "**Les provinces et territoires se joignent au pays**\n- **1870 :** Manitoba et Territoires du Nord-Ouest\n- **1871 :** Colombie-Britannique\n- **1873 :** Île-du-Prince-Édouard\n- **1880 :** transfert des îles de l'Arctique aux Territoires du Nord-Ouest\n- **1898 :** Territoire du Yukon\n- **1905 :**…"
+      }
+    },
+    {
+      "id": "history-7",
+      "chapter": "history",
+      "order": 7,
+      "title": {
+        "en": "The First World War and Remembrance Day",
+        "fr": "La Première Guerre mondiale et le jour du Souvenir"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**South African (Boer) War.** From 1899 to 1902, over **7,000** Canadians volunteered and over 260 died. In 1900 they fought at **Paardeberg** and **Lillefontein**, victories that raised national pride.\n**The First World War (1914–18)**\n- Germany attacked Belgium and France in 1914 and Britain…",
+        "fr": "**La guerre d'Afrique du Sud (guerre des Boers).** De 1899 à 1902, plus de **7 000** Canadiens se portent volontaires et plus de 260 meurent. En 1900, ils combattent à **Paardeberg** et à **Lillefontein**, des victoires qui renforcent la fierté nationale.\n**La Première Guerre mondiale (1914-1918)**…"
+      }
+    },
+    {
+      "id": "history-8",
+      "chapter": "history",
+      "order": 8,
+      "title": {
+        "en": "Voting rights and the interwar years",
+        "fr": "Le droit de vote et l'entre-deux-guerres"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Who could vote.** At Confederation, only **property-owning adult white men** could vote, which was common in democracies then. The effort of women to win the vote is the **women's suffrage movement**.\n**Women win the vote**\n- **Dr. Emily Stowe**, the **first woman to practise medicine in…",
+        "fr": "**Qui pouvait voter.** À l'époque de la Confédération, seuls les **hommes blancs adultes et propriétaires** votaient, ce qui était courant dans les démocraties. Les efforts des femmes pour obtenir le vote forment le **mouvement des suffragettes**.\n**Les femmes obtiennent le droit de vote**\n- La…"
+      }
+    },
+    {
+      "id": "history-9",
+      "chapter": "history",
+      "order": 9,
+      "title": {
+        "en": "The Second World War",
+        "fr": "La Seconde Guerre mondiale"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Start and scale.** The war began in **1939** when Hitler's Germany invaded Poland. **More than one million** Canadians and Newfoundlanders served, from a population of 11.5 million. About **44,000** were killed.\n**Early setbacks**\n- **Hong Kong (1941):** an unsuccessful defence against Japan.\n-…",
+        "fr": "**Début et ampleur.** La guerre débute en **1939**, quand l'Allemagne d'Hitler envahit la Pologne. **Plus d'un million** de Canadiens et de Terre-Neuviens y participent, sur une population de 11,5 millions. Environ **44 000** sont tués.\n**Premiers revers**\n- **Hong Kong (1941) :** défense…"
       }
     },
     {
@@ -243,14 +408,104 @@
       "chapter": "modern",
       "order": 1,
       "title": {
-        "en": "Canada after 1945",
-        "fr": "Le Canada après 1945"
+        "en": "Postwar prosperity and social programs",
+        "fr": "La prospérité d'après-guerre et les programmes sociaux"
       },
       "free": false,
       "locked": true,
       "preview": {
-        "en": "During the Cold War Canada helped form **NATO** with other Western democracies and joined the U.S. in **NORAD**. Canada joined the **United Nations** and took part in the **Korean War (1950–53)**, with 500 dead and 1,000 wounded, and in many UN peacekeeping missions. Quebec's **Quiet Revolution**…",
-        "fr": "Pendant la guerre froide, le Canada a contribué à former l'**OTAN** avec d'autres démocraties occidentales et s'est joint aux États-Unis au sein du **NORAD**. Le Canada a adhéré aux **Nations Unies** et participé à la **guerre de Corée (1950-1953)** — 500 morts et 1 000 blessés — ainsi qu'à de…"
+        "en": "**Trade and growth.** Postwar Canada had **record prosperity**.\n- Restrictive trade policies from the Depression era were loosened by treaties such as the **General Agreement on Tariffs and Trade (GATT)**. It is now the **World Trade Organization (WTO)**.\n- The discovery of **oil in Alberta in…",
+        "fr": "**Commerce et croissance.** Le Canada d'après-guerre connaît une **prospérité record**.\n- Des traités comme l'**Accord général sur les tarifs douaniers et le commerce (GATT)** assouplissent les politiques commerciales restrictives de la Grande Dépression. Il est aujourd'hui l'**Organisation…"
+      }
+    },
+    {
+      "id": "modern-2",
+      "chapter": "modern",
+      "order": 2,
+      "title": {
+        "en": "Canada on the world stage",
+        "fr": "Le Canada sur la scène internationale"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "Like Australia, New Zealand and other countries, Canada gained its **autonomy gradually**. It became able to make major contributions abroad.\n**The Cold War.** It began when several freed countries of eastern Europe joined a **Communist bloc** controlled by the **Soviet Union** under the dictator…",
+        "fr": "Comme l'Australie, la Nouvelle-Zélande et d'autres pays, le Canada devient **progressivement autonome**. Il est maintenant en mesure de faire des contributions considérables à l'échelle internationale.\n**La Guerre froide.** Elle débute quand plusieurs pays libérés d'Europe de l'Est deviennent…"
+      }
+    },
+    {
+      "id": "modern-3",
+      "chapter": "modern",
+      "order": 3,
+      "title": {
+        "en": "Canada and Quebec",
+        "fr": "Le Canada et le Québec"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "French-Canadian society and culture **flourished** in the postwar years.\n**The Quiet Revolution.** In the **1960s**, Quebec went through an era of **rapid change** known as the **Quiet Revolution**. Many Quebecers wanted to separate from Canada.\n**Language and culture**\n- In **1963**, Parliament…",
+        "fr": "La société et la culture des Canadiens français **s'épanouissent** après la guerre.\n**La Révolution tranquille.** Les **années 1960** sont au Québec une époque de **changements rapides** appelée la **Révolution tranquille**. Beaucoup de Québécois cherchent à se séparer du Canada.\n**Langue et…"
+      }
+    },
+    {
+      "id": "modern-4",
+      "chapter": "modern",
+      "order": 4,
+      "title": {
+        "en": "A changing society",
+        "fr": "Une société en évolution"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "Over more than 50 years, social values changed and Canada became a **more flexible and open society**. More people used wider **secondary and postsecondary education**, and more women joined the **professional work force**.\n**The right to vote**\n- Most Canadians of **Asian descent** had been denied…",
+        "fr": "Avec l'évolution des valeurs sociales pendant plus de cinquante ans, le Canada devient une **société plus souple et plus ouverte**. Beaucoup profitent de l'élargissement des possibilités d'**études secondaires et postsecondaires**, et de plus en plus de femmes deviennent des **travailleuses…"
+      }
+    },
+    {
+      "id": "modern-5",
+      "chapter": "modern",
+      "order": 5,
+      "title": {
+        "en": "Arts and culture",
+        "fr": "Les arts et la culture"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "Canadian artists from all regions have a long record of achievement, at home and abroad.\n**Literature and music**\n- Writers in **English and French** have made major contributions. The guide names **Stephen Leacock, Louis Hémon, Sir Charles G.D. Roberts, Pauline Johnson, Émile Nelligan, Robertson…",
+        "fr": "Les artistes de toutes les régions ont une longue histoire de réalisations, au pays comme à l'étranger.\n**Littérature et musique**\n- Les auteurs **anglophones et francophones** contribuent beaucoup à la littérature. Le guide cite **Stephen Leacock, Louis Hémon, sir Charles G. D. Roberts, Pauline…"
+      }
+    },
+    {
+      "id": "modern-6",
+      "chapter": "modern",
+      "order": 6,
+      "title": {
+        "en": "Sports and heroes",
+        "fr": "Le sport et les héros"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "Sports have flourished, and every province and territory has produced star athletes and Olympic medal winners.\n**Sports facts**\n- **James Naismith**, a Canadian, invented **basketball** in **1891**.\n- **Ice hockey** is the national sport, and Canadian teams have dominated the world.\n- In **1996**,…",
+        "fr": "Le Canada se distingue dans les sports. Chaque province et chaque territoire produit des athlètes étoiles et des médaillés olympiques.\n**Faits sportifs**\n- Le Canadien **James Naismith** invente le **basket-ball** en **1891**.\n- Le **hockey sur glace** est le sport national, et les équipes…"
+      }
+    },
+    {
+      "id": "modern-7",
+      "chapter": "modern",
+      "order": 7,
+      "title": {
+        "en": "Discoveries, inventions and science",
+        "fr": "Découvertes, inventions et science"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "Canadian advances in science and technology are world renowned. They have changed how the world communicates and does business.\n**Inventions and inventors listed in the guide**\n- **Alexander Graham Bell** got the idea of the **telephone** at his summer house in Canada.\n- **Joseph-Armand…",
+        "fr": "Les découvertes scientifiques et technologiques du Canada sont réputées dans le monde. Elles ont changé la façon dont on communique et fait des affaires.\n**Inventions et inventeurs cités dans le guide**\n- **Alexander Graham Bell** a l'idée du **téléphone** dans sa maison d'été au Canada.\n-…"
       }
     },
     {
@@ -258,14 +513,14 @@
       "chapter": "government",
       "order": 1,
       "title": {
-        "en": "Parliament, the Crown and the PM",
-        "fr": "Le Parlement, la Couronne et le premier ministre"
+        "en": "Three key facts about Canada's government",
+        "fr": "Trois faits clés sur le gouvernement du Canada"
       },
       "free": false,
       "locked": true,
       "preview": {
-        "en": "Canada is a **federal state, a parliamentary democracy and a constitutional monarchy**.\n\n- **Head of State:** the Sovereign (King Charles III), represented by the **Governor General** and, in provinces, by **Lieutenant Governors**. Territories have **Commissioners**.\n- **Head of Government:** the…",
-        "fr": "Le Canada est un **État fédéral, une démocratie parlementaire et une monarchie constitutionnelle**.\n\n- **Chef d'État** : le souverain (le roi Charles III), représenté par le **gouverneur général** et, dans les provinces, par les **lieutenants-gouverneurs**. Les territoires ont des **commissaires**.…"
+        "en": "Canada's system of government rests on **three key facts**. Canada is a **federal state**, a **parliamentary democracy** and a **constitutional monarchy**.\n**Parliamentary democracy.** Voters elect members to the **House of Commons** in Ottawa and to the **provincial and territorial legislatures**.…",
+        "fr": "Le système de gouvernement du Canada repose sur **trois faits principaux**. Le Canada est un **État fédéral**, une **démocratie parlementaire** et une **monarchie constitutionnelle**.\n**Démocratie parlementaire.** La population élit les députés de la **Chambre des communes** à Ottawa et ceux des…"
       }
     },
     {
@@ -273,14 +528,74 @@
       "chapter": "government",
       "order": 2,
       "title": {
-        "en": "Who does what",
-        "fr": "Qui fait quoi"
+        "en": "A federal state: who does what",
+        "fr": "Un État fédéral : qui est responsable de quoi"
       },
       "free": false,
       "locked": true,
       "preview": {
-        "en": "- **Federal:** defence, foreign policy, currency, criminal law, citizenship, interprovincial trade.\n- **Provincial:** education, health care, natural resources, property and civil rights, highways, municipal government.\n- **Shared:** agriculture and immigration.\n- **Municipal:** led by a mayor or reeve and councillors.",
-        "fr": "- **Fédéral** : défense, politique étrangère, monnaie, droit criminel, citoyenneté, commerce interprovincial.\n- **Provincial** : éducation, santé, ressources naturelles, propriété et droits civils, routes, administrations municipales.\n- **Partagé** : agriculture et immigration.\n- **Municipal** :…"
+        "en": "Canada has **federal, provincial, territorial and municipal** governments. Under **federalism**, power is divided **between the federal government and the provinces**.\nThe split was first set out in **1867** in the **British North America Act**, now called the **Constitution Act, 1867**.\n**Federal…",
+        "fr": "Le Canada compte des gouvernements **fédéral, provinciaux, territoriaux** et des administrations **municipales**. Dans le **fédéralisme**, le pouvoir est partagé **entre le gouvernement fédéral et les provinces**.\nCe partage a été défini en **1867** dans l'**Acte de l'Amérique du Nord…"
+      }
+    },
+    {
+      "id": "government-3",
+      "chapter": "government",
+      "order": 3,
+      "title": {
+        "en": "The Sovereign and the constitutional monarchy",
+        "fr": "Le souverain et la monarchie constitutionnelle"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "Canada is a **constitutional monarchy**. The **Head of State** is a **hereditary Sovereign** (king or queen) who reigns according to the **Constitution** and the **rule of law**. The Sovereign is **not elected**.\nThe Sovereign is **part of Parliament**. The role is **non-partisan**. The Sovereign…",
+        "fr": "Le Canada est une **monarchie constitutionnelle**. Le **chef d'État** est un **souverain héréditaire** (roi ou reine) qui règne conformément à la **Constitution**, soit à la **primauté du droit**. Le souverain n'est **pas élu**.\nLe souverain **fait partie du Parlement**. Son rôle est **non…"
+      }
+    },
+    {
+      "id": "government-4",
+      "chapter": "government",
+      "order": 4,
+      "title": {
+        "en": "Parliament and how a bill becomes law",
+        "fr": "Le Parlement et l'adoption des lois"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Parliament has three parts:** the **Sovereign**, the **Senate** and the **House of Commons**.\n**House of Commons.** It is the **representative chamber**. Its members are **MPs**, **elected by the people**, traditionally **every four years**.\n**Senate.** Senators are **not elected**. The…",
+        "fr": "**Le Parlement comprend trois parties :** le **souverain**, le **Sénat** et la **Chambre des communes**.\n**Chambre des communes.** C'est la **chambre des représentants**. Ses membres sont les **députés**, **élus par la population**, traditionnellement **tous les quatre ans**.\n**Sénat.** Les…"
+      }
+    },
+    {
+      "id": "government-5",
+      "chapter": "government",
+      "order": 5,
+      "title": {
+        "en": "The Prime Minister, Cabinet and opposition",
+        "fr": "Le premier ministre, le Cabinet et l'opposition"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Forming a government.** After an election, the **Governor General** usually invites the **leader of the party with the most seats** in the House of Commons to form the government. That leader becomes the **Prime Minister**.\n**Majority and minority**\n- **Majority government:** the governing party…",
+        "fr": "**Former un gouvernement.** Après une élection, le **gouverneur général** invite habituellement le **chef du parti qui a le plus grand nombre de sièges** à la Chambre des communes à former le gouvernement. Ce chef devient le **premier ministre**.\n**Majoritaire et minoritaire**\n- **Gouvernement…"
+      }
+    },
+    {
+      "id": "government-6",
+      "chapter": "government",
+      "order": 6,
+      "title": {
+        "en": "Provincial, territorial and local government",
+        "fr": "Les gouvernements provinciaux, territoriaux et locaux"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Provinces and territories.** Each has an **elected legislature** that passes its laws. Its members have different titles depending on the province or territory:\n- **MLA:** Member of the Legislative Assembly\n- **MNA:** Member of the National Assembly (Quebec)\n- **MPP:** Member of the Provincial…",
+        "fr": "**Provinces et territoires.** Chacun a une **assemblée législative élue** qui adopte ses lois. Ses membres portent un titre différent selon la province ou le territoire :\n- **membre de l'Assemblée législative** (MLA)\n- **membre de l'Assemblée nationale** (MNA, Québec)\n- **membre du Parlement…"
       }
     },
     {
@@ -288,14 +603,59 @@
       "chapter": "elections",
       "order": 1,
       "title": {
-        "en": "Voting in federal elections",
-        "fr": "Voter aux élections fédérales"
+        "en": "Voting and running in federal elections",
+        "fr": "Voter et se présenter aux élections fédérales"
       },
       "free": false,
       "locked": true,
       "preview": {
-        "en": "- To vote you must be a **citizen**, **18 or older** on election day, and on the **voters' list**.\n- Canada is divided into **ridings** (electoral districts); each elects one **MP**.\n- The candidate with **the most votes** wins (first-past-the-post).\n- Elections are held on the **third Monday in…",
-        "fr": "- Pour voter, il faut être **citoyen**, avoir **18 ans ou plus** le jour du scrutin et être inscrit sur la **liste électorale**.\n- Le Canada est divisé en zones électorales appelées **circonscriptions**; chacune élit un **député**.\n- Le candidat qui obtient **le plus de votes** l'emporte.\n- Les…"
+        "en": "Canadians vote for the people who will represent them in the **House of Commons**. These members are **Members of Parliament (MPs)**. At each election, voters can re-elect the same MPs or choose new ones.\n**Who can vote.** The right to vote is a **privilege of Canadian citizenship**. To vote in a…",
+        "fr": "Les Canadiens votent pour les personnes qu'ils veulent comme représentants à la **Chambre des communes**. Ces membres sont des **députés** (membres du Parlement). À chaque élection, les électeurs peuvent réélire les mêmes députés ou en choisir de nouveaux.\n**Qui peut voter.** Le droit de vote est…"
+      }
+    },
+    {
+      "id": "elections-2",
+      "chapter": "elections",
+      "order": 2,
+      "title": {
+        "en": "The voters' list and the voter information card",
+        "fr": "La liste électorale et la carte d'information de l'électeur"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Elections Canada** is a **neutral agency of Parliament**. It runs federal elections and referendums. It makes the **voters' lists** from the **National Register of Electors**, a **permanent database** of citizens aged 18 or older who can vote.\n**The voter information card.** Once an election is…",
+        "fr": "**Élections Canada** est un **organisme neutre du Parlement**. Il tient les élections et les référendums fédéraux. Il produit les **listes électorales** à partir du **Registre national des électeurs**, une **base de données permanente** sur les citoyens de 18 ans ou plus qui ont le droit de voter.…"
+      }
+    },
+    {
+      "id": "elections-3",
+      "chapter": "elections",
+      "order": 3,
+      "title": {
+        "en": "Marking your ballot and the secret ballot",
+        "fr": "Remplir son bulletin et le vote secret"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Steps at the polling station**\n- You go **behind the screen** to mark your ballot.\n- Mark an **\"X\" in the circle** next to the **name of your chosen candidate**. Do not write the name.\n- **Fold** the ballot and hand it to the poll officials.\n- The official **tears off the ballot number** and…",
+        "fr": "**Les étapes au bureau de vote**\n- On vous invite à vous rendre **derrière l'isoloir** pour remplir votre bulletin.\n- Inscrivez un **« X » dans le cercle** à côté du **nom du candidat de votre choix**. N'écrivez pas son nom.\n- **Pliez** le bulletin et présentez-le au personnel de scrutin.\n- Le…"
+      }
+    },
+    {
+      "id": "elections-4",
+      "chapter": "elections",
+      "order": 4,
+      "title": {
+        "en": "After the election, and other levels of government",
+        "fr": "Après l'élection et les autres ordres de gouvernement"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**After a federal election.** The **Governor General** usually invites the **leader of the party with the most seats** in the House of Commons to form the government. That leader becomes the **Prime Minister**. The **Senate does not choose the Prime Minister**.\n- **Majority government:** the…",
+        "fr": "**Après une élection fédérale.** Le **gouverneur général** invite habituellement le **chef du parti qui a le plus grand nombre de sièges** à la Chambre des communes à former le gouvernement. Ce chef devient le **premier ministre**. Ce n'est **pas le Sénat** qui choisit le premier ministre.\n-…"
       }
     },
     {
@@ -303,14 +663,44 @@
       "chapter": "justice",
       "order": 1,
       "title": {
-        "en": "Courts and police",
-        "fr": "Les tribunaux et la police"
+        "en": "The rule of law, due process and the presumption of innocence",
+        "fr": "La primauté du droit, l'application régulière de la loi et la présomption d'innocence"
       },
       "free": false,
       "locked": true,
       "preview": {
-        "en": "Key principles: **rule of law**, **presumption of innocence**, and **due process**.\n\n- The **Supreme Court of Canada** is the highest court.\n- **Small claims court** handles disputes over small amounts.\n- The **RCMP** enforces federal laws everywhere and acts as provincial police except in…",
-        "fr": "Principes clés : **primauté du droit**, **présomption d'innocence** et **application régulière de la loi**.\n\n- La **Cour suprême du Canada** est le plus haut tribunal.\n- Les **tribunaux des petites créances** règlent les litiges portant sur de petites sommes.\n- La **GRC** applique les lois…"
+        "en": "Canada's justice system guarantees everyone **due process**. **Due process** means the **government must respect all the legal rights** a person has under the law.\n**Presumption of innocence.** In criminal matters, everyone is **innocent until proven guilty**. An accused person has the right to be…",
+        "fr": "Le système de justice du Canada garantit à chacun l'**application régulière de la loi**. Ce principe veut dire que le **gouvernement doit respecter toutes les garanties juridiques** auxquelles une personne a droit en vertu de la loi.\n**Présomption d'innocence.** Dans les affaires criminelles,…"
+      }
+    },
+    {
+      "id": "justice-2",
+      "chapter": "justice",
+      "order": 2,
+      "title": {
+        "en": "Laws, courts and juries",
+        "fr": "Les lois, les tribunaux et les jurys"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Laws.** Canada is governed by an **organized system of laws**. Laws are **written rules** that guide people. **Elected representatives make them**. The **courts settle disputes** and the **police enforce** the laws. Laws aim to:\n- provide **order** in society\n- give a **peaceful way to settle…",
+        "fr": "**Les lois.** Le Canada est régi par un **système organisé de lois**. Les lois sont des **règles écrites** qui guident les individus. Elles sont **rédigées par des représentants élus**. Les **tribunaux règlent les conflits** et la **police fait respecter** les lois. Les lois ont pour objectifs :\n-…"
+      }
+    },
+    {
+      "id": "justice-3",
+      "chapter": "justice",
+      "order": 3,
+      "title": {
+        "en": "Police, legal aid and prisons",
+        "fr": "La police, l'aide juridique et les prisons"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**What the police do.** They **keep people safe** and **enforce the law**. You can ask them for help after an **accident**, a **theft**, an **assault**, if you **see a crime**, or if someone you know has **gone missing**. The police are there to help you.\n**Types of police**\n- **Royal Canadian…",
+        "fr": "**Le rôle de la police.** Elle **veille à la sécurité des gens** et à l'**application de la loi**. Vous pouvez demander son aide en cas d'**accident**, de **vol**, d'**agression**, si vous êtes **témoin d'un crime** ou si quelqu'un que vous connaissez a **disparu**. La police est là pour vous…"
       }
     },
     {
@@ -318,14 +708,134 @@
       "chapter": "symbols",
       "order": 1,
       "title": {
-        "en": "Symbols, holidays and sports",
-        "fr": "Symboles, fêtes et sports"
+        "en": "The Crown, flags and national colours",
+        "fr": "La Couronne, les drapeaux et les couleurs nationales"
       },
       "free": false,
       "locked": true,
       "preview": {
-        "en": "- **Flag:** first raised in **1965**. **Anthem:** *O Canada* (proclaimed 1980).\n- **Motto:** *A Mari Usque ad Mare* — from sea to sea.\n- **Sports:** hockey (winter), lacrosse (summer). Lord Stanley donated the **Stanley Cup (1892)**.\n- **Beaver** — fur-trade emblem. **Victoria Cross** — highest…",
-        "fr": "- **Drapeau** : hissé pour la première fois en **1965**. **Hymne** : *Ô Canada* (proclamé en 1980).\n- **Devise** : *A mari usque ad mare* — d'un océan à l'autre.\n- **Sports** : le hockey (sport d'hiver national), la crosse (sport officiel de l'été). Lord Stanley a donné la **Coupe Stanley (1892)**.…"
+        "en": "Canada has many symbols: objects, events and people with a special meaning. Together they express our national identity.\n**The Crown**\nThe Crown has stood for the state in Canada for about **400 years**. Canada has been a **constitutional monarchy in its own right since Confederation in 1867**, in…",
+        "fr": "Le Canada a beaucoup de symboles : des objets, des événements et des personnes qui ont un sens particulier. Ensemble, ils expriment notre identité nationale.\n**La Couronne**\nLa Couronne est un symbole de l'État au Canada depuis environ **400 ans**. Le Canada est une **monarchie constitutionnelle à…"
+      }
+    },
+    {
+      "id": "symbols-2",
+      "chapter": "symbols",
+      "order": 2,
+      "title": {
+        "en": "Maple leaf, fleur-de-lys, coat of arms and beaver",
+        "fr": "Feuille d'érable, fleur de lys, armoiries et castor"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**The maple leaf**\nThe maple leaf is Canada's **best-known symbol**. French Canadians adopted it as a symbol **in the 1700s**. It has been on Canadian uniforms and insignia since the **1850s**, and it is carved on the **headstones of fallen soldiers**, in Canada and overseas.\n**The fleur-de-lys**…",
+        "fr": "**La feuille d'érable**\nLa feuille d'érable est le symbole le **plus connu** du Canada. Les Canadiens français l'ont adoptée comme symbole **au dix-huitième siècle**. Elle figure sur les uniformes et les insignes militaires depuis les **années 1850** et elle est gravée sur les **pierres tombales de…"
+      }
+    },
+    {
+      "id": "symbols-3",
+      "chapter": "symbols",
+      "order": 3,
+      "title": {
+        "en": "The Parliament Buildings and provincial legislatures",
+        "fr": "Les édifices du Parlement et les assemblées législatives"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**The Parliament Buildings**\nThe towers, arches, sculptures and stained glass of the Parliament Buildings in Ottawa carry **French, English and Aboriginal traditions**. The style is **Gothic Revival**, which was popular in Queen Victoria's time. The buildings were finished in the **1860s**.\n**Key…",
+        "fr": "**Les édifices du Parlement**\nLes tours, les voûtes, les sculptures et les vitraux des édifices du Parlement, à Ottawa, expriment les **traditions françaises, anglaises et autochtones**. Le style est **néogothique**, populaire à l'époque de la reine Victoria. Les édifices ont été terminés dans les…"
+      }
+    },
+    {
+      "id": "symbols-4",
+      "chapter": "symbols",
+      "order": 4,
+      "title": {
+        "en": "Anthems and official languages",
+        "fr": "Les hymnes et les langues officielles"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**O Canada**\n**\"O Canada\"** was proclaimed the **national anthem in 1980**. It was first sung in **Québec City in 1880**. English and French Canadians sing **different words** to it. The English version includes the line \"The true North strong and free\".\n**The royal anthem**\nThe royal anthem is…",
+        "fr": "**Le « Ô Canada »**\nLe **« Ô Canada »** a été proclamé **hymne national en 1980**. Il a été chanté pour la première fois dans la **ville de Québec en 1880**. Les francophones et les anglophones du Canada chantent des **versions différentes** de l'hymne. La version française commence par « Ô Canada!…"
+      }
+    },
+    {
+      "id": "symbols-5",
+      "chapter": "symbols",
+      "order": 5,
+      "title": {
+        "en": "The Victoria Cross and the Order of Canada",
+        "fr": "La Croix de Victoria et l'Ordre du Canada"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**The Victoria Cross (V.C.)**\nThe V.C. is the **highest honour available to Canadians**. It rewards the most outstanding bravery, a daring act of valour or self-sacrifice, or extreme devotion to duty **in the presence of the enemy**. It has gone to **96 Canadians since 1854**. It is not for science…",
+        "fr": "**La Croix de Victoria**\nLa Croix de Victoria est la **plus haute distinction que peuvent recevoir les Canadiens**. Elle sert à reconnaître des actes de bravoure ou des sacrifices remarquables, ou le dévouement ultime au devoir, **face à l'ennemi**. Elle a été décernée à **96 Canadiens depuis…"
+      }
+    },
+    {
+      "id": "symbols-6",
+      "chapter": "symbols",
+      "order": 6,
+      "title": {
+        "en": "National public holidays and other important dates",
+        "fr": "Jours fériés nationaux et autres dates importantes"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "The guide lists these dates:\n- **New Year's Day:** January 1\n- **Sir John A. Macdonald Day:** **January 11**\n- **Good Friday:** the Friday just before Easter Sunday\n- **Easter Monday:** the Monday just after Easter Sunday\n- **Vimy Day:** **April 9**\n- **Victoria Day:** the **Monday before May 25**,…",
+        "fr": "Le guide énumère les dates suivantes :\n- **Jour de l'An :** 1er janvier\n- **Journée Sir John A. Macdonald :** **11 janvier**\n- **Vendredi saint :** le vendredi qui précède le dimanche de Pâques\n- **Lundi de Pâques :** le lundi qui suit le dimanche de Pâques\n- **Jour de Vimy :** **9 avril**\n- **Fête…"
+      }
+    },
+    {
+      "id": "symbols-7",
+      "chapter": "symbols",
+      "order": 7,
+      "title": {
+        "en": "Popular sports and trophies",
+        "fr": "Les sports populaires et leurs trophées"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Hockey**\nHockey is Canada's **most popular spectator sport** and is considered the **national winter sport**. **Ice hockey** was developed in Canada in the **1800s**. Many children play it in leagues, at school or on quiet streets (road or street hockey).\n- The **National Hockey League** plays…",
+        "fr": "**Le hockey**\nLe hockey est le **sport de spectacle favori des Canadiens** et il est considéré comme le **sport d'hiver national**. Le **hockey sur glace** a vu le jour au Canada au **dix-neuvième siècle**. Beaucoup d'enfants y jouent dans une ligue, à l'école ou dans les rues peu passantes (hockey…"
+      }
+    },
+    {
+      "id": "symbols-8",
+      "chapter": "symbols",
+      "order": 8,
+      "title": {
+        "en": "Sports heroes",
+        "fr": "Les héros du sport"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "Every province and territory has produced amateur and professional stars and Olympic medallists. In ice hockey, Canadian teams have dominated the world.\n- **Paul Henderson** scored the **winning goal for Canada in 1972**, in the **Canada-Soviet Summit Series**. People call it \"the goal heard around…",
+        "fr": "Toutes les provinces et tous les territoires ont produit des athlètes étoiles, amateurs et professionnels, ainsi que des médaillés olympiques. Au hockey sur glace, les équipes canadiennes dominent le monde.\n- **Paul Henderson** a marqué le **but gagnant pour le Canada en 1972**, dans le cadre de la…"
+      }
+    },
+    {
+      "id": "symbols-9",
+      "chapter": "symbols",
+      "order": 9,
+      "title": {
+        "en": "Inventors, scientists and artists",
+        "fr": "Inventeurs, scientifiques et artistes"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Discoveries and inventions**\n- **Alexander Graham Bell** had the idea of the **telephone** at his summer house in Canada.\n- **Joseph-Armand Bombardier** invented the **snowmobile**.\n- **Sir Sandford Fleming** invented the worldwide system of **standard time zones**.\n- **Reginald Fessenden**…",
+        "fr": "**Découvertes et inventions**\n- **Alexander Graham Bell** a eu l'idée du **téléphone** dans sa maison d'été au Canada.\n- **Joseph-Armand Bombardier** a inventé la **motoneige**.\n- **Sir Sandford Fleming** a inventé le système mondial des **fuseaux horaires**.\n- **Reginald Fessenden** a contribué à…"
       }
     },
     {
@@ -333,14 +843,44 @@
       "chapter": "economy",
       "order": 1,
       "title": {
-        "en": "How Canada earns its living",
-        "fr": "L'économie du Canada"
+        "en": "A trading nation",
+        "fr": "Une nation commerçante"
       },
       "free": false,
       "locked": true,
       "preview": {
-        "en": "Three main industries: **service**, **manufacturing** and **natural resources**. Most Canadians (over 75%) work in services. Canada has one of the **ten largest economies** in the world. Free trade with the U.S. began in **1988**; Mexico joined in **NAFTA** in **1994**. The **United States** is…",
-        "fr": "Trois grands secteurs industriels : les **services**, le **secteur manufacturier** et l'**exploitation des ressources naturelles**. Plus de 75 pour 100 des travailleurs canadiens occupent un emploi dans le secteur des services. Le Canada compte parmi les **dix économies les plus importantes** de la…"
+        "en": "Canada has always been a **trading nation**. **Commerce (trade)** remains the **engine of economic growth**. Canadians could **not maintain their standard of living** without trading with other nations.\n**Free trade**\n- In **1988**, Canada enacted **free trade with the United States**.\n- In…",
+        "fr": "Le Canada est depuis toujours une **nation commerçante**. Le **commerce** reste le **moteur de sa croissance économique**. Les Canadiens ne pourraient **pas maintenir leur niveau de vie** sans commercer avec les autres pays.\n**Le libre-échange**\n- En **1988**, le Canada a négocié un **accord de…"
+      }
+    },
+    {
+      "id": "economy-2",
+      "chapter": "economy",
+      "order": 2,
+      "title": {
+        "en": "The three main types of industry",
+        "fr": "Les trois grands secteurs industriels"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "Canada's economy has **three main types of industries**.\n**1. Service industries**\n- They provide thousands of different jobs: transportation, education, health care, construction, **banking**, communications, retail services, tourism and government.\n- **More than 75%** of working Canadians have…",
+        "fr": "L'économie canadienne comprend **trois grands secteurs industriels**.\n**1. Le secteur des services**\n- Il fournit des milliers d'emplois : transport, éducation, soins de santé, construction, **opérations bancaires**, communications, vente au détail, tourisme et administration gouvernementale.\n-…"
+      }
+    },
+    {
+      "id": "economy-3",
+      "chapter": "economy",
+      "order": 3,
+      "title": {
+        "en": "Canada and the United States",
+        "fr": "Le Canada et les États-Unis"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "Canada has close relations with the **United States**. **Each is the other's largest trading partner.**\n**Key facts**\n- **More than three-quarters** of Canadian exports go to the U.S.\n- The two countries have the **biggest bilateral trading relationship in the world**.\n- Canada-U.S. supply chains…",
+        "fr": "Le Canada entretient des liens étroits avec les **États-Unis**. **Chacun des deux pays est le plus important partenaire commercial de l'autre.**\n**Faits clés**\n- **Plus des trois quarts** des exportations canadiennes sont destinées aux États-Unis.\n- Les deux pays entretiennent la **plus importante…"
       }
     },
     {
@@ -354,8 +894,158 @@
       "free": false,
       "locked": true,
       "preview": {
-        "en": "Regions: **Atlantic, Central, Prairie, West Coast, North**. Capital of Canada: **Ottawa** (chosen 1857).\n\nProvinces and territories with their capitals:\n\n- Newfoundland and Labrador — St. John's\n- Prince Edward Island — Charlottetown\n- Nova Scotia — Halifax\n- New Brunswick — Fredericton (only…",
-        "fr": "Régions : **Atlantique, Centre, Prairies, côte Ouest, Nord**. Capitale du Canada : **Ottawa** (choisie en 1857).\n\nProvinces et territoires, avec leur capitale :\n\n- Terre-Neuve-et-Labrador — St. John's\n- Île-du-Prince-Édouard — Charlottetown\n- Nouvelle-Écosse — Halifax\n- Nouveau-Brunswick —…"
+        "en": "Canada has **ten provinces and three territories**. Each one has its own capital city. The guide groups them into **five regions**: the Atlantic provinces, Central Canada, the Prairie provinces, the West Coast and the North.\n- **Atlantic provinces:** Newfoundland and Labrador (**St. John's**),…",
+        "fr": "Le Canada compte **dix provinces et trois territoires**, chacun ayant sa capitale. Le guide les répartit en **cinq régions** : les provinces de l'Atlantique, le centre du Canada, les provinces des Prairies, la côte Ouest et les territoires du Nord.\n- **Provinces de l'Atlantique :**…"
+      }
+    },
+    {
+      "id": "regions-2",
+      "chapter": "regions",
+      "order": 2,
+      "title": {
+        "en": "Size, oceans, population and the national capital",
+        "fr": "Superficie, océans, population et capitale nationale"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Size and borders**\nCanada is the **second largest country** in the world, at about **10 million square kilometres**. **Three oceans** touch it: the **Pacific** in the west, the **Atlantic** in the east and the **Arctic** to the north. The **United States** lies along the southern edge. Alaska, a…",
+        "fr": "**Superficie et frontières**\nLe Canada est le **deuxième pays du monde** en étendue : son territoire couvre près de **10 millions de kilomètres carrés**. **Trois océans** le bordent : l'océan **Pacifique** à l'ouest, l'océan **Atlantique** à l'est et l'océan **Arctique** au nord. Les **États-Unis**…"
+      }
+    },
+    {
+      "id": "regions-3",
+      "chapter": "regions",
+      "order": 3,
+      "title": {
+        "en": "Atlantic provinces: Newfoundland and Labrador, Prince Edward Island",
+        "fr": "Provinces de l'Atlantique : Terre-Neuve-et-Labrador et Île-du-Prince-Édouard"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**The Atlantic provinces**\nThe four Atlantic provinces are **Newfoundland and Labrador, Prince Edward Island, Nova Scotia and New Brunswick**. Their coasts and natural resources (**fishing, farming, forestry and mining**) shaped Canada's history. The Atlantic Ocean brings **cool winters** and…",
+        "fr": "**Les provinces de l'Atlantique**\nLes quatre provinces de l'Atlantique sont **Terre-Neuve-et-Labrador, l'Île-du-Prince-Édouard, la Nouvelle-Écosse et le Nouveau-Brunswick**. Leurs côtes et leurs richesses naturelles (**pêche, agriculture, foresterie et exploitation minière**) ont joué un rôle…"
+      }
+    },
+    {
+      "id": "regions-4",
+      "chapter": "regions",
+      "order": 4,
+      "title": {
+        "en": "Atlantic provinces: Nova Scotia and New Brunswick",
+        "fr": "Provinces de l'Atlantique : Nouvelle-Écosse et Nouveau-Brunswick"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Nova Scotia** (capital: **Halifax**)\n- The **most populous Atlantic province**, with a rich history as the **gateway to Canada**.\n- The **Bay of Fundy** has the **highest tides in the world**.\n- Its identity is tied to **shipbuilding, fisheries and shipping**. It also has a long history of coal…",
+        "fr": "**Nouvelle-Écosse** (capitale : **Halifax**)\n- C'est la province de l'Atlantique qui a la **plus grande population**, connue pour son brillant passé de **porte d'entrée du Canada**.\n- La **baie de Fundy** a les **marées les plus hautes du monde**.\n- Son identité est liée à la **construction navale,…"
+      }
+    },
+    {
+      "id": "regions-5",
+      "chapter": "regions",
+      "order": 5,
+      "title": {
+        "en": "Central Canada and Quebec",
+        "fr": "Le centre du Canada et le Québec"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Central Canada**\n**Quebec and Ontario** make up Central Canada. **More than half** of Canadians live in cities and towns near the **Great Lakes and the St. Lawrence River** in southern Quebec and Ontario. This is the **industrial and manufacturing heartland**. Winters are cold and summers warm…",
+        "fr": "**Le centre du Canada**\nL'**Ontario et le Québec** forment la région du centre du Canada. **Plus de la moitié** de la population du pays vit dans les villes et les villages du sud du Québec et de l'Ontario, près des **Grands Lacs et du fleuve Saint-Laurent**. Cette région est le **centre industriel…"
+      }
+    },
+    {
+      "id": "regions-6",
+      "chapter": "regions",
+      "order": 6,
+      "title": {
+        "en": "Ontario",
+        "fr": "L'Ontario"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Ontario** (capital: **Toronto**)\n- More than **12 million** people live in Ontario. That is **more than one-third of all Canadians**, so it is Canada's most populous province.\n- The large, culturally diverse population, the natural resources and the strategic location help build a **vital…",
+        "fr": "**Ontario** (capitale : **Toronto**)\n- Avec plus de **12 millions** d'habitants, l'Ontario compte **plus d'un tiers de la population canadienne**. C'est la province la plus peuplée.\n- Sa population importante et diversifiée sur le plan culturel, ses ressources naturelles et sa position stratégique…"
+      }
+    },
+    {
+      "id": "regions-7",
+      "chapter": "regions",
+      "order": 7,
+      "title": {
+        "en": "The Prairie provinces and Manitoba",
+        "fr": "Les provinces des Prairies et le Manitoba"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**The Prairie provinces**\n**Manitoba, Saskatchewan and Alberta** are the Prairie provinces. They are rich in **energy resources** and have some of the **most fertile farmland in the world**. The region is mostly **dry**, with **cold winters and hot summers**.\n**Manitoba** (capital: **Winnipeg**)\n-…",
+        "fr": "**Les provinces des Prairies**\nLe **Manitoba, la Saskatchewan et l'Alberta** forment les provinces des Prairies. Elles possèdent d'immenses **ressources énergétiques** et leurs terres agricoles sont parmi les **plus fertiles du monde**. La région est essentiellement **sèche**, avec des **hivers…"
+      }
+    },
+    {
+      "id": "regions-8",
+      "chapter": "regions",
+      "order": 8,
+      "title": {
+        "en": "Saskatchewan and Alberta",
+        "fr": "La Saskatchewan et l'Alberta"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Saskatchewan** (capital: **Regina**)\n- Once called the **\"breadbasket of the world\"** and the **\"wheat province\"**.\n- It has **40% of Canada's arable land** and is the country's largest producer of **grains and oilseeds**.\n- It has the **world's richest deposits of uranium and potash**. Potash…",
+        "fr": "**Saskatchewan** (capitale : **Regina**)\n- Autrefois surnommée **« le grenier du monde »** et **« la province du blé »**.\n- Elle possède **40 pour 100 des terres arables du Canada** et elle est la plus grande productrice de **céréales et de plantes oléagineuses** du pays.\n- Elle renferme les **plus…"
+      }
+    },
+    {
+      "id": "regions-9",
+      "chapter": "regions",
+      "order": 9,
+      "title": {
+        "en": "British Columbia and the West Coast",
+        "fr": "La Colombie-Britannique et la côte Ouest"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**British Columbia** (capital: **Victoria**)\nBritish Columbia (B.C.) is known for its **majestic mountains** and as Canada's **Pacific gateway**. It lies on the **Pacific coast** and is Canada's **westernmost province**. About **four million** people live there. Warm airstreams from the Pacific…",
+        "fr": "**Colombie-Britannique** (capitale : **Victoria**)\nLa Colombie-Britannique (C.-B.) est connue pour ses **montagnes majestueuses** et comme **porte d'entrée du Canada dans le Pacifique**. Située sur la **côte du Pacifique**, c'est la **province la plus à l'ouest** du pays. Sa population est de…"
+      }
+    },
+    {
+      "id": "regions-10",
+      "chapter": "regions",
+      "order": 10,
+      "title": {
+        "en": "The North: land, climate and the Canadian Rangers",
+        "fr": "Le Nord : territoire, climat et Rangers canadiens"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**The three territories**\n**Yukon, the Northwest Territories and Nunavut** hold **one-third of Canada's land mass**, yet only about **100,000** people live there. The mines produce **gold, lead, copper, diamonds and zinc**, and oil and gas deposits are being developed.\n**Climate and land**\n- The…",
+        "fr": "**Les trois territoires**\nLe **Yukon, les Territoires du Nord-Ouest et le Nunavut** occupent **le tiers de la masse terrestre du Canada**, mais leur population n'est que d'environ **100 000** habitants. On y trouve des mines d'**or, de plomb, de cuivre, de diamants et de zinc**, et des gisements de…"
+      }
+    },
+    {
+      "id": "regions-11",
+      "chapter": "regions",
+      "order": 11,
+      "title": {
+        "en": "Yukon, the Northwest Territories and Nunavut",
+        "fr": "Le Yukon, les Territoires du Nord-Ouest et le Nunavut"
+      },
+      "free": false,
+      "locked": true,
+      "preview": {
+        "en": "**Yukon** (capital: **Whitehorse**)\n- Thousands of miners came during the **Gold Rush of the 1890s**. The poetry of **Robert W. Service** celebrates it. Mining is still a big part of the economy.\n- The **White Pass and Yukon Railway** opened in 1900 from Skagway, Alaska, to Whitehorse. Today it is…",
+        "fr": "**Yukon** (capitale : **Whitehorse**)\n- Des milliers de mineurs s'y sont rendus pendant la **ruée vers l'or des années 1890**, célébrée dans la poésie de **Robert W. Service**. Les mines occupent encore une grande place dans l'économie.\n- Le chemin de fer **White Pass and Yukon** a ouvert en 1900,…"
       }
     }
   ],
@@ -686,7 +1376,7 @@
         "en": "About 65% of Aboriginal people are First Nations, 30% are Métis and 4% are Inuit. Their ancestors are believed to have come from Asia thousands of years ago, and their rights were first guaranteed by the Royal Proclamation of 1763.",
         "fr": "Environ 65 pour 100 des Autochtones sont des Premières Nations, 30 pour 100 des Métis et 4 pour 100 des Inuits. On croit que leurs ancêtres sont venus d’Asie il y a des milliers d’années, et leurs droits ont d’abord été garantis par la Proclamation royale de 1763."
       },
-      "lesson": "who-1"
+      "lesson": "who-3"
     },
     {
       "id": "q_5be9ece9f2",
@@ -724,7 +1414,7 @@
         "en": "The Inuit live in small, scattered communities across the Arctic. Their knowledge of the land, sea and wildlife let them adapt to one of the harshest environments on earth.",
         "fr": "Les Inuits vivent dans de petites communautés réparties dans l’Arctique. Leur connaissance de la terre, de la mer et de la faune leur a permis de s’adapter à l’un des milieux les plus rudes de la planète."
       },
-      "lesson": "who-1"
+      "lesson": "who-3"
     },
     {
       "id": "q_58e66a641e",
@@ -762,7 +1452,7 @@
         "en": "The Métis come from both French- and English-speaking backgrounds and speak their own dialect, Michif; most live in the Prairie provinces. In 1869 the Métis of Red River, led by Louis Riel, rose up to defend their rights — the uprising that led to the creation of Manitoba in 1870.",
         "fr": "Les Métis viennent de milieux à la fois francophones et anglophones et parlent leur propre dialecte, le michif; la plupart vivent dans les Prairies. En 1869, les Métis de la rivière Rouge, menés par Louis Riel, se sont soulevés pour défendre leurs droits, ce qui a mené à la création du Manitoba en 1870."
       },
-      "lesson": "who-1"
+      "lesson": "who-3"
     },
     {
       "id": "q_66c1b968da",
@@ -800,7 +1490,7 @@
         "en": "English and French define daily life for most Canadians, and the federal government is required by law to provide services in both throughout Canada. The Official Languages Act of 1969 guarantees those services; New Brunswick is the only officially bilingual province.",
         "fr": "Le français et l’anglais définissent la réalité quotidienne de la plupart des Canadiens, et le gouvernement fédéral est tenu par la loi d’offrir ses services dans les deux langues partout au pays. La Loi sur les langues officielles de 1969 garantit ces services; le Nouveau-Brunswick est la seule province officiellement bilingue."
       },
-      "lesson": "who-1"
+      "lesson": "who-4"
     },
     {
       "id": "q_dac8b1d3a0",
@@ -838,7 +1528,7 @@
         "en": "The Acadians descend from French colonists who began settling in today’s Maritimes in 1604. They survived the Great Upheaval of 1755–63, and Acadian culture remains a lively part of French-speaking Canada.",
         "fr": "Les Acadiens descendent des colons français établis dès 1604 dans les Maritimes actuelles. Ils ont survécu au Grand Dérangement de 1755-1763, et la culture acadienne demeure un élément dynamique du Canada français."
       },
-      "lesson": "who-1"
+      "lesson": "who-5"
     },
     {
       "id": "q_bdf43ce0e0",
@@ -876,7 +1566,7 @@
         "en": "Between 1755 and 1763, during the war between Britain and France, more than two-thirds of the Acadians were deported from their homeland. Despite this ordeal they survived and kept their identity, and Acadian culture is flourishing today.",
         "fr": "De 1755 à 1763, pendant la guerre entre la Grande-Bretagne et la France, plus des deux tiers des Acadiens ont été déportés hors de leur patrie. Malgré cette épreuve, ils ont survécu et maintenu leur identité, et la culture acadienne est aujourd’hui florissante."
       },
-      "lesson": "who-1"
+      "lesson": "who-5"
     },
     {
       "id": "q_e6389c1c01",
@@ -1066,7 +1756,7 @@
         "en": "In 1604 Pierre de Monts and Samuel de Champlain founded the first European settlement north of Florida, first on St. Croix Island and then at Port-Royal. Four years later Champlain built a fortress at what is now Quebec City, the beginning of New France.",
         "fr": "En 1604, Pierre de Monts et Samuel de Champlain ont fondé le premier établissement européen au nord de la Floride, d’abord à l’île Sainte-Croix, puis à Port-Royal. Quatre ans plus tard, Champlain a construit une forteresse à l’endroit où se trouve aujourd’hui la ville de Québec : c’était le début de la Nouvelle-France."
       },
-      "lesson": "history-1"
+      "lesson": "history-2"
     },
     {
       "id": "q_dcbb1bdc12",
@@ -1104,7 +1794,7 @@
         "en": "In 1670 King Charles II granted the Hudson’s Bay Company exclusive trading rights over the lands draining into Hudson Bay. For the next 100 years the Company competed with Montreal-based traders — the voyageurs and coureurs des bois who travelled by canoe.",
         "fr": "En 1670, le roi Charles II a accordé à la Compagnie de la Baie d’Hudson le monopole du commerce sur le bassin de la baie d’Hudson. Pendant les 100 années suivantes, la Compagnie a rivalisé avec les commerçants de Montréal, les voyageurs et les coureurs des bois qui se déplaçaient en canot."
       },
-      "lesson": "history-1"
+      "lesson": "history-2"
     },
     {
       "id": "q_79a9f2b92a",
@@ -1142,7 +1832,7 @@
         "en": "The Cold War began when several liberated countries of eastern Europe became part of a Communist bloc controlled by the Soviet Union under Josef Stalin. Canada answered by joining other Western democracies in NATO, and by creating NORAD with the United States.",
         "fr": "La guerre froide a commencé quand plusieurs pays libérés d’Europe de l’Est sont devenus membres d’un bloc communiste contrôlé par l’Union soviétique de Joseph Staline. Le Canada s’est alors joint aux démocraties occidentales au sein de l’OTAN et a créé le NORAD avec les États-Unis."
       },
-      "lesson": "modern-1"
+      "lesson": "modern-2"
     },
     {
       "id": "q_a07859472f",
@@ -1180,7 +1870,7 @@
         "en": "As a member of the United Nations, Canada took part in the defence of South Korea in the Korean War (1950–53), with 500 dead and 1,000 wounded. It has served in many UN peacekeeping missions, in places such as Egypt, Cyprus and Haiti.",
         "fr": "Membre des Nations Unies, le Canada a participé à la défense de la Corée du Sud pendant la guerre de Corée (1950-1953), avec 500 morts et 1 000 blessés. Il a pris part à de nombreuses missions de maintien de la paix de l’ONU, notamment en Égypte, à Chypre et en Haïti."
       },
-      "lesson": "modern-1"
+      "lesson": "modern-2"
     },
     {
       "id": "q_f97c052bae",
@@ -1218,7 +1908,7 @@
         "en": "In the 1960s Quebec went through rapid change, and many Quebecers sought to separate from Canada. Parliament set up the Royal Commission on Bilingualism and Biculturalism in 1963, leading to the Official Languages Act of 1969; sovereignty was defeated in referendums in 1980 and 1995.",
         "fr": "Dans les années 1960, le Québec a connu des changements rapides, et beaucoup de Québécois ont cherché à se séparer du Canada. En 1963, le Parlement a créé la Commission royale d’enquête sur le bilinguisme et le biculturalisme, qui a abouti à la Loi sur les langues officielles de 1969; la souveraineté a été défaite aux référendums de 1980 et de 1995."
       },
-      "lesson": "modern-1"
+      "lesson": "modern-3"
     },
     {
       "id": "q_fb78fec7ee",
@@ -1256,7 +1946,7 @@
         "en": "Terry Fox, a British Columbian who lost his right leg to cancer at 18, began his “Marathon of Hope” in 1980. He did not finish and lost his battle with cancer, but runs in his name still raise money every year. In 1985 Rick Hansen circled the globe in a wheelchair for spinal cord research.",
         "fr": "Terry Fox, un Britanno-Colombien qui a perdu sa jambe droite à cause d’un cancer à 18 ans, a lancé son « marathon de l’espoir » en 1980. Il n’a pas pu terminer et a perdu son combat contre le cancer, mais des courses à son nom amassent encore des fonds chaque année. En 1985, Rick Hansen a fait le tour du globe en fauteuil roulant pour la recherche sur la moelle épinière."
       },
-      "lesson": "modern-1"
+      "lesson": "modern-6"
     },
     {
       "id": "q_2f2e5be024",
@@ -1294,7 +1984,7 @@
         "en": "Canada joined the United Nations operation defending South Korea in the Korean War, from 1950 to 1953. About 500 Canadians died and 1,000 were wounded.",
         "fr": "Le Canada a participé à l’opération de l’ONU visant à défendre la Corée du Sud pendant la guerre de Corée, de 1950 à 1953. Environ 500 Canadiens y sont morts et 1 000 ont été blessés."
       },
-      "lesson": "modern-1"
+      "lesson": "modern-2"
     },
     {
       "id": "q_249abf4e66",
@@ -1370,7 +2060,7 @@
         "en": "A bill becomes law only after it passes both the House of Commons and the Senate and then receives Royal Assent, granted by the Governor General in the Sovereign’s name. That is why the Sovereign is one of the three parts of Parliament.",
         "fr": "Un projet de loi ne devient loi qu’après avoir été adopté par la Chambre des communes et le Sénat, puis avoir reçu la sanction royale, accordée par le gouverneur général au nom du souverain. C’est pourquoi le souverain est l’une des trois composantes du Parlement."
       },
-      "lesson": "government-1"
+      "lesson": "government-4"
     },
     {
       "id": "q_3b3a80cbc0",
@@ -1408,7 +2098,7 @@
         "en": "Canada is a constitutional monarchy: the Sovereign is the Head of State, while the Prime Minister is the Head of Government. The Sovereign is part of Parliament and is represented in Canada by the Governor General.",
         "fr": "Le Canada est une monarchie constitutionnelle : le souverain est le chef de l’État, et le premier ministre, le chef du gouvernement. Le souverain fait partie du Parlement et est représenté au Canada par le gouverneur général."
       },
-      "lesson": "government-1"
+      "lesson": "government-3"
     },
     {
       "id": "q_43db6cf54e",
@@ -1446,7 +2136,7 @@
         "en": "The Governor General is appointed by the Sovereign on the advice of the Prime Minister, usually for five years. Among other duties, the Governor General gives Royal Assent, the final step that turns a bill into law.",
         "fr": "Le gouverneur général est nommé par le souverain sur l’avis du premier ministre, habituellement pour cinq ans. Entre autres fonctions, il accorde la sanction royale, la dernière étape qui fait d’un projet de loi une loi."
       },
-      "lesson": "government-1"
+      "lesson": "government-3"
     },
     {
       "id": "q_82b7ff729f",
@@ -1484,7 +2174,7 @@
         "en": "In each of the ten provinces the Sovereign is represented by a Lieutenant Governor, appointed by the Governor General on the advice of the Prime Minister, usually for five years. The provincial government itself is led by the Premier.",
         "fr": "Dans chacune des dix provinces, le souverain est représenté par un lieutenant-gouverneur, nommé par le gouverneur général sur l’avis du premier ministre, habituellement pour cinq ans. Le gouvernement provincial est dirigé par le premier ministre de la province."
       },
-      "lesson": "government-2"
+      "lesson": "government-3"
     },
     {
       "id": "q_3ede025ff7",
@@ -1522,7 +2212,7 @@
         "en": "The three territories — Yukon, the Northwest Territories and Nunavut — have their own elected legislatures, but their powers are delegated by Parliament. In each territory a Commissioner represents the federal government; in the provinces the Sovereign is represented by a Lieutenant Governor.",
         "fr": "Les trois territoires — le Yukon, les Territoires du Nord-Ouest et le Nunavut — ont leurs propres assemblées élues, mais leurs pouvoirs leur sont délégués par le Parlement. Dans chaque territoire, un commissaire représente le gouvernement fédéral; dans les provinces, le souverain est représenté par un lieutenant-gouverneur."
       },
-      "lesson": "government-2"
+      "lesson": "government-3"
     },
     {
       "id": "q_f4941e499a",
@@ -1712,7 +2402,7 @@
         "en": "On voting day you mark your ballot in private, fold it, and the poll official tears off the ballot number before you drop it in the box. No one — not your family, your employer or your union — has the right to insist that you tell them how you voted.",
         "fr": "Le jour du vote, vous marquez votre bulletin en privé et le pliez; l’agent du scrutin en détache le numéro avant que vous le déposiez dans l’urne. Personne — ni votre famille, ni votre employeur, ni votre syndicat — n’a le droit d’exiger que vous lui disiez pour qui vous avez voté."
       },
-      "lesson": "elections-1"
+      "lesson": "elections-3"
     },
     {
       "id": "q_9d21fc2d14",
@@ -1750,7 +2440,7 @@
         "en": "Elections Canada keeps the National Register of Electors, a database of citizens 18 or older who are qualified to vote. If your name is on it, you receive a voter information card telling you when and where to vote; if not, you can still register.",
         "fr": "Élections Canada tient le Registre national des électeurs, une base de données des citoyens de 18 ans ou plus qui ont le droit de voter. Si votre nom y figure, vous recevez une carte d’information de l’électeur qui indique quand et où voter; sinon, vous pouvez quand même vous inscrire."
       },
-      "lesson": "elections-1"
+      "lesson": "elections-2"
     },
     {
       "id": "q_0c9daa7dd8",
@@ -1788,7 +2478,7 @@
         "en": "Canada’s courts form a ladder. Most cases start in provincial courts; the Federal Court deals with matters concerning the federal government; and the Supreme Court of Canada, at the top, hears the final appeals.",
         "fr": "Les tribunaux canadiens forment une échelle. La plupart des causes commencent devant les tribunaux provinciaux; la Cour fédérale traite des affaires qui concernent le gouvernement fédéral; et la Cour suprême du Canada, au sommet, entend les appels de dernière instance."
       },
-      "lesson": "justice-1"
+      "lesson": "justice-2"
     },
     {
       "id": "q_1b2ab5194f",
@@ -1864,7 +2554,7 @@
         "en": "The rule of law is one of Canada’s founding principles: individuals and governments are regulated by laws, not by arbitrary actions. No person or group is above the law.",
         "fr": "La primauté du droit est l’un des principes fondateurs du Canada : les individus et les gouvernements sont régis par des lois et non par des mesures arbitraires. Aucune personne ni aucun groupe n’est au-dessus des lois."
       },
-      "lesson": "rights-1"
+      "lesson": "justice-1"
     },
     {
       "id": "q_2f7f46384f",
@@ -1902,7 +2592,7 @@
         "en": "The RCMP began in 1873 as the North West Mounted Police, sent to pacify the West and help in negotiations with First Nations. Today it enforces federal laws everywhere in Canada and acts as the provincial police in every province except Ontario and Quebec.",
         "fr": "La GRC est née en 1873 sous le nom de Police à cheval du Nord-Ouest, chargée de pacifier l’Ouest et de faciliter les négociations avec les Premières Nations. Aujourd’hui, elle applique les lois fédérales partout au pays et sert de police provinciale partout sauf en Ontario et au Québec."
       },
-      "lesson": "justice-1"
+      "lesson": "justice-3"
     },
     {
       "id": "q_87aef670da",
@@ -1940,7 +2630,7 @@
         "en": "Ontario and Quebec have their own provincial police forces. Everywhere else the RCMP serves as the provincial police, and many cities have their own municipal police as well.",
         "fr": "L’Ontario et le Québec ont leur propre police provinciale. Partout ailleurs, la GRC sert de police provinciale, et de nombreuses villes ont aussi leur propre service de police municipal."
       },
-      "lesson": "justice-1"
+      "lesson": "justice-3"
     },
     {
       "id": "q_0d6ae2d3ec",
@@ -1978,7 +2668,7 @@
         "en": "Small claims courts hear civil cases involving small sums of money. For legal help, people can turn to lawyers, and to legal aid services that are available free of charge or at low cost in many communities.",
         "fr": "La cour des petites créances entend les causes civiles portant sur de petites sommes d’argent. Pour obtenir de l’aide juridique, on peut s’adresser à un avocat ou aux services d’aide juridique offerts gratuitement ou à faible coût dans bien des collectivités."
       },
-      "lesson": "justice-1"
+      "lesson": "justice-2"
     },
     {
       "id": "q_b02672d38b",
@@ -2054,7 +2744,7 @@
         "en": "O Canada was first sung in Québec City in 1880 and proclaimed the national anthem in 1980. English and French Canadians sing different words to it.",
         "fr": "Ô Canada a été chanté pour la première fois à Québec en 1880 et proclamé hymne national en 1980. Les Canadiens français et anglais le chantent avec des paroles différentes."
       },
-      "lesson": "symbols-1"
+      "lesson": "symbols-4"
     },
     {
       "id": "q_0f9621c46b",
@@ -2092,7 +2782,7 @@
         "en": "As an expression of national pride after the First World War, Canada adopted an official coat of arms and the motto “A mari usque ad mare” — Latin for “from sea to sea.” The arms contain symbols of England, France, Scotland and Ireland as well as red maple leaves.",
         "fr": "Par fierté nationale après la Première Guerre mondiale, le Canada a adopté des armoiries officielles et la devise « A mari usque ad mare », qui signifie en latin « d’un océan à l’autre ». Les armoiries contiennent les symboles de l’Angleterre, de la France, de l’Écosse et de l’Irlande ainsi que des feuilles d’érable rouges."
       },
-      "lesson": "symbols-1"
+      "lesson": "symbols-2"
     },
     {
       "id": "q_8b47d7a5be",
@@ -2130,7 +2820,7 @@
         "en": "Hockey is Canada’s most popular spectator sport and the national winter sport; lacrosse, first played by Aboriginal peoples, is the official summer sport. One of the greatest players of all time, Wayne Gretzky, played for the Edmonton Oilers from 1979 to 1988.",
         "fr": "Le hockey est le sport-spectacle le plus populaire et le sport d’hiver national; la crosse, d’abord pratiquée par les Autochtones, est le sport d’été officiel. L’un des plus grands joueurs de tous les temps, Wayne Gretzky, a joué pour les Oilers d’Edmonton de 1979 à 1988."
       },
-      "lesson": "symbols-1"
+      "lesson": "symbols-7"
     },
     {
       "id": "q_278976c4c0",
@@ -2168,7 +2858,7 @@
         "en": "Lacrosse, an ancient sport first played by Aboriginal peoples, is Canada’s official summer sport. Hockey is the national winter sport, and Canadian football is another popular game, with teams competing for the Grey Cup.",
         "fr": "La crosse, un sport ancien d’abord pratiqué par les Autochtones, est le sport d’été officiel du Canada. Le hockey est le sport d’hiver national, et le football canadien est aussi populaire : les équipes y disputent la coupe Grey."
       },
-      "lesson": "symbols-1"
+      "lesson": "symbols-7"
     },
     {
       "id": "q_f9855f8f3c",
@@ -2206,7 +2896,7 @@
         "en": "Ice hockey was developed in Canada in the 1800s and is the national winter sport. The Stanley Cup was donated by Lord Stanley, the Governor General, in 1892; years later another Governor General, Lord Grey, donated the Grey Cup for Canadian football in 1909.",
         "fr": "Le hockey sur glace s’est développé au Canada au XIXe siècle et c’est le sport d’hiver national. La coupe Stanley a été offerte par lord Stanley, gouverneur général, en 1892; un autre gouverneur général, lord Grey, a offert la coupe Grey du football canadien en 1909."
       },
-      "lesson": "symbols-1"
+      "lesson": "symbols-7"
     },
     {
       "id": "q_e215cb3b30",
@@ -2244,7 +2934,7 @@
         "en": "Natural resources — forestry, fishing, agriculture, mining and energy — shaped Canada’s history and still make up a large share of exports. Manufacturing and, above all, services now employ most Canadians.",
         "fr": "Les ressources naturelles — foresterie, pêche, agriculture, mines et énergie — ont façonné l’histoire du Canada et représentent encore une grande part des exportations. La fabrication et, surtout, les services emploient aujourd’hui la plupart des Canadiens."
       },
-      "lesson": "economy-1"
+      "lesson": "economy-2"
     },
     {
       "id": "q_7827bb5895",
@@ -2282,7 +2972,7 @@
         "en": "Canada’s economy has three main types of industries: service, manufacturing and natural resources. Service jobs — transportation, education, health care, construction, banking, retail, tourism and government — employ more than 75% of working Canadians.",
         "fr": "L’économie canadienne comprend trois grands secteurs : les services, la fabrication et les ressources naturelles. Le secteur des services — transport, éducation, santé, construction, banques, commerce de détail, tourisme et administration publique — emploie plus de 75 pour 100 des travailleurs canadiens."
       },
-      "lesson": "economy-1"
+      "lesson": "economy-2"
     },
     {
       "id": "q_73145c18dc",
@@ -2320,7 +3010,7 @@
         "en": "Canada enacted free trade with the United States in 1988, and Mexico joined in 1994 under NAFTA. More than three-quarters of Canada’s exports go to the U.S., and integrated supply chains between the two countries compete with the rest of the world.",
         "fr": "Le Canada a conclu le libre-échange avec les États-Unis en 1988, et le Mexique s’y est joint en 1994 dans le cadre de l’ALENA. Plus des trois quarts des exportations canadiennes vont aux États-Unis, et les chaînes d’approvisionnement des deux pays rivalisent avec le reste du monde."
       },
-      "lesson": "economy-1"
+      "lesson": "economy-2"
     },
     {
       "id": "q_6f782853a0",
@@ -2434,7 +3124,7 @@
         "en": "New Brunswick was founded by the United Empire Loyalists and is home to the Saint John River. It is the only officially bilingual province, and about one-third of its people live and work in French.",
         "fr": "Le Nouveau-Brunswick a été fondé par les loyalistes de l’Empire-Uni et est traversé par la rivière Saint-Jean. C’est la seule province officiellement bilingue, et environ le tiers de sa population vit et travaille en français."
       },
-      "lesson": "regions-1"
+      "lesson": "regions-4"
     },
     {
       "id": "q_6b4f1dfd0b",
@@ -2472,7 +3162,7 @@
         "en": "Prince Edward Island is known for its beaches, red soil and agriculture, especially potatoes. It is the birthplace of Confederation — the Charlottetown Conference was held there in 1864 — and the Confederation Bridge links it to the mainland.",
         "fr": "L’Île-du-Prince-Édouard est connue pour ses plages, sa terre rouge et son agriculture, surtout la pomme de terre. C’est le berceau de la Confédération — la conférence de Charlottetown y a eu lieu en 1864 — et le pont de la Confédération la relie au continent."
       },
-      "lesson": "regions-1"
+      "lesson": "regions-3"
     },
     {
       "id": "q_376fb6597e",
@@ -2510,7 +3200,7 @@
         "en": "The Confederation Bridge connects Prince Edward Island to New Brunswick and is one of the longest continuous multi-span bridges in the world. PEI is the smallest province and the birthplace of Confederation.",
         "fr": "Le pont de la Confédération relie l’Île-du-Prince-Édouard au Nouveau-Brunswick; c’est l’un des plus longs ponts à travées multiples du monde. L’Î.-P.-É. est la plus petite province et le berceau de la Confédération."
       },
-      "lesson": "regions-1"
+      "lesson": "regions-3"
     },
     {
       "id": "q_0b5fd7ec76",
@@ -2548,7 +3238,7 @@
         "en": "More than 12 million people live in Ontario, more than one-third of all Canadians. Toronto is Canada’s largest city and the country’s main financial centre, and Ontario’s diverse population, natural resources and strategic location contribute to a vital economy.",
         "fr": "Plus de 12 millions de personnes vivent en Ontario, soit plus du tiers des Canadiens. Toronto est la plus grande ville du pays et son principal centre financier, et la population diversifiée, les ressources naturelles et la situation stratégique de l’Ontario contribuent à la vitalité de son économie."
       },
-      "lesson": "regions-1"
+      "lesson": "regions-6"
     },
     {
       "id": "q_5a99c40b1a",
@@ -2624,7 +3314,7 @@
         "en": "Canada and the United States are each other’s largest trading partner — the biggest bilateral trading relationship in the world. Millions of people cross every year what is traditionally called “the world’s longest undefended border.”",
         "fr": "Le Canada et les États-Unis sont mutuellement leur plus important partenaire commercial, la plus importante relation commerciale bilatérale du monde. Des millions de personnes traversent chaque année ce qu’on appelle « la plus longue frontière non défendue du monde »."
       },
-      "lesson": "economy-1"
+      "lesson": "economy-2"
     },
     {
       "id": "q_c4d400323b",
@@ -2662,7 +3352,7 @@
         "en": "Banking is part of the service sector, along with transportation, education, health care, retail and tourism. Manufacturing makes products such as paper, aerospace technology and automobiles, while natural resources include forestry, fishing, agriculture, mining and energy.",
         "fr": "Les opérations bancaires font partie du secteur des services, avec le transport, l’éducation, la santé, le commerce de détail et le tourisme. La fabrication produit notamment du papier, de la technologie aérospatiale et des automobiles, tandis que les ressources naturelles comprennent la foresterie, la pêche, l’agriculture, les mines et l’énergie."
       },
-      "lesson": "economy-1"
+      "lesson": "economy-2"
     },
     {
       "id": "q_109d1cd6f7",
@@ -2919,7 +3609,7 @@
   },
   "counts": {
     "questions": 660,
-    "lessons": 18,
+    "lessons": 64,
     "glossary": 102,
     "byChapter": {
       "rights": 37,

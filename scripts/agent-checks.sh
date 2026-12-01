@@ -22,9 +22,9 @@ if has '^(content/|app/src/data/)'; then node --test content/test/*.test.mjs >"$
 $(grep -E '✖|AssertionError|message' "$log" | head -10)"; fi
 
 # AGENTS.md rule 9: generated files are committed with their sources.
-if has '^content/(source/|build\.mjs)' && ! has '^content/dist/seed\.json'; then
+if has '^content/(source/|build\.mjs)' && { ! has '^content/dist/seed\.json' || ! has '^app/src/data/free\.json'; }; then
   problems="$problems
-- content/source changed but content/dist/seed.json did not: run node content/build.mjs and commit the output."
+- content/source changed but seed.json or app/src/data/free.json did not: run node content/build.mjs and node landing/build.mjs, and commit all generated files."
 fi
 if has '^landing/.*\.mjs' && ! has '^app/public/landing/'; then
   problems="$problems

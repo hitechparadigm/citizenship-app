@@ -5,6 +5,15 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     # Fast unit tests first (under 5 s): a failing commit never starts a deploy.
     (cd backend && npm test --silent >/dev/null 2>&1) && node --test content/test/*.test.mjs >/dev/null 2>&1 \
       || { echo "pre-push: unit tests fail. Run: (cd backend && npm test) && node --test content/test/*.test.mjs"; exit 1; }
+    # Generated files (AGENTS.md rule 10) must match their sources, exactly as CI checks. Needs a clean tree.
+    if [ -z "$(git status --porcelain --untracked-files=no)" ]; then
+      node content/build.mjs >/dev/null 2>&1 && node landing/build.mjs https://truenorthpass.ca https://api.truenorthpass.ca >/dev/null 2>&1
+      if ! git diff --quiet -I '"version": ' -- content/dist app/src/data app/public; then
+        git checkout -- content/dist app/src/data app/public
+        echo "pre-push: generated files are stale. Run: node content/build.mjs && node landing/build.mjs https://truenorthpass.ca https://api.truenorthpass.ca, then commit."; exit 1
+      fi
+      git checkout -- content/dist app/src/data app/public
+    fi
     # Docs: consistent with the code, and updated when this push changes what they describe.
     base=$remote_sha; [ "$base" = "0000000000000000000000000000000000000000" ] && base=$(git rev-list --max-parents=0 "$local_sha" | tail -1)
     node scripts/check-docs.mjs --push "$base..$local_sha" || exit 1
