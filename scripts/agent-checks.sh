@@ -29,6 +29,13 @@ if has '^content/source/lessons\.mjs' && ! has '^content/source/fr/'; then
   problems="$problems
 - English lessons changed without content/source/fr/: update the French lessons too (or confirm only non-text fields changed)."
 fi
+# Secrets must never be committed (AGENTS.md rule 4). Scan changed tracked lines and new files.
+secret_re='(sk|rk)_live_[A-Za-z0-9]{10,}|sk_test_[A-Za-z0-9]{20,}|whsec_[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|eyJ[A-Za-z0-9_-]{20,}\.eyJ[A-Za-z0-9_-]{20,}'
+hits=$( { git diff HEAD -U0 -- . ':!*package-lock.json' | grep '^+' ; git ls-files --others --exclude-standard -z | xargs -0 grep -IhE "$secret_re" 2>/dev/null; } | grep -cE "$secret_re")
+if [ "${hits:-0}" -gt 0 ]; then
+  problems="$problems
+- $hits changed line(s) look like a secret (Stripe/Anthropic/AWS key, private key or JWT). Remove it, keep it in Secrets Manager, and rotate it if it was ever committed. Do not print the value."
+fi
 rm -f "$log"
 [ -z "$problems" ] && exit 0
 printf 'Project checks failed (scripts/agent-checks.sh):%s\n' "$problems" >&2

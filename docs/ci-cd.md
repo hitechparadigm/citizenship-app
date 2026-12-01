@@ -12,6 +12,8 @@ Actions → **Deploy prod** → Run workflow → type `deploy`. Without that, pr
 Why manual: GitHub's *required reviewers* need a paid plan for private repositories. On GitHub Team, add yourself as
 a required reviewer of `production` and the manual step can become an approval inside the Deploy run.
 
+`sh scripts/deploy-status.sh dev|prod` shows whether a deploy is running or failed, from AWS (no GitHub access needed).
+
 `scripts/smoke.sh <web> <api>` checks the website, free content, pricing API, that `/me` needs sign-in, and that an
 unsigned Stripe webhook is rejected.
 
@@ -25,7 +27,8 @@ unsigned Stripe webhook is rejected.
 | `citizenship-github-plan` | prod | `production-plan` | Read-only: CDK lookup role, read stack templates (for `cdk diff`) |
 | `citizenship-github-deploy` | prod | `production` | Same as dev's deploy role, in prod |
 
-Only jobs of `hitechparadigm/citizenship-app` running in the named GitHub environment can assume a role.
+Only jobs of `hitechparadigm/citizenship-app` running in the named GitHub environment can assume a role. GitHub's token
+names the repo as `owner/name` or, with immutable IDs, `owner@28654806/name@1467845302`; both are accepted.
 The pipeline cannot change these roles: a person deploys them, once per account: `cd infra && npm run ci:dev` / `npm run ci:prod`.
 
 ## One-time GitHub setup (repository Settings → Environments)

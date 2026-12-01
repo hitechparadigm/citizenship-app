@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Continue until done",
+      "description": "Before ending a turn, checks for work still in scope (open spec tasks, deploy status, unpushed commits) and continues if there is some. Lists when stopping is correct so it cannot loop.",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "AUTONOMY CHECK before handing back to the user. Look at concrete signals only:\n1. Scope: is any part of the user's latest request not done yet? If yes, do it now.\n2. Spec tasks: for the .kiro/specs/<feature>/tasks.md you worked on this session, is an unchecked [ ] item in scope with its prerequisites met? If yes, do it.\n3. Deploys: if you pushed or deployed this session, run `sh scripts/deploy-status.sh dev`. IN_PROGRESS: wait (sleep 60) and check again, up to 25 minutes; do other non-push work meanwhile. FAILED: diagnose from AWS (.kiro/steering/cicd.md) and fix; after 2 failed attempts, stop and report.\n4. Unpushed commits (`git status -sb` says ahead): push them if the deploy status is OK.\nIf you find work, start it immediately. Don't summarize or ask permission first.\n\nSTOPPING IS CORRECT when any of these is true: all four checks are clear; the next step needs the owner (a production deploy, IAM roles via `npm run ci:<env>`, console or account settings, credentials, payment or legal decisions); a product or architecture choice is ambiguous; the same fix failed twice; a needed tool is unavailable. Then say plainly what is done and what is waiting on whom. Don't invent work, and don't run this check more than once per turn."
+      }
+    }
+  ]
+}

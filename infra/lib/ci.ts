@@ -7,8 +7,11 @@ import * as iam from "aws-cdk-lib/aws-iam";
  *  assume the CDK bootstrap roles (CloudFormation does the actual changes), upload the website and admin files, invalidate
  *  CloudFront, and read stack outputs. Deployed by a person, once per account: npm run ci:<env> (see docs/ci-cd.md). */
 export class CiStack extends cdk.Stack {
-  constructor(scope: Construct, id: string, props: cdk.StackProps & { repo: string; githubEnvironment: string; planEnvironment?: string }) {
+  constructor(scope: Construct, id: string, props: cdk.StackProps & { repo: string; repoIds: string; githubEnvironment: string; planEnvironment?: string }) {
     super(scope, id, props);
+    // GitHub's token names the repo either as "owner/name" or, with immutable IDs, as "owner@<id>/name@<id>".
+    // The ID form can't be reused by another repo after a rename or deletion, so both are accepted only for this repo.
+    const subjects = (env: string) => [`repo:${props.repo}:environment:${env}`, `repo:${props.repoIds}:environment:${env}`];
     const provider = new iam.OpenIdConnectProvider(this, "GitHub", {
       url: "https://token.actions.githubusercontent.com",
       clientIds: ["sts.amazonaws.com"],
@@ -20,7 +23,7 @@ export class CiStack extends cdk.Stack {
       assumedBy: new iam.WebIdentityPrincipal(provider.openIdConnectProviderArn, {
         StringEquals: {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": `repo:${props.repo}:environment:${props.githubEnvironment}`,
+          "token.actions.githubusercontent.com:sub": subjects(props.githubEnvironment),
         },
       }),
     });
@@ -43,7 +46,7 @@ export class CiStack extends cdk.Stack {
         assumedBy: new iam.WebIdentityPrincipal(provider.openIdConnectProviderArn, {
           StringEquals: {
             "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-            "token.actions.githubusercontent.com:sub": `repo:${props.repo}:environment:${props.planEnvironment}`,
+            "token.actions.githubusercontent.com:sub": subjects(props.planEnvironment),
           },
         }),
       });
