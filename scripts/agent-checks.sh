@@ -35,6 +35,16 @@ if has '^content/source/lessons\.mjs' && ! has '^content/source/fr/'; then
   problems="$problems
 - English lessons changed without content/source/fr/: update the French lessons too (or confirm only non-text fields changed)."
 fi
+# Docs stay consistent with the code (docs/README.md → Keeping docs true).
+if has '\.md$|^(infra|scripts|\.github|\.githooks|backend/src|content/dist)/'; then
+  node scripts/check-docs.mjs >"$log" 2>&1 || problems="$problems
+- $(cat "$log")"
+  code=$(printf '%s\n' "$changed" | grep -cE '^(infra/(lib|bin)/|backend/src/routes/|backend/src/index\.ts|\.github/workflows/|scripts/|\.githooks/|infra/cdk\.json|app/app\.json)')
+  docs=$(printf '%s\n' "$changed" | grep -cE '\.md$')
+  [ "$code" -gt 0 ] && [ "$docs" -eq 0 ] && problems="$problems
+- Code that the docs describe changed, but no .md file did. Update the matching doc (docs/README.md says which), or note
+  'Docs: none' with a reason in the commit message if nothing a reader relies on changed."
+fi
 # Secrets must never be committed (AGENTS.md rule 4).
 sh scripts/secret-scan.sh --changed >"$log" 2>&1 || problems="$problems
 - $(cat "$log")"

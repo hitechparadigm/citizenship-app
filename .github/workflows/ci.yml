@@ -48,6 +48,23 @@ jobs:
       - name: Content rules
         run: node --test content/test/*.test.mjs
 
+  docs:
+    name: Docs match the code
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc # same major as the Lambda runtime (infra/lib/stack.ts)
+      - name: Links, paths, npm scripts, index, drifting facts
+        run: node scripts/check-docs.mjs
+      - name: Code changes come with doc changes (pull requests)
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-docs.mjs --push "origin/${{ github.base_ref }}...HEAD"
+
   security:
     name: Security checks
     runs-on: ubuntu-latest

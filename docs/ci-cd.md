@@ -2,9 +2,9 @@
 
 | Workflow | When | What |
 |---|---|---|
-| `.github/workflows/ci.yml` | Pull requests, pushes to other branches | Type checks (app, backend, infra), generated files up to date, web build. No AWS access |
-| `.github/workflows/deploy.yml` | Push to `main`, or run by hand | Checks and unit tests → **dev** deploy → publish repo content to dev → smoke test → **prod change set** |
-| `.github/workflows/deploy-prod.yml` | Run by hand only | **prod** deploy of the current `main` → smoke test |
+| `.github/workflows/ci.yml` | Pull requests, pushes to other branches | Type checks (app, backend, infra), unit tests (backend, content), docs check, security (gitleaks, npm audit, cdk-nag), generated files up to date, web build. No AWS access |
+| `.github/workflows/deploy.yml` | Push to `main`, or run by hand | All of `ci.yml` → **dev** deploy → log retention sweep → publish repo content to dev → smoke test → **prod change set** |
+| `.github/workflows/deploy-prod.yml` | Run by hand only (type `deploy`) | **prod** deploy of the current `main` → log retention sweep → smoke test |
 
 To release: open the latest **Deploy** run (Actions), read the production change set on its summary page, then
 Actions → **Deploy prod** → Run workflow → type `deploy`. Without that, production stays on the previous version.
@@ -20,6 +20,10 @@ environment is mid-deploy.
 
 `sh scripts/deploy-status.sh dev|prod` shows whether a deploy is running or failed, from AWS (no GitHub access needed).
 
+Git hooks (`.githooks/`): **pre-commit** runs `scripts/secret-scan.sh --staged`; **pre-push** to `main` runs the unit
+tests, `scripts/check-docs.mjs --push`, then `scripts/push-guard.sh`. Kiro agents also run `scripts/agent-checks.sh`
+when they end a turn. Watch runs with `gh run list` / `gh run watch <id>` / `gh run view <id> --log-failed`.
+
 `scripts/smoke.sh <web> <api>` checks the website, free content, pricing API, that `/me` needs sign-in, and that an
 unsigned Stripe webhook is rejected.
 
@@ -29,9 +33,9 @@ unsigned Stripe webhook is rejected.
 
 | Role | Account | GitHub environment | Can |
 |---|---|---|---|
-| `citizenship-github-deploy` | dev | `dev` | Assume the CDK bootstrap roles, upload site files, invalidate CloudFront |
+| `citizenship-github-deploy` | dev | `dev` | Assume the CDK bootstrap roles, upload site files, invalidate CloudFront, read stacks, set log retention, invoke the API function (content publish) |
 | `citizenship-github-plan` | prod | `production-plan` | Read-only: CDK lookup role, read stack templates (for `cdk diff`) |
-| `citizenship-github-deploy` | prod | `production` | Same as dev's deploy role, in prod |
+| `citizenship-github-deploy` | prod | `production` | Same as dev's, without the content publish |
 
 Only jobs of `hitechparadigm/citizenship-app` running in the named GitHub environment can assume a role. GitHub's token
 names the repo as `owner/name` or, with immutable IDs, `owner@28654806/name@1467845302`; both are accepted.

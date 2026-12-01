@@ -8,7 +8,7 @@ Run `git status` and `git log` before you start, tick items when they are commit
 - [x] App ID `ca.truenorthpass.app` (Android and iOS) and link scheme `truenorthpass` (`app/app.json`, `app/src/lib/auth.ts`).
       Chosen before any store entry existed; it can't change after publishing.
 - [x] Cognito app client accepts `truenorthpass://auth` and `truenorthpass://` (`infra/lib/stack.ts`). The old
-      `citizenship://` entries stay until no build uses them. **Needs `cdk deploy`** before native sign-in works.
+      `citizenship://` entries stay until no build uses them. Deployed to prod on 2026-12-01.
 - [x] Placeholder icon, adaptive icon (with Android 13 monochrome), notification icon and splash screen, drawn from the
       brand leaf by `app/assets/brand/make-icons.py`. Replace with designed artwork when it exists.
 - [x] Blocked permissions the app doesn't use: READ/WRITE_EXTERNAL_STORAGE, SYSTEM_ALERT_WINDOW.
@@ -19,8 +19,8 @@ Run `git status` and `git log` before you start, tick items when they are commit
 
 ## To do
 
-- [ ] Deploy the Cognito callback change (`cd infra && npm run deploy:prod`, human approves the diff), then test sign-in on
-      the emulator.
+- [x] Deploy the Cognito callback change (deployed to prod 2026-12-01).
+- [ ] Test hosted sign-in with `truenorthpass://auth` on the emulator (release build).
 - [ ] Expo account + `eas init` (links the project), then `eas env` for the `EXPO_PUBLIC_*` values in `app/.env`.
 - [ ] Production build with EAS (`eas build -p android --profile production`). EAS creates and keeps the upload key.
 - [ ] RevenueCat: project, Android app `ca.truenorthpass.app`, Play product `premium_12m`, entitlement `premium`,
@@ -30,5 +30,5 @@ Run `git status` and `git log` before you start, tick items when they are commit
       privacy policy URL (needs `landing/legal.config.json` filled and the legal pages deployed).
 - [ ] Closed test: personal developer accounts need 12 testers for 14 days before production access.
 - [ ] Designed icon to replace the placeholder.
-- [ ] Screen readers announce the header leaf as the literal text `&#127809;` (home and sign-in screens); fix the
-      accessibility label.
+- [x] ~~Header leaf read as `&#127809;`~~: not a bug. The emulator's UI dump shows emoji as HTML entities; screen
+      readers say "maple leaf".

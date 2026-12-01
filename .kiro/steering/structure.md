@@ -26,12 +26,19 @@ app/                         Expo app (web, iOS, Android)
 backend/src/
   index.ts                   Router: [method, regex, handler, adminOnly]
   routes/                    content, me, payments, admin, coach, ai
-  lib/                       db (DynamoDB helpers), entitlements, devices, pricing, attribution, http, secrets
+  lib/                       db (DynamoDB helpers), entitlements, devices, pricing, attribution, http, secrets, llm (coach model)
   triggers/preSignUp.ts      Cognito: link Google/Facebook sign-ins to an existing email account
+backend/test/                Unit tests (node --test): pricing, Stripe signatures
 infra/
-  bin/app.ts                 Stacks + context (domain, budget, alert email)
-  lib/stack.ts               Everything: table, buckets, CloudFront, Cognito, Lambda, API, DNS, budget
+  cdk.json                   Per-environment settings (account, domain, alerts, budget, mail DNS, delegations)
+  bin/app.ts                 Picks the environment (-c env=dev|prod), refuses the wrong account, adds the stacks
+  lib/config.ts              Environment settings type and loader
+  lib/stack.ts               App: table, buckets, CloudFront, Cognito, Lambda, API, DNS, alarms, budget
   lib/certs.ts               us-east-1 certificate for CloudFront
+  lib/ci.ts                  GitHub Actions OIDC roles (deployed by a person: npm run ci:<env>)
+  lib/baseline.ts            Account security services: Access Analyzer, GuardDuty
+  lib/nag.ts                 Accepted cdk-nag findings, each with a reason
+  lib/log-retention.ts       Gives every Lambda a log group that expires
   lambda/                    Thin entry points that re-export backend handlers (for CDK bundling)
 landing/
   build.mjs                  Home page, practice-questions page, shared CSS, writes app/public/landing/**
@@ -42,8 +49,21 @@ landing/
 content/
   source/                    questions.mjs, lessons.mjs, stories.mjs, officials.mjs, fun.mjs, fr/, bi/, glossary/
   build.mjs                  → content/dist/seed.json (Admin → Import) + app/src/data/free.json
+  test/                      Content rules (node --test): ids, bilingual fields, free tier
 admin/index.html             Admin panel (content, pricing/promotion, channels, users, purchases, flags)
-scripts/                     deploy-frontends.mjs, make-admin.mjs
+scripts/
+  deploy-frontends.mjs       Build + upload web app, website, admin for --env dev|prod
+  publish-content.mjs        Import + publish content/dist/seed.json in an environment
+  make-admin.mjs             Invite an admin (--env)
+  smoke.sh                   Post-deploy checks
+  deploy-status.sh           Is a deploy running or failed (from AWS)
+  push-guard.sh              Refuses a push while the previous run is deploying (pre-push hook)
+  log-retention-sweep.sh     30-day retention for any log group without one
+  secret-scan.sh             Secret patterns in staged or changed files (pre-commit, agent checks)
+  check-docs.mjs             Docs are consistent with the code (CI, pre-push, agent checks)
+  agent-checks.sh            Everything above that applies to the current changes (Kiro Stop hook)
+.github/workflows/           ci.yml (checks), deploy.yml (dev), deploy-prod.yml (manual)
+.githooks/                   pre-commit (secret scan), pre-push (tests, docs, push guard)
 docs/                        Architecture, data model, API, operations, security, ADRs, roadmap
 ```
 

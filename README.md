@@ -60,7 +60,7 @@ More diagrams (AWS deployment, URL routing, purchase and trial flows, content pu
 | `landing/` | Website generator: home page, fun quiz, share pages, legal pages, share images |
 | `admin/` | Single-file admin panel |
 | `content/` | Questions and lessons → `build.mjs` → `seed.json` + bundled `free.json` |
-| `scripts/` | `deploy-frontends.mjs`, `make-admin.mjs` |
+| `scripts/` | Deploy, content publish, admin invite, deploy status, smoke test, push guard, secret and doc checks ([list](.kiro/steering/structure.md)) |
 | `docs/`, `.kiro/` | Documentation, decision records, Kiro steering and specs |
 
 ## Run locally
@@ -76,11 +76,14 @@ Without `app/.env` the app runs in **demo mode** (offline, bundled free tests, n
 
 1. **AWS accounts.** Dev and prod are separate accounts (`citizenship-dev`, `citizenship-prod`); settings for each are in
    `infra/cdk.json` → `environments`. Steps for a new environment: [`docs/environments.md`](docs/environments.md).
-2. **Backend:** `cd infra && npm install && npm run deploy:prod` (writes `../cdk-outputs.prod.json`). Dev: `deploy:dev`.
-3. **Frontends:** `cd app && npm install && cd .. && node scripts/deploy-frontends.mjs --env prod`.
+2. **First deploy of an environment** (by a person): `cd infra && npm install && npm run ci:<env>` (GitHub Actions role),
+   then `npm run deploy:<env>` (writes `../cdk-outputs.<env>.json`) and `node scripts/deploy-frontends.mjs --env <env>`.
+3. **After that, GitHub Actions deploys** ([`docs/ci-cd.md`](docs/ci-cd.md)): every push to `main` deploys dev;
+   production deploys when you run Actions → **Deploy prod**. Enable the git hooks once: `git config core.hooksPath .githooks`.
 4. **Admin:** `node scripts/make-admin.mjs you@example.com --env prod`. Sign in at the admin URL, set a
    12+ character password and scan the QR code with an authenticator app (sessions last 12 hours).
-5. **Content:** Admin → **Import** `content/dist/seed.json` → **Publish content**.
+5. **Content:** `node scripts/publish-content.mjs --env prod` (or Admin → **Import** `content/dist/seed.json` →
+   **Publish content**). Dev gets the repo's content on every deploy.
 6. **Payments, sign-in providers, domain:** see the sections below.
 
 Everyday deploys, smoke checks and incident steps: [`docs/operations.md`](docs/operations.md).
@@ -106,11 +109,12 @@ dev build, not Expo Go).
 **Premium rules (server-side):** 12 months; buying again within 30 days of the end adds 12 months; each payment counts
 once; up to 3 devices (unused 30 days → dropped); 8+ new devices or 6+ removals in 30 days → flagged in Admin.
 
-## AI study coach (Bedrock)
+## AI study coach
 
-The coach and Admin's "✨ Write with AI" use **Claude Haiku 5.5** on Amazon Bedrock. In the Bedrock console
-(ca-central-1) → Model catalog → Claude Haiku 5.5, request access and copy the inference profile ID, then deploy with
-`npm run deploy:prod -- -c bedrockModel=<id>` (or set `bedrockModel` in `infra/cdk.json`). "Not available" / `AccessDeniedException` means model access isn't granted yet.
+The coach and Admin's "✨ Write with AI" use **Claude Haiku 5.5** (`backend/src/lib/llm.ts`): the **Anthropic API** when
+`ANTHROPIC_API_KEY` is in the PaymentSecrets secret, otherwise **Amazon Bedrock** with the model in
+`infra/cdk.json` → `environments.<env>.bedrockModel` (request model access in the Bedrock console, ca-central-1).
+`AccessDeniedException` in the logs means Bedrock model access isn't granted yet.
 Limits: free accounts 3 questions total, Premium 50 a day. Read errors:
 
 ```bash
@@ -128,11 +132,12 @@ People get **one account per email** whichever button they use (a pre-sign-up tr
 3. **Facebook** (developers.facebook.com): Facebook Login use case, permission `email`, redirect URI = SocialRedirectUri,
    privacy policy and data-deletion URLs, switch to Live.
 4. Store secrets: `aws secretsmanager create-secret --name citizenship/social --secret-string '{"GOOGLE_CLIENT_SECRET":"…","FACEBOOK_APP_SECRET":"…"}'`.
-5. Deploy with `-c googleClientId=<id> -c facebookAppId=<id>` (or put them in `infra/cdk.json` → `context`).
+5. Put the client IDs in `infra/cdk.json` → `environments.<env>.googleClientId` / `facebookAppId` and deploy.
 
 ## Domain and email
 
-`infra/cdk.json` → `context.domain` = `truenorthpass.ca` (registered in Route 53). One deploy creates:
+`infra/cdk.json` → `environments.prod.domain` = `truenorthpass.ca` (registered in Route 53); dev uses `dev.truenorthpass.ca`,
+a zone in the dev account delegated from prod's ([`docs/environments.md`](docs/environments.md)). Each deploy creates:
 
 | Address | What |
 |---|---|
@@ -142,13 +147,15 @@ People get **one account per email** whichever button they use (a pre-sign-up tr
 | `auth.`, `adminauth.` | Sign-in pages (app, admin) |
 
 Certificates: wildcard in us-east-1 (`CitizenshipCerts`, for CloudFront and Cognito) and `api.` in ca-central-1.
-Email: SES DKIM records (tokens in `cdk.json` → `sesDkimTokens`), SPF, DMARC, and MX to ImprovMX for free forwarding.
+Email (prod only): SES DKIM records (tokens in `cdk.json` → `environments.prod.sesDkimTokens`), SPF, DMARC, and MX to
+ImprovMX for free forwarding.
 Request SES production access before launch.
 
 ## Content
 
 - **Day to day:** Admin — edit questions (EN/FR), lessons, free tests, Who's who; then **Publish content**.
-- **In bulk:** edit `content/source/*.mjs` → `node content/build.mjs` → Admin → Import `content/dist/seed.json`.
+- **In bulk:** edit `content/source/*.mjs` → `node content/build.mjs` → commit (dev gets it on the next deploy) →
+  `node scripts/publish-content.mjs --env prod`.
 - Every question must match *Discover Canada*; French comes from *Découvrir le Canada*. Rules: [`.kiro/steering/content.md`](.kiro/steering/content.md).
 
 ## Website

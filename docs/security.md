@@ -28,11 +28,16 @@ CloudFront caches public static files at edge locations worldwide; it does not s
   compare); RevenueCat shared secret (≥ 24 characters, constant-time compare); PayPal captures re-checked against the stored
   order; idempotent grants (`PAYREF`).
 - **Abuse limits:** API throttling 50 req/s per route (burst 100); AI coach message and daily caps; account-sharing flags.
+- **Webhooks:** a missing or placeholder Stripe webhook secret never verifies (tested in `backend/test/stripe-signature.test.ts`).
+- **Least privilege:** the API may invoke only the configured Bedrock model; CI roles are scoped per account and GitHub
+  environment (`infra/lib/ci.ts`); accepted exceptions are justified in `infra/lib/nag.ts`.
 - **Transport and browser:** HTTPS only (HSTS 2 years, includeSubDomains), `X-Content-Type-Options: nosniff`,
   `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, CSP `frame-ancestors 'none'; object-src 'none'; base-uri 'self'`.
   CORS allows only our origins (plus localhost for development).
 - **Secrets:** Secrets Manager only; never in the repo, logs or chat. `.env` files are git-ignored.
-- **Data protection:** S3 buckets block public access and enforce SSL; DynamoDB point-in-time recovery; logs kept 30 days.
+- **Data protection:** S3 buckets block public access and enforce SSL; DynamoDB point-in-time recovery; deletion
+  protection on the prod table and user pools; every log group expires after 30 days. The API access log records route,
+  status and timing only (no IP, user agent, token or body).
 - **Deletion:** `DELETE /me` removes the user partition, admin index entries and the Cognito user. Purchase records stay
   7 years for tax.
 

@@ -10,7 +10,7 @@ the settings for each are in `infra/cdk.json` → `context.environments`.
 | Domain | `dev.truenorthpass.ca` (`api.dev.`, `auth.dev.`, `admin.dev.`, `adminauth.dev.`) | `truenorthpass.ca` (`api.`, `auth.`, `admin.`, `adminauth.`) |
 | Payments | Stripe test keys, PayPal sandbox, RevenueCat sandbox only | Live keys |
 | Data | Test accounts only. Never copy production data into dev | Real users |
-| If the stack is deleted | Everything is deleted (`disposable`) | Table, buckets and user pools are kept, and refuse deletion |
+| If the stack is deleted | Everything is deleted (`disposable`) | Table, buckets and user pools are kept; the table and both user pools also have deletion protection |
 | Search engines | Blocked (`X-Robots-Tag: noindex`, `robots.txt` disallows all) | Indexed |
 | Mail DNS (MX, SPF, DMARC, DKIM) | None; Cognito sends its own email | Yes |
 
@@ -21,9 +21,10 @@ Management account (786673323159): billing and IAM Identity Center only. Nothing
 - **No default environment.** Every CDK command needs `-c env=dev` or `-c env=prod`; the npm scripts add it.
 - **Account check.** `infra/bin/app.ts` and `scripts/deploy-frontends.mjs` stop if the signed-in account is not the
   environment's account, so prod settings can't reach the dev account and the reverse.
-- **Same stack names in both accounts** (`CitizenshipCerts`, `CitizenshipApp`, plus `CitizenshipZone` in dev). Never
+- **Same stack names in both accounts** (`CitizenshipCerts`, `CitizenshipApp`, `CitizenshipBaseline`, `CitizenshipCi`,
+  plus `CitizenshipZone` in dev). Never
   rename the prod stacks: CloudFormation would create new resources and delete the old ones.
-- **Deploy order:** dev, check it, then prod. Prod changes are always reviewed with `npm run diff:prod` first.
+- **Deploy order:** dev, check it, then prod. The Deploy run shows the prod change set; a person then starts Deploy prod.
 
 ## Commands
 

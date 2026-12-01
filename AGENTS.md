@@ -22,7 +22,8 @@ It is an independent app, not affiliated with IRCC or the Government of Canada. 
 | `landing/` | Static website generator (Node, no framework): home page, fun quiz, share pages, legal pages, OG images |
 | `admin/` | Single-file browser admin panel (`admin/index.html`) |
 | `content/` | Question/lesson sources → `content/build.mjs` → `content/dist/seed.json` + `app/src/data/free.json` |
-| `scripts/` | `deploy-frontends.mjs` (build + upload web app, website, admin), `make-admin.mjs` |
+| `scripts/` | Deploy, content publish, admin invite, smoke test, deploy status, push guard, secret and doc checks (list: `.kiro/steering/structure.md`) |
+| `.github/`, `.githooks/` | CI/CD workflows (`docs/ci-cd.md`) and git hooks (secret scan, tests, doc check, push guard) |
 | `docs/` | Architecture (with diagrams), data model, API, operations, security, decision records |
 | `.kiro/` | Kiro steering (`.kiro/steering/`) and feature specs (`.kiro/specs/<feature>/`) |
 
@@ -39,15 +40,18 @@ python3 landing/og.py && python3 landing/og-quiz.py   # share images (needs Chro
 # One-time per clone: enforce one deploy at a time on push (docs/ci-cd.md)
 git config core.hooksPath .githooks
 
-# Type checks
+# Checks (CI runs all of them)
 cd app && npx tsc --noEmit
-cd backend && npx tsc --noEmit
+cd backend && npx tsc --noEmit && npm test
+cd infra && npx tsc --noEmit && npm run nag   # cdk-nag AWS Solutions rules
+node --test content/test/*.test.mjs
+node scripts/check-docs.mjs                    # docs match the code
 
-# Deploy: dev first, then prod (separate AWS accounts; see docs/environments.md). Needs: aws sso login --profile citizenship-prod
-cd infra && npm run diff:dev && npm run deploy:dev           # backend + infra; CDK asks for approval
-node scripts/deploy-frontends.mjs --env dev                 # web app + website + admin
-cd infra && npm run diff:prod && npm run deploy:prod         # a human reviews the prod diff
-node scripts/deploy-frontends.mjs --env prod
+# Deploy: push to main → GitHub Actions deploys dev; prod when a person runs Actions → Deploy prod (docs/ci-cd.md).
+sh scripts/deploy-status.sh dev                    # running / failed / OK (also: gh run list)
+node scripts/publish-content.mjs --env prod        # publish content/dist/seed.json to prod
+# Local deploys only to set up an environment or in an emergency (docs/environments.md):
+cd infra && npm run diff:dev && npm run deploy:dev
 ```
 
 Tests: `cd backend && npm test` (pricing rules, Stripe webhook signatures) and `node --test content/test/*.test.mjs` (content
@@ -73,12 +77,15 @@ generated-file checks for whatever changed; Kiro runs it automatically before en
 7. **Keep claims honest in copy:** no "#1", no pass-rate or user-count numbers unless measured and sourced.
 8. **Accessibility:** text ≥ 16 px on phones, focus visible, touch targets ≥ 44 px, works at 200% zoom, respects
    reduced motion.
-9. **Generated files are committed.** After editing `landing/*.mjs` or `content/source/*`, run the build and commit the
+9. **Docs change with the code.** A change to infrastructure, workflows, scripts, routes or app config updates the doc
+   that describes it in the same push (`docs/README.md` → *Keeping docs true*). `scripts/check-docs.mjs` enforces it in
+   CI and in the pre-push hook; `Docs: none` in a commit message is only for changes no reader relies on.
+10. **Generated files are committed.** After editing `landing/*.mjs` or `content/source/*`, run the build and commit the
    output (`app/public/landing/**`, `app/src/data/free.json`, `content/dist/seed.json`).
-10. **Security checks are gates.** Don't bypass git hooks (`--no-verify`) or weaken a check. A new cdk-nag finding is
+11. **Security checks are gates.** Don't bypass git hooks (`--no-verify`) or weaken a check. A new cdk-nag finding is
     fixed, or suppressed in `infra/lib/nag.ts` with a reason; new IAM permissions name exact resources where AWS allows it.
     See `docs/security.md` → Automated security checks.
-11. Commit messages: imperative subject line, then a short body saying what changed and why.
+12. Commit messages: imperative subject line, then a short body saying what changed and why.
 
 ## Where to look
 

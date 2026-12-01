@@ -21,7 +21,7 @@
   - _Requirements: 6.1, 6.2_
 - [ ] 10. Make coupon use counts atomic (`UpdateCommand ADD` on a per-code counter)
   - _Requirements: 1.2_
-- [ ] 11. Unit tests for `computeOffer`, `savePricing`, `grantPremium`, `startTrial` with a stubbed `db.ts`
+- [ ] 11. Unit tests for `computeOffer` (done: `backend/test/pricing.test.ts`), `savePricing`, `grantPremium`, `startTrial` with a stubbed `db.ts`
   - _Requirements: 1, 2, 5_
 - [ ] 12. Stripe live mode with a restricted key; run an end-to-end purchase
   - _Requirements: 3.1_

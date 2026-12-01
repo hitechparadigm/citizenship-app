@@ -5,38 +5,31 @@ Center sign-in). See `docs/environments.md`. Deploy outputs are written to `cdk-
 
 ## Everyday deploys
 
-```bash
-aws sso login --profile citizenship-prod          # when the session has expired
-git pull
+Deploys go through GitHub Actions ([`docs/ci-cd.md`](ci-cd.md)):
 
-# Backend / infrastructure (only when backend/ or infra/ changed)
-cd infra && npm run diff:dev && npm run deploy:dev   # dev first; CDK asks for approval — never auto-approve
-cd .. && node scripts/deploy-frontends.mjs --env dev   # website + web app + admin, check https://dev.truenorthpass.ca
-cd infra && npm run diff:prod                          # review the production change set
-npm run deploy:prod
-cd .. && node scripts/deploy-frontends.mjs --env prod
-```
+1. Push to `main`. The pre-push hook runs the tests and waits until the previous run is live on dev.
+2. The **Deploy** run checks everything, deploys dev, publishes the repo's content to dev and runs the smoke test.
+   Watch it: `gh run watch` or `sh scripts/deploy-status.sh dev`.
+3. Read the production change set on that run's summary page, then Actions → **Deploy prod** → type `deploy`.
 
-`deploy-frontends.mjs` builds the website (`landing/build.mjs` with the real URLs), exports the web app
-(`expo export`), syncs both S3 buckets and invalidates CloudFront (`/*`). Users may need a hard refresh.
+Local deploys (`npm run deploy:<env>`) are for setting up an environment or an emergency; they refuse to start while
+that environment is mid-deploy.
 
-**After a content change** (content/source or Admin edits): Admin → **Publish content**.
-**After changing which lessons are free** (the "free" checkbox in Admin → Lessons): Admin → Publish content.
+**After a content change:** dev gets `content/dist/seed.json` on every deploy. Production:
+`node scripts/publish-content.mjs --env prod`, or Admin → **Publish content** after editing in Admin.
+Admin edits are overwritten by the next `publish-content` run for the lessons and questions in the file (Who's who is kept).
 
 ## Smoke checks after a deploy
 
-```bash
-curl -s https://api.truenorthpass.ca/pricing | head -c 300        # trialDays, quizOffer, price
-curl -s -o /dev/null -w "%{http_code}\n" -X POST https://api.truenorthpass.ca/me/trial   # 401 = route exists
-curl -s https://truenorthpass.ca/en/ | grep -c "Canadian citizenship"
-curl -s -o /dev/null -w "%{http_code}\n" https://truenorthpass.ca/landing/fonts/dmsans.woff
-```
+`sh scripts/smoke.sh https://truenorthpass.ca https://api.truenorthpass.ca` (dev: `https://dev.truenorthpass.ca`,
+`https://api.dev.truenorthpass.ca`) checks the website, French website, `free.json`, pricing, that `/me` needs sign-in
+and that an unsigned Stripe webhook is rejected. The deploy workflows run it automatically.
 
 ## Admin tasks (admin.truenorthpass.ca, TOTP required)
 
 | Task | Where |
 |---|---|
-| Add an admin | `node scripts/make-admin.mjs you@example.com --profile citizenship-prod` (emails a temporary password) |
+| Add an admin | `node scripts/make-admin.mjs you@example.com --env prod` (emails a temporary password) |
 | Price, sale banner, discount codes | Pricing |
 | Free trial length, quiz launch offer code | Pricing → Promotion |
 | Channel results, make a `?src=` link | Channels |
@@ -54,14 +47,19 @@ curl -s -o /dev/null -w "%{http_code}\n" https://truenorthpass.ca/landing/fonts/
 
 ## Email and DNS
 
-- Outgoing email (Cognito codes): Amazon SES with DKIM CNAMEs from `cdk.json` context `sesDkimTokens`. Request SES
-  production access before launch.
+- Outgoing email (Cognito codes): Cognito's built-in sender today (about 50 a day). SES DKIM CNAMEs are published from
+  `cdk.json` → `environments.prod.sesDkimTokens`; connecting Cognito to SES and SES production access are pending.
 - Incoming mail for `@truenorthpass.ca`: MX → ImprovMX (free forwarding to Gmail). SPF includes ImprovMX and SES; DMARC `p=none`.
 
 ## Monitoring and costs
 
-- Logs: CloudWatch log groups `ApiLogs`, `PreSignUpLogs` (1-month retention). Coach model errors are logged as `anthropic <status>` or `bedrock`.
-- Budget: AWS Budgets alert to the alert email at the configured monthly budget (default $20 USD).
+- Logs: CloudWatch log groups `ApiLogs`, `ApiAccessLogs` (one line per request, no IP or body) and `PreSignUpLogs`, all
+  1-month retention. Coach model errors are logged as `anthropic <status>` or `bedrock`.
+- Alarms (SNS topic `Alerts` → the environment's `alertEmail`; confirm the subscription email once per environment):
+  `ApiServerErrors` (5+ 5xx in 5 min), `ApiFunctionErrors` (3+ crashes/timeouts in 5 min), `ApiThrottles`,
+  `SignUpErrors`, `ApiLogVolume` and `AccessLogVolume` (100 MB/day).
+- Security services per account (`CitizenshipBaseline`): IAM Access Analyzer and GuardDuty (findings in their consoles).
+- Budget: AWS Budgets alert per environment (`budgetUsd` in `infra/cdk.json`: prod $20, dev $10).
 - Expected baseline: about $1–3/month plus the domain renewal (yearly). Costs grow with traffic and AI coach use.
 - Lambda concurrency: new accounts can have a low quota — check Service Quotas → Lambda → Concurrent executions.
 
@@ -79,7 +77,8 @@ curl -s -o /dev/null -w "%{http_code}\n" https://truenorthpass.ca/landing/fonts/
 
 1. Payments not turning on Premium → CloudWatch `ApiLogs` for the webhook; check `PAYREF` and the user's `ENT#premium`;
    in Stripe, resend the event. Grant manually from Admin → Users if needed.
-2. Site down or stale → CloudFront distribution status; re-run `deploy-frontends.mjs`; check the CloudFront Function.
+2. Site down or stale → CloudFront distribution status; `https://truenorthpass.ca/version.json` shows the deployed
+   commit; re-run Actions → Deploy prod; check the CloudFront Function.
 3. 404 on a new API route → it's missing from `api.addRoutes` in `infra/lib/stack.ts`.
 4. Users stuck on the device limit → Admin → Users → Reset devices.
 

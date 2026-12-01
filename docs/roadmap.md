@@ -1,6 +1,6 @@
 # Roadmap
 
-Status as of November 2026. Specs for shipped features are in `.kiro/specs/`. Create a new spec folder before starting
+Status as of December 2026. Specs for shipped features are in `.kiro/specs/`. Create a new spec folder before starting
 any item below.
 
 ## Before public launch
@@ -17,7 +17,11 @@ any item below.
 - [ ] **Exact coupon counts:** atomic `ADD` on coupon uses instead of read-modify-write (rare over-use under load).
 - [ ] **Raise API throttling** to ~200 req/s per route before large campaigns.
 - [ ] Full accessibility pass (screen readers, 200% zoom, contrast in both themes).
-- [ ] Automated tests: pricing/entitlement unit tests, a Playwright smoke test of the website and quiz.
+- [x] Unit tests for pricing and Stripe webhook signatures; content rules; all run in CI and before every push.
+- [ ] More tests: entitlements and trial (stubbed `db.ts`), device limit, RevenueCat and PayPal handlers, a Playwright
+  test of the website, quiz and purchase flow.
+- [ ] **AWS WAF** on CloudFront and the API before larger campaigns (cdk-nag CFR2 is accepted until then).
+- [ ] Cognito email through SES (Cognito's own sender allows about 50 emails a day) and SES production access.
 
 ## Later
 - [ ] iOS and Android store releases (RevenueCat products, store listings).

@@ -7,8 +7,10 @@ Start with [`/AGENTS.md`](../AGENTS.md) (rules and commands), then:
 | [architecture.md](architecture.md) | System context, AWS deployment, URL routing, purchase, trial and content flows, share loop (Mermaid diagrams) |
 | [data-model.md](data-model.md) | Every DynamoDB key pattern, what writes it, retention |
 | [api.md](api.md) | Every API route, auth level and payload |
-| [operations.md](operations.md) | Deploy, smoke checks, admin tasks, secrets, DNS/email, costs, incidents, pending setup |
-| [security.md](security.md) | Public privacy claims → what makes them true; security controls |
+| [operations.md](operations.md) | Deploys, smoke checks, admin tasks, secrets, DNS/email, alarms, costs, log and storage limits, incidents |
+| [environments.md](environments.md) | Dev and prod accounts, domains, safety rails, setting up an environment |
+| [ci-cd.md](ci-cd.md) | GitHub Actions workflows, OIDC roles, push guard, how to release to prod |
+| [security.md](security.md) | Public privacy claims → what makes them true; security controls; automated security checks |
 | [decisions/](decisions/README.md) | Architecture decision records (ADRs) |
 | [roadmap.md](roadmap.md) | Launch checklist, next and later |
 
@@ -16,6 +18,14 @@ Kiro specs (requirements in EARS notation, design, tasks) for each shipped featu
 steering context in [`/.kiro/steering/`](../.kiro/steering/).
 
 ## Keeping docs true
-- Change a route, record type or claim → update `api.md`, `data-model.md` or `security.md` in the same commit.
+`node scripts/check-docs.mjs` enforces this in CI and before every push to `main` (pre-push hook):
+- relative links, repo paths in backticks and `npm run` scripts must exist; this index must list every doc;
+- a push that changes infrastructure, workflows, scripts, routes or app config must also change a Markdown file.
+  If nothing a reader relies on changed, write `Docs: none` and the reason in a commit message.
+
+Which doc to update:
+- Route → `api.md` · DynamoDB record → `data-model.md` · public claim or security control → `security.md`
+- AWS resource, alarm, limit → `operations.md` (and `architecture.md` if the picture changes) · account or environment → `environments.md`
+- Workflow, hook, script → `ci-cd.md` and `.kiro/steering/structure.md` · decision → a new ADR · finished item → `roadmap.md` / spec `tasks.md`
 - Start new work with a spec folder `.kiro/specs/<feature>/` (requirements → design → tasks).
 - Mark tasks done in the spec's `tasks.md` when they ship.
