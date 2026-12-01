@@ -19,7 +19,7 @@ Run `git status` and `git log` before you start, tick items when they are commit
 
 ## To do
 
-- [ ] Deploy the Cognito callback change (`cd infra && npm run deploy`, human approves the diff), then test sign-in on
+- [ ] Deploy the Cognito callback change (`cd infra && npm run deploy:prod`, human approves the diff), then test sign-in on
       the emulator.
 - [ ] Expo account + `eas init` (links the project), then `eas env` for the `EXPO_PUBLIC_*` values in `app/.env`.
 - [ ] Production build with EAS (`eas build -p android --profile production`). EAS creates and keeps the upload key.

@@ -18,26 +18,29 @@ import * as budgets from "aws-cdk-lib/aws-budgets";
 import * as route53 from "aws-cdk-lib/aws-route53";
 import * as targets from "aws-cdk-lib/aws-route53-targets";
 import * as acm from "aws-cdk-lib/aws-certificatemanager";
+import type { EnvConfig } from "./config";
 
 export interface CitizenshipStackProps extends cdk.StackProps {
   /** Public URL of the web app (custom domain later). Defaults to the CloudFront URL after first deploy. */
   appUrl?: string;
   priceAmount?: string;   // e.g. "14.99"
   priceCurrency?: string; // e.g. "CAD"
-  /** Email for the monthly cost alert (AWS Budgets, free). */
-  alertEmail?: string;
-  /** Monthly budget in USD before you get an email. */
-  monthlyBudgetUsd?: number;
-  /** Custom domain registered in Route 53 in this account (e.g. truenorthpass.ca). */
-  domain?: string;
+  /** "dev" or "prod" (infra/cdk.json → context.environments). */
+  envName: string;
+  /** Settings for this environment: domain, alerts, mail DNS, protection. */
+  cfg: EnvConfig;
   /** us-east-1 wildcard certificate for the domain (CertStack), used by CloudFront and Cognito. */
   globalCert?: acm.ICertificate;
 }
 
 export class CitizenshipStack extends cdk.Stack {
-  constructor(scope: Construct, id: string, props: CitizenshipStackProps = {}) {
+  constructor(scope: Construct, id: string, props: CitizenshipStackProps) {
     super(scope, id, props);
-    const keep = cdk.RemovalPolicy.RETAIN;
+    const { cfg } = props;
+    // Production keeps its data stores if the stack is deleted, and refuses deletes outright. Dev is disposable.
+    const disposable = !!cfg.disposable;
+    const keep = disposable ? cdk.RemovalPolicy.DESTROY : cdk.RemovalPolicy.RETAIN;
+    const protect = !disposable;
 
     // ── Data ────────────────────────────────────────────────
     const table = new dynamodb.TableV2(this, "Table", {
@@ -45,6 +48,7 @@ export class CitizenshipStack extends cdk.Stack {
       sortKey: { name: "sk", type: dynamodb.AttributeType.STRING },
       billing: dynamodb.Billing.onDemand(),
       pointInTimeRecoverySpecification: { pointInTimeRecoveryEnabled: true },
+      deletionProtection: protect,
       removalPolicy: keep,
     });
 
@@ -53,12 +57,15 @@ export class CitizenshipStack extends cdk.Stack {
       enforceSSL: true,
       versioned: true,
       removalPolicy: keep,
+      autoDeleteObjects: disposable,
       cors: [{ allowedMethods: [s3.HttpMethods.GET], allowedOrigins: ["*"], allowedHeaders: ["*"] }],
     });
 
     // ── Static hosting: web app (+ /free.json from the content bucket) and admin ──
-    const webBucket = new s3.Bucket(this, "WebBucket", { blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL, enforceSSL: true });
-    const adminBucket = new s3.Bucket(this, "AdminBucket", { blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL, enforceSSL: true });
+    const siteBucket = { blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL, enforceSSL: true,
+      ...(disposable ? { removalPolicy: cdk.RemovalPolicy.DESTROY, autoDeleteObjects: true } : {}) };
+    const webBucket = new s3.Bucket(this, "WebBucket", siteBucket);
+    const adminBucket = new s3.Bucket(this, "AdminBucket", siteBucket);
 
     // Security headers for the web app, landing pages and admin: HTTPS only (HSTS), no sniffing,
     // no framing (clickjacking), no plugins, strict referrer.
@@ -70,6 +77,8 @@ export class CitizenshipStack extends cdk.Stack {
         referrerPolicy: { referrerPolicy: cloudfront.HeadersReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN, override: true },
         contentSecurityPolicy: { contentSecurityPolicy: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'", override: true },
       },
+      // Test environments stay out of search results.
+      ...(cfg.noindex ? { customHeadersBehavior: { customHeaders: [{ header: "X-Robots-Tag", value: "noindex, nofollow", override: true }] } } : {}),
     });
 
     const spaRewrite = new cloudfront.Function(this, "SpaRewrite", {
@@ -88,8 +97,8 @@ export class CitizenshipStack extends cdk.Stack {
         `if(u.indexOf('.')===-1){r.uri='/index.html';}return r;}`),
     });
     // ── Custom domain (optional): truenorthpass.ca, www., admin., api., auth., adminauth. ──
-    const site = props.domain;
-    const zone = site ? route53.HostedZone.fromLookup(this, "Zone", { domainName: site }) : undefined;
+    const site = cfg.domain;
+    const zone = route53.HostedZone.fromLookup(this, "Zone", { domainName: site });
     const cert = props.globalCert;
     const webDist = new cloudfront.Distribution(this, "WebDist", {
       ...(site && cert ? { domainNames: [site, `www.${site}`], certificate: cert } : {}),
@@ -132,10 +141,16 @@ export class CitizenshipStack extends cdk.Stack {
       new route53.AaaaRecord(this, "WwwAAAA", { zone, recordName: "www", target: web });
       new route53.ARecord(this, "AdminA", { zone, recordName: "admin", target: adm });
       new route53.AaaaRecord(this, "AdminAAAA", { zone, recordName: "admin", target: adm });
+      // Subdomains run by other accounts (dev.truenorthpass.ca → the dev account's zone).
+      for (const [sub, ns] of Object.entries(cfg.delegations ?? {})) {
+        new route53.NsRecord(this, `Delegate-${sub}`, { zone, recordName: sub, values: ns, ttl: cdk.Duration.hours(1) });
+      }
+    }
+    if (zone && cfg.mail) {
       // Email from the domain: the SES domain identity (with its DKIM records) was created in the SES console's
       // "Get set up" wizard, so it is not managed here; its DKIM tokens are published below.
       // Check them against: aws sesv2 get-email-identity --email-identity truenorthpass.ca (DkimAttributes.Tokens).
-      const dkimTokens: string[] = this.node.tryGetContext("sesDkimTokens") ?? [];
+      const dkimTokens: string[] = cfg.sesDkimTokens ?? [];
       dkimTokens.forEach((t, i) => new route53.CnameRecord(this, `Dkim${i}`, { zone, recordName: `${t}._domainkey`, domainName: `${t}.dkim.amazonses.com` }));
       // DMARC in monitoring mode:
       new route53.TxtRecord(this, "Dmarc", { zone, recordName: "_dmarc", values: [`v=DMARC1; p=none; rua=mailto:dmarc@${site}`] });
@@ -153,6 +168,7 @@ export class CitizenshipStack extends cdk.Stack {
       standardAttributes: { email: { required: true, mutable: true } },
       passwordPolicy: { minLength: 8, requireSymbols: false },
       accountRecovery: cognito.AccountRecovery.EMAIL_ONLY,
+      deletionProtection: protect,
       removalPolicy: keep,
     });
     new cognito.CfnUserPoolGroup(this, "AdminGroup", { userPoolId: userPool.userPoolId, groupName: "admin" });
@@ -173,12 +189,12 @@ export class CitizenshipStack extends cdk.Stack {
     }
 
     // ── Social sign-in (Google, Facebook) ──
-    // Turned on by context: npm run deploy -- -c googleClientId=... -c facebookAppId=...
+    // Turned on per environment in cdk.json (googleClientId, facebookAppId) or with -c googleClientId=... -c facebookAppId=...
     // The secrets live in the Secrets Manager secret "citizenship/social": {"GOOGLE_CLIENT_SECRET":"...","FACEBOOK_APP_SECRET":"..."}.
-    const googleClientId = this.node.tryGetContext("googleClientId");
-    const facebookAppId = this.node.tryGetContext("facebookAppId");
+    const googleClientId = this.node.tryGetContext("googleClientId") ?? cfg.googleClientId;
+    const facebookAppId = this.node.tryGetContext("facebookAppId") ?? cfg.facebookAppId;
     const idpNames = [cognito.UserPoolClientIdentityProvider.COGNITO];
-    const idps: cognito.UserPoolIdentityProviderBase[] = [];
+    const idps: cognito.IUserPoolIdentityProvider[] = [];
     if (googleClientId || facebookAppId) {
       const social = secretsmanager.Secret.fromSecretNameV2(this, "SocialSecrets", "citizenship/social");
       if (googleClientId) {
@@ -239,6 +255,7 @@ export class CitizenshipStack extends cdk.Stack {
       mfa: cognito.Mfa.REQUIRED,
       mfaSecondFactor: { sms: false, otp: true },
       accountRecovery: cognito.AccountRecovery.EMAIL_ONLY,
+      deletionProtection: protect,
       removalPolicy: keep,
     });
     new cognito.CfnUserPoolGroup(this, "AdminPoolGroup", { userPoolId: adminPool.userPoolId, groupName: "admin" });
@@ -306,7 +323,7 @@ export class CitizenshipStack extends cdk.Stack {
         APP_URL: appUrl,
         PRICE_AMOUNT: props.priceAmount ?? "14.99",
         PRICE_CURRENCY: props.priceCurrency ?? "CAD",
-        BEDROCK_MODEL_ID: this.node.tryGetContext("bedrockModel") ?? "",
+        BEDROCK_MODEL_ID: this.node.tryGetContext("bedrockModel") ?? cfg.bedrockModel ?? "",
       },
     });
     table.grantReadWriteData(fn);
@@ -374,12 +391,12 @@ export class CitizenshipStack extends cdk.Stack {
     });
 
     // ── Cost alert (AWS Budgets is free for the first two budgets) ──
-    if (props.alertEmail) {
+    if (cfg.alertEmail) {
       new budgets.CfnBudget(this, "MonthlyBudget", {
-        budget: { budgetType: "COST", timeUnit: "MONTHLY", budgetLimit: { amount: props.monthlyBudgetUsd ?? 20, unit: "USD" } },
+        budget: { budgetType: "COST", timeUnit: "MONTHLY", budgetLimit: { amount: cfg.budgetUsd, unit: "USD" } },
         notificationsWithSubscribers: [50, 100].map((threshold) => ({
           notification: { notificationType: threshold === 100 ? "FORECASTED" : "ACTUAL", comparisonOperator: "GREATER_THAN", threshold, thresholdType: "PERCENTAGE" },
-          subscribers: [{ subscriptionType: "EMAIL", address: props.alertEmail! }],
+          subscribers: [{ subscriptionType: "EMAIL", address: cfg.alertEmail }],
         })),
       });
     }

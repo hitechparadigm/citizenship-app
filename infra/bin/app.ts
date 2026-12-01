@@ -1,23 +1,45 @@
 #!/usr/bin/env node
+// One CDK app, two environments (dev and prod in separate AWS accounts). See docs/environments.md.
+//   npm run diff:dev  / npm run deploy:dev
+//   npm run diff:prod / npm run deploy:prod
 import * as cdk from "aws-cdk-lib";
+import * as route53 from "aws-cdk-lib/aws-route53";
 import { CitizenshipStack } from "../lib/stack";
 import { CertStack } from "../lib/certs";
+import { loadEnv } from "../lib/config";
 
 const app = new cdk.App();
-cdk.Tags.of(app).add("Project", "citizenship");
-cdk.Tags.of(app).add("Environment", app.node.tryGetContext("env") ?? "prod");
+const { name, cfg } = loadEnv(app.node);
+
+// Refuse to deploy one environment's settings into another environment's account.
 const account = process.env.CDK_DEFAULT_ACCOUNT;
-// Custom domain (registered in Route 53 in this account), e.g. -c domain=truenorthpass.ca or in cdk.json.
-const domain: string | undefined = app.node.tryGetContext("domain");
-const certs = domain ? new CertStack(app, "CitizenshipCerts", { env: { account, region: "us-east-1" }, crossRegionReferences: true, domain }) : undefined;
-new CitizenshipStack(app, "CitizenshipApp", {
-  env: { account, region: process.env.CDK_DEFAULT_REGION ?? "ca-central-1" },
-  crossRegionReferences: true,
-  domain, globalCert: certs?.certificate,
-  // After the first deploy, set this to your custom domain (e.g. https://app.yourdomain.ca) and redeploy.
-  appUrl: app.node.tryGetContext("appUrl") ?? (domain ? `https://${domain}` : undefined),
-  priceAmount: app.node.tryGetContext("priceAmount") ?? "14.99",
-  priceCurrency: "CAD",
-  alertEmail: app.node.tryGetContext("alertEmail") ?? "dmytro.malyk@hitechparadigm.com",
-  monthlyBudgetUsd: Number(app.node.tryGetContext("budget") ?? 20),
-});
+if (account !== cfg.account) {
+  throw new Error(`env=${name} belongs in AWS account ${cfg.account}, but the current credentials are for ${account ?? "no account"}. ` +
+    `Use the matching profile, e.g. AWS_PROFILE=citizenship-${name}.`);
+}
+cdk.Tags.of(app).add("Project", "citizenship");
+cdk.Tags.of(app).add("Environment", name);
+const ctx = (k: string) => app.node.tryGetContext(k);
+
+// A delegated subdomain (dev.truenorthpass.ca) gets its own hosted zone in its own account. It has to exist, and be
+// delegated from the parent zone, before certificates can be validated. First run: -c zoneOnly=true.
+if (cfg.createZone) {
+  const zoneStack = new cdk.Stack(app, "CitizenshipZone", { env: { account, region: "us-east-1" } });
+  const zone = new route53.PublicHostedZone(zoneStack, "Zone", { zoneName: cfg.domain });
+  zone.applyRemovalPolicy(cdk.RemovalPolicy.RETAIN); // nameservers must not change once the parent delegates to them
+  new cdk.CfnOutput(zoneStack, "NameServers", { value: cdk.Fn.join(",", zone.hostedZoneNameServers!) });
+}
+
+if (!ctx("zoneOnly")) {
+  const certs = new CertStack(app, "CitizenshipCerts", { env: { account, region: "us-east-1" }, crossRegionReferences: true, domain: cfg.domain });
+  new CitizenshipStack(app, "CitizenshipApp", {
+    env: { account, region: "ca-central-1" },
+    crossRegionReferences: true,
+    envName: name,
+    cfg,
+    globalCert: certs.certificate,
+    appUrl: ctx("appUrl") ?? `https://${cfg.domain}`,
+    priceAmount: ctx("priceAmount") ?? "14.99",
+    priceCurrency: "CAD",
+  });
+}

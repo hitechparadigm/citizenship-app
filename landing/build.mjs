@@ -746,7 +746,9 @@ function qaPage(lang) {
 `;
 }
 
-const outDir = join(root, "app/public/landing");
+// LANDING_PUBLIC_DIR writes into a build folder instead of the committed app/public (used for non-production deploys).
+const publicDir = process.env.LANDING_PUBLIC_DIR || join(root, "app/public");
+const outDir = join(publicDir, "landing");
 mkdirSync(join(outDir, "fr"), { recursive: true });
 writeFileSync(join(outDir, "index.html"), page("en"));
 writeFileSync(join(outDir, "fr/index.html"), page("fr"));
@@ -758,8 +760,10 @@ for (const [p, html] of [...quizPages({ S, CSS, esc, leaf, appUrl, apiUrl, free,
   mkdirSync(join(outDir, p), { recursive: true });
   writeFileSync(join(outDir, p, "index.html"), html);
 }
-writeFileSync(join(root, "app/public/robots.txt"), `User-agent: *\nAllow: /\nDisallow: /purchase/\nDisallow: /auth\nSitemap: ${appUrl}/sitemap.xml\n`);
-writeFileSync(join(root, "app/public/sitemap.xml"),
+writeFileSync(join(publicDir, "robots.txt"), process.env.LANDING_NOINDEX
+  ? "User-agent: *\nDisallow: /\n" // test environments stay out of search results
+  : `User-agent: *\nAllow: /\nDisallow: /purchase/\nDisallow: /auth\nSitemap: ${appUrl}/sitemap.xml\n`);
+writeFileSync(join(publicDir, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
   [["/", "/", "/fr/"], ["/fr/", "/", "/fr/"], [S.en.qaPath, S.en.qaPath, S.fr.qaPath], [S.fr.qaPath, S.en.qaPath, S.fr.qaPath], [QUIZ.en.path, QUIZ.en.path, QUIZ.fr.path], [QUIZ.fr.path, QUIZ.en.path, QUIZ.fr.path]]
     .map(([p, en, fr]) => `  <url><loc>${appUrl}${p}</loc><xhtml:link rel="alternate" hreflang="en-CA" href="${appUrl}${en}"/><xhtml:link rel="alternate" hreflang="fr-CA" href="${appUrl}${fr}"/></url>`).join("\n") +

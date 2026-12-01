@@ -1,8 +1,38 @@
 {
   "app": "npx tsx bin/app.ts",
   "context": {
-    "bedrockModel": "ca.anthropic.claude-haiku-5-5",
-    "domain": "truenorthpass.ca",
-    "sesDkimTokens": ["dnr76fbznqrqts3x7wcvzcoml27hqzwn", "d32icntb2hradenmho52bi7enbhey43k", "zbwpbk2uojjvcdoeqcaw6zs55ejmov4n"]
+    "environments": {
+      "prod": {
+        "account": "318073674129",
+        "domain": "truenorthpass.ca",
+        "alertEmail": "dmytro.malyk@hitechparadigm.com",
+        "budgetUsd": 20,
+        "bedrockModel": "ca.anthropic.claude-haiku-5-5",
+        "mail": true,
+        "sesDkimTokens": [
+          "dnr76fbznqrqts3x7wcvzcoml27hqzwn",
+          "d32icntb2hradenmho52bi7enbhey43k",
+          "zbwpbk2uojjvcdoeqcaw6zs55ejmov4n"
+        ],
+        "delegations": {
+          "dev": [
+            "ns-1336.awsdns-39.org",
+            "ns-153.awsdns-19.com",
+            "ns-1923.awsdns-48.co.uk",
+            "ns-987.awsdns-59.net"
+          ]
+        }
+      },
+      "dev": {
+        "account": "188951391682",
+        "domain": "dev.truenorthpass.ca",
+        "createZone": true,
+        "alertEmail": "dmytro.malyk@hitechparadigm.com",
+        "budgetUsd": 10,
+        "bedrockModel": "ca.anthropic.claude-haiku-5-5",
+        "disposable": true,
+        "noindex": true
+      }
+    }
   }
 }

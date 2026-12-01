@@ -1,7 +1,7 @@
 # Operations runbook
 
-AWS account: `citizenship-prod` (in your AWS Organization), region `ca-central-1`. Profile: `citizenship-prod` (IAM Identity Center).
-Outputs of the last deploy are written to `cdk-outputs.json` (not committed).
+Two AWS accounts, region `ca-central-1`: `citizenship-dev` and `citizenship-prod` (profiles of the same names, one IAM Identity
+Center sign-in). See `docs/environments.md`. Deploy outputs are written to `cdk-outputs.<env>.json` (not committed).
 
 ## Everyday deploys
 
@@ -10,11 +10,11 @@ aws sso login --profile citizenship-prod          # when the session has expired
 git pull
 
 # Backend / infrastructure (only when backend/ or infra/ changed)
-cd infra && npm run diff                           # review the change set
-npm run deploy                                     # CDK asks for approval — never auto-approve
-
-# Website + web app + admin (any change to app/, landing/, admin/)
-cd .. && node scripts/deploy-frontends.mjs --profile citizenship-prod
+cd infra && npm run diff:dev && npm run deploy:dev   # dev first; CDK asks for approval — never auto-approve
+cd .. && node scripts/deploy-frontends.mjs --env dev   # website + web app + admin, check https://dev.truenorthpass.ca
+cd infra && npm run diff:prod                          # review the production change set
+npm run deploy:prod
+cd .. && node scripts/deploy-frontends.mjs --env prod
 ```
 
 `deploy-frontends.mjs` builds the website (`landing/build.mjs` with the real URLs), exports the web app

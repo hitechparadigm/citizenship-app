@@ -9,7 +9,7 @@ web-build/
 !.env.example
 admin/config.js
 cdk.out/
-cdk-outputs.json
+cdk-outputs*.json
 ios/
 android/
 .DS_Store

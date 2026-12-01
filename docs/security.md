@@ -39,4 +39,4 @@ CloudFront caches public static files at edge locations worldwide; it does not s
 ## Agent rules
 - Don't log tokens, emails with secrets, or webhook bodies containing personal data beyond what's needed.
 - Don't weaken a control above without a decision record in `docs/decisions/`.
-- Don't commit `admin/config.js`, `cdk-outputs.json`, `.env*` or any key.
+- Don't commit `admin/config.js`, `cdk-outputs*.json`, `.env*` or any key.

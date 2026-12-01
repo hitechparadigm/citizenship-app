@@ -74,12 +74,11 @@ Without `app/.env` the app runs in **demo mode** (offline, bundled free tests, n
 
 ## Deploy from scratch
 
-1. **AWS account.** In AWS Organizations create an account `citizenship-prod`, give yourself AdministratorAccess through
-   IAM Identity Center, then on your computer run `aws configure sso` (profile `citizenship-prod`) and bootstrap CDK once:
-   `npx cdk bootstrap aws://<ACCOUNT_ID>/ca-central-1 --profile citizenship-prod`.
-2. **Backend:** `cd infra && npm install && AWS_PROFILE=citizenship-prod npm run deploy` (writes `../cdk-outputs.json`).
-3. **Frontends:** `cd app && npm install && cd .. && node scripts/deploy-frontends.mjs --profile citizenship-prod`.
-4. **Admin:** `node scripts/make-admin.mjs you@example.com --profile citizenship-prod`. Sign in at the admin URL, set a
+1. **AWS accounts.** Dev and prod are separate accounts (`citizenship-dev`, `citizenship-prod`); settings for each are in
+   `infra/cdk.json` → `environments`. Steps for a new environment: [`docs/environments.md`](docs/environments.md).
+2. **Backend:** `cd infra && npm install && npm run deploy:prod` (writes `../cdk-outputs.prod.json`). Dev: `deploy:dev`.
+3. **Frontends:** `cd app && npm install && cd .. && node scripts/deploy-frontends.mjs --env prod`.
+4. **Admin:** `node scripts/make-admin.mjs you@example.com --env prod`. Sign in at the admin URL, set a
    12+ character password and scan the QR code with an authenticator app (sessions last 12 hours).
 5. **Content:** Admin → **Import** `content/dist/seed.json` → **Publish content**.
 6. **Payments, sign-in providers, domain:** see the sections below.
@@ -111,7 +110,7 @@ once; up to 3 devices (unused 30 days → dropped); 8+ new devices or 6+ removal
 
 The coach and Admin's "✨ Write with AI" use **Claude Haiku 5.5** on Amazon Bedrock. In the Bedrock console
 (ca-central-1) → Model catalog → Claude Haiku 5.5, request access and copy the inference profile ID, then deploy with
-`npm run deploy -- -c bedrockModel=<id>`. "Not available" / `AccessDeniedException` means model access isn't granted yet.
+`npm run deploy:prod -- -c bedrockModel=<id>` (or set `bedrockModel` in `infra/cdk.json`). "Not available" / `AccessDeniedException` means model access isn't granted yet.
 Limits: free accounts 3 questions total, Premium 50 a day. Read errors:
 
 ```bash

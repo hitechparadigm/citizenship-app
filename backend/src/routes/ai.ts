@@ -1,7 +1,7 @@
 // Admin helper: draft promo / pricing copy in English and French with Amazon Bedrock.
 // BEDROCK_MODEL_ID = the *inference profile ID* of the model (e.g. Claude Haiku 5.5, cross-region inference),
 // copied from Bedrock console → Model catalog → model → "Inference profile ID". Set at deploy:
-//   npm run deploy -- -c bedrockModel=<inference-profile-id>
+//   npm run deploy:prod -- -c bedrockModel=<inference-profile-id>
 // Only the admin's brief and prices are sent — no user data. Cost: a fraction of a cent per draft.
 import { BedrockRuntimeClient, ConverseCommand } from "@aws-sdk/client-bedrock-runtime";
 import { Event, HttpError, body, json } from "../lib/http";

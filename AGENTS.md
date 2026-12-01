@@ -40,9 +40,11 @@ python3 landing/og.py && python3 landing/og-quiz.py   # share images (needs Chro
 cd app && npx tsc --noEmit
 cd backend && npx tsc --noEmit
 
-# Deploy (needs an AWS SSO session: aws sso login --profile citizenship-prod)
-cd infra && npm run deploy                                  # backend + infra; CDK asks for approval
-node scripts/deploy-frontends.mjs --profile citizenship-prod # web app + website + admin
+# Deploy: dev first, then prod (separate AWS accounts; see docs/environments.md). Needs: aws sso login --profile citizenship-prod
+cd infra && npm run diff:dev && npm run deploy:dev           # backend + infra; CDK asks for approval
+node scripts/deploy-frontends.mjs --env dev                 # web app + website + admin
+cd infra && npm run diff:prod && npm run deploy:prod         # a human reviews the prod diff
+node scripts/deploy-frontends.mjs --env prod
 ```
 
 There is no automated test suite yet. Verify changes by type-checking, rebuilding, and (for the website) rendering
@@ -74,6 +76,7 @@ pages in a headless browser at 390 px and 1280 px widths.
 | Understand the system | `docs/architecture.md` |
 | Database records / keys | `docs/data-model.md` |
 | API routes and auth | `docs/api.md` |
+| Dev vs prod, accounts, domains | `docs/environments.md` |
 | Deploy, admin tasks, incidents | `docs/operations.md` |
 | Security and privacy claims | `docs/security.md` |
 | Why things are the way they are | `docs/decisions/` |

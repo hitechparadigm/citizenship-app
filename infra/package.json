@@ -2,9 +2,13 @@
   "name": "citizenship-infra",
   "private": true,
   "scripts": {
-    "synth": "cdk synth",
-    "deploy": "cdk deploy --all --outputs-file ../cdk-outputs.json",
-    "diff": "cdk diff"
+    "synth:dev": "cdk synth -c env=dev --profile citizenship-dev",
+    "synth:prod": "cdk synth -c env=prod --profile citizenship-prod",
+    "diff:dev": "cdk diff -c env=dev --profile citizenship-dev",
+    "diff:prod": "cdk diff -c env=prod --profile citizenship-prod",
+    "deploy:dev": "cdk deploy --all -c env=dev --profile citizenship-dev --outputs-file ../cdk-outputs.dev.json",
+    "deploy:prod": "cdk deploy --all -c env=prod --profile citizenship-prod --outputs-file ../cdk-outputs.prod.json",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "aws-cdk-lib": "^2.170.0",
