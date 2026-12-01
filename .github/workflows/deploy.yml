@@ -34,6 +34,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # full history: the summary lists commits since the previous deploy
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc # same major as the Lambda runtime (infra/lib/stack.ts)
@@ -49,6 +51,9 @@ jobs:
         with:
           role-to-assume: arn:aws:iam::${{ env.DEV_ACCOUNT }}:role/citizenship-github-deploy
           aws-region: ${{ env.AWS_REGION }}
+      - name: Previous version
+        id: prev
+        run: echo "sha=$(curl -s -m 15 https://dev.truenorthpass.ca/version.json | sed -n 's/.*"sha":"\([0-9a-f]*\)".*/\1/p')" >> "$GITHUB_OUTPUT"
       # Dev deploys without a prompt: the gate for dev is the checks above (docs/decisions/0007).
       - name: Infrastructure and API
         working-directory: infra
@@ -61,7 +66,12 @@ jobs:
       - name: Publish content
         run: node scripts/publish-content.mjs --env dev
       - name: Smoke test
-        run: sh scripts/smoke.sh https://dev.truenorthpass.ca https://api.dev.truenorthpass.ca
+        run: |
+          set -o pipefail
+          sh scripts/smoke.sh https://dev.truenorthpass.ca https://api.dev.truenorthpass.ca | tee smoke.log
+      - name: Deployment summary
+        if: always()
+        run: node scripts/deploy-summary.mjs --env dev --previous "${{ steps.prev.outputs.sha }}" --smoke smoke.log --status "${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
 
   prod-plan:
     name: Prod change set

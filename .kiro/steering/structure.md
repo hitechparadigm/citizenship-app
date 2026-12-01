@@ -56,6 +56,7 @@ scripts/
   publish-content.mjs        Import + publish content/dist/seed.json in an environment
   make-admin.mjs             Invite an admin (--env)
   smoke.sh                   Post-deploy checks
+  deploy-summary.mjs         What a deploy changed, links, smoke result (run summary, prod release notes)
   deploy-status.sh           Is a deploy running or failed (from AWS)
   push-guard.sh              Refuses a push while the previous run is deploying (pre-push hook)
   log-retention-sweep.sh     30-day retention for any log group without one

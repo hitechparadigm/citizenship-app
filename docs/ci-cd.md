@@ -24,6 +24,11 @@ Git hooks (`.githooks/`): **pre-commit** runs `scripts/secret-scan.sh --staged`;
 tests, `scripts/check-docs.mjs --push`, then `scripts/push-guard.sh`. Kiro agents also run `scripts/agent-checks.sh`
 when they end a turn. Watch runs with `gh run list` / `gh run watch <id>` / `gh run view <id> --log-failed`.
 
+**After each deploy** the run's summary page shows what went out: commits and areas changed since the previous deploy of
+that environment (from its `/version.json`), links to the site, admin and API, and the smoke test result
+(`scripts/deploy-summary.mjs`). Each successful production deploy also creates a GitHub Release
+(`prod-YYYY-MM-DD-HHMM-<sha>`) with the same notes: the history of what was live when, and the commit to roll back to.
+
 `scripts/smoke.sh <web> <api>` checks the website, free content, pricing API, that `/me` needs sign-in, and that an
 unsigned Stripe webhook is rejected.
 

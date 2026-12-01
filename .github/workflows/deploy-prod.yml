@@ -29,9 +29,11 @@ jobs:
       url: https://truenorthpass.ca
     permissions:
       id-token: write
-      contents: read
+      contents: write # create the release record after a successful deploy
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # full history: the summary lists commits since the previous deploy
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc # same major as the Lambda runtime (infra/lib/stack.ts)
@@ -47,6 +49,9 @@ jobs:
         with:
           role-to-assume: arn:aws:iam::${{ env.PROD_ACCOUNT }}:role/citizenship-github-deploy
           aws-region: ${{ env.AWS_REGION }}
+      - name: Previous version
+        id: prev
+        run: echo "sha=$(curl -s -m 15 https://truenorthpass.ca/version.json | sed -n 's/.*"sha":"\([0-9a-f]*\)".*/\1/p')" >> "$GITHUB_OUTPUT"
       # A person started this run after reading the change set from the Deploy run (docs/decisions/0007).
       - name: Infrastructure and API
         working-directory: infra
@@ -56,4 +61,19 @@ jobs:
       - name: Log retention sweep
         run: sh scripts/log-retention-sweep.sh
       - name: Smoke test
-        run: sh scripts/smoke.sh https://truenorthpass.ca https://api.truenorthpass.ca
+        run: |
+          set -o pipefail
+          sh scripts/smoke.sh https://truenorthpass.ca https://api.truenorthpass.ca | tee smoke.log
+      - name: Deployment summary
+        if: always()
+        run: |
+          node scripts/deploy-summary.mjs --env prod --previous "${{ steps.prev.outputs.sha }}" --smoke smoke.log --status "${{ job.status }}" > summary.md
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      # One release per production deploy: what went live and when, and the commit to roll back to.
+      - name: Release record
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="prod-$(date -u +%Y-%m-%d-%H%M)-${GITHUB_SHA::7}"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Production $(date -u '+%Y-%m-%d %H:%M UTC') · ${GITHUB_SHA::7}" --notes-file summary.md --latest
