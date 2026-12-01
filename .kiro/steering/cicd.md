@@ -13,9 +13,12 @@ fileMatchPattern: [".github/workflows/**", "infra/**", "scripts/deploy*", "scrip
 - Batch commits: push once, when the work is ready, not after every commit. Each push is a full deploy.
 - After a push, watch it the same way until dev is `OK`, then run `sh scripts/smoke.sh https://dev.truenorthpass.ca https://api.dev.truenorthpass.ca`.
 - Production deploys only through Actions → **Deploy prod** (a person starts it). Never `npm run deploy:prod` unless the owner asks.
-- GitHub run logs are not readable from here (private repo, no GitHub CLI). Diagnose from AWS instead:
-  CloudTrail `lookup-events` in the target account (filter on `errorCode`, `AssumeRoleWithWebIdentity`), then
-  CloudFormation `describe-stack-events` for `*_FAILED`.
+- Watch runs with the GitHub CLI: `gh run list --limit 5`, `gh run watch <id> --exit-status`,
+  `gh run view <id> --log-failed`. Start production with `gh workflow run "Deploy prod" -f confirm=deploy` only when
+  the owner asks. For AWS-side failures also check CloudTrail (`errorCode`) and CloudFormation `*_FAILED` events.
+- CI runs Node from `.nvmrc` (same major as the Lambda runtime); a local Node may be newer. Write scripts and test
+  commands that work on that version (e.g. `node --test dir/*.test.mjs`, not a bare directory).
+- Actions are pinned to a commit SHA with the version in a comment. Update them deliberately, never to `@main`.
 - Always pass the profile explicitly (`--profile citizenship-dev|prod`). Never `export AWS_PROFILE`: the shell keeps it,
   and later commands silently hit the wrong account.
 - GitHub's OIDC `sub` can use immutable IDs (`repo:owner@<id>/name@<id>:environment:<env>`); the roles in

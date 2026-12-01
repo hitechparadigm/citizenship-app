@@ -17,7 +17,7 @@ has '^app/(app|src)/' && tsc app
 if has '^backend/'; then (cd backend && npm test --silent) >"$log" 2>&1 || problems="$problems
 - backend unit tests failed:
 $(grep -E '^not ok|✖|AssertionError|expected|actual' "$log" | head -10)"; fi
-if has '^(content/|app/src/data/)'; then node --test content/test/ >"$log" 2>&1 || problems="$problems
+if has '^(content/|app/src/data/)'; then node --test content/test/*.test.mjs >"$log" 2>&1 || problems="$problems
 - content tests failed:
 $(grep -E '✖|AssertionError|message' "$log" | head -10)"; fi
 

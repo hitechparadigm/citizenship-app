@@ -50,7 +50,7 @@ cd infra && npm run diff:prod && npm run deploy:prod         # a human reviews t
 node scripts/deploy-frontends.mjs --env prod
 ```
 
-Tests: `cd backend && npm test` (pricing rules, Stripe webhook signatures) and `node --test content/test/` (content
+Tests: `cd backend && npm test` (pricing rules, Stripe webhook signatures) and `node --test content/test/*.test.mjs` (content
 structure, bilingual fields, free tier = Chapter 1 only). They run in CI, before every push to `main`, and in the agent
 checks. Add a test with every change to pricing, entitlements, payments or the free tier. Also verify by
 type-checking, rebuilding, and (for the website) rendering pages in a headless browser at 390 px and 1280 px widths. `sh scripts/agent-checks.sh` runs the type checks and

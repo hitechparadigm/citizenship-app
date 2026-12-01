@@ -3,8 +3,8 @@
 while read -r local_ref local_sha remote_ref remote_sha; do
   if [ "$remote_ref" = "refs/heads/main" ]; then
     # Fast unit tests first (under 5 s): a failing commit never starts a deploy.
-    (cd backend && npm test --silent >/dev/null 2>&1) && node --test content/test/ >/dev/null 2>&1 \
-      || { echo "pre-push: unit tests fail. Run: (cd backend && npm test) && node --test content/test/"; exit 1; }
+    (cd backend && npm test --silent >/dev/null 2>&1) && node --test content/test/*.test.mjs >/dev/null 2>&1 \
+      || { echo "pre-push: unit tests fail. Run: (cd backend && npm test) && node --test content/test/*.test.mjs"; exit 1; }
     exec sh scripts/push-guard.sh
   fi
 done

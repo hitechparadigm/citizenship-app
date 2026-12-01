@@ -31,10 +31,10 @@ jobs:
       id-token: write
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version-file: .nvmrc # same major as the Lambda runtime (infra/lib/stack.ts)
           cache: npm
           cache-dependency-path: |
             infra/package-lock.json
@@ -43,7 +43,7 @@ jobs:
         working-directory: infra
       - run: npm ci
         working-directory: app
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: arn:aws:iam::${{ env.PROD_ACCOUNT }}:role/citizenship-github-deploy
           aws-region: ${{ env.AWS_REGION }}
