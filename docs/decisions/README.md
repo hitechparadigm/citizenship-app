@@ -8,5 +8,6 @@ Short records of decisions that shape the code. Add a new numbered file when a d
 - [0004](0004-data-in-canada-no-trackers.md) — Data in Canada, no trackers, no third parties on the website
 - [0005](0005-static-website-generator.md) — A Node script generates the website
 - [0006](0006-separate-admin-pool.md) — A separate Cognito pool for admins with required TOTP
+- [0007](0007-separate-accounts-and-gated-pipeline.md) — Dev and prod accounts; GitHub Actions deploys, a person approves prod
 
 Template: `# ADR NNNN: Title` → Status → Context → Decision → Consequences.

@@ -1,0 +1,123 @@
+# Every push to main: checks → deploy dev → smoke test → show the prod change set → wait for approval → deploy prod.
+# AWS access is by OIDC (no stored keys): roles from infra/lib/ci.ts, one per account. See docs/ci-cd.md.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy # one deploy at a time; never cancel one halfway
+  cancel-in-progress: false
+env:
+  DEV_ACCOUNT: "188951391682"
+  PROD_ACCOUNT: "318073674129"
+  AWS_REGION: ca-central-1
+  AWS_PAGER: ""
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  dev:
+    name: Deploy dev
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: dev
+      url: https://dev.truenorthpass.ca
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            infra/package-lock.json
+            app/package-lock.json
+      - run: npm ci
+        working-directory: infra
+      - run: npm ci
+        working-directory: app
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ env.DEV_ACCOUNT }}:role/citizenship-github-deploy
+          aws-region: ${{ env.AWS_REGION }}
+      # Dev deploys without a prompt: the gate for dev is the checks above (docs/decisions/0007).
+      - name: Infrastructure and API
+        working-directory: infra
+        run: npx cdk deploy --all -c env=dev --require-approval never --outputs-file ../cdk-outputs.dev.json
+      - name: Website, web app and admin
+        run: node scripts/deploy-frontends.mjs --env dev
+      - name: Smoke test
+        run: sh scripts/smoke.sh https://dev.truenorthpass.ca https://api.dev.truenorthpass.ca
+
+  prod-plan:
+    name: Prod change set
+    needs: dev
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production-plan # read-only role, no approval needed
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: infra/package-lock.json
+      - run: npm ci
+        working-directory: infra
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ env.PROD_ACCOUNT }}:role/citizenship-github-plan
+          aws-region: ${{ env.AWS_REGION }}
+      - name: cdk diff (shown in the run summary)
+        working-directory: infra
+        run: |
+          npx cdk diff -c env=prod --method=template --no-color 2>&1 | tee /tmp/diff.txt
+          { echo "### Production change set"; echo '```'; sed -n '/^Stack /,$p' /tmp/diff.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  prod:
+    name: Deploy prod
+    needs: prod-plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: production # required reviewer: the run waits here until a person approves
+      url: https://truenorthpass.ca
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            infra/package-lock.json
+            app/package-lock.json
+      - run: npm ci
+        working-directory: infra
+      - run: npm ci
+        working-directory: app
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ env.PROD_ACCOUNT }}:role/citizenship-github-deploy
+          aws-region: ${{ env.AWS_REGION }}
+      # A person approved this job in GitHub after reading the change set from prod-plan (docs/decisions/0007).
+      - name: Infrastructure and API
+        working-directory: infra
+        run: npx cdk deploy --all -c env=prod --require-approval never --outputs-file ../cdk-outputs.prod.json
+      - name: Website, web app and admin
+        run: node scripts/deploy-frontends.mjs --env prod
+      - name: Smoke test
+        run: sh scripts/smoke.sh https://truenorthpass.ca https://api.truenorthpass.ca

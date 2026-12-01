@@ -7,6 +7,7 @@ import * as route53 from "aws-cdk-lib/aws-route53";
 import { CitizenshipStack } from "../lib/stack";
 import { CertStack } from "../lib/certs";
 import { loadEnv } from "../lib/config";
+import { CiStack } from "../lib/ci";
 
 const app = new cdk.App();
 const { name, cfg } = loadEnv(app.node);
@@ -30,7 +31,11 @@ if (cfg.createZone) {
   new cdk.CfnOutput(zoneStack, "NameServers", { value: cdk.Fn.join(",", zone.hostedZoneNameServers!) });
 }
 
-if (!ctx("zoneOnly")) {
+// GitHub Actions deploy role (OIDC). Deployed by a person, once per account: npm run ci:<env>.
+if (ctx("ciOnly")) {
+  new CiStack(app, "CitizenshipCi", { env: { account, region: "ca-central-1" }, repo: "hitechparadigm/citizenship-app",
+    githubEnvironment: name === "prod" ? "production" : name, planEnvironment: name === "prod" ? "production-plan" : undefined });
+} else if (!ctx("zoneOnly")) {
   const certs = new CertStack(app, "CitizenshipCerts", { env: { account, region: "us-east-1" }, crossRegionReferences: true, domain: cfg.domain });
   new CitizenshipStack(app, "CitizenshipApp", {
     env: { account, region: "ca-central-1" },

@@ -61,7 +61,9 @@ generated-file checks for whatever changed; Kiro runs it automatically before en
    website, card numbers never seen. Don't add analytics, ad tags, external fonts/CDNs or anything that breaks these.
    See `docs/security.md`.
 4. **Secrets never in the repo or in chat.** Keys live in AWS Secrets Manager (`PaymentSecrets`, `citizenship/social`).
-5. **Never bypass deploy approval.** Do not pass `--require-approval never` to CDK. Show the `cdk diff` and let a human approve.
+5. **Never bypass deploy approval.** Locally, never pass `--require-approval never` to CDK: show the `cdk diff` and let a
+   human approve. Production deploys normally go through GitHub Actions, where a reviewer approves after the diff
+   (`docs/ci-cd.md`, ADR 0007).
 6. **Server is the source of truth** for price, discounts, Premium status, trial and device limits. The app only displays them.
 7. **Keep claims honest in copy:** no "#1", no pass-rate or user-count numbers unless measured and sourced.
 8. **Accessibility:** text ≥ 16 px on phones, focus visible, touch targets ≥ 44 px, works at 200% zoom, respects
@@ -78,6 +80,7 @@ generated-file checks for whatever changed; Kiro runs it automatically before en
 | Database records / keys | `docs/data-model.md` |
 | API routes and auth | `docs/api.md` |
 | Dev vs prod, accounts, domains | `docs/environments.md` |
+| CI/CD pipeline | `docs/ci-cd.md` |
 | Deploy, admin tasks, incidents | `docs/operations.md` |
 | Security and privacy claims | `docs/security.md` |
 | Why things are the way they are | `docs/decisions/` |

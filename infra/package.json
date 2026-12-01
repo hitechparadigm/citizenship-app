@@ -8,7 +8,9 @@
     "diff:prod": "cdk diff -c env=prod --profile citizenship-prod",
     "deploy:dev": "cdk deploy --all -c env=dev --profile citizenship-dev --outputs-file ../cdk-outputs.dev.json",
     "deploy:prod": "cdk deploy --all -c env=prod --profile citizenship-prod --outputs-file ../cdk-outputs.prod.json",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "ci:dev": "cdk deploy CitizenshipCi -c env=dev -c ciOnly=true --profile citizenship-dev",
+    "ci:prod": "cdk deploy CitizenshipCi -c env=prod -c ciOnly=true --profile citizenship-prod"
   },
   "dependencies": {
     "aws-cdk-lib": "^2.170.0",

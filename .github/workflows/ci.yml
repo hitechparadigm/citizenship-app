@@ -1,0 +1,65 @@
+# Checks on every pull request and push. No AWS access. Also called by deploy.yml before anything deploys.
+name: CI
+on:
+  pull_request:
+  push:
+    branches-ignore: [main] # main runs these checks inside deploy.yml
+  workflow_call:
+permissions:
+  contents: read
+
+jobs:
+  typecheck:
+    name: Type check (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [app, backend, infra]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.project }}/package-lock.json
+      - run: npm ci
+        working-directory: ${{ matrix.project }}
+      - run: npx tsc --noEmit
+        working-directory: ${{ matrix.project }}
+
+  generated-files:
+    name: Generated files are up to date
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node content/build.mjs
+      - run: node landing/build.mjs https://truenorthpass.ca https://api.truenorthpass.ca
+      # The bundle's "version" timestamp changes on every build; everything else must match what is committed.
+      - name: Compare with the committed files (AGENTS.md rule 9)
+        run: |
+          if ! git diff --exit-code -I '"version": ' -- content/dist app/src/data app/public; then
+            echo "::error::Generated files are stale. Run node content/build.mjs and node landing/build.mjs, then commit the output."
+            exit 1
+          fi
+
+  web-build:
+    name: Web build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+        working-directory: app
+      - run: npx expo export --platform web --output-dir /tmp/web
+        working-directory: app

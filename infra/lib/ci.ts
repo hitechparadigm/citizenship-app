@@ -1,0 +1,56 @@
+import * as cdk from "aws-cdk-lib";
+import { Construct } from "constructs";
+import * as iam from "aws-cdk-lib/aws-iam";
+
+/** Lets GitHub Actions deploy this environment with short-lived credentials (OIDC). No AWS keys are stored in GitHub.
+ *  The role can only be assumed by jobs of this repository that run in the matching GitHub environment, and it can only:
+ *  assume the CDK bootstrap roles (CloudFormation does the actual changes), upload the website and admin files, invalidate
+ *  CloudFront, and read stack outputs. Deployed by a person, once per account: npm run ci:<env> (see docs/ci-cd.md). */
+export class CiStack extends cdk.Stack {
+  constructor(scope: Construct, id: string, props: cdk.StackProps & { repo: string; githubEnvironment: string; planEnvironment?: string }) {
+    super(scope, id, props);
+    const provider = new iam.OpenIdConnectProvider(this, "GitHub", {
+      url: "https://token.actions.githubusercontent.com",
+      clientIds: ["sts.amazonaws.com"],
+    });
+    const role = new iam.Role(this, "DeployRole", {
+      roleName: "citizenship-github-deploy",
+      description: `GitHub Actions deploys from ${props.repo} (environment ${props.githubEnvironment})`,
+      maxSessionDuration: cdk.Duration.hours(1),
+      assumedBy: new iam.WebIdentityPrincipal(provider.openIdConnectProviderArn, {
+        StringEquals: {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+          "token.actions.githubusercontent.com:sub": `repo:${props.repo}:environment:${props.githubEnvironment}`,
+        },
+      }),
+    });
+    const a = this.account;
+    role.addToPolicy(new iam.PolicyStatement({ sid: "CdkBootstrapRoles", actions: ["sts:AssumeRole"], resources: [`arn:aws:iam::${a}:role/cdk-hnb659fds-*`] }));
+    role.addToPolicy(new iam.PolicyStatement({
+      sid: "SiteBuckets",
+      actions: ["s3:ListBucket", "s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      resources: ["citizenshipapp-webbucket*", "citizenshipapp-adminbucket*"].flatMap((b) => [`arn:aws:s3:::${b}`, `arn:aws:s3:::${b}/*`]),
+    }));
+    role.addToPolicy(new iam.PolicyStatement({ sid: "Invalidate", actions: ["cloudfront:CreateInvalidation"], resources: [`arn:aws:cloudfront::${a}:distribution/*`] }));
+    role.addToPolicy(new iam.PolicyStatement({ sid: "ReadStacks", actions: ["cloudformation:DescribeStacks"], resources: [`arn:aws:cloudformation:*:${a}:stack/Citizenship*/*`] }));
+    new cdk.CfnOutput(this, "DeployRoleArn", { value: role.roleArn });
+    // Production only: a read-only role for `cdk diff`, so the change set is on screen before anyone approves the deploy.
+    if (props.planEnvironment) {
+      const plan = new iam.Role(this, "PlanRole", {
+        roleName: "citizenship-github-plan",
+        description: `GitHub Actions cdk diff from ${props.repo} (environment ${props.planEnvironment}), read-only`,
+        maxSessionDuration: cdk.Duration.hours(1),
+        assumedBy: new iam.WebIdentityPrincipal(provider.openIdConnectProviderArn, {
+          StringEquals: {
+            "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+            "token.actions.githubusercontent.com:sub": `repo:${props.repo}:environment:${props.planEnvironment}`,
+          },
+        }),
+      });
+      // The bootstrap lookup role is read-only (ReadOnlyAccess with secrets denied); CDK uses it for lookups and diffs.
+      plan.addToPolicy(new iam.PolicyStatement({ sid: "CdkLookupRole", actions: ["sts:AssumeRole"], resources: [`arn:aws:iam::${a}:role/cdk-hnb659fds-lookup-role-*`] }));
+      plan.addToPolicy(new iam.PolicyStatement({ sid: "ReadStacks", actions: ["cloudformation:DescribeStacks", "cloudformation:GetTemplate"], resources: [`arn:aws:cloudformation:*:${a}:stack/Citizenship*/*`] }));
+      new cdk.CfnOutput(this, "PlanRoleArn", { value: plan.roleArn });
+    }
+  }
+}
