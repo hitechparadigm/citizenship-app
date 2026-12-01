@@ -40,3 +40,26 @@ CloudFront caches public static files at edge locations worldwide; it does not s
 - Don't log tokens, emails with secrets, or webhook bodies containing personal data beyond what's needed.
 - Don't weaken a control above without a decision record in `docs/decisions/`.
 - Don't commit `admin/config.js`, `cdk-outputs*.json`, `.env*` or any key.
+
+## Automated security checks
+
+| When | Check | Blocks on |
+|---|---|---|
+| Every commit (`.githooks/pre-commit`) | `scripts/secret-scan.sh --staged`: Stripe, Anthropic, AWS, GitHub, Slack, RevenueCat keys, private keys, JWTs | Any match (prints file:line, never the value) |
+| Agent turn end (Kiro Stop hook) | Same scan on uncommitted changes, plus type checks and tests | Any failure |
+| Every push to `main` (`.githooks/pre-push`) | Unit tests, then the deploy guard | Failing tests, a deploy in progress |
+| CI (`ci.yml` → Security checks) | gitleaks over the whole git history | Any finding |
+| | `npm audit`: backend and infra at high, app at critical | Findings at that level |
+| | cdk-nag AWS Solutions rules on dev and prod | Any finding not fixed or justified in `infra/lib/nag.ts` |
+| Each account (`CitizenshipBaseline` stack) | IAM Access Analyzer, GuardDuty | Findings appear in the console |
+
+Enable the git hooks once per clone: `git config core.hooksPath .githooks`. Never bypass them with `--no-verify`.
+Run the infrastructure rules locally: `cd infra && npm run nag`.
+
+**Accepted for now:** 5 high npm findings in the app, all in Expo SDK 54 tooling or `expo-router`'s URL parsing
+(denial of service on the client); fixed by the Expo SDK upgrade on the roadmap. Each accepted cdk-nag rule has its
+reason in `infra/lib/nag.ts`.
+
+**Owner actions (management account):** enable IAM centralized root access so member accounts have no root login;
+an organization CloudTrail trail to S3; Security Hub when the budget allows; rotate third-party keys by hand in each
+provider's dashboard (Stripe, PayPal, RevenueCat, Anthropic) at least yearly or when someone leaves.

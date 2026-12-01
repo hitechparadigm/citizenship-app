@@ -8,6 +8,9 @@ import { CitizenshipStack } from "../lib/stack";
 import { CertStack } from "../lib/certs";
 import { loadEnv } from "../lib/config";
 import { CiStack } from "../lib/ci";
+import { BaselineStack } from "../lib/baseline";
+import { AwsSolutionsChecks } from "cdk-nag";
+import { applyNagSuppressions } from "../lib/nag";
 
 const app = new cdk.App();
 const { name, cfg } = loadEnv(app.node);
@@ -21,6 +24,8 @@ if (account !== cfg.account) {
 cdk.Tags.of(app).add("Project", "citizenship");
 cdk.Tags.of(app).add("Environment", name);
 const ctx = (k: string) => app.node.tryGetContext(k);
+// AWS Solutions security rules (cdk-nag). Every finding must be fixed or suppressed with a reason (lib/nag.ts).
+if (ctx("nag")) cdk.Aspects.of(app).add(new AwsSolutionsChecks({ verbose: true }));
 
 // A delegated subdomain (dev.truenorthpass.ca) gets its own hosted zone in its own account. It has to exist, and be
 // delegated from the parent zone, before certificates can be validated. First run: -c zoneOnly=true.
@@ -36,6 +41,7 @@ if (ctx("ciOnly")) {
   new CiStack(app, "CitizenshipCi", { env: { account, region: "ca-central-1" }, repo: "hitechparadigm/citizenship-app", repoIds: "hitechparadigm@28654806/citizenship-app@1467845302",
     githubEnvironment: name === "prod" ? "production" : name, planEnvironment: name === "prod" ? "production-plan" : undefined, publishContent: name === "dev" });
 } else if (!ctx("zoneOnly")) {
+  new BaselineStack(app, "CitizenshipBaseline", { env: { account, region: "ca-central-1" }, envName: name });
   const certs = new CertStack(app, "CitizenshipCerts", { env: { account, region: "us-east-1" }, crossRegionReferences: true, domain: cfg.domain });
   new CitizenshipStack(app, "CitizenshipApp", {
     env: { account, region: "ca-central-1" },
@@ -48,3 +54,5 @@ if (ctx("ciOnly")) {
     priceCurrency: "CAD",
   });
 }
+
+if (ctx("nag")) applyNagSuppressions(app);

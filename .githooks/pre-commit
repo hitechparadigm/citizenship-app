@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks commits that contain something that looks like a secret (scripts/secret-scan.sh). Never bypass with --no-verify.
+exec sh scripts/secret-scan.sh --staged

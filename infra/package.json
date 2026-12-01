@@ -14,17 +14,19 @@
     "preci:dev": "sh ../scripts/deploy-status.sh dev >/dev/null || (echo 'A dev deploy is running or failed: sh scripts/deploy-status.sh dev' && exit 1)",
     "ci:dev": "cdk deploy CitizenshipCi -c env=dev -c ciOnly=true --profile citizenship-dev",
     "preci:prod": "sh ../scripts/deploy-status.sh prod >/dev/null || (echo 'A prod deploy is running or failed: sh scripts/deploy-status.sh prod' && exit 1)",
-    "ci:prod": "cdk deploy CitizenshipCi -c env=prod -c ciOnly=true --profile citizenship-prod"
+    "ci:prod": "cdk deploy CitizenshipCi -c env=prod -c ciOnly=true --profile citizenship-prod",
+    "nag": "cdk synth -c env=prod -c nag=true --profile citizenship-prod -q --output /tmp/cdk-nag-prod && cdk synth -c env=dev -c nag=true --profile citizenship-dev -q --output /tmp/cdk-nag-dev"
   },
   "dependencies": {
     "aws-cdk-lib": "^2.170.0",
     "constructs": "^10.4.0"
   },
   "devDependencies": {
+    "@types/node": "^22.10.0",
     "aws-cdk": "^2.170.0",
+    "cdk-nag": "^2.38.2",
     "esbuild": "^0.24.0",
     "tsx": "^4.19.0",
-    "typescript": "^5.7.0",
-    "@types/node": "^22.10.0"
+    "typescript": "^5.7.0"
   }
 }

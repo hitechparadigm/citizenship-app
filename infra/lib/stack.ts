@@ -221,7 +221,7 @@ export class CitizenshipStack extends cdk.Stack {
     // One account per email: Google/Facebook sign-ins are linked to the email user (see backend/src/triggers/preSignUp.ts).
     const preSignUp = new nodejs.NodejsFunction(this, "PreSignUp", {
       entry: path.join(__dirname, "../lambda/preSignUp.ts"),
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       architecture: lambda.Architecture.ARM_64,
       timeout: cdk.Duration.seconds(5),
       logGroup: new logs.LogGroup(this, "PreSignUpLogs", { retention: logs.RetentionDays.ONE_MONTH, removalPolicy: cdk.RemovalPolicy.DESTROY }),
@@ -312,7 +312,7 @@ export class CitizenshipStack extends cdk.Stack {
     // ── API ────────────────────────────────────────────────
     const fn = new nodejs.NodejsFunction(this, "Api", {
       entry: path.join(__dirname, "../lambda/api.ts"),
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       architecture: lambda.Architecture.ARM_64,
       memorySize: 512,
       timeout: cdk.Duration.seconds(20),
@@ -335,10 +335,16 @@ export class CitizenshipStack extends cdk.Stack {
     secret.grantRead(fn);
     userPool.grant(fn, "cognito-idp:AdminDeleteUser");
     // Admin "Write with AI" (Amazon Bedrock). Enable the model once: Bedrock console → Model access.
-    fn.addToRolePolicy(new iam.PolicyStatement({
-      actions: ["bedrock:InvokeModel"],
-      resources: ["arn:aws:bedrock:*::foundation-model/*", `arn:aws:bedrock:*:${this.account}:inference-profile/*`],
-    }));
+    // Only the configured model: its cross-region inference profile here, and the foundation model in the regions
+    // that profile routes to (Bedrock picks the region, so the foundation-model ARN keeps a region wildcard).
+    const bedrockModel: string = this.node.tryGetContext("bedrockModel") ?? cfg.bedrockModel ?? "";
+    if (bedrockModel) {
+      const baseModel = bedrockModel.replace(/^(ca|us|eu|apac|global)\./, "");
+      fn.addToRolePolicy(new iam.PolicyStatement({
+        actions: ["bedrock:InvokeModel"],
+        resources: [`arn:aws:bedrock:*::foundation-model/${baseModel}*`, `arn:aws:bedrock:${this.region}:${this.account}:inference-profile/${bedrockModel}`],
+      }));
+    }
 
     // api.<domain> (regional certificate, in this region)
     let apiDomain: apigw.DomainName | undefined;
@@ -359,6 +365,14 @@ export class CitizenshipStack extends cdk.Stack {
     // Rate limit every route: protects the bill from abuse or a runaway client.
     const stage = api.defaultStage!.node.defaultChild as apigw.CfnStage;
     stage.defaultRouteSettings = { throttlingRateLimit: 50, throttlingBurstLimit: 100 };
+    // Access log: one line per request, without IP address, user agent, tokens or bodies (privacy policy: no tracking).
+    const accessLogs = new logs.LogGroup(this, "ApiAccessLogs", { retention: logs.RetentionDays.ONE_MONTH, removalPolicy: cdk.RemovalPolicy.DESTROY });
+    stage.accessLogSettings = {
+      destinationArn: accessLogs.logGroupArn,
+      format: JSON.stringify({ requestId: "$context.requestId", time: "$context.requestTime", route: "$context.routeKey",
+        status: "$context.status", latencyMs: "$context.responseLatency", integrationError: "$context.integrationErrorMessage",
+        authError: "$context.authorizer.error" }),
+    };
 
     const integration = new HttpLambdaIntegration("ApiInt", fn);
     const authorizer = new HttpJwtAuthorizer("Jwt", `https://cognito-idp.${this.region}.amazonaws.com/${userPool.userPoolId}`, {
@@ -406,7 +420,7 @@ export class CitizenshipStack extends cdk.Stack {
     }
 
     // ── Alarms: email when the API or sign-up breaks (confirm the SNS email once after the first deploy) ──
-    const alerts = new sns.Topic(this, "Alerts", { displayName: `True North Pass ${props.envName} alerts` });
+    const alerts = new sns.Topic(this, "Alerts", { displayName: `True North Pass ${props.envName} alerts`, enforceSSL: true });
     alerts.addSubscription(new subs.EmailSubscription(cfg.alertEmail));
     const alarm = (id: string, metric: cloudwatch.IMetric, threshold: number, what: string) => {
       const a = new cloudwatch.Alarm(this, id, {

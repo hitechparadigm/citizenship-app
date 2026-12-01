@@ -48,6 +48,48 @@ jobs:
       - name: Content rules
         run: node --test content/test/
 
+  security:
+    name: Security checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITLEAKS_VERSION: 8.30.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # scan the whole history, not just this commit
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            infra/package-lock.json
+            app/package-lock.json
+            backend/package-lock.json
+      - name: Secrets in git history (gitleaks)
+        run: |
+          base=https://github.com/gitleaks/gitleaks/releases/download/v$GITLEAKS_VERSION
+          curl -sSfL -o gl.tgz "$base/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt" | grep linux_x64.tar.gz | sed 's/gitleaks_.*/gl.tgz/' | sha256sum -c -
+          tar xzf gl.tgz gitleaks && ./gitleaks git --redact --no-banner .
+      - name: Dependency vulnerabilities (npm audit)
+        # backend and infra: fail on high. app: fail on critical; the open high findings are in Expo's build tooling
+        # and need the Expo SDK upgrade (docs/security.md).
+        run: |
+          (cd backend && npm audit --audit-level=high)
+          (cd infra && npm audit --audit-level=high)
+          (cd app && npm audit --omit=dev --audit-level=critical)
+      - run: npm ci
+        working-directory: infra
+      - name: AWS Solutions rules on the infrastructure (cdk-nag, dev and prod)
+        working-directory: infra
+        # Uses the committed lookup cache (cdk.context.json); no AWS credentials needed.
+        run: |
+          for e in dev prod; do
+            acct=$(node -p "require('./cdk.json').context.environments.$e.account")
+            CDK_DEFAULT_ACCOUNT=$acct CDK_DEFAULT_REGION=ca-central-1 npx cdk synth -c env=$e -c nag=true -q --lookups=false --output "/tmp/nag-$e"
+          done
+
   generated-files:
     name: Generated files are up to date
     runs-on: ubuntu-latest

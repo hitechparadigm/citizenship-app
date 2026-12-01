@@ -75,7 +75,10 @@ generated-file checks for whatever changed; Kiro runs it automatically before en
    reduced motion.
 9. **Generated files are committed.** After editing `landing/*.mjs` or `content/source/*`, run the build and commit the
    output (`app/public/landing/**`, `app/src/data/free.json`, `content/dist/seed.json`).
-10. Commit messages: imperative subject line, then a short body saying what changed and why.
+10. **Security checks are gates.** Don't bypass git hooks (`--no-verify`) or weaken a check. A new cdk-nag finding is
+    fixed, or suppressed in `infra/lib/nag.ts` with a reason; new IAM permissions name exact resources where AWS allows it.
+    See `docs/security.md` → Automated security checks.
+11. Commit messages: imperative subject line, then a short body saying what changed and why.
 
 ## Where to look
 
