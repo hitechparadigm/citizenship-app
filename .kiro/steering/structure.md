@@ -54,6 +54,7 @@ admin/index.html             Admin panel (content, pricing/promotion, channels, 
 scripts/
   deploy-frontends.mjs       Build + upload web app, website, admin for --env dev|prod
   publish-content.mjs        Import + publish content/dist/seed.json in an environment
+  (content/) fetch-guide.sh, verify-against-guide.mjs   Official guide copy (git-ignored) and the check of questions against it
   make-admin.mjs             Invite an admin (--env)
   smoke.sh                   Post-deploy checks
   deploy-summary.mjs         What a deploy changed, links, smoke result (run summary, prod release notes)

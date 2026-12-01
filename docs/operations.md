@@ -15,6 +15,9 @@ Deploys go through GitHub Actions ([`docs/ci-cd.md`](ci-cd.md)):
 Local deploys (`npm run deploy:<env>`) are for setting up an environment or an emergency; they refuse to start while
 that environment is mid-deploy.
 
+**Checking content against the official guide:** `sh content/fetch-guide.sh`, then `node content/verify-against-guide.mjs --list`
+(see `.kiro/steering/content.md`).
+
 **After a content change:** dev gets `content/dist/seed.json` on every deploy. Production:
 `node scripts/publish-content.mjs --env prod`, or Admin → **Publish content** after editing in Admin.
 Admin edits are overwritten by the next `publish-content` run for the lessons and questions in the file (Who's who is kept).
