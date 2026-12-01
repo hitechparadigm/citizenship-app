@@ -18,6 +18,10 @@ import * as budgets from "aws-cdk-lib/aws-budgets";
 import * as route53 from "aws-cdk-lib/aws-route53";
 import * as targets from "aws-cdk-lib/aws-route53-targets";
 import * as acm from "aws-cdk-lib/aws-certificatemanager";
+import * as cloudwatch from "aws-cdk-lib/aws-cloudwatch";
+import * as cwActions from "aws-cdk-lib/aws-cloudwatch-actions";
+import * as sns from "aws-cdk-lib/aws-sns";
+import * as subs from "aws-cdk-lib/aws-sns-subscriptions";
 import type { EnvConfig } from "./config";
 
 export interface CitizenshipStackProps extends cdk.StackProps {
@@ -400,6 +404,24 @@ export class CitizenshipStack extends cdk.Stack {
         })),
       });
     }
+
+    // ── Alarms: email when the API or sign-up breaks (confirm the SNS email once after the first deploy) ──
+    const alerts = new sns.Topic(this, "Alerts", { displayName: `True North Pass ${props.envName} alerts` });
+    alerts.addSubscription(new subs.EmailSubscription(cfg.alertEmail));
+    const alarm = (id: string, metric: cloudwatch.IMetric, threshold: number, what: string) => {
+      const a = new cloudwatch.Alarm(this, id, {
+        alarmName: `tnp-${props.envName}-${id}`, alarmDescription: what, metric, threshold, evaluationPeriods: 1,
+        comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+        treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
+      });
+      a.addAlarmAction(new cwActions.SnsAction(alerts));
+      a.addOkAction(new cwActions.SnsAction(alerts));
+    };
+    const fiveMin = { period: cdk.Duration.minutes(5), statistic: cloudwatch.Stats.SUM };
+    alarm("ApiServerErrors", api.metricServerError(fiveMin), 5, "API returned 5 or more 5xx responses in 5 minutes (payments, sign-in or content may be failing).");
+    alarm("ApiFunctionErrors", fn.metricErrors(fiveMin), 3, "The API Lambda crashed or timed out 3 or more times in 5 minutes.");
+    alarm("ApiThrottles", fn.metricThrottles(fiveMin), 1, "The API Lambda was throttled: requests are being dropped.");
+    alarm("SignUpErrors", preSignUp.metricErrors(fiveMin), 1, "The pre-sign-up trigger failed: new accounts or Google/Facebook sign-in may be blocked.");
 
     // ── Outputs (copy these into app/.env and admin/config.js) ──
     const out = (k: string, v: string) => new cdk.CfnOutput(this, k, { value: v });

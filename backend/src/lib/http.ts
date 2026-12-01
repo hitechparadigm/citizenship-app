@@ -1,4 +1,4 @@
-import type { APIGatewayProxyEventV2WithJWTAuthorizer as Ev, APIGatewayProxyResultV2 as Res } from "aws-lambda";
+import type { APIGatewayProxyEventV2WithJWTAuthorizer as Ev, APIGatewayProxyResultV2 as Res, APIGatewayProxyStructuredResultV2 } from "aws-lambda";
 
 export type Event = Ev;
 export type Result = Res;
@@ -7,7 +7,7 @@ export class HttpError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
-export const json = (status: number, body: unknown): Result => ({
+export const json = (status: number, body: unknown): APIGatewayProxyStructuredResultV2 => ({
   statusCode: status,
   headers: { "content-type": "application/json" },
   body: JSON.stringify(body),

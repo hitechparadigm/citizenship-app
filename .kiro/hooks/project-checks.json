@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Project checks before ending a turn",
+      "description": "Type-checks changed projects and verifies generated files and French content were updated (scripts/agent-checks.sh).",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "sh scripts/agent-checks.sh", "timeout": 180 }
+    }
+  ]
+}
