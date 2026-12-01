@@ -62,11 +62,15 @@ export class CitizenshipStack extends cdk.Stack {
       versioned: true,
       removalPolicy: keep,
       autoDeleteObjects: disposable,
+      // Each publish replaces free.json and full.json. Keep the 10 latest old versions (to roll back) for 90 days.
+      lifecycleRules: [{ id: "ExpireOldVersions", noncurrentVersionExpiration: cdk.Duration.days(90), noncurrentVersionsToRetain: 10,
+        abortIncompleteMultipartUploadAfter: cdk.Duration.days(7) }],
       cors: [{ allowedMethods: [s3.HttpMethods.GET], allowedOrigins: ["*"], allowedHeaders: ["*"] }],
     });
 
     // ── Static hosting: web app (+ /free.json from the content bucket) and admin ──
     const siteBucket = { blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL, enforceSSL: true,
+      lifecycleRules: [{ id: "AbortIncompleteUploads", abortIncompleteMultipartUploadAfter: cdk.Duration.days(7) }],
       ...(disposable ? { removalPolicy: cdk.RemovalPolicy.DESTROY, autoDeleteObjects: true } : {}) };
     const webBucket = new s3.Bucket(this, "WebBucket", siteBucket);
     const adminBucket = new s3.Bucket(this, "AdminBucket", siteBucket);
@@ -310,6 +314,7 @@ export class CitizenshipStack extends cdk.Stack {
     });
 
     // ── API ────────────────────────────────────────────────
+    const apiLogs = new logs.LogGroup(this, "ApiLogs", { retention: logs.RetentionDays.ONE_MONTH, removalPolicy: cdk.RemovalPolicy.DESTROY });
     const fn = new nodejs.NodejsFunction(this, "Api", {
       entry: path.join(__dirname, "../lambda/api.ts"),
       runtime: lambda.Runtime.NODEJS_24_X,
@@ -317,7 +322,7 @@ export class CitizenshipStack extends cdk.Stack {
       memorySize: 512,
       timeout: cdk.Duration.seconds(20),
       // Explicit log group (avoids the extra log-retention helper Lambda); 1 month keeps storage near zero.
-      logGroup: new logs.LogGroup(this, "ApiLogs", { retention: logs.RetentionDays.ONE_MONTH, removalPolicy: cdk.RemovalPolicy.DESTROY }),
+      logGroup: apiLogs,
       bundling: { format: nodejs.OutputFormat.ESM, minify: true, externalModules: ["@aws-sdk/*"] },
       environment: {
         TABLE_NAME: table.tableName,
@@ -436,6 +441,11 @@ export class CitizenshipStack extends cdk.Stack {
     alarm("ApiFunctionErrors", fn.metricErrors(fiveMin), 3, "The API Lambda crashed or timed out 3 or more times in 5 minutes.");
     alarm("ApiThrottles", fn.metricThrottles(fiveMin), 1, "The API Lambda was throttled: requests are being dropped.");
     alarm("SignUpErrors", preSignUp.metricErrors(fiveMin), 1, "The pre-sign-up trigger failed: new accounts or Google/Facebook sign-in may be blocked.");
+    // Log volume: normal days are a few MB. 100 MB in a day means a logging bug or abuse; it costs money and keeps growing.
+    const logBytes = (g: logs.ILogGroup) => new cloudwatch.Metric({ namespace: "AWS/Logs", metricName: "IncomingBytes",
+      dimensionsMap: { LogGroupName: g.logGroupName }, period: cdk.Duration.days(1), statistic: cloudwatch.Stats.SUM });
+    alarm("ApiLogVolume", logBytes(apiLogs), 100_000_000, "The API wrote over 100 MB of logs in a day (normal: a few MB). Check for a logging loop or abuse.");
+    alarm("AccessLogVolume", logBytes(accessLogs), 100_000_000, "API access logs passed 100 MB in a day (about 400,000 requests). Check for abuse or a runaway client.");
 
     // ── Outputs (copy these into app/.env and admin/config.js) ──
     const out = (k: string, v: string) => new cdk.CfnOutput(this, k, { value: v });

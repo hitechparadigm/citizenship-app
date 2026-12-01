@@ -18,6 +18,8 @@ fileMatchPattern: ["backend/**", "infra/**", "scripts/**"]
 - **Secrets:** read through `lib/secrets.ts` (Secrets Manager, cached). Never log them.
 - **Limits:** API stage throttling is 50 req/s per route, burst 100 (`infra/lib/stack.ts`). The coach caps each message
   at 600 characters, 6 turns of context, 3 questions total for free accounts and 50/day for Premium.
+- **Nothing grows forever:** every log group has a retention (default 1 month), every versioned bucket a lifecycle
+  rule. See `docs/operations.md` → Log and storage growth. Don't log request bodies, tokens or personal data.
 - **Deploy:** dev first (`cd infra && npm run deploy:dev`), then prod (`npm run deploy:prod`). CDK shows the change set
   and asks for approval. Never auto-approve. Frontends: `node scripts/deploy-frontends.mjs --env dev|prod`.
   Environments and accounts: `docs/environments.md`.

@@ -53,5 +53,7 @@ jobs:
         run: npx cdk deploy --all -c env=prod --require-approval never --outputs-file ../cdk-outputs.prod.json
       - name: Website, web app and admin
         run: node scripts/deploy-frontends.mjs --env prod
+      - name: Log retention sweep
+        run: sh scripts/log-retention-sweep.sh
       - name: Smoke test
         run: sh scripts/smoke.sh https://truenorthpass.ca https://api.truenorthpass.ca

@@ -82,3 +82,18 @@ curl -s -o /dev/null -w "%{http_code}\n" https://truenorthpass.ca/landing/fonts/
 2. Site down or stale → CloudFront distribution status; re-run `deploy-frontends.mjs`; check the CloudFront Function.
 3. 404 on a new API route → it's missing from `api.addRoutes` in `infra/lib/stack.ts`.
 4. Users stuck on the device limit → Admin → Users → Reset devices.
+
+## Log and storage growth
+
+Nothing the app stores may grow without a limit.
+
+| Store | Limit | Enforced by |
+|---|---|---|
+| API, access and sign-up logs | 30 days | `infra/lib/stack.ts` |
+| Logs of CDK's helper functions | 30 days | `infra/lib/log-retention.ts` (aspect), plus `scripts/log-retention-sweep.sh` after every deploy for groups CDK creates outside our code |
+| Old versions of `free.json` / `full.json` | 10 newest, 90 days | Content bucket lifecycle rule |
+| Unfinished uploads (all buckets) | 7 days | Lifecycle rules |
+| CDK asset buckets | Old versions expire | CDK bootstrap lifecycle |
+
+Alarms `ApiLogVolume` and `AccessLogVolume` email the alert address if either log passes 100 MB in a day (normal:
+a few MB). The monthly AWS budget alert is the backstop. Check usage: CloudWatch → Log groups → *Stored bytes*.

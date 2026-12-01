@@ -9,6 +9,7 @@ import { CertStack } from "../lib/certs";
 import { loadEnv } from "../lib/config";
 import { CiStack } from "../lib/ci";
 import { BaselineStack } from "../lib/baseline";
+import { LogRetention } from "../lib/log-retention";
 import { AwsSolutionsChecks } from "cdk-nag";
 import { applyNagSuppressions } from "../lib/nag";
 
@@ -23,6 +24,8 @@ if (account !== cfg.account) {
 }
 cdk.Tags.of(app).add("Project", "citizenship");
 cdk.Tags.of(app).add("Environment", name);
+// No log group may keep data forever (lib/log-retention.ts).
+cdk.Aspects.of(app).add(new LogRetention());
 const ctx = (k: string) => app.node.tryGetContext(k);
 // AWS Solutions security rules (cdk-nag). Every finding must be fixed or suppressed with a reason (lib/nag.ts).
 if (ctx("nag")) cdk.Aspects.of(app).add(new AwsSolutionsChecks({ verbose: true }));

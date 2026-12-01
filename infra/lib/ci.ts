@@ -36,6 +36,10 @@ export class CiStack extends cdk.Stack {
     }));
     role.addToPolicy(new iam.PolicyStatement({ sid: "Invalidate", actions: ["cloudfront:CreateInvalidation"], resources: [`arn:aws:cloudfront::${a}:distribution/*`] }));
     role.addToPolicy(new iam.PolicyStatement({ sid: "ReadStacks", actions: ["cloudformation:DescribeStacks", "cloudformation:DescribeStackResources"], resources: [`arn:aws:cloudformation:*:${a}:stack/Citizenship*/*`] }));
+    // After each deploy, give any log group that has no expiry a 30-day retention (scripts/log-retention-sweep.sh).
+    role.addToPolicy(new iam.PolicyStatement({ sid: "ListLogGroups", actions: ["logs:DescribeLogGroups"], resources: ["*"] }));
+    role.addToPolicy(new iam.PolicyStatement({ sid: "LogRetention", actions: ["logs:PutRetentionPolicy"],
+      resources: ["ca-central-1", "us-east-1"].map((r) => `arn:aws:logs:${r}:${a}:log-group:/aws/lambda/Citizenship*`) }));
     // Dev only: publish the repo's content after each deploy (scripts/publish-content.mjs invokes the API function).
     if (props.publishContent) {
       role.addToPolicy(new iam.PolicyStatement({ sid: "PublishContent", actions: ["lambda:InvokeFunction"], resources: [`arn:aws:lambda:ca-central-1:${a}:function:CitizenshipApp-Api*`] }));

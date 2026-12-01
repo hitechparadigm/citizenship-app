@@ -55,6 +55,8 @@ jobs:
         run: npx cdk deploy --all -c env=dev --require-approval never --outputs-file ../cdk-outputs.dev.json
       - name: Website, web app and admin
         run: node scripts/deploy-frontends.mjs --env dev
+      - name: Log retention sweep
+        run: sh scripts/log-retention-sweep.sh
       # Dev always shows the repo's content (content/dist/seed.json). Prod content is published by a person.
       - name: Publish content
         run: node scripts/publish-content.mjs --env dev
