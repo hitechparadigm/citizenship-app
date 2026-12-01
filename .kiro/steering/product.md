@@ -20,7 +20,7 @@ The only official source is *Discover Canada* (IRCC). The app is independent and
 | | Free (no account) | Premium (one-time, 12 months, CAD $14.99 base) |
 |---|---|---|
 | Practice tests | 3 fixed tests of 20 questions | All 660 questions, unlimited exam simulator |
-| Lessons | The whole Rights and Responsibilities chapter + the first lesson of every chapter (Admin "free" flag); a preview of the rest | All 18 lessons, with audio |
+| Lessons | Chapter 1, Rights and Responsibilities (Admin "free" flag) + a preview of every other lesson | All 18 lessons, with audio |
 | Mistakes | Retry up to `freeMistakes` (default 5) after each test | Every mistake, across all tests |
 | Progress | Not saved (best free-test scores kept on the device) | Saved and synced, readiness score, daily plan |
 | Extras | Question of the day, Who's who, "Your province" practice set, glossary sample, fun quiz | Flashcards, smart test, stories, AI study coach |

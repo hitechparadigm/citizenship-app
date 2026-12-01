@@ -14,7 +14,7 @@ serverless backend complete it, all on **AWS in Montreal (ca-central-1)**. Built
 |---|---|---|
 | Practice tests (20 questions) | 3, no account needed | Unlimited exam simulator (45 min) |
 | Question bank | 60 questions in the free tests | All 660 |
-| Lessons with audio | The whole first chapter + the first lesson of every chapter (14 of 18); a preview of the rest | All 18 |
+| Lessons with audio | Chapter 1, Rights and Responsibilities (5 lessons) + a preview of every other lesson | All 18 |
 | Review of mistakes | Up to 5 per test | Every mistake |
 | Progress and readiness score | Best scores on the device | Saved and synced |
 | Smart test, flashcards, stories, AI coach | — | ✓ |

@@ -69,7 +69,7 @@ In Canada, **men and women are equal under the law**. Canada's openness does not
 I swear (or affirm) that I will be faithful and bear true allegiance to **His Majesty King Charles the Third, King of Canada**, His Heirs and Successors, and that I will faithfully observe the laws of Canada, including the Constitution, which recognizes and affirms the **Aboriginal and treaty rights of First Nations, Inuit and Métis peoples**, and fulfil my duties as a Canadian citizen.
 **Note:** printed copies of the guide still show the oath to Queen Elizabeth II. Since 2022 the Sovereign is **King Charles III**, and the oath names him.
 **Test tip:** you can **swear or affirm**. The oath is to the **King of Canada**, not to the flag or the Constitution.` } },
-  { id: "who-1", chapter: "who", order: 1, free: true, title: { en: "Indigenous peoples, French and English" }, body: { en:
+  { id: "who-1", chapter: "who", order: 1, title: { en: "Indigenous peoples, French and English" }, body: { en:
 `Canada was built by three founding peoples: **Aboriginal, French and British**.
 
 Indigenous peoples are recognized in three groups: **First Nations, Inuit and Métis**. "Inuit" means *the people* in Inuktitut. The Métis are a distinct people of mixed Indigenous and European ancestry.
@@ -77,7 +77,7 @@ Indigenous peoples are recognized in three groups: **First Nations, Inuit and M�
 From the 1800s until the 1980s many Indigenous children were placed in **residential schools**. In **2008** Ottawa formally apologized.
 
 **English and French** are the official languages (Official Languages Act, **1969**). Acadians descend from French colonists who arrived in the Maritimes from **1604**; many were deported during the **Great Upheaval (1755–1763)**. In **2006** the House of Commons recognized that Quebecers form a nation within a united Canada.` } },
-  { id: "history-1", chapter: "history", order: 1, free: true, title: { en: "Explorers and New France" }, body: { en:
+  { id: "history-1", chapter: "history", order: 1, title: { en: "Explorers and New France" }, body: { en:
 `- **Vikings** reached Newfoundland about 1,000 years ago (L'Anse aux Meadows).
 - **John Cabot** mapped the Atlantic shore in **1497**.
 - **Jacques Cartier** made three voyages (1534–1542) up the St. Lawrence; the word *kanata* (village) became "Canada".
@@ -103,9 +103,9 @@ Louis Riel led the Métis and is seen as the founder of Manitoba. The NWMP (now 
 - **D-Day, June 6, 1944:** Canadians captured **Juno Beach**.
 - Canadians helped liberate **the Netherlands**.
 - **Remembrance Day (November 11):** wear a poppy; John McCrae wrote *In Flanders Fields*.` } },
-  { id: "modern-1", chapter: "modern", order: 1, free: true, title: { en: "Canada after 1945" }, body: { en:
+  { id: "modern-1", chapter: "modern", order: 1, title: { en: "Canada after 1945" }, body: { en:
 `During the Cold War Canada helped form **NATO** with other Western democracies and joined the U.S. in **NORAD**. Canada joined the **United Nations** and took part in the **Korean War (1950–53)**, with 500 dead and 1,000 wounded, and in many UN peacekeeping missions. Quebec's **Quiet Revolution** in the 1960s brought rapid change. The Constitution was patriated with the Charter in **1982**. **Terry Fox** began his Marathon of Hope in 1980.` } },
-  { id: "government-1", chapter: "government", order: 1, free: true, title: { en: "Parliament, the Crown and the PM" }, body: { en:
+  { id: "government-1", chapter: "government", order: 1, title: { en: "Parliament, the Crown and the PM" }, body: { en:
 `Canada is a **federal state, a parliamentary democracy and a constitutional monarchy**.
 
 - **Head of State:** the Sovereign (King Charles III), represented by the **Governor General** and, in provinces, by **Lieutenant Governors**. Territories have **Commissioners**.
@@ -121,27 +121,27 @@ Louis Riel led the Métis and is seen as the founder of Manitoba. The NWMP (now 
 - **Municipal:** led by a mayor or reeve and councillors.
 
 A party with at least half the seats forms a **majority government**.` } },
-  { id: "elections-1", chapter: "elections", order: 1, free: true, title: { en: "Voting in federal elections" }, body: { en:
+  { id: "elections-1", chapter: "elections", order: 1, title: { en: "Voting in federal elections" }, body: { en:
 `- To vote you must be a **citizen**, **18 or older** on election day, and on the **voters' list**.
 - Canada is divided into **ridings** (electoral districts); each elects one **MP**.
 - The candidate with **the most votes** wins (first-past-the-post).
 - Elections are held on the **third Monday in October every four years** unless called earlier.
 - Voting is by **secret ballot**. Elections Canada mails a **voter information card**.` } },
-  { id: "justice-1", chapter: "justice", order: 1, free: true, title: { en: "Courts and police" }, body: { en:
+  { id: "justice-1", chapter: "justice", order: 1, title: { en: "Courts and police" }, body: { en:
 `Key principles: **rule of law**, **presumption of innocence**, and **due process**.
 
 - The **Supreme Court of Canada** is the highest court.
 - **Small claims court** handles disputes over small amounts.
 - The **RCMP** enforces federal laws everywhere and acts as provincial police except in **Ontario** (OPP) and **Quebec** (Sûreté du Québec).` } },
-  { id: "symbols-1", chapter: "symbols", order: 1, free: true, title: { en: "Symbols, holidays and sports" }, body: { en:
+  { id: "symbols-1", chapter: "symbols", order: 1, title: { en: "Symbols, holidays and sports" }, body: { en:
 `- **Flag:** first raised in **1965**. **Anthem:** *O Canada* (proclaimed 1980).
 - **Motto:** *A Mari Usque ad Mare* — from sea to sea.
 - **Sports:** hockey (winter), lacrosse (summer). Lord Stanley donated the **Stanley Cup (1892)**.
 - **Beaver** — fur-trade emblem. **Victoria Cross** — highest military honour.
 - **Holidays:** Canada Day (July 1), Vimy Day (April 9), Remembrance Day (November 11).` } },
-  { id: "economy-1", chapter: "economy", order: 1, free: true, title: { en: "How Canada earns its living" }, body: { en:
+  { id: "economy-1", chapter: "economy", order: 1, title: { en: "How Canada earns its living" }, body: { en:
 `Three main industries: **service**, **manufacturing** and **natural resources**. Most Canadians (over 75%) work in services. Canada has one of the **ten largest economies** in the world. Free trade with the U.S. began in **1988**; Mexico joined in **NAFTA** in **1994**. The **United States** is Canada's largest trading partner, buying over three-quarters of its exports.` } },
-  { id: "regions-1", chapter: "regions", order: 1, free: true, title: { en: "Five regions, 13 capitals" }, body: { en:
+  { id: "regions-1", chapter: "regions", order: 1, title: { en: "Five regions, 13 capitals" }, body: { en:
 `Regions: **Atlantic, Central, Prairie, West Coast, North**. Capital of Canada: **Ottawa** (chosen 1857).
 
 Provinces and territories with their capitals:

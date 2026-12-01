@@ -145,7 +145,7 @@ const unusedFr = Object.keys(FR).filter((p) => !seenPrompts.has(p));
 const freeTests = sets.map((ids, i) => ({ id: `free-${i + 1}`, title: { en: `Free practice test ${i + 1}`, fr: `Test gratuit ${i + 1}` }, questionIds: ids }));
 const version = new Date().toISOString();
 const countByChapter = Object.fromEntries(chapters.map((c) => [c.id, questions.filter((q) => q.chapter === c.id).length]));
-/** Free tier: only lessons ticked "free" in Admin → Lessons (by default the whole Rights and Responsibilities chapter and the first lesson of every chapter). Every other lesson ships a preview. */
+/** Free tier: only lessons ticked "free" in Admin → Lessons (by default only Chapter 1, Rights and Responsibilities). Every other lesson ships a preview. */
 function freeLessons(ls) {
   return ls.map((l) => ({ ...l, free: !!l.free }));
 }
