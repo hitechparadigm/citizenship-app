@@ -21,7 +21,8 @@ environment is mid-deploy.
 `sh scripts/deploy-status.sh dev|prod` shows whether a deploy is running or failed, from AWS (no GitHub access needed).
 
 Git hooks (`.githooks/`): **pre-commit** runs `scripts/secret-scan.sh --staged`; **pre-push** to `main` runs the unit
-tests, `scripts/check-docs.mjs --push`, then `scripts/push-guard.sh`. Kiro agents also run `scripts/agent-checks.sh`
+tests, rebuilds the generated files and refuses the push if they differ from what is committed (same test as CI),
+runs `scripts/check-docs.mjs --push`, then `scripts/push-guard.sh`. Kiro agents also run `scripts/agent-checks.sh`
 when they end a turn. Watch runs with `gh run list` / `gh run watch <id>` / `gh run view <id> --log-failed`.
 
 **After each deploy** the run's summary page shows what went out: commits and areas changed since the previous deploy of
