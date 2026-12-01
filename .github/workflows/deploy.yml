@@ -55,6 +55,9 @@ jobs:
         run: npx cdk deploy --all -c env=dev --require-approval never --outputs-file ../cdk-outputs.dev.json
       - name: Website, web app and admin
         run: node scripts/deploy-frontends.mjs --env dev
+      # Dev always shows the repo's content (content/dist/seed.json). Prod content is published by a person.
+      - name: Publish content
+        run: node scripts/publish-content.mjs --env dev
       - name: Smoke test
         run: sh scripts/smoke.sh https://dev.truenorthpass.ca https://api.dev.truenorthpass.ca
 

@@ -14,6 +14,12 @@ $(head -8 "$log")"; }
 has '^(infra|backend)/' && tsc infra
 has '^backend/' && tsc backend
 has '^app/(app|src)/' && tsc app
+if has '^backend/'; then (cd backend && npm test --silent) >"$log" 2>&1 || problems="$problems
+- backend unit tests failed:
+$(grep -E '^not ok|✖|AssertionError|expected|actual' "$log" | head -10)"; fi
+if has '^(content/|app/src/data/)'; then node --test content/test/ >"$log" 2>&1 || problems="$problems
+- content tests failed:
+$(grep -E '✖|AssertionError|message' "$log" | head -10)"; fi
 
 # AGENTS.md rule 9: generated files are committed with their sources.
 if has '^content/(source/|build\.mjs)' && ! has '^content/dist/seed\.json'; then

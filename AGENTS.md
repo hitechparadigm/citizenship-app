@@ -50,8 +50,10 @@ cd infra && npm run diff:prod && npm run deploy:prod         # a human reviews t
 node scripts/deploy-frontends.mjs --env prod
 ```
 
-There is no automated test suite yet. Verify changes by type-checking, rebuilding, and (for the website) rendering
-pages in a headless browser at 390 px and 1280 px widths. `sh scripts/agent-checks.sh` runs the type checks and
+Tests: `cd backend && npm test` (pricing rules, Stripe webhook signatures) and `node --test content/test/` (content
+structure, bilingual fields, free tier = Chapter 1 only). They run in CI, before every push to `main`, and in the agent
+checks. Add a test with every change to pricing, entitlements, payments or the free tier. Also verify by
+type-checking, rebuilding, and (for the website) rendering pages in a headless browser at 390 px and 1280 px widths. `sh scripts/agent-checks.sh` runs the type checks and
 generated-file checks for whatever changed; Kiro runs it automatically before ending a turn (`.kiro/hooks/`).
 
 ## Rules (read before changing anything)

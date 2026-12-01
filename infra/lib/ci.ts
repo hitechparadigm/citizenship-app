@@ -7,7 +7,7 @@ import * as iam from "aws-cdk-lib/aws-iam";
  *  assume the CDK bootstrap roles (CloudFormation does the actual changes), upload the website and admin files, invalidate
  *  CloudFront, and read stack outputs. Deployed by a person, once per account: npm run ci:<env> (see docs/ci-cd.md). */
 export class CiStack extends cdk.Stack {
-  constructor(scope: Construct, id: string, props: cdk.StackProps & { repo: string; repoIds: string; githubEnvironment: string; planEnvironment?: string }) {
+  constructor(scope: Construct, id: string, props: cdk.StackProps & { repo: string; repoIds: string; githubEnvironment: string; planEnvironment?: string; publishContent?: boolean }) {
     super(scope, id, props);
     // GitHub's token names the repo either as "owner/name" or, with immutable IDs, as "owner@<id>/name@<id>".
     // The ID form can't be reused by another repo after a rename or deletion, so both are accepted only for this repo.
@@ -35,7 +35,11 @@ export class CiStack extends cdk.Stack {
       resources: ["citizenshipapp-webbucket*", "citizenshipapp-adminbucket*"].flatMap((b) => [`arn:aws:s3:::${b}`, `arn:aws:s3:::${b}/*`]),
     }));
     role.addToPolicy(new iam.PolicyStatement({ sid: "Invalidate", actions: ["cloudfront:CreateInvalidation"], resources: [`arn:aws:cloudfront::${a}:distribution/*`] }));
-    role.addToPolicy(new iam.PolicyStatement({ sid: "ReadStacks", actions: ["cloudformation:DescribeStacks"], resources: [`arn:aws:cloudformation:*:${a}:stack/Citizenship*/*`] }));
+    role.addToPolicy(new iam.PolicyStatement({ sid: "ReadStacks", actions: ["cloudformation:DescribeStacks", "cloudformation:DescribeStackResources"], resources: [`arn:aws:cloudformation:*:${a}:stack/Citizenship*/*`] }));
+    // Dev only: publish the repo's content after each deploy (scripts/publish-content.mjs invokes the API function).
+    if (props.publishContent) {
+      role.addToPolicy(new iam.PolicyStatement({ sid: "PublishContent", actions: ["lambda:InvokeFunction"], resources: [`arn:aws:lambda:ca-central-1:${a}:function:CitizenshipApp-Api*`] }));
+    }
     new cdk.CfnOutput(this, "DeployRoleArn", { value: role.roleArn });
     // Production only: a read-only role for `cdk diff`, so the change set is on screen before anyone approves the deploy.
     if (props.planEnvironment) {

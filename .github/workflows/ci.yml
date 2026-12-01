@@ -29,6 +29,25 @@ jobs:
       - run: npx tsc --noEmit
         working-directory: ${{ matrix.project }}
 
+  tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+        working-directory: backend
+      - name: Backend (pricing, Stripe signatures)
+        run: npm test
+        working-directory: backend
+      - name: Content rules
+        run: node --test content/test/
+
   generated-files:
     name: Generated files are up to date
     runs-on: ubuntu-latest

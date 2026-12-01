@@ -18,7 +18,7 @@ export async function pricing(ev: Event) {
 }
 
 /** Which web checkouts are set up. Placeholder keys count as "not set up", so the app hides that button. */
-const real = (v?: string) => !!v && !/replace|xxx|change/i.test(v);
+export const real = (v?: string) => !!v && !/replace|xxx|change/i.test(v);
 async function payMethods() {
   try {
     const s = await secrets();
@@ -70,13 +70,16 @@ export async function stripeCheckout(ev: Event) {
   return json(200, { url: data.url });
 }
 
-function verifyStripeSignature(payload: string, header: string, secret: string) {
+/** Stripe webhook signature (v1, HMAC-SHA256 over "t.payload"), 5-minute tolerance, constant-time compare.
+ *  A missing or placeholder secret never verifies, so a fresh deploy can't be fed forged events. */
+export function verifyStripeSignature(payload: string, header: string, secret: string | undefined, now = Date.now()) {
+  if (!real(secret) || !/^whsec_/.test(secret!)) return false;
   const parts = Object.fromEntries(header.split(",").map((p) => p.split("=") as [string, string]));
   const t = parts.t;
   const sigs = header.split(",").filter((p) => p.startsWith("v1=")).map((p) => p.slice(3));
   if (!t || !sigs.length) return false;
-  if (Math.abs(Date.now() / 1000 - Number(t)) > 300) return false; // 5 min tolerance
-  const expected = createHmac("sha256", secret).update(`${t}.${payload}`).digest("hex");
+  if (!t || Math.abs(now / 1000 - Number(t)) > 300) return false; // 5 min tolerance
+  const expected = createHmac("sha256", secret!).update(`${t}.${payload}`).digest("hex");
   return sigs.some((s) => s.length === expected.length && timingSafeEqual(Buffer.from(s), Buffer.from(expected)));
 }
 
@@ -84,7 +87,7 @@ export async function stripeWebhook(ev: Event) {
   const s = await secrets();
   const payload = rawBody(ev);
   const sig = ev.headers["stripe-signature"] ?? "";
-  if (!verifyStripeSignature(payload, sig, s.STRIPE_WEBHOOK_SECRET!)) throw new HttpError(400, "Bad signature");
+  if (!verifyStripeSignature(payload, sig, s.STRIPE_WEBHOOK_SECRET)) throw new HttpError(400, "Bad signature");
   const event = JSON.parse(payload);
   const obj = event.data?.object ?? {};
   if (event.type === "checkout.session.completed" && obj.payment_status === "paid") {

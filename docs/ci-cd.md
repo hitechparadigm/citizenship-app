@@ -3,7 +3,7 @@
 | Workflow | When | What |
 |---|---|---|
 | `.github/workflows/ci.yml` | Pull requests, pushes to other branches | Type checks (app, backend, infra), generated files up to date, web build. No AWS access |
-| `.github/workflows/deploy.yml` | Push to `main`, or run by hand | Checks → **dev** deploy → smoke test → **prod change set** |
+| `.github/workflows/deploy.yml` | Push to `main`, or run by hand | Checks and unit tests → **dev** deploy → publish repo content to dev → smoke test → **prod change set** |
 | `.github/workflows/deploy-prod.yml` | Run by hand only | **prod** deploy of the current `main` → smoke test |
 
 To release: open the latest **Deploy** run (Actions), read the production change set on its summary page, then
@@ -45,5 +45,6 @@ The pipeline cannot change these roles: a person deploys them, once per account:
 
 ## Content
 
-Content is not deployed by the pipeline yet: import and publish `content/dist/seed.json` in dev's Admin, check it, then
-in prod's Admin (`docs/operations.md`).
+Dev gets `content/dist/seed.json` imported and published on every deploy. Production content is published by a person
+after checking dev: `node scripts/publish-content.mjs --env prod` (same code path as Admin → Import → Publish; repo
+lessons and questions overwrite Admin edits, Who's who is kept), or in prod's Admin.

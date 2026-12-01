@@ -1,6 +1,11 @@
 #!/bin/sh
 # Only pushes to main trigger deploys; other branches push freely.
 while read -r local_ref local_sha remote_ref remote_sha; do
-  [ "$remote_ref" = "refs/heads/main" ] && exec sh scripts/push-guard.sh
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    # Fast unit tests first (under 5 s): a failing commit never starts a deploy.
+    (cd backend && npm test --silent >/dev/null 2>&1) && node --test content/test/ >/dev/null 2>&1 \
+      || { echo "pre-push: unit tests fail. Run: (cd backend && npm test) && node --test content/test/"; exit 1; }
+    exec sh scripts/push-guard.sh
+  fi
 done
 exit 0
