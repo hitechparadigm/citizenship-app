@@ -3,10 +3,14 @@
 | Workflow | When | What |
 |---|---|---|
 | `.github/workflows/ci.yml` | Pull requests, pushes to other branches | Type checks (app, backend, infra), generated files up to date, web build. No AWS access |
-| `.github/workflows/deploy.yml` | Push to `main`, or run by hand | Checks → **dev** deploy → smoke test → **prod change set** → *approval* → **prod** deploy → smoke test |
+| `.github/workflows/deploy.yml` | Push to `main`, or run by hand | Checks → **dev** deploy → smoke test → **prod change set** |
+| `.github/workflows/deploy-prod.yml` | Run by hand only | **prod** deploy of the current `main` → smoke test |
 
-The prod change set is in the run's summary page. Read it, then approve the waiting **Deploy prod** job
-(Actions → the run → Review deployments). Reject it to stop. Production then stays on the previous version.
+To release: open the latest **Deploy** run (Actions), read the production change set on its summary page, then
+Actions → **Deploy prod** → Run workflow → type `deploy`. Without that, production stays on the previous version.
+
+Why manual: GitHub's *required reviewers* need a paid plan for private repositories. On GitHub Team, add yourself as
+a required reviewer of `production` and the manual step can become an approval inside the Deploy run.
 
 `scripts/smoke.sh <web> <api>` checks the website, free content, pricing API, that `/me` needs sign-in, and that an
 unsigned Stripe webhook is rejected.
@@ -26,9 +30,9 @@ The pipeline cannot change these roles: a person deploys them, once per account:
 
 ## One-time GitHub setup (repository Settings → Environments)
 
-- `dev`: no rules.
-- `production-plan`: no rules.
-- `production`: **Required reviewers** → add yourself. Deployment branches → *Selected branches* → `main`.
+- `dev`: Deployment branches → `main`.
+- `production-plan`: Deployment branches → `main`.
+- `production`: Deployment branches → *Selected branches and tags* → `main` (required reviewers too, if your plan has them).
 
 ## Content
 

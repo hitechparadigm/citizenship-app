@@ -5,9 +5,10 @@ Deploys ran from a laptop, production fell behind the repo, and test Stripe keys
 ## Decision
 - Dev (188951391682) and prod (318073674129) are separate AWS accounts; the management account runs nothing.
 - GitHub Actions deploys with OIDC roles (`infra/lib/ci.ts`); no AWS keys are stored in GitHub.
-- Every push to `main`: checks → dev deploy → smoke test → prod `cdk diff` (read-only role) → **a required reviewer
-  approves the `production` environment** → prod deploy → smoke test.
-- CI passes `--require-approval never` because the approval already happened in GitHub, after the diff was shown.
+- Every push to `main`: checks → dev deploy → smoke test → prod `cdk diff` (read-only role).
+- Prod deploys only when a person starts the **Deploy prod** workflow after reading that diff (required reviewers need
+  a paid GitHub plan for private repos; this is the free equivalent). The `production` environment accepts `main` only.
+- CI passes `--require-approval never` because the approval is the person starting the run, after the diff was shown.
   People and agents running CDK locally still never pass it.
 ## Consequences
 - Production only changes through a reviewed, approved run, and always matches `main`.
