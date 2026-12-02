@@ -36,7 +36,11 @@ async function payMethods() {
 async function grantIfFree(sub: string, offer: ReturnType<typeof computeOffer>, email?: string) {
   if (offer.price > 0) return null;
   const code = offer.code;
-  const limit = code ? (await getPricing()).coupons.find((c) => c.code === code)?.maxUses : null;
+  // Free access is decided on the stored pricing, not this instance's 30-second cache: an admin who lowers a limit or
+  // switches a free code off on another instance must stop it at once. Free grants are rare, so the extra read is cheap.
+  const current = code ? await getPricing(true) : null;
+  if (code && current && computeOffer(current, code).price > 0) throw new HttpError(409, "This code is no longer valid");
+  const limit = code ? current?.coupons.find((c) => c.code === code)?.maxUses : null;
   if (code && !(await redeemCoupon(code, limit))) throw new HttpError(409, "This code has been fully used");
   try {
     // One redemption per account and code: the reference is fixed, so repeating the request grants nothing more.

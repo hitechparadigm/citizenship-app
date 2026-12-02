@@ -76,3 +76,18 @@ test("counts survive saving the pricing again, and an unknown code is never coun
   await recordCouponUse("NOPE");
   assert.equal([...rows.keys()].some((k) => k.endsWith("|NOPE")), false);
 });
+// Another Lambda instance saves the pricing: this instance still holds the old copy in its 30-second cache.
+const savedElsewhere = (coupons: any[]) => { const stored = rows.get("CONFIG|pricing")!; rows.set("CONFIG|pricing", { ...stored, coupons }); };
+test("a free code whose limit was lowered on another server stops at the new limit at once", async () => {
+  await seed([{ code: "LAUNCH", percentOff: 100, active: true, maxUses: 5 }]);
+  savedElsewhere([{ code: "LAUNCH", percentOff: 100, active: true, maxUses: 1 }]);
+  assert.equal(await checkout(learner(1), "LAUNCH"), 200);
+  assert.equal(await checkout(learner(2), "LAUNCH"), 409);
+  assert.equal([...rows.keys()].filter((k) => k.endsWith("|ENT#premium")).length, 1);
+});
+test("a free code switched off on another server grants nothing", async () => {
+  await seed([{ code: "GONE", percentOff: 100, active: true }]);
+  savedElsewhere([{ code: "GONE", percentOff: 100, active: false }]);
+  assert.equal(await checkout(learner(1), "GONE"), 409);
+  assert.equal([...rows.keys()].some((k) => k.endsWith("|ENT#premium")), false);
+});
