@@ -19,6 +19,7 @@
     },
     "android": {
       "package": "ca.truenorthpass.app",
+      "allowBackup": false,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "monochromeImage": "./assets/adaptive-icon-mono.png",

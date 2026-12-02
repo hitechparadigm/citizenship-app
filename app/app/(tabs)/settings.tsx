@@ -139,7 +139,7 @@ export default function SettingsScreen() {
       {!!me && (
         <View style={{ gap: space(1), alignItems: "center" }}>
           {premium && <Button kind="ghost" title={t("resetProgress")} onPress={() => confirm(t("resetProgress"), t("resetConfirm"), resetProgress)} />}
-          <Button kind="ghost" title={t("deleteAccount")} onPress={() => confirm(t("deleteAccount"), t("deleteConfirm"), deleteAccount)} />
+          <Button kind="ghost" title={t("deleteAccount")} onPress={() => confirm(t("deleteAccount"), t("deleteConfirm"), () => { deleteAccount().catch(() => { if (Platform.OS === "web") window.alert(t("deleteFailed")); else Alert.alert(t("deleteAccount"), t("deleteFailed")); }); })} />
         </View>
       )}
 

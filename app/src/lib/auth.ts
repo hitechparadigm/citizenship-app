@@ -61,8 +61,10 @@ export async function getIdToken(): Promise<string | null> {
     const next = fromResponse(res, t.refreshToken);
     await save(KEY, next);
     return next.idToken;
-  } catch {
-    await save(KEY, null);
+  } catch (e: any) {
+    // Only a refusal ends the session (token revoked or expired, account deleted). A network or server hiccup must not
+    // destroy a 90-day refresh token: keep it and try again on the next call.
+    if (/invalid_grant|invalid_token|invalid_client|unauthorized_client|access_denied/i.test(String(e?.code ?? e?.message ?? ""))) await save(KEY, null);
     return null;
   }
 }

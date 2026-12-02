@@ -111,7 +111,7 @@ const views = {
       return `<tr><td><b>${l.toUpperCase()}</b></td><td>Questions ${qDone}/${S.questions.length}</td><td>Lessons ${lDone}/${S.lessons.length}</td><td><button class="btn ghost" onclick="show('Questions');setTimeout(()=>{$('#qLang').value='${l}';renderQuestions()},50)">Show missing</button></td></tr>`;
     }).join("")}</table><p class="muted">Missing translations fall back to English in the app.</p></div>
     ${s.coach30d ? `<div class="card"><h3>AI coach — last 30 days</h3><p>${s.coach30d.questions} questions answered (${s.coach30d.free} free · ${s.coach30d.premium} Premium) · ${(s.coach30d.inputTokens / 1000).toFixed(0)}k input / ${(s.coach30d.outputTokens / 1000).toFixed(0)}k output tokens</p><p class="muted">Free accounts get 3 questions in total; Premium up to 50 a day. Check the cost in AWS Billing → Bedrock.</p></div>` : ""}
-    ${flags.length ? `<div class="card"><h3>Possible account sharing</h3><table>${flags.map((f) => `<tr><td><a href="#" onclick="userDetail('${esc(f.sk)}');return false">${esc(f.email || f.sk)}</a></td><td>${esc(f.reason)}</td><td class="muted">${esc(String(f.at).slice(0, 10))}</td></tr>`).join("")}</table><p class="muted">Open a user to reset their devices, or refund and revoke Premium. Premium works on up to 3 devices at a time.</p></div>` : ""}
+    ${flags.length ? `<div class="card"><h3>Possible account sharing</h3><table>${flags.map((f) => `<tr><td><a href="#" onclick=\"userDetail(${esc(JSON.stringify(f.sk))});return false">${esc(f.email || f.sk)}</a></td><td>${esc(f.reason)}</td><td class="muted">${esc(String(f.at).slice(0, 10))}</td></tr>`).join("")}</table><p class="muted">Open a user to reset their devices, or refund and revoke Premium. Premium works on up to 3 devices at a time.</p></div>` : ""}
     <div class="card muted">Edits are saved immediately to the database. Click <b>Publish content</b> to push them to the apps (users get the update on next launch).</div>`;
   },
 
@@ -129,29 +129,29 @@ const views = {
   Lessons() {
     return `<div class="toolbar"><button class="btn" onclick="editLesson()">+ New lesson</button></div>
     ${S.chapters.map((c) => `<div class="card"><h3>${esc(c.icon || "")} ${esc(c.title.en)}</h3><table>${S.lessons.filter((l) => l.chapter === c.id).sort((a, b) => a.order - b.order)
-      .map((l) => `<tr class="click" onclick="editLesson('${esc(l.id)}')"><td style="width:40px">${l.order}</td><td>${esc(l.title.en)}</td><td>${l.free ? '<span class="pill free">free</span>' : ""} ${l.status === "draft" ? '<span class="pill draft">draft</span>' : ""}</td><td class="muted">${LANGS.filter((x) => l.body?.[x]).join(", ")}</td></tr>`).join("") || '<tr><td class="muted">No lessons yet</td></tr>'}</table></div>`).join("")}`;
+      .map((l) => `<tr class="click" onclick=\"editLesson(${esc(JSON.stringify(l.id))})"><td style="width:40px">${l.order}</td><td>${esc(l.title.en)}</td><td>${l.free ? '<span class="pill free">free</span>' : ""} ${l.status === "draft" ? '<span class="pill draft">draft</span>' : ""}</td><td class="muted">${LANGS.filter((x) => l.body?.[x]).join(", ")}</td></tr>`).join("") || '<tr><td class="muted">No lessons yet</td></tr>'}</table></div>`).join("")}`;
   },
 
   Chapters() {
     return `<div class="toolbar"><button class="btn" onclick="editChapter()">+ New chapter</button></div><div class="card" style="padding:0"><table><thead><tr><th>#</th><th>Icon</th><th>Title (en)</th><th>fr</th><th>uk</th><th>ID</th></tr></thead><tbody>
-      ${S.chapters.map((c) => `<tr class="click" onclick="editChapter('${esc(c.id)}')"><td>${c.order}</td><td>${esc(c.icon)}</td><td>${esc(c.title.en)}</td><td>${esc(c.title.fr)}</td><td>${esc(c.title.uk)}</td><td class="muted">${esc(c.id)}</td></tr>`).join("")}</tbody></table></div>`;
+      ${S.chapters.map((c) => `<tr class="click" onclick=\"editChapter(${esc(JSON.stringify(c.id))})"><td>${c.order}</td><td>${esc(c.icon)}</td><td>${esc(c.title.en)}</td><td>${esc(c.title.fr)}</td><td>${esc(c.title.uk)}</td><td class="muted">${esc(c.id)}</td></tr>`).join("")}</tbody></table></div>`;
   },
 
   Glossary() {
     return `<div class="toolbar"><button class="btn" onclick="editGlossary()">+ New term</button></div><div class="card" style="padding:0"><table><tbody>
-      ${S.glossary.map(normG).sort((a, b) => a.term.en.localeCompare(b.term.en)).map((g) => `<tr class="click" onclick="editGlossary('${esc(g.id)}')"><td style="width:220px"><b>${esc(g.term.en)}</b><div class="muted">${esc(g.term.fr || "— FR missing")}</div></td><td>${esc(g.def.en)}</td></tr>`).join("")}</tbody></table></div>`;
+      ${S.glossary.map(normG).sort((a, b) => a.term.en.localeCompare(b.term.en)).map((g) => `<tr class="click" onclick=\"editGlossary(${esc(JSON.stringify(g.id))})"><td style="width:220px"><b>${esc(g.term.en)}</b><div class="muted">${esc(g.term.fr || "— FR missing")}</div></td><td>${esc(g.def.en)}</td></tr>`).join("")}</tbody></table></div>`;
   },
 
   "Free tests"() {
     return S.freetests.sort((a, b) => a.id.localeCompare(b.id)).map((t) => `<div class="card"><h3>${esc(t.title?.en || t.id)} <span class="muted">(${t.questionIds.length} questions)</span></h3>
       <label>Question IDs (one per line, 20 recommended)</label><textarea id="ft-${esc(t.id)}" style="min-height:140px;font-family:monospace">${esc(t.questionIds.join("\n"))}</textarea>
-      <p><button class="btn" onclick="saveFreeTest('${esc(t.id)}')">Save</button></p></div>`).join("");
+      <p><button class="btn" onclick=\"saveFreeTest(${esc(JSON.stringify(t.id))})">Save</button></p></div>`).join("");
   },
 
   async Users() {
     const users = await api("/admin/users");
     return `<div class="toolbar"><input id="uSearch" placeholder="Search email…" oninput="filterUsers()" /><span class="muted">${users.length} users</span></div><div class="card" style="padding:0"><table><thead><tr><th>Email</th><th>Joined</th><th>Paid</th><th></th></tr></thead><tbody id="uBody">
-      ${users.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || "")).map((u) => `<tr data-email="${esc((u.email || "").toLowerCase())}"><td>${esc(u.email)}</td><td class="muted">${esc((u.createdAt || "").slice(0, 10))}</td><td>${u.hasPurchase ? "✓" : ""}</td><td style="text-align:right"><button class="btn ghost" onclick="userDetail('${esc(u.sub)}')">Details</button></td></tr>`).join("")}</tbody></table></div>`;
+      ${users.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || "")).map((u) => `<tr data-email="${esc((u.email || "").toLowerCase())}"><td>${esc(u.email)}</td><td class="muted">${esc((u.createdAt || "").slice(0, 10))}</td><td>${u.hasPurchase ? "✓" : ""}</td><td style="text-align:right"><button class="btn ghost" onclick=\"userDetail(${esc(JSON.stringify(u.sub))})">Details</button></td></tr>`).join("")}</tbody></table></div>`;
   },
 
   async Pricing() {
@@ -256,7 +256,7 @@ function renderQuestions() {
   const rows = S.questions.filter((q) => (!ch || q.chapter === ch) && (!st || q.status === st) && (!ml || missing(q, ml)) && (!s || JSON.stringify(q).toLowerCase().includes(s)))
     .sort((a, b) => a.id.localeCompare(b.id));
   $("#qCount").textContent = `${rows.length} of ${S.questions.length}`;
-  $("#qBody").innerHTML = rows.slice(0, 500).map((q) => `<tr class="click" onclick="editQuestion('${esc(q.id)}')">
+  $("#qBody").innerHTML = rows.slice(0, 500).map((q) => `<tr class="click" onclick=\"editQuestion(${esc(JSON.stringify(q.id))})">
     <td><b>${esc(q.prompt.en)}</b><div class="muted" style="font-size:13px">✓ ${esc(q.options[q.correct]?.en)}</div></td>
     <td class="muted">${esc(chapterName(q.chapter))}</td>
     <td><span class="pill ${q.status === "draft" ? "draft" : "pub"}">${esc(q.status)}</span> ${q.freeSet ? `<span class="pill free">free ${q.freeSet}</span>` : ""}</td>
@@ -414,7 +414,7 @@ window.userDetail = async (sub) => {
     ${(() => { const d = items.find((i) => i.sk === "DEVICES"); const list = d?.list ?? [];
       return `<h3>Devices (${list.length}/3)</h3><table>${list.map((x) => `<tr><td>${esc(x.name)}</td><td class="muted">first ${esc(String(x.first).slice(0, 10))} · last ${esc(String(x.last).slice(0, 10))}</td></tr>`).join("") || '<tr><td class="muted">None</td></tr>'}</table>
         <p class="muted">${(d?.added ?? []).length} added and ${(d?.removals ?? []).length} removed in the last 30 days.</p>
-        ${list.length ? `<button type="button" class="btn ghost" onclick="resetDevices('${esc(sub)}')">Reset devices</button>` : ""}`; })()}
+        ${list.length ? `<button type="button" class="btn ghost" onclick=\"resetDevices(${esc(JSON.stringify(sub))})">Reset devices</button>` : ""}`; })()}
     <p class="muted">Attempts: ${prog?.attempts?.length ?? 0} · Lessons done: ${prog?.lessonsDone?.length ?? 0}</p>
     <h3>Purchases</h3><table>${items.filter((i) => i.sk.startsWith("PURCHASE#")).map((p) => `<tr><td>${esc(p.at)}</td><td>${esc(p.source)}</td><td>${esc(p.amount)} ${esc(p.currency)}</td></tr>`).join("") || '<tr><td class="muted">None</td></tr>'}</table>
     <input type="hidden" name="premium" value="${prem ? "0" : "1"}" /><p class="muted">Saving will <b>${prem ? "revoke" : "grant 12 months of"}</b> Premium for this user.</p>`,

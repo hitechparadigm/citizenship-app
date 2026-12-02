@@ -1,5 +1,6 @@
 // A random id per app install / browser, plus a readable label, sent with every API call.
 // The server allows Premium on up to 3 devices at a time (see backend/src/lib/devices.ts).
+import * as Crypto from "expo-crypto";
 import { Platform } from "react-native";
 import { load, save } from "./storage";
 
@@ -23,8 +24,7 @@ export function device() {
   cached ??= (async () => {
     let id = await load<string | null>("deviceId", null);
     if (!id) {
-      const rnd = () => Math.random().toString(36).slice(2, 10);
-      id = `${Date.now().toString(36)}-${rnd()}-${rnd()}`;
+      id = Crypto.randomUUID(); // 36 characters of cryptographic randomness (the server accepts letters, digits and dashes)
       await save("deviceId", id);
     }
     return { id, name: label().replace(/[^\w .,()·+-]/g, "") };

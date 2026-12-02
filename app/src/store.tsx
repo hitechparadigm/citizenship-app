@@ -112,6 +112,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const local = await load<Progress | null>("progress", null);
       setContent(await cachedContent(false));
       const m = await refreshMe();
+      // Signed in but not Premium (expired, refunded, over the device limit): the downloaded Premium content must not stay on the device.
+      if (m && !m.premium) await clearPremiumContent();
       if (m?.premium) {
         setContent(await cachedContent(true));
         if (local) setProgress(local);
@@ -228,9 +230,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [persistProgress]);
 
   const deleteAccount = useCallback(async () => {
-    await api("/me", { method: "DELETE", auth: true });
+    await api("/me", { method: "DELETE", auth: true }); // throws when it fails, so the screen can say so
     await signOut();
-  }, [signOut]);
+    // The personal parts of the device settings go too (the language and theme stay).
+    setSettings({ testDate: undefined, province: undefined, daily: undefined, streak: undefined, reminderHour: undefined });
+    await save("deviceId", null);
+  }, [signOut, setSettings]);
 
   const value = useMemo<AppState>(() => ({
     ready, content, settings, lang, me, premium, progress, offer, t,
