@@ -4,7 +4,7 @@ The kit's roles, rules, skills and policy are written once, tool-neutral, in `.d
 ## Support
 | Tool | Status | What the sync writes | Where limits are enforced |
 |---|---|---|---|
-| **Kiro** (IDE and CLI) | Format checked against Kiro's documentation | `.kiro/agents/*.md`, `.kiro/steering/delivery.md`, `.kiro/skills/` | By Kiro: each agent's `tools` list and `permissions.rules` |
+| **Kiro** (IDE and CLI) | **Tested in kiro-cli 3.8.0** (see below) | `.kiro/agents/*.json`, `.kiro/steering/delivery.md`, `.kiro/skills/` | By Kiro: each agent's `tools` list and `permissions.rules` |
 | **Claude Code** | Format checked against Anthropic's documentation | `.claude/agents/*.md`, `.claude/skills/`, `CLAUDE.md`, `.claude/settings.json` and `.mcp.json` (only if absent) | By Claude Code: each agent's `tools` list (whole tools), plus `scripts/delivery-guard.mjs` as a PreToolUse hook (commands and paths), plus project `permissions.deny` |
 | **Any other tool** (Codex, Cursor, Copilot, Gemini CLI, Aider, and so on) | **Generic route, not verified per tool** | `.delivery/AGENTS.delivery.md`, `.delivery/roles/`, `.delivery/skills/`, `.delivery/rules/delivery.md` | Nowhere: the agent is told its limits in words. Point your tool's project-instructions file at `.delivery/AGENTS.delivery.md` |
 
@@ -35,17 +35,37 @@ Run the installer with `--tool generic` (or `auto` in a project with no tool fol
 | Limit | Kiro | Claude Code | Generic |
 |---|---|---|---|
 | A role has no file tools (tester, reviewer) | The agent's `tools` omit `write`, and a deny-all `fs_write` rule | The agent's `tools` omit `Edit` and `Write` | Told in words |
-| A role writes only some paths (analyst) | `fs_write` allow and deny rules; other paths ask | The guard hook denies any path outside the allowed list or inside the denied list, including `..` and absolute paths | Told in words |
-| A role runs only listed commands (tester, reviewer, analyst) | `shell` allow rules; unlisted commands **ask the person** | The guard hook **blocks** unlisted commands, chaining (`;` `&&` `||`), background (`&`), substitution (`$(...)`, backticks) and redirects to files | Told in words |
+| A role writes only some paths (analyst) | A deny on `**` that excludes the allowed paths, after explicit denies; tested | The guard hook denies any path outside the allowed list or inside the denied list, including `..` and absolute paths | Told in words |
+| A role runs only listed commands (tester, reviewer, analyst) | A deny on `*` that excludes the allowed commands, after explicit denies; unlisted commands, redirects and `;` chains are **blocked**; tested | The guard hook **blocks** unlisted commands, chaining (`;` `&&` `||`), background (`&`), substitution (`$(...)`, backticks) and redirects to files | Told in words |
 | No role may force-push, skip hooks, deploy to production | `shell` deny rules | `permissions.deny` plus the guard | Told in words |
 | The builder is asked before editing workflows, hooks and agent files | `fs_write` ask rule | The guard returns an `ask` decision | Told in words |
 | A guard that fails to start | Not applicable | The hook is marked `onFailure: block`, so a broken guard blocks | Not applicable |
 
 Differences to know:
-- **Unlisted commands:** Kiro asks the person; Claude Code blocks. Blocking is stricter, so a tester that needs a new command stops and asks you to add it to its `agent.json`.
+- **Unlisted commands are blocked in both tools.** A role that needs a new command stops and says so; add the command to its `agent.json` and run the sync.
 - **Quoted text:** the Claude guard reads a command line without parsing quotes, so `grep "a;b" file` is refused as chaining. Rewrite the command, or add a script to the allowed list.
-- **I have not checked how Kiro matches a compound command** (for example `ls; rm x`) against its `shell` rules. Treat Kiro's shell limits for read-only roles as a prompt, not a block, until you have tried it.
 - **Both tools:** the limits stop an agent drifting out of its role. They are not a sandbox (see `docs/agents.md`).
+
+## What was tested in Kiro (kiro-cli 3.8.0, December 2026)
+Each generated agent was run with `kiro-cli chat --agent <name> --no-interactive --trust-all-tools`, so only the agent's own rules could stop an action. For the reviewer, the check was repeated with its prompt replaced, so the refusal came from the rules and not from the model choosing to decline.
+
+| Check | Result |
+|---|---|
+| All four agents load | Yes |
+| Tester: create a file; `echo hi > file`; `ls ; touch file` | All refused by the rules; no file created |
+| Tester: `git status` | Ran |
+| Reviewer (prompt removed): `git commit`, `git push`, `rm` | Refused: "Blocked by a permission rule ... Source: agent-profile" |
+| Analyst: write at the project root; write in `inputs/private/` | Refused |
+| Analyst: write in `inputs/` | Written |
+
+What the tests showed about Kiro's format, which is why the files look the way they do:
+- **Markdown agent files did not load** ("Mode not found"); JSON agent files do. The kit writes JSON.
+- **A `permissions` block loads only next to an `allowedTools` list.** Without it the agent does not start. The kit writes `"allowedTools": []`.
+- **An `allow` rule does not limit what it does not list.** With only `allow: ["ls *"]`, `echo hi > file` ran. An allowlist is therefore written as `deny` on `*` (or `**`) with the allowed items in `exclude`.
+- **A deny on `**` overrides an earlier `allow`.** Allowed paths go in `exclude`, not in a separate allow rule.
+- The legacy `toolsSettings` write limit did not hold in this version and is not used.
+
+Kiro versions change; rerun these checks after upgrading (`tests/` has the renderer tests; the live checks above are a manual procedure).
 
 ## What is the same everywhere
 The issue and PR templates, labels and board, the writing standard and linter (`scripts/delivery-lint.mjs`), delivery metrics, the inputs register (`inputs/`, `scripts/inputs-check.mjs`), personas (`.delivery/personas/`), the rules in `.delivery/rules/delivery.md`, the skills (open Agent Skills format) and the policy. The tracker is GitHub: roles name abstract capabilities (`issues.read`, `board.write`) that `.delivery/core/capabilities.json` maps to the GitHub MCP server's tools. To use another tracker, add a block there and set `tracker.provider` in `.delivery/config.json`; only GitHub is mapped today.

@@ -4,7 +4,7 @@
 // Source of truth: .delivery/core/{agents,rules,skills,policy.json,capabilities.json} and .delivery/config.json.
 // Outputs:
 //   always   .delivery/rules/delivery.md (the rules, published), .delivery/AGENTS.delivery.md, .delivery/roles/, .delivery/skills/
-//   kiro     .kiro/agents/, .kiro/steering/delivery.md, .kiro/skills/
+//   kiro     .kiro/agents/*.json, .kiro/steering/delivery.md, .kiro/skills/
 //   claude   .claude/agents/ (with a guard hook that enforces shell and file limits), .claude/skills/, CLAUDE.md, .claude/settings.json and .mcp.json (only if absent)
 // A generated file carries a marker and is overwritten on the next run. A file without the marker is never overwritten: the new version is
 // written beside it as <file>.kit-new for you to merge. Exit 1 when there is something to merge.
@@ -72,17 +72,35 @@ function accessSummary(core, a) {
 }
 
 function renderKiro(core) {
+  // JSON, not Markdown: kiro-cli 3.8.0 did not load Markdown agent files ("Mode not found"), and loads a "permissions" block only next to
+  // an "allowedTools" list. Rule shapes are the ones it enforced in testing (docs/tools.md): an allowlist is "deny everything, exclude the
+  // allowed", because an "allow" rule does not limit what is not listed. Explicit denies come first.
   const out = [];
   for (const a of core.agents) {
     const w = a.access.write, sh = a.access.shell;
     const tools = ["read", ...(noWrite(w) ? [] : ["write"]), ...(sh ? ["shell"] : []), ...(a.access.web ? ["web"] : []), ...trackerTools(core, a).map((t) => `@${core.provider.mcpServer}/${t}`)];
     const rules = [];
-    const rule = (cap, match, effect) => { if (match.length) rules.push(`    - capability: ${cap}\n      match: ${JSON.stringify(match)}\n      effect: ${effect}`); };
-    rule("fs_write", w.allow, "allow"); rule("fs_write", w.deny, "deny"); rule("fs_write", w.ask, "ask");
-    if (sh) { rule("shell", sh.allow, "allow"); rule("shell", [...new Set([...sh.deny, ...core.neverRun])], "deny"); }
-    const resources = [...readFirstList(core, a).map((p) => `  - file://${p.endsWith("/") ? p + "*.md" : p}`), "  - skill://.kiro/skills/**/SKILL.md"];
-    const head = ["---", `name: ${a.name}`, `description: ${yamlStr(a.description)}`, `tools: ${JSON.stringify(tools)}`, "includeMcpJson: true", "resources:", ...resources, "permissions:", "  rules:", ...rules, `welcomeMessage: ${yamlStr(a.welcome)}`, "---"].join("\n");
-    out.push({ path: `.kiro/agents/${a.name}.md`, text: `${head}\n${mdMarker}\n\n${a.prompt}\n`, marker: true });
+    const rule = (capability, match, effect, exclude) => { if (match.length) rules.push(exclude?.length ? { capability, match, exclude, effect } : { capability, match, effect }); };
+    rule("fs_write", noWrite(w) ? ["**"] : w.deny, "deny");
+    if (!noWrite(w) && w.mode === "allowlist") rule("fs_write", ["**"], "deny", w.allow);
+    rule("fs_write", w.ask, "ask");
+    if (sh) {
+      rule("shell", [...new Set([...sh.deny, ...core.neverRun])], "deny");
+      if (sh.mode === "allowlist") rule("shell", ["*"], "deny", sh.allow);
+    }
+    const agent = {
+      _generated: MARKER,
+      name: a.name,
+      description: a.description,
+      prompt: a.prompt,
+      tools,
+      allowedTools: [],
+      includeMcpJson: true,
+      resources: [...readFirstList(core, a).map((p) => `file://${p.endsWith("/") ? p + "*.md" : p}`), "skill://.kiro/skills/**/SKILL.md"],
+      permissions: { rules },
+      welcomeMessage: a.welcome,
+    };
+    out.push({ path: `.kiro/agents/${a.name}.json`, text: JSON.stringify(agent, null, 2) + "\n", marker: true });
   }
   out.push({ path: ".kiro/steering/delivery.md", text: `---\ninclusion: always\n---\n${mdMarker}\n\n${core.rules}\n`, marker: true });
   for (const s of core.skills) out.push({ path: `.kiro/skills/${s.rel}`, text: s.rel.endsWith("SKILL.md") ? withMarker(s.text) : s.text, marker: s.rel.endsWith("SKILL.md") });
