@@ -5,8 +5,8 @@ description: Post a project status update on the GitHub board at the end of a wo
 
 # Post a status update
 
-1. **Gather facts, not impressions.** Run `sh scripts/delivery-summary.sh --since 1d` (counts of closed, in testing, open bugs,
-   owner actions). List the issues closed or moved since the last update (`list_issues`, `projects_list` → items). Read the last
+1. **Gather facts, not impressions.** Run `node scripts/delivery-metrics.mjs --weeks 3` (queues, weekly opened and closed, bugs, cycle time, deploy
+   frequency, failure rate and lead time) and `sh scripts/delivery-summary.sh --since 1d` (quick counts). List the issues closed or moved since the last update (`list_issues`, `projects_list` → items). Read the last
    update (`projects_list` → `list_project_status_updates`) so you do not repeat it.
 2. **Choose the status**: ON_TRACK, AT_RISK, OFF_TRACK, COMPLETE or INACTIVE. AT_RISK when a P0 is open, a deadline is threatened, or
    something waits on the owner for more than a day.

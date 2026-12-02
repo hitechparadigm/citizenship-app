@@ -14,12 +14,25 @@ the board, the persona testers and the hand-off rules.
 | Reusable workflows | `.kiro/skills/` (`file-bug`, `verify-fix`, `status-update`) |
 | Issue and PR templates | `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md` |
 | Specs (requirements, design, tasks) | `.kiro/specs/` |
-| Counts for a status update | `sh scripts/delivery-summary.sh` |
+| Counts and delivery metrics for a status update | `sh scripts/delivery-summary.sh`, `node scripts/delivery-metrics.mjs` |
 
 ## Flow
 Epic (intent, links its spec) → stories (acceptance criteria) → tasks. Status: Backlog → Ready → In Progress → Testing → Done.
 The builder moves work to **Testing** after a dev deploy and comments what to check. A tester agent (or the owner) verifies on the
 dev build and closes the issue. Commits say `Refs #n`, never `Fixes #n`. Production is released only when the owner says so.
+
+## Who works on what
+Agents cannot be GitHub assignees, so issues carry labels: `agent:builder` (the builder implements it) and `agent:tester` (a tester agent verifies it; the
+`persona:*` label says as whom). **The owner is assigned only where review, a decision or an action is required** (`owner-action`, approval gates, the
+first look at a spec). An issue with no assignee is for the agents. The board's *Waiting on the owner* view shows the owner's queue.
+
+## Seeing progress and pace
+- **Board views** (project page): *Board* (by Status, epics hidden), *All work (table)*, *Waiting on the owner*.
+- **Status updates** on the project page: one per work session (done, next, verification, risks, needs owner).
+- **Insights charts** (project page, top right; created in the UI): burn up, status now, bugs over time, owner queue versus agent queue. Chart recipes are in the kit's
+  board guide. GitHub does not record time spent per status and has no burn-down.
+- **Metrics from the repository:** `node scripts/delivery-metrics.mjs --weeks 4` prints opened and closed per week, bugs, queues, cycle time, deploy frequency,
+  failed-deploy rate and commit-to-deployed lead time. Early numbers are small; read trends.
 
 ## Project specifics
 - **Environments:** testers use dev only (`dev.truenorthpass.ca`). Production is released by the owner through Actions → Deploy prod (`docs/ci-cd.md`).
@@ -27,4 +40,5 @@ dev build and closes the issue. Commits say `Refs #n`, never `Fixes #n`. Product
 - **Dev limits that affect testing:** the AI coach has a shared cap of 500 questions a day on dev (`docs/security.md`); Stripe is in test mode.
 - **Area labels:** `area:app`, `area:backend`, `area:infra`, `area:content`, `area:website`, `area:coach`, `area:pipeline`.
 - **Owner-only items** are labelled `owner-action` and also listed in `docs/launch-checklist.md`.
-- **Method:** the work so far followed spec-driven development with human gates (`.kiro/specs/`). It was not run on AWS's AI-DLC workflow engine. See the roadmap item for trialling it.
+- **Method:** the work so far followed spec-driven development with human gates (`.kiro/specs/`), which is AI-DLC in spirit. It was not run on AWS's AI-DLC workflow engine
+  (`awslabs/aidlc-workflows`); a trial on one unit is planned (see the roadmap) so the showcase can include its audit trail.

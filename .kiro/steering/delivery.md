@@ -11,6 +11,12 @@ hand-offs between builder, testers and the owner. Details: `docs/delivery.md`.
 - Commits say `Refs #<n>`. **Never** `Fixes #n` or `Closes #n`: they close the issue on push and skip verification.
 - The repository is the source of truth. If the board and the repository disagree, fix the board.
 
+## Who works on it
+GitHub assignees must be real accounts, so agents are marked with labels:
+- `agent:builder`: the builder implements it. `agent:tester`: a tester agent verifies it (the `persona:*` label says which persona).
+- Assign the **owner** only where the owner's review, decision or action is required (gates, `owner-action` items). Remove the assignment when
+  the owner's part is done. An item with no assignee is for the agents.
+
 ## Statuses
 Backlog → Ready → In Progress → Testing → Done.
 - Builder: moves to In Progress when starting; after the dev deploy passes, comments (commit, deploy run, what to check and how, known
