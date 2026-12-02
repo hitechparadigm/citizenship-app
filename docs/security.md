@@ -27,7 +27,22 @@ CloudFront caches public static files at edge locations worldwide; it does not s
 - **Payments:** amounts computed on the server; Stripe webhooks verified (HMAC-SHA256, 5-minute tolerance, constant-time
   compare); RevenueCat shared secret (≥ 24 characters, constant-time compare); PayPal captures re-checked against the stored
   order; idempotent grants (`PAYREF`).
-- **Abuse limits:** API throttling 50 req/s per route (burst 100); AI coach message and daily caps; account-sharing flags.
+- **Abuse and cost limits** (the AI coach spends money on every question; all of this runs before the model is called):
+
+  | Control | What it stops | Where |
+  |---|---|---|
+  | Per-account allowance: free 3 in total, trial 10 a day, paid 50 a day | One account using the model without paying | `backend/src/lib/quota.ts` |
+  | One atomic reservation per question (conditional DynamoDB write, released if the model fails) | Parallel requests passing a check-then-increment race | `quota.ts`, `db.ts` |
+  | Global daily cap (`coachDailyMax`: prod 3000, dev 500) | Many farmed accounts running up the bill; the worst case is cap × cost per question | `STATS / COACHCAP#<day>` |
+  | `CoachCapReached` alarm | Tells the owner the cap was hit | `infra/lib/stack.ts` |
+  | Route throttle on `POST /coach` (5 req/s, burst 10) and 50 req/s elsewhere | Scripted floods | API Gateway stage settings |
+  | Input limits (600 characters, 6 turns, 10 reviewed questions) | Large prompts | `backend/src/routes/coach.ts` |
+  | Trial needs a verified email from the ID token, in canonical form (Gmail dots and `+tag` removed), one per email hash | Free trials farmed with throwaway addresses | `backend/src/routes/me.ts`, `backend/src/lib/entitlements.ts`, `backend/src/lib/http.ts` |
+  | Premium needs an `x-device-id` header; 3 active devices | Account sharing | `backend/src/lib/devices.ts` |
+  | Mode gating: production accepts only Stripe `livemode:true` events, `sk_live`/`rk_live` keys, PayPal `live` and RevenueCat PRODUCTION events | Test-mode payments granting Premium in production | `backend/src/lib/environment.ts` |
+  | Deleted-account marker (`DELETED / <sub>`, expires by TTL) | A still-valid token re-creating a deleted account | `backend/src/lib/account.ts` |
+
+  The Anthropic key has its own spend limit in the Anthropic console; AWS Budgets does not cover it.
 - **Webhooks:** a missing or placeholder Stripe webhook secret never verifies (tested in `backend/test/stripe-signature.test.ts`).
 - **Least privilege:** the API may invoke only the configured Bedrock model; CI roles are scoped per account and GitHub
   environment (`infra/lib/ci.ts`); accepted exceptions are justified in `infra/lib/nag.ts`.
@@ -38,8 +53,14 @@ CloudFront caches public static files at edge locations worldwide; it does not s
 - **Data protection:** S3 buckets block public access and enforce SSL; DynamoDB point-in-time recovery; deletion
   protection on the prod table and user pools; every log group expires after 30 days. The API access log records route,
   status and timing only (no IP, user agent, token or body).
-- **Deletion:** `DELETE /me` removes the user partition, admin index entries and the Cognito user. Purchase records stay
-  7 years for tax.
+- **Deletion:** `DELETE /me` removes the user partition, admin index entries and the Cognito user, and writes a
+  `DELETED` marker so the old token can't recreate the account. Purchase records stay 7 years for tax.
+- **Cognito:** `preventUserExistenceErrors` on both app clients, original email kept on social linking, the app's refresh
+  token lasts 90 days. Production allows only the web origins as callbacks and CORS (no `localhost`, no `citizenship://`).
+- **Detection:** CloudTrail (multi-region, file validation, 1 year), GuardDuty and Access Analyzer findings of medium
+  severity or higher go to the `Alerts` SNS topic through EventBridge.
+- **Client:** `allowBackup:false` on Android, a 20 s timeout on API calls, a checkout redirect allowlist on web, admin page
+  handlers escape ids. A failed token refresh signs the user out only for `invalid_grant`-type errors, not on network failures.
 
 ## Agent rules
 - Don't log tokens, emails with secrets, or webhook bodies containing personal data beyond what's needed.
@@ -60,6 +81,15 @@ CloudFront caches public static files at edge locations worldwide; it does not s
 
 Enable the git hooks once per clone: `git config core.hooksPath .githooks`. Never bypass them with `--no-verify`.
 Run the infrastructure rules locally: `cd infra && npm run nag`.
+Pipeline hardening: workflows run `npm ci --ignore-scripts`, checkout with `persist-credentials: false`, and give
+only the `release` job of `Deploy prod` write access. Dependabot (`.github/dependabot.yml`) opens update PRs for npm
+and Actions, and GitHub vulnerability alerts are on.
+**Accepted risks (reviewed):** no WAF yet (roadmap); no Bedrock Guardrails (the prompt, the server-side reply checks and
+the eval set cover scope); CSP does not restrict scripts because the pages use inline scripts; tokens are stored in
+`AsyncStorage`/`localStorage` rather than `expo-secure-store`; Lambda concurrency is 10 per account until AWS raises it;
+GitHub branch protection and required reviewers need a paid plan, so `Deploy prod` is started by hand.
+**Known follow-ups:** exact coupon `maxUses` (atomic count), Stripe dispute and PayPal refund webhooks, a device-limit
+race on parallel sign-ins, id validation on some admin routes.
 
 **Accepted for now:** 5 high npm findings in the app, all in Expo SDK 54 tooling or `expo-router`'s URL parsing
 (denial of service on the client); fixed by the Expo SDK upgrade on the roadmap. Each accepted cdk-nag rule has its

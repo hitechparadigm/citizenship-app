@@ -26,7 +26,7 @@ app/                         Expo app (web, iOS, Android)
 backend/src/
   index.ts                   Router: [method, regex, handler, adminOnly]
   routes/                    content, me, payments, admin, coach, ai
-  lib/                       db (DynamoDB helpers), entitlements, devices, pricing, attribution, http, secrets, llm (coach model), retrieval (lessons for the coach), language (reply language, localized errors), guard (checks on replies)
+  lib/                       db (DynamoDB helpers), entitlements, devices, pricing, attribution, http, secrets, llm (coach model), retrieval (lessons for the coach), language (reply language, localized errors), guard (checks on replies), quota (coach limits, atomic), environment (live/test mode gating), account (deleted-account marker), linking (social account linking)
   triggers/preSignUp.ts      Cognito: link Google/Facebook sign-ins to an existing email account
 backend/test/                Unit tests (node --test): pricing, Stripe signatures
 infra/
@@ -36,7 +36,7 @@ infra/
   lib/stack.ts               App: table, buckets, CloudFront, Cognito, Lambda, API, DNS, alarms, budget
   lib/certs.ts               us-east-1 certificate for CloudFront
   lib/ci.ts                  GitHub Actions OIDC roles (deployed by a person: npm run ci:<env>)
-  lib/baseline.ts            Account security services: Access Analyzer, GuardDuty
+  lib/baseline.ts            Account security services: Access Analyzer, GuardDuty, CloudTrail
   lib/nag.ts                 Accepted cdk-nag findings, each with a reason
   lib/log-retention.ts       Gives every Lambda a log group that expires
   lambda/                    Thin entry points that re-export backend handlers (for CDK bundling)

@@ -63,7 +63,10 @@ and that an unsigned Stripe webhook is rejected. The deploy workflows run it aut
   1-month retention. Coach model errors are logged as `anthropic <status>` or `bedrock`.
 - Alarms (SNS topic `Alerts` → the environment's `alertEmail`; confirm the subscription email once per environment):
   `ApiServerErrors` (5+ 5xx in 5 min), `ApiFunctionErrors` (3+ crashes/timeouts in 5 min), `ApiThrottles`,
-  `SignUpErrors`, `ApiLogVolume` and `AccessLogVolume` (100 MB/day).
+  `SignUpErrors`, `ApiLogVolume` and `AccessLogVolume` (100 MB/day), and `CoachCapReached` (the global daily coach cap was
+  hit: an attack, a campaign, or the cap is too low; change `coachDailyMax` in `infra/cdk.json`).
+- GuardDuty and Access Analyzer findings of medium severity or higher arrive in the same topic (EventBridge rules).
+- CloudTrail: one multi-region trail per account (`CitizenshipBaseline`), kept 1 year in S3. Use it for "who changed what".
 - AI coach quality: `node scripts/coach-eval.mjs --env dev` (35 fixed cases; run it before and after changing the prompt
   `PROMPT_VERSION`, the model (`coachModel` in `infra/cdk.json`) or the lessons). `STATS / COACH#<date>` also has `lesson_<id>`
   (what learners ask about), `flag_offtopic` / `flag_leak` / `flag_link`, `model_*` and `prompt_v*`.
@@ -72,7 +75,11 @@ and that an unsigned Stripe webhook is rejected. The deploy workflows run it aut
 - Security services per account (`CitizenshipBaseline`): IAM Access Analyzer and GuardDuty (findings in their consoles).
 - Budget: AWS Budgets alert per environment (`budgetUsd` in `infra/cdk.json`: prod $20, dev $10).
 - Expected baseline: about $1–3/month plus the domain renewal (yearly). Costs grow with traffic and AI coach use.
-- Lambda concurrency: new accounts can have a low quota — check Service Quotas → Lambda → Concurrent executions.
+- Lambda concurrency: both accounts have a limit of 10 concurrent executions (new-account default). The CLI refuses to
+  request more than the default; open a support case in the console (Service Quotas → Lambda → Concurrent executions → ask for 100+)
+  before any campaign.
+- Coach cost per question (Haiku 5.5, measured): about $0.0003–0.0004 with retrieved lessons, $0.0035–0.004 when the whole guide is sent.
+  Worst case at the cap: `coachDailyMax` × that. Set a spend limit in the Anthropic console.
 
 ## Known issues / pending setup
 
@@ -104,6 +111,8 @@ Nothing the app stores may grow without a limit.
 | Old versions of `free.json` / `full.json` | 10 newest, 90 days | Content bucket lifecycle rule |
 | Unfinished uploads (all buckets) | 7 days | Lifecycle rules |
 | CDK asset buckets | Old versions expire | CDK bootstrap lifecycle |
+| Payment orders, deleted-account markers | 3 days / marker period | DynamoDB TTL on the `ttl` attribute |
+| CloudTrail bucket | 1 year | Bucket lifecycle rule |
 
 Alarms `ApiLogVolume` and `AccessLogVolume` email the alert address if either log passes 100 MB in a day (normal:
 a few MB). The monthly AWS budget alert is the backstop. Check usage: CloudWatch → Log groups → *Stored bytes*.

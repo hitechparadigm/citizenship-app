@@ -14,7 +14,7 @@ fileMatchPattern: [".github/workflows/**", "infra/**", "scripts/deploy*", "scrip
 - After a push, watch it the same way until dev is `OK`, then run `sh scripts/smoke.sh https://dev.truenorthpass.ca https://api.dev.truenorthpass.ca`.
 - Production deploys only through Actions → **Deploy prod** (a person starts it). Never `npm run deploy:prod` unless the owner asks.
 - Watch runs with the GitHub CLI: `gh run list --limit 5`, `gh run watch <id> --exit-status`,
-  `gh run view <id> --log-failed`. Start production with `gh workflow run "Deploy prod" -f confirm=deploy` only when
+  `gh run view <id> --log-failed`. Start production with `gh workflow run "Deploy prod" --ref main -f sha=<sha> -f confirm=deploy` only when
   the owner asks. For AWS-side failures also check CloudTrail (`errorCode`) and CloudFormation `*_FAILED` events.
 - CI runs Node from `.nvmrc` (same major as the Lambda runtime); a local Node may be newer. Write scripts and test
   commands that work on that version (e.g. `node --test dir/*.test.mjs`, not a bare directory).

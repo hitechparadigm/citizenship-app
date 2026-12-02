@@ -128,7 +128,9 @@ replaces replies that leak the prompt and strips non-canada.ca links (`backend/s
 runs 35 fixed test questions (in scope, French, other languages, off-topic, prompt attacks, multi-chapter sessions) and
 is the way to check a prompt change or compare models: set `coachModel` in `infra/cdk.json` for dev, deploy, run it.
 No question or answer text is stored; daily stats count tokens, lessons asked about, refusals, model and prompt version.
-Limits: free accounts 3 questions total, Premium 50 a day. Read errors:
+Limits: free accounts 3 questions in total, trial 10 a day, paid Premium 50 a day, and a global daily cap (`coachDailyMax`:
+prod 3000, dev 500) so the model bill has a ceiling. Each question reserves its place with one atomic write before the model is
+called (`backend/src/lib/quota.ts`, controls in `docs/security.md`). Read errors:
 
 ```bash
 LG=$(aws logs describe-log-groups --log-group-name-prefix CitizenshipApp-ApiLogs --query "logGroups[0].logGroupName" --output text --profile citizenship-prod --region ca-central-1)

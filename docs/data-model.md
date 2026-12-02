@@ -28,7 +28,7 @@ erDiagram
 | `DEVICES` | `checkDevice`, `removeDevice` | list[{id, name, first, last}], added[], removals[] (timestamps, last 30 days) | Max 3 active; unused 30 days drop off |
 | `TRIAL` | `startTrial` | at, expiresAt, days | One per account |
 | `PURCHASE#<iso>#<ref>` | `grantPremium` | sub, source, ref, at, expiresAt, amount, currency, email | Per-user purchase history |
-| `COACH`, `COACH#<YYYY-MM-DD>` | coach route | n | Free total / Premium daily counters |
+| `COACH`, `COACH#<YYYY-MM-DD>` | coach route | n | Free total / trial and Premium daily counters; one atomic conditional write per question (`lib/quota.ts`) |
 
 Deleting an account (`DELETE /me`) removes the whole `USER#<sub>` partition, the `USERS` and `FLAGS` entries, and the
 Cognito user. Purchase ledger entries are kept 7 years (tax). The `TRIALEMAIL` hash is kept so the trial can't be reused.
@@ -40,7 +40,9 @@ Cognito user. Purchase ledger entries are kept 7 years (tax). The `TRIALEMAIL` h
 | `USERS` | `<sub>` | Admin user list (email, createdAt, src) |
 | `PURCHASES` | `<iso>#<ref>` | Admin purchase ledger |
 | `PAYREF` | `<source>#<ref>` | Idempotency: one grant per payment (webhook retries, page refreshes) |
-| `PPORDER` | `<paypal order id>` | Expected amount/currency/code for PayPal capture checks |
+| `PPORDER` | `<paypal order id>` | Expected amount/currency/code for PayPal capture checks; expires by `ttl` after 3 days |
+| `DELETED` | `<sub>` | Marker written by `DELETE /me`; refuses the old token for a while; expires by `ttl` |
+| `STATS` | `COACHCAP#<YYYY-MM-DD>` | Global daily count of coach questions, checked against `coachDailyMax` |
 | `TRIALS` | `<iso>#<sub>` | Trial ledger (sub, at, expiresAt, days, src) |
 | `TRIALEMAIL` | `sha256(lowercased email)` | Blocks a second trial with the same email |
 | `FLAGS` | `<sub>` | Possible account sharing (≥ 8 new devices or ≥ 6 removals in 30 days) |
@@ -62,6 +64,7 @@ Cognito user. Purchase ledger entries are kept 7 years (tax). The `TRIALEMAIL` h
 `POST /admin/publish` writes `free.json` (free tests' questions, chapters, free lessons + previews of locked ones,
 5 glossary terms, officials, counts) and `full.json` (everything) to the content bucket.
 
+The table's TTL attribute is `ttl` (epoch seconds). Use it for any record that should disappear by itself.
 ## Conventions for new record types
 - Prefer a new `sk` under `USER#<sub>` for per-user data so account deletion removes it automatically.
 - Use a shared partition only for admin listings or cross-user lookups, and document retention.

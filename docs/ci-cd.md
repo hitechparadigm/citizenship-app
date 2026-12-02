@@ -4,10 +4,12 @@
 |---|---|---|
 | `.github/workflows/ci.yml` | Pull requests, pushes to other branches | Type checks (app, backend, infra), unit tests (backend, content), docs check, security (gitleaks, npm audit, cdk-nag), generated files up to date, web build. No AWS access |
 | `.github/workflows/deploy.yml` | Push to `main`, or run by hand | All of `ci.yml` → **dev** deploy → log retention sweep → publish repo content to dev → smoke test → **prod change set** |
-| `.github/workflows/deploy-prod.yml` | Run by hand only (type `deploy`) | **prod** deploy of the current `main` → log retention sweep → smoke test |
+| `.github/workflows/deploy-prod.yml` | Run by hand only (commit id + `deploy`) | `verify` (the commit is the head of `main` and its Deploy run passed) → `prod` (deploy, log retention sweep, smoke test; no repository write access) → `release` (GitHub Release; the only job with `contents: write`) |
 
 To release: open the latest **Deploy** run (Actions), read the production change set on its summary page, then
-Actions → **Deploy prod** → Run workflow → type `deploy`. Without that, production stays on the previous version.
+Actions → **Deploy prod** → Run workflow → enter the commit id you reviewed (7+ characters) and `deploy`; or
+`gh workflow run "Deploy prod" --ref main -f sha=<sha> -f confirm=deploy`. If `main` has moved on or that commit's Deploy run did not
+pass, the run stops before touching AWS. Without that, production stays on the previous version.
 
 Why manual: GitHub's *required reviewers* need a paid plan for private repositories. On GitHub Team, add yourself as
 a required reviewer of `production` and the manual step can become an approval inside the Deploy run.
@@ -43,10 +45,15 @@ unsigned Stripe webhook is rejected.
 | `citizenship-github-plan` | prod | `production-plan` | Read-only: CDK lookup role, read stack templates (for `cdk diff`) |
 | `citizenship-github-deploy` | prod | `production` | Same as dev's, without the content publish |
 
-Only jobs of `hitechparadigm/citizenship-app` running in the named GitHub environment can assume a role. GitHub's token
-names the repo as `owner/name` or, with immutable IDs, `owner@28654806/name@1467845302`; both are accepted.
+Only jobs of `hitechparadigm/citizenship-app` running in the named GitHub environment can assume a role. The trust
+policy accepts only the immutable-ID form of the subject (`owner@<id>/name@<id>`), so a renamed or recreated repository
+can't impersonate this one. The roles may assume only CDK's bootstrap roles (`cdk-hnb659fds-{deploy,file-publishing,lookup}-role-<account>-*`).
+These two limits take effect after a person runs `npm run ci:dev` and `npm run ci:prod`.
 The pipeline cannot change these roles: a person deploys them, once per account: `cd infra && npm run ci:dev` / `npm run ci:prod`.
 
+**Supply chain.** Every workflow installs with `npm ci --ignore-scripts` and checks out with `persist-credentials: false`, so
+dependencies can't run code or read a token on a runner that holds AWS credentials. Actions are pinned to commit SHAs;
+Dependabot proposes updates weekly. The docs check runs in CI on every push as well as in the pre-push hook.
 ## One-time GitHub setup (repository Settings → Environments)
 
 - `dev`: Deployment branches → `main`.

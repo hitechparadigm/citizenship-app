@@ -12,6 +12,7 @@ Start with [`/AGENTS.md`](../AGENTS.md) (rules and commands), then:
 | [ci-cd.md](ci-cd.md) | GitHub Actions workflows, OIDC roles, push guard, how to release to prod |
 | [security.md](security.md) | Public privacy claims → what makes them true; security controls; automated security checks |
 | [decisions/](decisions/README.md) | Architecture decision records (ADRs) |
+| [launch-checklist.md](launch-checklist.md) | What only the owner can do before and after the first production release |
 | [roadmap.md](roadmap.md) | Launch checklist, next and later |
 
 Kiro specs (requirements in EARS notation, design, tasks) for each shipped feature are in [`/.kiro/specs/`](../.kiro/specs/);
