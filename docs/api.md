@@ -30,7 +30,7 @@ Throttling: 50 requests/s per route, burst 100. Errors: `{ "error": "message" }`
 | POST | `/me/trial` | Start the free trial (404 if off, 409 if already used) → returns `/me` |
 | GET / PUT | `/me/progress` | Premium progress document (≤ 300 KB) |
 | GET | `/content/full` | Premium: `{url}` signed for 10 minutes to `full.json` |
-| GET / POST | `/coach` | AI coach status / ask (`{messages, questionId?, lang}`) — 3 total free, 50/day Premium |
+| GET / POST | `/coach` | AI coach status / ask (`{messages, questionId?, lang}`) — 3 total free, 50/day Premium. `lang` is the app language; the reply is French when `lang` is `fr` or the question is French. Error messages are in the same language |
 | POST | `/pay/stripe/checkout` | `{lang, code?}` → `{url}` to Stripe Checkout, or `{granted:true}` for a 100% code. 409 if Premium not near its end |
 | POST | `/pay/paypal/order` | `{lang, code?}` → PayPal order id |
 | POST | `/pay/paypal/capture` | `{orderId}` → captures and grants (amount re-checked) |

@@ -9,6 +9,7 @@ import { premiumHere } from "../lib/devices";
 import { Event, HttpError, body, json, userId } from "../lib/http";
 import { LlmUnavailable, chat, coachAvailable } from "../lib/llm";
 import { buildIndex, needsWholeGuide, search, type Index, type Part } from "../lib/retrieval";
+import { message, replyLanguage, writtenLanguage, type AppLang } from "../lib/language";
 
 export const FREE_QUESTIONS = 3;
 export const PREMIUM_DAILY = 50;
@@ -78,14 +79,17 @@ async function allowance(ev: Event, sub: string) {
 export async function ask(ev: Event) {
   const sub = userId(ev);
   const { messages = [], lang: rawLang = "en", questionId, questionIds } = body<{ messages: { role: string; text: string }[]; lang?: string; questionId?: string; questionIds?: string[] }>(ev);
-  const lang = rawLang === "fr" ? "fr" : "en";
-  if (!Array.isArray(messages)) throw new HttpError(400, "Ask a question");
+  const appLang: AppLang = rawLang === "fr" ? "fr" : "en"; // the learner's choice, or the phone/browser language (the app resolves "Automatic")
+  if (!Array.isArray(messages)) throw new HttpError(400, message("ask", appLang));
   // Every message is capped (earlier turns too), so a client can't send a huge history to run up the bill.
   const history = messages.filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.text === "string")
     .slice(-MAX_TURNS).map((m) => ({ role: m.role, text: m.text.slice(0, 1500) }));
   const last = history[history.length - 1];
-  if (!last || last.role !== "user" || !last.text.trim()) throw new HttpError(400, "Ask a question");
-  if (last.text.length > MAX_INPUT) throw new HttpError(400, `Please keep questions under ${MAX_INPUT} characters`);
+  const ui: AppLang = last && writtenLanguage(last.text) === "fr" ? "fr" : appLang; // language of error messages
+  if (!last || last.role !== "user" || !last.text.trim()) throw new HttpError(400, message("ask", ui));
+  if (last.text.length > MAX_INPUT) throw new HttpError(400, message("tooLong", ui, { n: MAX_INPUT }));
+  // French if the question is French or the app is French; English only when both are English (lib/language.ts).
+  const { reply: replyIn, guide: lang } = replyLanguage(appLang, last.text);
 
   const a = await allowance(ev, sub);
   if (a.left <= 0) return json(429, { error: "limit", ...a });
@@ -101,7 +105,7 @@ export async function ask(ev: Event) {
     q.story ? `Background: ${pick(q.story, lang)}` : "",
   ].filter(Boolean).join("\n")).join("\n\n");
 
-  const appLang = lang === "fr" ? "Canadian French" : "Canadian English";
+  const appLangName = lang === "fr" ? "Canadian French" : "Canadian English";
   const guideName = lang === "fr" ? "« Découvrir le Canada »" : "“Discover Canada”";
   // What to look up: the learner's last few messages (a follow-up like "why?" needs the earlier ones) plus, when reviewing practice questions, those questions' text, so
   // "explain my mistakes" finds the lessons that teach them. Retrieval picks the lessons; see studyMaterial().
@@ -109,7 +113,7 @@ export async function ask(ev: Event) {
   const material = await studyMaterial(lang, query, qs.map((q) => q.lesson).filter((x): x is string => typeof x === "string"));
   // Block 1 (cached when the same excerpts or whole guide repeat): instructions + the study material.
   const rules = `You are the study coach in True North Pass, an independent app that helps people prepare for the Canadian citizenship test. It is not affiliated with the Government of Canada.
-Language: reply in the language the learner writes in. If that is not English or French, still give the key terms, names and answers in ${appLang} in parentheses, because the test itself is in English or French. Otherwise use ${appLang} and the wording of the official guide ${guideName}.
+Language: ${replyIn === "other" ? `reply in the language the learner writes in, and still give the key terms, names and answers in ${appLangName} in parentheses, because the test itself is in English or French` : `reply in ${appLangName}, even if the learner wrote in another language`}. Otherwise use ${appLang} and the wording of the official guide ${guideName}.
 Use ONLY the study guide below and the practice questions (if any). If the answer is not in them, say you can only help with what is in the official study guide.
 Be accurate, warm and brief: at most 120 words for one question, about 40 words per item when explaining several practice questions. Plain sentences, no headings, no tables. When helpful, end with one short memory tip.
 Do not give immigration, legal or application advice (eligibility, documents, timelines, fees, test-day rules for a specific person): say that IRCC (canada.ca) is the official source.
@@ -123,11 +127,11 @@ ${material.text}`;
   try {
     r = await chat({ system, messages: history.map((h) => ({ role: h.role as "user" | "assistant", text: h.text.slice(0, MAX_INPUT * 2) })), maxTokens: qs.length > 1 ? 900 : 450 });
   } catch (e) {
-    if (e instanceof LlmUnavailable) throw new HttpError(503, "The coach is not available right now.");
+    if (e instanceof LlmUnavailable) throw new HttpError(503, message("unavailable", ui));
     throw e;
   }
   const reply = r.text;
-  if (!reply) throw new HttpError(502, "The coach couldn't answer — try again");
+  if (!reply) throw new HttpError(502, message("noAnswer", ui));
 
   // Count only answered questions.
   if (a.premium) await increment(`USER#${sub}`, `COACH#${day()}`, { n: 1 });

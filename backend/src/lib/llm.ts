@@ -29,6 +29,15 @@ export async function coachAvailable(): Promise<boolean> {
 }
 
 export class LlmUnavailable extends Error {}
+/** The Messages API request for a chat. No `temperature`: newer Claude models reject it (400 invalid_request_error). */
+export function anthropicBody(model: string, opts: { system: ChatBlock[]; messages: ChatMsg[]; maxTokens: number }) {
+  return {
+    model,
+    max_tokens: opts.maxTokens,
+    system: opts.system.map((b) => ({ type: "text", text: b.text, ...(b.cache ? { cache_control: { type: "ephemeral" } } : {}) })),
+    messages: opts.messages.map((m) => ({ role: m.role, content: m.text })),
+  };
+}
 
 export async function chat(opts: { system: ChatBlock[]; messages: ChatMsg[]; maxTokens: number; temperature?: number }): Promise<ChatResult> {
   const key = await anthropicKey();
@@ -36,13 +45,7 @@ export async function chat(opts: { system: ChatBlock[]; messages: ChatMsg[]; max
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({
-        model: ANTHROPIC_MODEL,
-        max_tokens: opts.maxTokens,
-        temperature: opts.temperature ?? 0.3,
-        system: opts.system.map((b) => ({ type: "text", text: b.text, ...(b.cache ? { cache_control: { type: "ephemeral" } } : {}) })),
-        messages: opts.messages.map((m) => ({ role: m.role, content: m.text })),
-      }),
+      body: JSON.stringify(anthropicBody(ANTHROPIC_MODEL, opts)),
       signal: AbortSignal.timeout(18_000),
     });
     const data: any = await r.json().catch(() => ({}));

@@ -118,6 +118,10 @@ The coach and Admin's "✨ Write with AI" use **Claude Haiku 5.5** (`backend/src
 Each question sends the model only the lessons that match it (keyword search, `backend/src/lib/retrieval.ts`, about 3–5k
 tokens), plus the linked lesson when explaining practice questions; if the question can't be matched (another language),
 it sends the whole guide (about 30k tokens). Daily stats `COACH#<date>` count `mode_excerpts` and `mode_whole`.
+**Language:** the coach answers in French when the question is written in French or the app is in French (the learner's
+choice, or the phone/browser language when set to Automatic); English only when both are English. A question in another
+language is answered in that language with the key terms in the app's language. Errors shown to the learner are in the
+same language (`backend/src/lib/language.ts`).
 Limits: free accounts 3 questions total, Premium 50 a day. Read errors:
 
 ```bash
