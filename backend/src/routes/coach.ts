@@ -8,6 +8,7 @@ import { get, increment, queryAll } from "../lib/db";
 import { premiumHere } from "../lib/devices";
 import { Event, HttpError, body, json, userId } from "../lib/http";
 import { LlmUnavailable, chat, coachAvailable } from "../lib/llm";
+import { buildIndex, needsWholeGuide, search, type Index, type Part } from "../lib/retrieval";
 
 export const FREE_QUESTIONS = 3;
 export const PREMIUM_DAILY = 50;
@@ -19,24 +20,42 @@ type L10n = Record<string, string | undefined>;
 const pick = (v: L10n | string | undefined, lang: string) => (typeof v === "string" ? v : v?.[lang] || v?.en || "");
 const day = () => new Date().toISOString().slice(0, 10);
 
-// The whole study guide (every published lesson + the glossary), per language. It changes only on publish,
-// so it is rebuilt at most every 5 minutes per warm Lambda, and the identical text lets the model cache it.
-let guide: { at: number; text: Record<string, string> } | undefined;
-async function guideText(lang: string) {
+// The study guide (every published lesson + the glossary), per language, indexed for retrieval. It changes only on
+// publish, so it is rebuilt at most every 5 minutes per warm Lambda. Each question gets only the lessons relevant to
+// it (about 3-5k tokens instead of the whole guide, about 30k); a question we can't match by keywords (another
+// language, or words not in the guide) gets the whole guide, so correctness never depends on retrieval.
+type Guide = { whole: string; index: Index };
+let guide: { at: number; by: Record<string, Guide> } | undefined;
+const TOP_LESSONS = 4;
+async function loadGuide(lang: string): Promise<Guide> {
   if (!guide || Date.now() - guide.at > 5 * 60_000) {
     const [chapters, lessons, glossary] = await Promise.all([queryAll("CHAPTER"), queryAll("LESSON"), queryAll("GLOSSARY")]);
     const order = new Map(chapters.map((c: any) => [c.id, c.order ?? 99]));
     const live = lessons.filter((l: any) => l.status !== "draft")
       .sort((a: any, b: any) => (order.get(a.chapter) ?? 99) - (order.get(b.chapter) ?? 99) || (a.order ?? 0) - (b.order ?? 0));
-    const build = (lg: string) => [
-      ...live.map((l: any) => `## ${pick(l.title, lg)}\n${pick(l.body, lg)}`),
-      `## Glossary\n${glossary.map((g: any) => `- ${pick(g.term, lg)}: ${pick(g.def, lg)}`).join("\n")}`,
-    ].join("\n\n");
-    guide = { at: Date.now(), text: { en: build("en"), fr: build("fr") } };
+    const build = (lg: string): Guide => {
+      const parts: Part[] = [
+        ...live.map((l: any) => ({ id: l.id, title: pick(l.title, lg), text: `## ${pick(l.title, lg)}\n${pick(l.body, lg)}` })),
+        ...glossary.map((g: any) => ({ id: `g:${pick(g.term, "en")}`, title: pick(g.term, lg), text: `- ${pick(g.term, lg)}: ${pick(g.def, lg)}` })),
+      ];
+      const lessonText = parts.filter((p) => !p.id.startsWith("g:")).map((p) => p.text);
+      const gloss = parts.filter((p) => p.id.startsWith("g:")).map((p) => p.text);
+      return { whole: [...lessonText, `## Glossary\n${gloss.join("\n")}`].join("\n\n"), index: buildIndex(parts) };
+    };
+    guide = { at: Date.now(), by: { en: build("en"), fr: build("fr") } };
   }
-  return guide.text[lang] ?? guide.text.en;
+  return guide.by[lang] ?? guide.by.en;
 }
-
+/** The study material for this question: the best-matching lessons, or the whole guide when matching isn't reliable. */
+async function studyMaterial(lang: string, query: string, lessonIds: string[]) {
+  const g = await loadGuide(lang);
+  const found = search(g.index, query, TOP_LESSONS + 2);
+  if (needsWholeGuide(found)) return { text: g.whole, mode: "whole" as const };
+  const chosen = new Map<string, Part>();
+  for (const id of lessonIds) { const p = g.index.parts.find((x) => x.id === id); if (p) chosen.set(p.id, p); } // the lesson linked to a practice question
+  for (const h of found.hits) { if (chosen.size >= TOP_LESSONS + lessonIds.length) break; chosen.set(h.part.id, h.part); }
+  return { text: [...chosen.values()].map((p) => p.text).join("\n\n"), mode: "excerpts" as const };
+}
 /** GET /coach — whether the coach works, and (signed in) how many questions this user has left. */
 export async function status(ev: Event) {
   const available = await coachAvailable();
@@ -84,7 +103,11 @@ export async function ask(ev: Event) {
 
   const appLang = lang === "fr" ? "Canadian French" : "Canadian English";
   const guideName = lang === "fr" ? "« Découvrir le Canada »" : "“Discover Canada”";
-  // Block 1 (cached): instructions + the whole guide. Identical for every learner in this language.
+  // What to look up: the learner's last few messages (a follow-up like "why?" needs the earlier ones) plus, when reviewing practice questions, those questions' text, so
+  // "explain my mistakes" finds the lessons that teach them. Retrieval picks the lessons; see studyMaterial().
+  const query = [...history.filter((h) => h.role === "user").slice(-3).map((h) => h.text), ...qs.map((q) => `${pick(q.prompt, lang)} ${pick(q.options?.[q.correct], lang)}`)].join("\n");
+  const material = await studyMaterial(lang, query, qs.map((q) => q.lesson).filter((x): x is string => typeof x === "string"));
+  // Block 1 (cached when the same excerpts or whole guide repeat): instructions + the study material.
   const rules = `You are the study coach in True North Pass, an independent app that helps people prepare for the Canadian citizenship test. It is not affiliated with the Government of Canada.
 Language: reply in the language the learner writes in. If that is not English or French, still give the key terms, names and answers in ${appLang} in parentheses, because the test itself is in English or French. Otherwise use ${appLang} and the wording of the official guide ${guideName}.
 Use ONLY the study guide below and the practice questions (if any). If the answer is not in them, say you can only help with what is in the official study guide.
@@ -92,8 +115,8 @@ Be accurate, warm and brief: at most 120 words for one question, about 40 words 
 Do not give immigration, legal or application advice (eligibility, documents, timelines, fees, test-day rules for a specific person): say that IRCC (canada.ca) is the official source.
 Never invent facts, dates or names.
 
-STUDY GUIDE
-${await guideText(lang)}`;
+STUDY GUIDE${material.mode === "excerpts" ? " (the lessons most relevant to this question; if they don't answer it, say the guide excerpt provided doesn't cover it)" : ""}
+${material.text}`;
   const system = [{ text: rules, cache: true }, ...(reviewing ? [{ text: reviewing }] : [])];
 
   let r;
@@ -109,7 +132,7 @@ ${await guideText(lang)}`;
   // Count only answered questions.
   if (a.premium) await increment(`USER#${sub}`, `COACH#${day()}`, { n: 1 });
   else await increment(`USER#${sub}`, "COACH", { n: 1 });
-  await increment("STATS", `COACH#${day()}`, { questions: 1, inputTokens: r.usage.input, outputTokens: r.usage.output, cacheReadTokens: r.usage.cacheRead, cacheWriteTokens: r.usage.cacheWrite, [a.premium ? "premium" : "free"]: 1 });
+  await increment("STATS", `COACH#${day()}`, { questions: 1, inputTokens: r.usage.input, outputTokens: r.usage.output, cacheReadTokens: r.usage.cacheRead, cacheWriteTokens: r.usage.cacheWrite, [`mode_${material.mode}`]: 1, [a.premium ? "premium" : "free"]: 1 });
 
   return json(200, { reply, left: a.left - 1, limit: a.limit, per: a.per, premium: a.premium });
 }

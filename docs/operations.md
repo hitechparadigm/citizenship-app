@@ -64,6 +64,8 @@ and that an unsigned Stripe webhook is rejected. The deploy workflows run it aut
 - Alarms (SNS topic `Alerts` → the environment's `alertEmail`; confirm the subscription email once per environment):
   `ApiServerErrors` (5+ 5xx in 5 min), `ApiFunctionErrors` (3+ crashes/timeouts in 5 min), `ApiThrottles`,
   `SignUpErrors`, `ApiLogVolume` and `AccessLogVolume` (100 MB/day).
+- AI coach cost: read `STATS / COACH#<date>` (questions, input/output/cache tokens, `mode_excerpts` vs `mode_whole`). A
+  high `mode_whole` share means many questions aren't matching the lessons: check `backend/test/retrieval.test.ts`.
 - Security services per account (`CitizenshipBaseline`): IAM Access Analyzer and GuardDuty (findings in their consoles).
 - Budget: AWS Budgets alert per environment (`budgetUsd` in `infra/cdk.json`: prod $20, dev $10).
 - Expected baseline: about $1–3/month plus the domain renewal (yearly). Costs grow with traffic and AI coach use.

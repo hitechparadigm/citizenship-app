@@ -115,6 +115,9 @@ The coach and Admin's "✨ Write with AI" use **Claude Haiku 5.5** (`backend/src
 `ANTHROPIC_API_KEY` is in the PaymentSecrets secret, otherwise **Amazon Bedrock** with the model in
 `infra/cdk.json` → `environments.<env>.bedrockModel` (request model access in the Bedrock console, ca-central-1).
 `AccessDeniedException` in the logs means Bedrock model access isn't granted yet.
+Each question sends the model only the lessons that match it (keyword search, `backend/src/lib/retrieval.ts`, about 3–5k
+tokens), plus the linked lesson when explaining practice questions; if the question can't be matched (another language),
+it sends the whole guide (about 30k tokens). Daily stats `COACH#<date>` count `mode_excerpts` and `mode_whole`.
 Limits: free accounts 3 questions total, Premium 50 a day. Read errors:
 
 ```bash

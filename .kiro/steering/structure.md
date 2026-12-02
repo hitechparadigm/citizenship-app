@@ -26,7 +26,7 @@ app/                         Expo app (web, iOS, Android)
 backend/src/
   index.ts                   Router: [method, regex, handler, adminOnly]
   routes/                    content, me, payments, admin, coach, ai
-  lib/                       db (DynamoDB helpers), entitlements, devices, pricing, attribution, http, secrets, llm (coach model)
+  lib/                       db (DynamoDB helpers), entitlements, devices, pricing, attribution, http, secrets, llm (coach model), retrieval (lessons for the coach)
   triggers/preSignUp.ts      Cognito: link Google/Facebook sign-ins to an existing email account
 backend/test/                Unit tests (node --test): pricing, Stripe signatures
 infra/
