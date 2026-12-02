@@ -1,0 +1,55 @@
+name: Epic
+description: An outcome worth delivering, made of several stories
+labels: ["type:epic"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: "One or two sentences: who can do or have what, once this epic is delivered. Describe the result, not the work."
+      placeholder: "Learners can pay for Premium with a card and get access within a minute, and the operator is never short-changed."
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: The problem or opportunity, and who feels it.
+    validations: { required: true }
+  - type: textarea
+    id: measures
+    attributes:
+      label: Success measures
+      description: "Observable results that show the outcome was reached. Each one says how it is checked (a test, a query, a metric)."
+      value: "- [ ] "
+    validations: { required: true }
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      value: "**In:** \n\n**Out:** \n"
+    validations: { required: true }
+  - type: textarea
+    id: stories
+    attributes:
+      label: Stories
+      description: Planned stories (each is a sub-issue). Every success measure should be covered by at least one.
+      value: "- [ ] #"
+    validations: { required: true }
+  - type: textarea
+    id: dod
+    attributes:
+      label: Definition of done (epic)
+      value: "- [ ] Every story is Done\n- [ ] Every success measure above is met, with the evidence linked\n- [ ] Docs describe what exists now\n"
+    validations: { required: true }
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: "Who signs the epic off and how. Verified by: automated | tester-agent (persona) | reviewer-agent | owner. An owner sign-off needs a reason."
+      value: "Verified by: \nHow: \n"
+    validations: { required: true }
+  - type: input
+    id: spec
+    attributes:
+      label: Spec
+      placeholder: ".kiro/specs/<name>/"

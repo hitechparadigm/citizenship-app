@@ -39,5 +39,12 @@ body:
     id: criteria
     attributes:
       label: Acceptance criteria (what "fixed" means)
-      value: "- [ ] "
+      value: "- [ ] **AC1** Given ..., when ..., then ...\n"
+    validations: { required: true }
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: "Verified by: automated | tester-agent (persona) | reviewer-agent | owner. The fix needs a regression test where one can exist."
+      value: "Verified by: \nHow: \n"
     validations: { required: true }

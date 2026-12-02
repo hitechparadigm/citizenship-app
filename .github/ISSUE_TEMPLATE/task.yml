@@ -1,5 +1,5 @@
 name: Task
-description: An engineering or owner step under a story
+description: A technical or owner step that is not a user-visible slice of value (an enabler, an account, a document)
 labels: ["type:task"]
 body:
   - type: input
@@ -7,20 +7,30 @@ body:
     attributes:
       label: Parent story or epic
       placeholder: "#n"
+    validations: { required: true }
   - type: textarea
-    id: what
+    id: purpose
     attributes:
-      label: What and why
+      label: Purpose
+      description: "What this makes possible, and which story or outcome needs it. If it has no user-visible value on its own, say what it unblocks."
     validations: { required: true }
   - type: textarea
     id: done
     attributes:
       label: Done when
+      description: Checkable results, not activities.
       value: "- [ ] "
+    validations: { required: true }
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: "Verified by: automated | tester-agent (persona) | reviewer-agent | owner. An owner sign-off needs 'Why owner:'."
+      value: "Verified by: \nHow: \n"
     validations: { required: true }
   - type: checkboxes
     id: owner
     attributes:
       label: Needs the owner
       options:
-        - label: Only the owner can do this (account, payment, legal, credentials). Add the owner-action label.
+        - label: Only the owner can do this (account, payment, legal, credentials). Add the owner-action label and assign the owner.

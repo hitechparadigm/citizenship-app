@@ -1,26 +1,48 @@
 name: User story
-description: A requirement a person can accept (a unit of work)
+description: One piece of value a person can use, that can be tested and signed off on its own
 labels: ["type:story"]
 body:
+  - type: input
+    id: parent
+    attributes:
+      label: Parent epic
+      placeholder: "#n"
+    validations: { required: true }
   - type: textarea
     id: story
     attributes:
       label: Story
-      placeholder: As a <persona>, I want <capability>, so that <benefit>.
+      description: "Title is the outcome (\"Learner can ...\"). Here: who, what, why."
+      value: "As a <persona>,\nI want <capability>,\nso that <benefit>.\n"
+    validations: { required: true }
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: "What will exist or be true when this story is Done. Concrete enough that someone else could check it."
     validations: { required: true }
   - type: textarea
     id: criteria
     attributes:
       label: Acceptance criteria
-      description: Checkable statements, ideally in EARS form (WHEN ... THE SYSTEM SHALL ...).
-      value: "- [ ] "
+      description: "3 to 6 pass/fail statements about behaviour a user or system can observe. Given/When/Then or EARS (WHEN ... THE SYSTEM SHALL ...). No implementation details, no 'works well'."
+      value: "- [ ] **AC1** Given ..., when ..., then ...\n- [ ] **AC2** Given ..., when ..., then ...\n"
     validations: { required: true }
-  - type: input
-    id: spec
+  - type: textarea
+    id: verification
     attributes:
-      label: Spec and parent epic
-      placeholder: ".kiro/specs/<name>/requirements.md, epic #n"
+      label: Verification
+      description: "Verified by: automated | tester-agent (persona) | reviewer-agent | owner. Name the tests, the persona and steps, or the endpoints. An owner sign-off needs 'Why owner:' (an agent really cannot check it)."
+      value: "Verified by: \nHow: \n"
+    validations: { required: true }
   - type: textarea
     id: out
     attributes:
       label: Out of scope
+      description: What this story deliberately does not do (and where it goes instead).
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes:
+      label: Dependencies and notes
+      description: Blocking issues, the spec requirement it implements, open questions.

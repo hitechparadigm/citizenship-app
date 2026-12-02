@@ -13,6 +13,7 @@ Start with [`/AGENTS.md`](../AGENTS.md) (rules and commands), then:
 | [security.md](security.md) | Public privacy claims → what makes them true; security controls; automated security checks |
 | [decisions/](decisions/README.md) | Architecture decision records (ADRs) |
 | [launch-checklist.md](launch-checklist.md) | What only the owner can do before and after the first production release |
+| [writing-issues.md](writing-issues.md) | The standard for epics, stories, tasks and bugs: outcome titles, acceptance criteria, who verifies, Definition of Done |
 | [delivery.md](delivery.md) | How work is tracked and verified: the project board, issue rules, tester agents, status updates |
 | [roadmap.md](roadmap.md) | Launch checklist, next and later |
 

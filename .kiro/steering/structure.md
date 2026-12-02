@@ -62,6 +62,7 @@ scripts/
   push-guard.sh              Refuses a push while the previous run is deploying (pre-push hook)
   log-retention-sweep.sh     30-day retention for any log group without one
   delivery-summary.sh        Counts for a project status update (closed, open bugs, needs verification, owner actions)
+  delivery-lint.mjs          Checks issues against docs/writing-issues.md (sections, acceptance criteria, Verified by); errors exit 1
   delivery-metrics.mjs       Weekly opened/closed, bugs, queues, cycle time, deploy frequency, failure rate and lead time (Markdown or --json)
   coach-eval.mjs + coach-eval-cases.json   36 fixed questions through the AI coach of an environment; checks scope, language, prompt attacks
   set-secret.sh              Store a key in PaymentSecrets with no echo (the way to set ANTHROPIC_API_KEY, Stripe keys)

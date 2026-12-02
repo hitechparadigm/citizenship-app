@@ -11,7 +11,8 @@ the board, the persona testers and the hand-off rules.
 | Rules the builder follows | `.kiro/steering/delivery.md` |
 | Tester agent and its limits | `.kiro/agents/tester.md` |
 | Personas and test accounts (variable names only) | `.delivery/personas/` |
-| Reusable workflows | `.kiro/skills/` (`file-bug`, `verify-fix`, `status-update`) |
+| Reusable workflows | `.kiro/skills/` (`write-story`, `file-bug`, `verify-fix`, `status-update`) |
+| How to write epics, stories, tasks and bugs (and the checks) | `docs/writing-issues.md`, `node scripts/delivery-lint.mjs` |
 | Issue and PR templates | `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md` |
 | Specs (requirements, design, tasks) | `.kiro/specs/` |
 | Counts and delivery metrics for a status update | `sh scripts/delivery-summary.sh`, `node scripts/delivery-metrics.mjs` |
@@ -21,10 +22,14 @@ Epic (intent, links its spec) → stories (acceptance criteria) → tasks. Statu
 The builder moves work to **Testing** after a dev deploy and comments what to check. A tester agent (or the owner) verifies on the
 dev build and closes the issue. Commits say `Refs #n`, never `Fixes #n`. Production is released only when the owner says so.
 
+## Sign-off
+An epic, story, task or bug is signed off by whoever can validate it, named in its `Verified by:` line: automated tests in CI, a tester agent on the dev build, or a
+reviewer agent reading the change against the criteria. **A human is not required.** The owner signs off only what an agent cannot judge (real money, legal text, an
+account or credential, a physical device, taste); those issues say why (`Why owner:`) and carry the `verify:owner` label.
+
 ## Who works on what
 Agents cannot be GitHub assignees, so issues carry labels: `agent:builder` (the builder implements it) and `agent:tester` (a tester agent verifies it; the
-`persona:*` label says as whom). **The owner is assigned only where review, a decision or an action is required** (`owner-action`, approval gates, the
-first look at a spec). An issue with no assignee is for the agents. The board's *Waiting on the owner* view shows the owner's queue.
+`persona:*` label says as whom). **The owner is assigned only where the owner's sign-off, a decision (`needs-decision`) or an action (`owner-action`) is required.** An issue with no assignee is for the agents. The board's *Waiting on the owner* view shows the owner's queue.
 
 ## Seeing progress and pace
 - **Board views** (project page): *Board* (by Status, epics hidden), *All work (table)*, *Waiting on the owner*.
