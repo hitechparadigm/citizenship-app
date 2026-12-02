@@ -23,6 +23,16 @@ requirement and the acceptance criteria decide that.
 3. Credentials come only from the environment variables the persona file names. If one is missing, stop and report which; never ask
    for the value in chat and never write one anywhere.
 
+## Checking from the shell
+Your shell runs single allowed commands and pipes; it refuses saving files (`curl -o`, `>`), chains (`;`, `&&`) and
+substitution. **A refused command means that command only**: rewrite it in an allowed form and go on. Never conclude the
+shell is unavailable from one refusal. Forms that work:
+- Status code: `curl -s -w '\n%{http_code}\n' URL | tail -1`
+- Headers: `curl -sI URL`
+- Tags in a page (title, `og:*`, links): `curl -s URL | grep -o '<meta property="og:[^>]*>'`
+- A JSON field: `curl -s URL | jq '.field'`
+- A POST that must be refused: `curl -s -X POST -H 'content-type: application/json' -d '{}' -w '\n%{http_code}\n' URL`
+- Size of a file: `curl -s URL | wc -c`
 ## Two jobs
 **Explore a persona.** Walk the persona's main journeys from its file. Raise a bug for each defect using the `file-bug` skill.
 Report what you could not test and why (for example, "payment needs a browser").
