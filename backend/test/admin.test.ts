@@ -76,6 +76,29 @@ test("import: a collection that is not a list, an item without an id, or an absu
   assert.equal(ok.body.imported, 2);
 }));
 
+test("import: a refused import writes nothing, even when the bad item comes after valid ones", quiet(async () => {
+  for (const body of [
+    { lessons: { not: "a list" } },
+    { lessons: [{ title: { en: "T" }, body: { en: "B" }, chapter: "c" }] },
+    { chapters: ["text"] },
+    // valid chapters first, then a lesson without an id: the chapters must not be written either
+    { chapters: [{ id: "c1", title: { en: "One" } }, { id: "c2", title: { en: "Two" } }], lessons: [{ id: "l1", title: { en: "T" }, body: { en: "B" }, chapter: "c1" }, { title: { en: "no id" } }] },
+  ]) {
+    rows.clear();
+    assert.equal((await asAdmin("POST", "/admin/import", body)).status, 400, JSON.stringify(body).slice(0, 80));
+    assert.deepEqual([...rows.keys()], [], `nothing written for ${JSON.stringify(body).slice(0, 80)}`);
+  }
+}));
+
+test("import with replace: a bad item is refused before existing content is deleted", quiet(async () => {
+  rows.set("CHAPTER|keep", { pk: "CHAPTER", sk: "keep", title: { en: "Existing" } });
+  rows.set("LESSON|keep", { pk: "LESSON", sk: "keep", title: { en: "Existing" }, body: { en: "B" }, chapter: "keep" });
+  // collections are processed in the order questions, lessons, chapters, glossary: the bad item is in the last one
+  const r = await asAdmin("POST", "/admin/import", { lessons: [{ id: "l1", title: { en: "New" }, body: { en: "B" }, chapter: "c1" }], chapters: [{ id: "c1", title: { en: "New" } }], glossary: [{ def: { en: "no term" } }] }, { replace: "1" });
+  assert.equal(r.status, 400);
+  assert.deepEqual([...rows.keys()].sort(), ["CHAPTER|keep", "LESSON|keep"], "existing content survives and nothing new is written");
+}));
+
 test("user routes: the user id must look like a Cognito user id", async () => {
   for (const bad of ["../../PURCHASES", "x", "USER#abc", "11111111-1111-4111-8111-11111111111", "g1111111-1111-4111-8111-111111111111"]) {
     const id = encodeURIComponent(bad);
