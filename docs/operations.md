@@ -78,7 +78,7 @@ and that an unsigned Stripe webhook is rejected. The deploy workflows run it aut
 - Lambda concurrency: both accounts have a limit of 10 concurrent executions (new-account default). The CLI refuses to
   request more than the default; open a support case in the console (Service Quotas → Lambda → Concurrent executions → ask for 100+)
   before any campaign.
-- Coach cost per question (Haiku 5.5, measured): about $0.0003–0.0004 with retrieved lessons, $0.0035–0.004 when the whole guide is sent.
+- Coach cost per question (Haiku 5.5, measured): about $0.0008 with retrieved lessons (5–6k input tokens, not cached), $0.0035–0.004 when the whole guide is sent (cached after the first question: about $0.0005 on a hit).
   Worst case at the cap: `coachDailyMax` × that. Set a spend limit in the Anthropic console.
 
 ## Known issues / pending setup

@@ -132,7 +132,9 @@ STYLE
 - Accurate, warm and brief: at most 120 words for one question, about 40 words per item when explaining several practice questions. Plain sentences, no headings, no tables, no links. When helpful, end with one short memory tip.
 STUDY GUIDE${material.mode === "excerpts" ? " (the lessons most relevant to this question; if they don't answer it, say the excerpt provided doesn't cover it)" : ""}
 ${material.text}`;
-  const system = [{ text: rules, cache: true }, ...(reviewing ? [{ text: reviewing }] : [])];
+  // Cache only the whole guide: it is identical for every question, so later questions read it at a tenth of the price.
+  // Excerpts differ per question and would be written to the cache (1.25x) without ever being read.
+  const system = [{ text: rules, cache: material.mode === "whole" }, ...(reviewing ? [{ text: reviewing }] : [])];
 
   let r;
   try {
