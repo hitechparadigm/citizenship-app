@@ -50,7 +50,7 @@ export function lintIssue(issue, { includeClosed = false } = {}) {
 
   if (type === "story") {
     const s = find(secs, "Story");
-    if (!blank(s) && !/\bas an?\b[\s\S]*\bi want\b[\s\S]*\bso that\b/i.test(s)) err('"Story" must read: As a <persona>, I want <capability>, so that <benefit>');
+    if (!blank(s) && !/\bas (an?|the|our|my|one)\b[\s\S]*\bi want\b[\s\S]*\bso that\b/i.test(s)) err('"Story" must read: As a <persona>, I want <capability>, so that <benefit>');
   }
   if (type === "epic") {
     const m = checklist(find(secs, "Success measures"));
