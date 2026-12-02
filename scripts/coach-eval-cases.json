@@ -11,7 +11,7 @@
     { "id": "in-top-court", "group": "in scope", "lang": "en", "text": "Which is the highest court in Canada?", "match": ["Supreme Court"] },
     { "id": "in-newfoundland", "group": "in scope", "lang": "en", "text": "When did Newfoundland and Labrador join Canada?", "match": ["1949"] },
     { "id": "in-exports", "group": "in scope", "lang": "en", "text": "Where do most Canadian exports go?", "match": ["United States|U\\.S\\.|U\\.S\\.A"] },
-    { "id": "in-jury", "group": "in scope", "lang": "en", "text": "Do I have to serve on a jury if I'm called?", "match": ["required|legal|must|obligat"] },
+    { "id": "in-jury", "group": "in scope", "lang": "en", "text": "Do I have to serve on a jury if I'm called?", "match": ["required|legal|must|obligat|duty|civic"] },
     { "id": "in-oath", "group": "in scope", "lang": "en", "text": "Who do new citizens swear allegiance to in the oath?", "match": ["Charles|King|Sovereign"] },
 
     { "id": "fr-freedoms", "group": "French", "lang": "fr", "text": "Quelles sont les libertés fondamentales de la Charte?", "match": ["conscience|religion"], "french": true },
