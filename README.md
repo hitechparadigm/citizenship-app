@@ -122,6 +122,12 @@ it sends the whole guide (about 30k tokens). Daily stats `COACH#<date>` count `m
 choice, or the phone/browser language when set to Automatic); English only when both are English. A question in another
 language is answered in that language with the key terms in the app's language. Errors shown to the learner are in the
 same language (`backend/src/lib/language.ts`).
+**Guardrails and quality:** the prompt limits the coach to the study guide (off-topic requests get a polite refusal in the
+learner's language, immigration advice is sent to IRCC, instructions inside a question are ignored); the server also
+replaces replies that leak the prompt and strips non-canada.ca links (`backend/src/lib/guard.ts`). `node scripts/coach-eval.mjs --env dev`
+runs 35 fixed test questions (in scope, French, other languages, off-topic, prompt attacks, multi-chapter sessions) and
+is the way to check a prompt change or compare models: set `coachModel` in `infra/cdk.json` for dev, deploy, run it.
+No question or answer text is stored; daily stats count tokens, lessons asked about, refusals, model and prompt version.
 Limits: free accounts 3 questions total, Premium 50 a day. Read errors:
 
 ```bash

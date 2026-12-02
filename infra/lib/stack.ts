@@ -333,6 +333,7 @@ export class CitizenshipStack extends cdk.Stack {
         PRICE_AMOUNT: props.priceAmount ?? "14.99",
         PRICE_CURRENCY: props.priceCurrency ?? "CAD",
         BEDROCK_MODEL_ID: this.node.tryGetContext("bedrockModel") ?? cfg.bedrockModel ?? "",
+        COACH_MODEL: this.node.tryGetContext("coachModel") ?? cfg.coachModel ?? "",
       },
     });
     table.grantReadWriteData(fn);

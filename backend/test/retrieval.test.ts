@@ -58,3 +58,34 @@ test("the retrieved context is a small fraction of the guide", () => {
   const all = parts("en").reduce((n, p) => n + p.text.length, 0);
   for (const s of sizes) assert.ok(s < all * 0.2, `${s} of ${all} characters`);
 });
+
+// ── A study session that moves between chapters ──
+import { retrieve } from "../src/lib/retrieval";
+const ids = (lg: "en" | "fr", latest: string, context = "") => (retrieve(idx[lg], latest, context, 4) ?? []).map((p) => p.id);
+const chapterOf = (id: string) => seed.lessons.find((l: any) => l.id === id)?.chapter ?? "glossary";
+
+test("session: a new topic in the same conversation finds the new topic's lessons, not the old one's", () => {
+  const rights = "What is habeas corpus?";
+  const confed = ids("en", "Now tell me about the Fathers of Confederation", rights);
+  assert.ok(confed.slice(0, 2).some((id) => chapterOf(id) === "history"), `confederation: ${confed}`);
+  const exports = ids("en", "And what does Canada export to the United States?", `${rights}\nNow tell me about the Fathers of Confederation`);
+  assert.ok(exports.slice(0, 2).some((id) => chapterOf(id) === "economy"), `exports: ${exports}`);
+  const fr = ids("fr", "Parle-moi maintenant des symboles du Canada, comme le drapeau", "Qu’est-ce que l’habeas corpus?");
+  assert.ok(fr.slice(0, 2).some((id) => chapterOf(id) === "symbols"), `symboles: ${fr}`);
+});
+
+test("session: a follow-up with no topic of its own stays on the previous topic", () => {
+  const out = ids("en", "why?", "What is habeas corpus?\nIt is the right to challenge unlawful detention.");
+  assert.ok(out.length > 0 && out.some((id) => id === "rights-1" || id.startsWith("g:habeas")), `follow-up: ${out}`);
+});
+
+test("session: explaining a practice question uses that question's lesson even if the message is generic", () => {
+  const q = seed.questions.find((x: any) => x.id === "q_9af74ca8a2"); // Magna Carta
+  const out = ids("en", "Explain why my answer was wrong", `${q.prompt.en} ${q.options[q.correct].en}`);
+  assert.ok(out.includes("rights-1"), `practice question: ${out}`);
+});
+
+test("session: a question we can't match at all gets the whole guide, not a guess", () => {
+  assert.equal(retrieve(idx.en, "Які основні свободи захищає Хартія?", "", 4), null);
+  assert.equal(retrieve(idx.en, "", "", 4), null);
+});

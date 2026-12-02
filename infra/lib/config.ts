@@ -10,6 +10,8 @@ export interface EnvConfig {
   alertEmail: string;
   budgetUsd: number;
   bedrockModel?: string;
+  /** Claude model for the AI coach on the Anthropic API (default claude-haiku-5-5). Try a new model in dev first: run scripts/coach-eval.mjs. */
+  coachModel?: string;
   /** Publish mail DNS for the domain (MX to ImprovMX, SPF, DMARC, SES DKIM). Production only. */
   mail?: boolean;
   sesDkimTokens?: string[];

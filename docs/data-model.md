@@ -45,7 +45,7 @@ Cognito user. Purchase ledger entries are kept 7 years (tax). The `TRIALEMAIL` h
 | `TRIALEMAIL` | `sha256(lowercased email)` | Blocks a second trial with the same email |
 | `FLAGS` | `<sub>` | Possible account sharing (≥ 8 new devices or ≥ 6 removals in 30 days) |
 | `STATS` | `src#<channel>` | Counters per channel: signups, trials, purchases, revenueCents, codes (atomic `ADD`) |
-| `STATS` | `COACH#<YYYY-MM-DD>` | AI coach usage per day: questions, inputTokens, outputTokens, cacheReadTokens, cacheWriteTokens, mode_excerpts, mode_whole, free, premium |
+| `STATS` | `COACH#<YYYY-MM-DD>` | AI coach usage per day: questions, inputTokens, outputTokens, cacheReadTokens, cacheWriteTokens, mode_excerpts, mode_whole, lesson_<id>, flag_*, model_*, prompt_v*, reply_*, free, premium. Counters only; no question or answer text |
 | `CONFIG` | `pricing` | Base price, currency, sale, coupons[], freeStories, freeMistakes, trialDays, quizCode |
 | `CONFIG` | `officials` | Who's who (office-holders), dated |
 

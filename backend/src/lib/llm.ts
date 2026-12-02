@@ -14,7 +14,7 @@ const bedrock = new BedrockRuntimeClient({ region: process.env.BEDROCK_REGION ||
 
 export type ChatBlock = { text: string; cache?: boolean };
 export type ChatMsg = { role: "user" | "assistant"; text: string };
-export type ChatResult = { text: string; usage: { input: number; output: number; cacheRead: number; cacheWrite: number }; provider: string };
+export type ChatResult = { text: string; usage: { input: number; output: number; cacheRead: number; cacheWrite: number }; provider: string; model?: string };
 
 async function anthropicKey(): Promise<string | undefined> {
   try {
@@ -58,6 +58,7 @@ export async function chat(opts: { system: ChatBlock[]; messages: ChatMsg[]; max
       text: (data.content ?? []).map((c: any) => (c.type === "text" ? c.text : "")).join("").trim(),
       usage: { input: u.input_tokens ?? 0, output: u.output_tokens ?? 0, cacheRead: u.cache_read_input_tokens ?? 0, cacheWrite: u.cache_creation_input_tokens ?? 0 },
       provider: "anthropic",
+      model: ANTHROPIC_MODEL,
     };
   }
   if (BEDROCK_MODEL) {
@@ -72,6 +73,7 @@ export async function chat(opts: { system: ChatBlock[]; messages: ChatMsg[]; max
         text: (r.output?.message?.content ?? []).map((c: any) => ("text" in c ? c.text : "")).join("").trim(),
         usage: { input: r.usage?.inputTokens ?? 0, output: r.usage?.outputTokens ?? 0, cacheRead: 0, cacheWrite: 0 },
         provider: "bedrock",
+        model: BEDROCK_MODEL,
       };
     } catch (e) {
       console.error("bedrock", BEDROCK_MODEL, e);
