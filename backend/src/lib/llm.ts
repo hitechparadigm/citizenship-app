@@ -54,6 +54,7 @@ export async function chat(opts: { system: ChatBlock[]; messages: ChatMsg[]; max
       throw new LlmUnavailable(`anthropic ${r.status}`);
     }
     const u = data.usage ?? {};
+    if (!(data.content ?? []).some((c: any) => c.type === "text" && c.text)) console.error("anthropic empty reply", ANTHROPIC_MODEL, data.stop_reason, (data.content ?? []).map((c: any) => c.type).join(","));
     return {
       text: (data.content ?? []).map((c: any) => (c.type === "text" ? c.text : "")).join("").trim(),
       usage: { input: u.input_tokens ?? 0, output: u.output_tokens ?? 0, cacheRead: u.cache_read_input_tokens ?? 0, cacheWrite: u.cache_creation_input_tokens ?? 0 },

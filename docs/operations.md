@@ -65,6 +65,7 @@ and that an unsigned Stripe webhook is rejected. The deploy workflows run it aut
   `ApiServerErrors` (5+ 5xx in 5 min), `ApiFunctionErrors` (3+ crashes/timeouts in 5 min), `ApiThrottles`,
   `SignUpErrors`, `ApiLogVolume` and `AccessLogVolume` (100 MB/day), and `CoachCapReached` (the global daily coach cap was
   hit: an attack, a campaign, or the cap is too low; change `coachDailyMax` in `infra/cdk.json`).
+- Coach log lines to search for in `ApiLogs`: `COACH_CAP_REACHED` (the global cap refused a question; the alarm counts it), `anthropic <status>` (the model API failed), `anthropic empty reply <model> <stop_reason>` (the model returned no text; the route retries once, then returns 502 and gives the question back).
 - GuardDuty and Access Analyzer findings of medium severity or higher arrive in the same topic (EventBridge rules).
 - CloudTrail: one multi-region trail per account (`CitizenshipBaseline`), kept 1 year in S3. Use it for "who changed what".
 - AI coach quality: `node scripts/coach-eval.mjs --env dev` (36 fixed cases; run it before and after changing the prompt

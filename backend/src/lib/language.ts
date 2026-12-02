@@ -46,6 +46,7 @@ const MESSAGES = {
   ask: { en: "Ask a question", fr: "Posez une question" },
   tooLong: { en: "Please keep questions under {n} characters", fr: "Veuillez limiter vos questions à {n} caractères" },
   unavailable: { en: "The coach is not available right now.", fr: "L’assistant d’étude n’est pas disponible pour le moment." },
+  busy: { en: "The coach is very busy right now. Please try again later.", fr: "L’assistant d’étude est très sollicité en ce moment. Réessayez plus tard." },
   noAnswer: { en: "The coach couldn't answer — try again", fr: "L’assistant n’a pas pu répondre. Réessayez." },
   offTopic: {
     en: "I can only help with the official study guide for the Canadian citizenship test. Try asking about Canada's history, government, rights and responsibilities, symbols or regions.",

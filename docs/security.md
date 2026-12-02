@@ -34,6 +34,7 @@ CloudFront caches public static files at edge locations worldwide; it does not s
   | Per-account allowance: free 3 in total, trial 10 a day, paid 50 a day | One account using the model without paying | `backend/src/lib/quota.ts` |
   | One atomic reservation per question (conditional DynamoDB write, released if the model fails) | Parallel requests passing a check-then-increment race | `quota.ts`, `db.ts` |
   | Global daily cap (`coachDailyMax`: prod 3000, dev 500) | Many farmed accounts running up the bill; the worst case is cap × cost per question | `STATS / COACHCAP#<day>` |
+  | `backend/test/coach-route.test.ts`: the route itself, with a fake database and model (50 parallel requests, cap, trial, model failure give-back) | A limit that exists in `quota.ts` but isn't used by the route | `backend/test/` |
   | `CoachCapReached` alarm | Tells the owner the cap was hit | `infra/lib/stack.ts` |
   | Route throttle on `POST /coach` (5 req/s, burst 10) and 50 req/s elsewhere | Scripted floods | API Gateway stage settings |
   | Input limits (600 characters, 6 turns, 10 reviewed questions) | Large prompts | `backend/src/routes/coach.ts` |

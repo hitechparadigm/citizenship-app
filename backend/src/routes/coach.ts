@@ -2,9 +2,12 @@
 // glossary: the whole guide, sent with each question and cached by the model), in the learner's language.
 // Model: the Anthropic API or Amazon Bedrock (see lib/llm.ts).
 //
-// Limits (cost + abuse): sign-in required; free accounts get FREE_QUESTIONS in total, Premium gets PREMIUM_DAILY per day.
+// Limits (cost + abuse): sign-in required; free accounts get 3 questions in total, trial 10 a day, paid Premium 50 a day, and the
+// whole product has a daily cap (COACH_DAILY_MAX). Each question reserves its place with one atomic write BEFORE the model is
+// called (lib/quota.ts) and gives it back if no answer is produced.
 // Nothing personal is sent to the model: only the learner's question and our content.
-import { get, increment, queryAll } from "../lib/db";
+import { get, increment, queryAll, reserve as dbReserve, release as dbRelease } from "../lib/db";
+import { PLANS, planOf, reserveQuestion, userKey, type Store } from "../lib/quota";
 import { premiumHere } from "../lib/devices";
 import { Event, HttpError, body, json, userId } from "../lib/http";
 import { LlmUnavailable, chat, coachAvailable } from "../lib/llm";
@@ -12,8 +15,9 @@ import { buildIndex, retrieve, type Index, type Part } from "../lib/retrieval";
 import { OFF_TOPIC, checkReply } from "../lib/guard";
 import { message, replyLanguage, writtenLanguage, type AppLang } from "../lib/language";
 
-export const FREE_QUESTIONS = 3;
-export const PREMIUM_DAILY = 50;
+const store: Store = { reserve: dbReserve, release: dbRelease };
+/** Questions the whole product may answer per day. A missing or invalid value falls back to a low number, never to "unlimited". */
+const globalMax = () => { const n = Math.floor(Number(process.env.COACH_DAILY_MAX)); return n > 0 ? n : 500; };
 const MAX_INPUT = 600;      // characters per user message
 const MAX_TURNS = 6;        // conversation messages kept as context
 const MAX_REVIEW = 10;      // practice questions explained in one request ("Explain my mistakes")
@@ -68,13 +72,12 @@ export async function status(ev: Event) {
 }
 
 async function allowance(ev: Event, sub: string) {
-  const premium = (await premiumHere(ev, sub)).premium;
-  if (premium) {
-    const d = await get<any>(`USER#${sub}`, `COACH#${day()}`);
-    return { premium, limit: PREMIUM_DAILY, used: Number(d?.n ?? 0), left: Math.max(0, PREMIUM_DAILY - Number(d?.n ?? 0)), per: "day" as const };
-  }
-  const t = await get<any>(`USER#${sub}`, "COACH");
-  return { premium, limit: FREE_QUESTIONS, used: Number(t?.n ?? 0), left: Math.max(0, FREE_QUESTIONS - Number(t?.n ?? 0)), per: "total" as const };
+  const p = await premiumHere(ev, sub);
+  const plan = planOf(p);
+  const k = userKey(plan, sub, day());
+  const used = Number((await get<any>(k.pk, k.sk))?.n ?? 0);
+  const { limit, per } = PLANS[plan];
+  return { premium: p.premium, plan, limit, used, left: Math.max(0, limit - used), per };
 }
 
 /** POST /coach { messages: [{ role: "user"|"assistant", text }], lang, questionId? } → { reply, left } */
@@ -136,26 +139,37 @@ ${material.text}`;
   // Excerpts differ per question and would be written to the cache (1.25x) without ever being read.
   const system = [{ text: rules, cache: material.mode === "whole" }, ...(reviewing ? [{ text: reviewing }] : [])];
 
+  // One atomic reservation: the learner's own allowance first, then the product-wide daily cap. Nothing past this line runs
+  // for a request that is over a limit, so a flood can't spend model tokens.
+  const hold = await reserveQuestion(store, a.plan, sub, day(), globalMax());
+  if (!hold.ok) {
+    if (hold.reason === "limit") return json(429, { error: "limit", ...a, left: 0 });
+    console.error("COACH_CAP_REACHED", day()); // the CoachCapReached alarm counts this line (infra/lib/stack.ts)
+    throw new HttpError(503, message("busy", ui));
+  }
   let r;
   try {
-    r = await chat({ system, messages: history.map((h) => ({ role: h.role as "user" | "assistant", text: h.text.slice(0, MAX_INPUT * 2) })), maxTokens: qs.length > 1 ? 900 : 450 });
+    const msgs = history.map((h) => ({ role: h.role as "user" | "assistant", text: h.text.slice(0, MAX_INPUT * 2) }));
+    const maxTokens = qs.length > 1 ? 900 : 450;
+    r = await chat({ system, messages: msgs, maxTokens });
+    if (!r.text) r = await chat({ system, messages: msgs, maxTokens }); // the model sometimes returns no text; one more try before giving up
   } catch (e) {
+    await hold.release();
     if (e instanceof LlmUnavailable) throw new HttpError(503, message("unavailable", ui));
     throw e;
   }
-  if (!r.text) throw new HttpError(502, message("noAnswer", ui));
+  if (!r.text) { await hold.release(); throw new HttpError(502, message("noAnswer", ui)); }
   const checked = checkReply(r.text, ui);
   const reply = checked.reply;
 
-  // Count only answered questions.
-  if (a.premium) await increment(`USER#${sub}`, `COACH#${day()}`, { n: 1 });
-  else await increment(`USER#${sub}`, "COACH", { n: 1 });
+  // The question was already counted by the reservation. Statistics are best effort: a failure must not lose the answer.
+  try {
   await increment("STATS", `COACH#${day()}`, { questions: 1, inputTokens: r.usage.input, outputTokens: r.usage.output, cacheReadTokens: r.usage.cacheRead, cacheWriteTokens: r.usage.cacheWrite, [`mode_${material.mode}`]: 1, [a.premium ? "premium" : "free"]: 1,
     [`prompt_v${PROMPT_VERSION}`]: 1, [`model_${(r.model ?? "unknown").replace(/[^a-zA-Z0-9]/g, "_")}`]: 1, [`reply_${replyIn}`]: 1,
     ...(checked.flag ? { [`flag_${checked.flag}`]: 1 } : {}),
     // Which topics learners ask about, by lesson. No question or answer text is stored (the privacy policy says so).
     ...Object.fromEntries(material.lessons.map((id) => [`lesson_${id.replace(/[^a-zA-Z0-9]/g, "_")}`, 1])),
   });
-
+  } catch (e) { console.error("coach stats", e); }
   return json(200, { reply, left: a.left - 1, limit: a.limit, per: a.per, premium: a.premium });
 }
