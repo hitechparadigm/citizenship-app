@@ -21,7 +21,8 @@
             "ns-1923.awsdns-48.co.uk",
             "ns-987.awsdns-59.net"
           ]
-        }
+        },
+        "coachDailyMax": 3000
       },
       "dev": {
         "account": "188951391682",
@@ -31,7 +32,8 @@
         "budgetUsd": 10,
         "bedrockModel": "ca.anthropic.claude-haiku-5-5",
         "disposable": true,
-        "noindex": true
+        "noindex": true,
+        "coachDailyMax": 500
       }
     }
   }

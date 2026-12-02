@@ -44,7 +44,7 @@ if (ctx("ciOnly")) {
   new CiStack(app, "CitizenshipCi", { env: { account, region: "ca-central-1" }, repo: "hitechparadigm/citizenship-app", repoIds: "hitechparadigm@28654806/citizenship-app@1467845302",
     githubEnvironment: name === "prod" ? "production" : name, planEnvironment: name === "prod" ? "production-plan" : undefined, publishContent: name === "dev" });
 } else if (!ctx("zoneOnly")) {
-  new BaselineStack(app, "CitizenshipBaseline", { env: { account, region: "ca-central-1" }, envName: name });
+  new BaselineStack(app, "CitizenshipBaseline", { env: { account, region: "ca-central-1" }, envName: name, disposable: cfg.disposable });
   const certs = new CertStack(app, "CitizenshipCerts", { env: { account, region: "us-east-1" }, crossRegionReferences: true, domain: cfg.domain });
   new CitizenshipStack(app, "CitizenshipApp", {
     env: { account, region: "ca-central-1" },

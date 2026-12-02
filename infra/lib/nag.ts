@@ -30,11 +30,6 @@ export function applyNagSuppressions(app: cdk.App) {
       appliesTo: ["Action::s3:Abort*", "Action::s3:DeleteObject*", "Action::s3:GetBucket*", "Action::s3:GetObject*", "Action::s3:List*",
         "Resource::<ContentBucket52D4B12C.Arn>/*", { regex: "/^Resource::arn:aws:bedrock:\\*::foundation-model\\/.*$/g" } as any],
     }]);
-    at("PreSignUp/ServiceRole/DefaultPolicy/Resource", [{
-      id: "AwsSolutions-IAM5",
-      reason: "The pre-sign-up trigger can't name its own user pool (circular dependency), so the ARN is userpool/* in this account and region.",
-      appliesTo: [{ regex: "/^Resource::arn:aws:cognito-idp:.*:userpool\\/\\*$/g" } as any],
-    }]);
     for (const pool of ["Users/AuthCustomDomain", "AdminUsers/AdminAuthCustomDomain"]) {
       at(`${pool}/CloudFrontDomainName/CustomResourcePolicy/Resource`, [{
         id: "AwsSolutions-IAM5", reason: "CDK's own lookup of the Cognito custom domain (DescribeUserPoolDomain has no resource-level permissions).", appliesTo: ["Resource::*"],

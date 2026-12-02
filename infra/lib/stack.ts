@@ -19,6 +19,8 @@ import * as route53 from "aws-cdk-lib/aws-route53";
 import * as targets from "aws-cdk-lib/aws-route53-targets";
 import * as acm from "aws-cdk-lib/aws-certificatemanager";
 import * as cloudwatch from "aws-cdk-lib/aws-cloudwatch";
+import * as events from "aws-cdk-lib/aws-events";
+import * as eventTargets from "aws-cdk-lib/aws-events-targets";
 import * as cwActions from "aws-cdk-lib/aws-cloudwatch-actions";
 import * as sns from "aws-cdk-lib/aws-sns";
 import * as subs from "aws-cdk-lib/aws-sns-subscriptions";
@@ -53,6 +55,7 @@ export class CitizenshipStack extends cdk.Stack {
       billing: dynamodb.Billing.onDemand(),
       pointInTimeRecoverySpecification: { pointInTimeRecoveryEnabled: true },
       deletionProtection: protect,
+      timeToLiveAttribute: "ttl", // transient items (payment orders, deleted-account markers) expire by themselves
       removalPolicy: keep,
     });
 
@@ -86,7 +89,10 @@ export class CitizenshipStack extends cdk.Stack {
         contentSecurityPolicy: { contentSecurityPolicy: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'", override: true },
       },
       // Test environments stay out of search results.
-      ...(cfg.noindex ? { customHeadersBehavior: { customHeaders: [{ header: "X-Robots-Tag", value: "noindex, nofollow", override: true }] } } : {}),
+      customHeadersBehavior: { customHeaders: [
+        { header: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(self), interest-cohort=()", override: true },
+        ...(cfg.noindex ? [{ header: "X-Robots-Tag", value: "noindex, nofollow", override: true }] : []),
+      ] },
     });
 
     const spaRewrite = new cloudfront.Function(this, "SpaRewrite", {
@@ -174,6 +180,9 @@ export class CitizenshipStack extends cdk.Stack {
       signInAliases: { email: true },
       autoVerify: { email: true },
       standardAttributes: { email: { required: true, mutable: true } },
+      // A changed address counts as verified only after the new inbox confirms it: the one-trial-per-email rule and account
+      // linking rely on a verified address.
+      keepOriginal: { email: true },
       passwordPolicy: { minLength: 8, requireSymbols: false },
       accountRecovery: cognito.AccountRecovery.EMAIL_ONLY,
       deletionProtection: protect,
@@ -231,12 +240,16 @@ export class CitizenshipStack extends cdk.Stack {
       logGroup: new logs.LogGroup(this, "PreSignUpLogs", { retention: logs.RetentionDays.ONE_MONTH, removalPolicy: cdk.RemovalPolicy.DESTROY }),
       bundling: { format: nodejs.OutputFormat.ESM, minify: true, externalModules: ["@aws-sdk/*"] },
     });
-    // Wildcard pool ARN avoids a circular reference between the pool and its trigger.
-    preSignUp.addToRolePolicy(new iam.PolicyStatement({
-      actions: ["cognito-idp:ListUsers", "cognito-idp:AdminCreateUser", "cognito-idp:AdminSetUserPassword", "cognito-idp:AdminLinkProviderForUser"],
-      resources: [`arn:aws:cognito-idp:${this.region}:${this.account}:userpool/*`],
-    }));
     userPool.addTrigger(cognito.UserPoolOperation.PRE_SIGN_UP, preSignUp);
+    // Only this pool, never the admin pool. A separate policy (not the role's default one) avoids the circular reference
+    // between the pool and its trigger.
+    new iam.Policy(this, "PreSignUpPoolAccess", {
+      roles: [preSignUp.role!],
+      statements: [new iam.PolicyStatement({
+        actions: ["cognito-idp:ListUsers", "cognito-idp:AdminCreateUser", "cognito-idp:AdminSetUserPassword", "cognito-idp:AdminLinkProviderForUser"],
+        resources: [userPool.userPoolArn],
+      })],
+    });
 
     const appClient = userPool.addClient("AppClient", {
       generateSecret: false,
@@ -244,11 +257,12 @@ export class CitizenshipStack extends cdk.Stack {
       oAuth: {
         flows: { authorizationCodeGrant: true },
         scopes: [cognito.OAuthScope.OPENID, cognito.OAuthScope.EMAIL, cognito.OAuthScope.PROFILE],
-        callbackUrls: [...new Set([`${appUrl}/auth`, `${webCf}/auth`, ...(site ? [`https://www.${site}/auth`] : [])])].concat(["http://localhost:8081/auth", "truenorthpass://auth", "citizenship://auth"]),
-        logoutUrls: [...new Set([`${appUrl}/`, `${webCf}/`, ...(site ? [`https://www.${site}/`] : [])])].concat(["http://localhost:8081/", "truenorthpass://", "citizenship://"]),
+        callbackUrls: [...new Set([`${appUrl}/auth`, `${webCf}/auth`, ...(site ? [`https://www.${site}/auth`] : [])])].concat(disposable ? ["http://localhost:8081/auth", "truenorthpass://auth"] : ["truenorthpass://auth"]),
+        logoutUrls: [...new Set([`${appUrl}/`, `${webCf}/`, ...(site ? [`https://www.${site}/`] : [])])].concat(disposable ? ["http://localhost:8081/", "truenorthpass://"] : ["truenorthpass://"]),
       },
       supportedIdentityProviders: idpNames,
-      refreshTokenValidity: cdk.Duration.days(365),
+      refreshTokenValidity: cdk.Duration.days(90), // sign in again after 90 idle days
+      preventUserExistenceErrors: true, // sign-in and reset answers don't reveal which emails have accounts
     });
     idps.forEach((p) => appClient.node.addDependency(p));
     // ── Admin sign-in: a separate user pool with REQUIRED two-factor (authenticator app) ──
@@ -286,11 +300,12 @@ export class CitizenshipStack extends cdk.Stack {
       oAuth: {
         flows: { authorizationCodeGrant: true },
         scopes: [cognito.OAuthScope.OPENID, cognito.OAuthScope.EMAIL],
-        callbackUrls: [...new Set([`${adminUrl}/`, `${adminCf}/`])].concat(["http://localhost:5500/"]),
-        logoutUrls: [...new Set([`${adminUrl}/`, `${adminCf}/`])].concat(["http://localhost:5500/"]),
+        callbackUrls: [...new Set([`${adminUrl}/`, `${adminCf}/`])].concat(disposable ? ["http://localhost:5500/"] : []),
+        logoutUrls: [...new Set([`${adminUrl}/`, `${adminCf}/`])].concat(disposable ? ["http://localhost:5500/"] : []),
       },
       idTokenValidity: cdk.Duration.hours(1),
       refreshTokenValidity: cdk.Duration.hours(12),
+      preventUserExistenceErrors: true,
     });
     new cognito.CfnManagedLoginBranding(this, "AppLoginBranding", {
       userPoolId: userPool.userPoolId, clientId: appClient.userPoolClientId, useCognitoProvidedValues: true,
@@ -300,8 +315,11 @@ export class CitizenshipStack extends cdk.Stack {
     });
 
     // ── Secrets (fill in after deploy: Stripe, PayPal, RevenueCat) ──
+    // NEVER edit the seeded values below: CloudFormation would write the placeholders over the live keys. Add a key with
+    // scripts/set-secret.sh instead. Kept (not deleted) with the stack in prod.
     const secret = new secretsmanager.Secret(this, "PaymentSecrets", {
       description: "Payment provider keys for the citizenship app",
+      removalPolicy: keep,
       secretObjectValue: {
         STRIPE_SECRET_KEY: cdk.SecretValue.unsafePlainText("sk_test_replace_me"),
         STRIPE_WEBHOOK_SECRET: cdk.SecretValue.unsafePlainText("whsec_replace_me"),
@@ -334,6 +352,8 @@ export class CitizenshipStack extends cdk.Stack {
         PRICE_CURRENCY: props.priceCurrency ?? "CAD",
         BEDROCK_MODEL_ID: this.node.tryGetContext("bedrockModel") ?? cfg.bedrockModel ?? "",
         COACH_MODEL: this.node.tryGetContext("coachModel") ?? cfg.coachModel ?? "",
+        COACH_DAILY_MAX: String(cfg.coachDailyMax ?? 3000),
+        ENV_NAME: props.envName, // "prod" accepts live payments only (backend/src/lib/environment.ts)
       },
     });
     table.grantReadWriteData(fn);
@@ -360,9 +380,10 @@ export class CitizenshipStack extends cdk.Stack {
       new route53.ARecord(this, "ApiA", { zone, recordName: "api", target: route53.RecordTarget.fromAlias(new targets.ApiGatewayv2DomainProperties(apiDomain.regionalDomainName, apiDomain.regionalHostedZoneId)) });
     }
     const api = new apigw.HttpApi(this, "HttpApi", {
+      disableExecuteApiEndpoint: !!apiDomain, // only the custom domain answers; the raw *.execute-api URL does not
       ...(apiDomain ? { defaultDomainMapping: { domainName: apiDomain } } : {}),
       corsPreflight: {
-        allowOrigins: [...new Set([appUrl, adminUrl, webCf, adminCf, ...(site ? [`https://www.${site}`] : [])])].concat(["http://localhost:8081", "http://localhost:5500"]),
+        allowOrigins: [...new Set([appUrl, adminUrl, webCf, adminCf, ...(site ? [`https://www.${site}`] : [])])].concat(disposable ? ["http://localhost:8081", "http://localhost:5500"] : []),
         allowMethods: [apigw.CorsHttpMethod.ANY],
         allowHeaders: ["authorization", "content-type", "x-device-id", "x-device-name"],
         maxAge: cdk.Duration.days(1),
@@ -371,6 +392,9 @@ export class CitizenshipStack extends cdk.Stack {
     // Rate limit every route: protects the bill from abuse or a runaway client.
     const stage = api.defaultStage!.node.defaultChild as apigw.CfnStage;
     stage.defaultRouteSettings = { throttlingRateLimit: 50, throttlingBurstLimit: 100 };
+    // The AI coach costs money per request, so it gets its own, much lower limit for the whole product (a flood from many
+    // accounts is stopped here, before Lambda or the model run). 5 requests a second is far above real use.
+    stage.routeSettings = { "POST /coach": { throttlingRateLimit: 5, throttlingBurstLimit: 10 } };
     // Access log: one line per request, without IP address, user agent, tokens or bodies (privacy policy: no tracking).
     const accessLogs = new logs.LogGroup(this, "ApiAccessLogs", { retention: logs.RetentionDays.ONE_MONTH, removalPolicy: cdk.RemovalPolicy.DESTROY });
     stage.accessLogSettings = {
@@ -445,8 +469,25 @@ export class CitizenshipStack extends cdk.Stack {
     // Log volume: normal days are a few MB. 100 MB in a day means a logging bug or abuse; it costs money and keeps growing.
     const logBytes = (g: logs.ILogGroup) => new cloudwatch.Metric({ namespace: "AWS/Logs", metricName: "IncomingBytes",
       dimensionsMap: { LogGroupName: g.logGroupName }, period: cdk.Duration.days(1), statistic: cloudwatch.Stats.SUM });
+    // The daily coach cap was reached (backend logs COACH_CAP_REACHED): a flood, or real growth that needs a higher cap.
+    new logs.MetricFilter(this, "CoachCapFilter", { logGroup: apiLogs, metricNamespace: "TrueNorthPass", metricName: "CoachCapReached",
+      filterPattern: logs.FilterPattern.literal("COACH_CAP_REACHED"), metricValue: "1", defaultValue: 0 });
+    alarm("CoachCapReached", new cloudwatch.Metric({ namespace: "TrueNorthPass", metricName: "CoachCapReached", period: cdk.Duration.minutes(5), statistic: cloudwatch.Stats.SUM }), 1,
+      "The AI coach hit its daily question cap. Check Admin / the STATS COACH row for abuse; raise coachDailyMax in infra/cdk.json if it is real demand.");
     alarm("ApiLogVolume", logBytes(apiLogs), 100_000_000, "The API wrote over 100 MB of logs in a day (normal: a few MB). Check for a logging loop or abuse.");
     alarm("AccessLogVolume", logBytes(accessLogs), 100_000_000, "API access logs passed 100 MB in a day (about 400,000 requests). Check for abuse or a runaway client.");
+
+    // ── Security findings go to the same alert email (they otherwise sit unseen in the console) ──
+    new events.Rule(this, "GuardDutyFindings", {
+      description: "GuardDuty findings of medium severity or higher",
+      eventPattern: { source: ["aws.guardduty"], detailType: ["GuardDuty Finding"], detail: { severity: [{ numeric: [">=", 4] }] } },
+      targets: [new eventTargets.SnsTopic(alerts)],
+    });
+    new events.Rule(this, "AccessAnalyzerFindings", {
+      description: "IAM Access Analyzer: something is shared outside this account",
+      eventPattern: { source: ["aws.access-analyzer"], detailType: ["Access Analyzer Finding"], detail: { status: ["ACTIVE"] } },
+      targets: [new eventTargets.SnsTopic(alerts)],
+    });
 
     // ── Outputs (copy these into app/.env and admin/config.js) ──
     const out = (k: string, v: string) => new cdk.CfnOutput(this, k, { value: v });

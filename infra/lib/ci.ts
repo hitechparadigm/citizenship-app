@@ -9,9 +9,9 @@ import * as iam from "aws-cdk-lib/aws-iam";
 export class CiStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props: cdk.StackProps & { repo: string; repoIds: string; githubEnvironment: string; planEnvironment?: string; publishContent?: boolean }) {
     super(scope, id, props);
-    // GitHub's token names the repo either as "owner/name" or, with immutable IDs, as "owner@<id>/name@<id>".
-    // The ID form can't be reused by another repo after a rename or deletion, so both are accepted only for this repo.
-    const subjects = (env: string) => [`repo:${props.repo}:environment:${env}`, `repo:${props.repoIds}:environment:${env}`];
+    // GitHub's token names this repo by its immutable IDs ("owner@<id>/name@<id>"). Only that form is trusted: a name can be
+    // freed up by a rename or deletion and claimed by someone else, an ID cannot.
+    const subjects = (env: string) => `repo:${props.repoIds}:environment:${env}`;
     const provider = new iam.OpenIdConnectProvider(this, "GitHub", {
       url: "https://token.actions.githubusercontent.com",
       clientIds: ["sts.amazonaws.com"],
@@ -28,7 +28,9 @@ export class CiStack extends cdk.Stack {
       }),
     });
     const a = this.account;
-    role.addToPolicy(new iam.PolicyStatement({ sid: "CdkBootstrapRoles", actions: ["sts:AssumeRole"], resources: [`arn:aws:iam::${a}:role/cdk-hnb659fds-*`] }));
+    // Only the three bootstrap roles a deploy uses (CloudFormation deploy, asset upload, lookups), not every role CDK created.
+    role.addToPolicy(new iam.PolicyStatement({ sid: "CdkBootstrapRoles", actions: ["sts:AssumeRole"],
+      resources: ["deploy-role", "file-publishing-role", "lookup-role"].map((n) => `arn:aws:iam::${a}:role/cdk-hnb659fds-${n}-${a}-*`) }));
     role.addToPolicy(new iam.PolicyStatement({
       sid: "SiteBuckets",
       actions: ["s3:ListBucket", "s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
