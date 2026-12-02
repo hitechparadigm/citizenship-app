@@ -19,7 +19,7 @@
   - _Requirements: 5.1–5.5_
 - [x] 9. Admin pricing validation and Promotion card; grant/revoke Premium; reset devices
   - _Requirements: 6.1, 6.2_
-- [ ] 10. Make coupon use counts atomic (`UpdateCommand ADD` on a per-code counter)
+- [x] 10. Make coupon use counts atomic (`UpdateCommand ADD` on a per-code counter)
   - _Requirements: 1.2_
 - [ ] 11. Unit tests for `computeOffer` (done: `backend/test/pricing.test.ts`), `savePricing`, `grantPremium`, `startTrial` with a stubbed `db.ts`
   - _Requirements: 1, 2, 5_

@@ -9,6 +9,29 @@ const KINDS: Record<string, string> = {
   questions: "Q", lessons: "LESSON", chapters: "CHAPTER", glossary: "GLOSSARY", freetests: "FREETEST",
 };
 
+/** Ids come from the URL and the request body, so each is checked where it enters. A content id is a short text (glossary ids are
+ *  the term itself, so spaces and accents are allowed) without slashes or control characters. A user id is a Cognito `sub`. */
+const MAX_ITEMS = 5000;      // per collection in one import (the whole guide is under 1000 items)
+const MAX_ITEM_BYTES = 300_000; // DynamoDB refuses items over 400 KB; fail with a clear 400 instead of a 500
+const SUB = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function contentId(v: unknown): string {
+  if (typeof v !== "string" || v.length < 1 || v.length > 120 || /[\u0000-\u001f\u007f/\\]/.test(v)) throw new HttpError(400, "Invalid id");
+  return v;
+}
+function userSub(v: string): string {
+  if (!SUB.test(v)) throw new HttpError(400, "Invalid user id");
+  return v;
+}
+/** The sort key an item is stored under, from its id (glossary: the term). */
+function itemKey(kind: string, item: any): string {
+  return contentId(item.id ?? (kind === "glossary" ? (typeof item.term === "string" ? item.term : item.term?.en) : undefined));
+}
+function plainItem(item: unknown): any {
+  if (!item || typeof item !== "object" || Array.isArray(item)) throw new HttpError(400, "Each item must be an object");
+  if (JSON.stringify(item).length > MAX_ITEM_BYTES) throw new HttpError(400, "Item too large");
+  return item;
+}
+
 function kindPk(kind: string) {
   const pk = Object.hasOwn(KINDS, kind) ? KINDS[kind] : undefined;
   if (!pk) throw new HttpError(404, "Unknown collection");
@@ -40,16 +63,16 @@ export async function list(_ev: Event, kind: string) {
 
 export async function upsert(ev: Event, kind: string) {
   const pk = kindPk(kind);
-  const item = body<any>(ev);
+  const item = plainItem(body<any>(ev));
   validate(kind, item);
-  item.id = item.id || (kind === "questions" ? `q${Date.now().toString(36)}` : randomUUID());
+  item.id = item.id === undefined || item.id === null || item.id === "" ? (kind === "questions" ? `q${Date.now().toString(36)}` : randomUUID()) : contentId(item.id);
   item.updatedAt = new Date().toISOString();
-  await put({ ...item, pk, sk: String(item.id) });
+  await put({ ...item, pk, sk: item.id });
   return json(200, item);
 }
 
 export async function remove(_ev: Event, kind: string, id: string) {
-  await del(kindPk(kind), id);
+  await del(kindPk(kind), contentId(id));
   return json(200, { deleted: id });
 }
 
@@ -59,12 +82,19 @@ export async function importBundle(ev: Event) {
   const b = body<any>(ev);
   const replace = ev.queryStringParameters?.replace === "1";
   let n = 0, removed = 0;
-  for (const [kind, pk] of Object.entries(KINDS)) {
+  // Check everything first: a bad item must not leave a half-imported guide (or a replaced collection) behind.
+  const plan = Object.entries(KINDS).map(([kind, pk]) => {
     const key = kind === "freetests" ? "freeTests" : kind;
-    const items: any[] = b[key] ?? [];
-    items.forEach((it) => validate(kind, it));
+    const items = b[key] ?? [];
+    if (!Array.isArray(items)) throw new HttpError(400, `${key} must be a list`);
+    if (items.length > MAX_ITEMS) throw new HttpError(400, `${key}: at most ${MAX_ITEMS} items per import`);
+    items.forEach((it) => { plainItem(it); validate(kind, it); });
+    return { kind, pk, items: items.map((it) => ({ ...it, pk, sk: itemKey(kind, it) })) };
+  });
+  if (b.officials !== undefined && (!b.officials || typeof b.officials !== "object" || Array.isArray(b.officials))) throw new HttpError(400, "officials must be an object");
+  for (const { pk, items } of plan) {
     if (replace && items.length) { removed += (await queryAll(pk)).length; await deletePartition(pk); }
-    await batchPut(items.map((it) => ({ ...it, pk, sk: String(it.id ?? (typeof it.term === "string" ? it.term : it.term?.en)) })));
+    await batchPut(items);
     n += items.length;
   }
   // Who's who: import the seed only if there is none yet (or when replacing), so admin edits survive re-imports.
@@ -93,7 +123,7 @@ export async function users() {
 }
 
 export async function userDetail(_ev: Event, sub: string) {
-  const items = await queryAll(`USER#${sub}`);
+  const items = await queryAll(`USER#${userSub(sub)}`);
   return json(200, items.map((i: any) => ({ sk: i.sk, ...clean(i) })));
 }
 
@@ -116,12 +146,17 @@ export async function channels() {
 
 /** Clears a user's device list (they can then sign in again on up to 3 devices) and removes the flag. */
 export async function clearDevices(_ev: Event, sub: string) {
-  await resetDevices(sub);
+  await resetDevices(userSub(sub));
   return json(200, { ok: true });
 }
 
 export async function setPremium(ev: Event, sub: string) {
-  const { premium } = body<{ premium: boolean }>(ev);
+  userSub(sub);
+  const { premium } = body<{ premium?: unknown }>(ev);
+  // A string such as "false" is truthy: only a real boolean may grant or revoke.
+  if (typeof premium !== "boolean") throw new HttpError(400, "premium must be true or false");
+  // Only for a user who exists, so a typo cannot create an entitlement for nobody.
+  if (!(await get("USERS", sub))) throw new HttpError(404, "No such user");
   if (premium) await grantPremium(sub, "admin", `admin-${Date.now()}`);
   else await revokePremium(sub, "admin");
   return json(200, { sub, premium: !!premium, ent: await get(`USER#${sub}`, "ENT#premium") });

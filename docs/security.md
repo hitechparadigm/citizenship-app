@@ -35,6 +35,8 @@ CloudFront caches public static files at edge locations worldwide; it does not s
   | One atomic reservation per question (conditional DynamoDB write, released if the model fails) | Parallel requests passing a check-then-increment race | `quota.ts`, `db.ts` |
   | Global daily cap (`coachDailyMax`: prod 3000, dev 500) | Many farmed accounts running up the bill; the worst case is cap × cost per question | `STATS / COACHCAP#<day>` |
   | `backend/test/coach-route.test.ts`: the route itself, with a fake database and model (50 parallel requests, cap, trial, model failure give-back) | A limit that exists in `quota.ts` but isn't used by the route | `backend/test/` |
+  | Admin input checks: user ids must be Cognito ids, content ids short text without slashes or control characters, imports validated whole before any write, set-Premium needs a boolean and an existing user, pricing stores known fields only with the key set last | A crafted id or body redirecting a write, a ghost entitlement, a half-imported guide | `backend/src/routes/admin.ts`, `backend/src/lib/pricing.ts`, tested in `backend/test/admin.test.ts` |
+  | Atomic coupon counters (`COUPONUSE`) | Lost or over-counted uses; a use count overwriting an admin's edit | `backend/src/lib/pricing.ts`, `backend/test/coupons.test.ts` |
   | `CoachCapReached` alarm | Tells the owner the cap was hit | `infra/lib/stack.ts` |
   | Route throttle on `POST /coach` (5 req/s, burst 10) and 50 req/s elsewhere | Scripted floods | API Gateway stage settings |
   | Input limits (600 characters, 6 turns, 10 reviewed questions) | Large prompts | `backend/src/routes/coach.ts` |
@@ -89,8 +91,8 @@ and Actions, and GitHub vulnerability alerts are on.
 the eval set cover scope); CSP does not restrict scripts because the pages use inline scripts; tokens are stored in
 `AsyncStorage`/`localStorage` rather than `expo-secure-store`; Lambda concurrency is 10 per account until AWS raises it;
 GitHub branch protection and required reviewers need a paid plan, so `Deploy prod` is started by hand.
-**Known follow-ups:** exact coupon `maxUses` (atomic count), Stripe dispute and PayPal refund webhooks, a device-limit
-race on parallel sign-ins, id validation on some admin routes.
+**Known follow-ups:** Stripe dispute and PayPal refund webhooks, a device-limit race on parallel sign-ins. A paid discount code can be used
+by as many customers as have a checkout open at once beyond `maxUses` (a free code cannot).
 
 **Accepted for now:** 5 high npm findings in the app, all in Expo SDK 54 tooling or `expo-router`'s URL parsing
 (denial of service on the client); fixed by the Expo SDK upgrade on the roadmap. Each accepted cdk-nag rule has its

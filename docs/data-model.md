@@ -48,7 +48,8 @@ Cognito user. Purchase ledger entries are kept 7 years (tax). The `TRIALEMAIL` h
 | `FLAGS` | `<sub>` | Possible account sharing (≥ 8 new devices or ≥ 6 removals in 30 days) |
 | `STATS` | `src#<channel>` | Counters per channel: signups, trials, purchases, revenueCents, codes (atomic `ADD`) |
 | `STATS` | `COACH#<YYYY-MM-DD>` | AI coach usage per day: questions, inputTokens, outputTokens, cacheReadTokens, cacheWriteTokens, mode_excerpts, mode_whole, lesson_<id>, flag_*, model_*, prompt_v*, reply_*, free, premium. Counters only; no question or answer text |
-| `CONFIG` | `pricing` | Base price, currency, sale, coupons[], freeStories, freeMistakes, trialDays, quizCode |
+| `CONFIG` | `pricing` | Base price, currency, sale, coupons[] (code, percentOff, expiresAt, maxUses, active, note), freeStories, freeMistakes, trialDays, quizCode. Written only by `savePricing`, which stores known fields and sets the key last |
+| `COUPONUSE` | `<CODE>` | `n`: how many times a code was redeemed. Changed only by atomic updates (`redeemCoupon`); a code that grants Premium without payment takes its use with a conditional write up to `maxUses`, a paid use is counted after the payment. `getPricing` merges it into each coupon's `uses` |
 | `CONFIG` | `officials` | Who's who (office-holders), dated |
 
 ## Content partitions (edited in Admin, published to S3)

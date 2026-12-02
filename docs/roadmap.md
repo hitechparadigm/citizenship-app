@@ -18,7 +18,7 @@ any item below.
   learner's language, "Explain my mistakes" after a test. Owner step: `sh scripts/set-secret.sh ANTHROPIC_API_KEY prod`.
 - [ ] **Test day and oath guide:** what to bring, what happens, the oath text — bilingual, from official IRCC pages.
 - [ ] **Premium audio per chapter:** Amazon Polly (fr-CA Liam/Gabrielle, en-CA voices) narrating our own lessons; cached MP3s in S3.
-- [ ] **Exact coupon counts:** atomic `ADD` on coupon uses instead of read-modify-write (rare over-use under load).
+- [x] **Exact coupon counts:** per-code atomic counters (`COUPONUSE`); free codes enforce `maxUses` strictly. A paid code can overshoot `maxUses` by the number of checkouts open at the same time, because refusing after payment would be worse.
 - [ ] **Raise API throttling** to ~200 req/s per route before large campaigns.
 - [ ] Full accessibility pass (screen readers, 200% zoom, contrast in both themes).
 - [x] Unit tests for pricing and Stripe webhook signatures; content rules; all run in CI and before every push.

@@ -3,7 +3,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { blocksPurchase, grantPremium, revokePremium } from "../lib/entitlements";
 import { coachAvailable } from "../lib/llm";
-import { computeOffer, getPricing, recordCouponUse } from "../lib/pricing";
+import { computeOffer, getPricing, recordCouponUse, redeemCoupon, releaseCoupon } from "../lib/pricing";
 import { expiresIn, get, put } from "../lib/db";
 import { assertActive } from "../lib/account";
 import { Event, HttpError, body, claims, json, rawBody, userId } from "../lib/http";
@@ -31,15 +31,23 @@ async function payMethods() {
   } catch { return { card: false, paypal: false }; }
 }
 
-/** 100%-off codes: grant immediately without a payment page. */
+/** 100%-off codes: grant immediately without a payment page. The use is taken first (atomically, up to the code's maxUses), so
+ *  parallel requests can't all pass the check; it is given back if the grant doesn't happen. */
 async function grantIfFree(sub: string, offer: ReturnType<typeof computeOffer>, email?: string) {
   if (offer.price > 0) return null;
-  // One redemption per account and code: the reference is fixed, so repeating the request grants nothing more.
-  const g = await grantPremium(sub, "admin", `code-${offer.code}-${sub}`, { amount: "0.00", currency: offer.currency, email });
-  if (g.fresh) await recordCouponUse(offer.code);
+  const code = offer.code;
+  const limit = code ? (await getPricing()).coupons.find((c) => c.code === code)?.maxUses : null;
+  if (code && !(await redeemCoupon(code, limit))) throw new HttpError(409, "This code has been fully used");
+  try {
+    // One redemption per account and code: the reference is fixed, so repeating the request grants nothing more.
+    const g = await grantPremium(sub, "admin", `code-${code}-${sub}`, { amount: "0.00", currency: offer.currency, email });
+    if (!g.fresh && code) await releaseCoupon(code);
+  } catch (e) {
+    if (code) await releaseCoupon(code);
+    throw e;
+  }
   return json(200, { granted: true });
 }
-
 // ───────────────────────── Stripe ─────────────────────────
 export async function stripeCheckout(ev: Event) {
   const sub = userId(ev);

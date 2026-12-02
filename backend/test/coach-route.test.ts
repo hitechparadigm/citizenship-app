@@ -3,30 +3,9 @@
 import { test, beforeEach, after } from "node:test";
 import assert from "node:assert/strict";
 import { SecretsManagerClient } from "@aws-sdk/client-secrets-manager";
-import { ddb } from "../src/lib/db";
+import { rows } from "./helpers/fake-db";
 import { ask, status } from "../src/routes/coach";
 
-// ---- fake DynamoDB: Get/Put/Delete/Query/Update as the app uses them ----
-const rows = new Map<string, Record<string, any>>();
-const key = (k: any) => `${k.pk}|${k.sk}`;
-const conditional = () => Object.assign(new Error("condition"), { name: "ConditionalCheckFailedException" });
-(ddb as any).send = async (cmd: any) => {
-  const i = cmd.input, kind = cmd.constructor.name;
-  if (kind === "GetCommand") return { Item: rows.get(key(i.Key)) };
-  if (kind === "PutCommand") { rows.set(key(i.Item), i.Item); return {}; }
-  if (kind === "DeleteCommand") { rows.delete(key(i.Key)); return {}; }
-  if (kind === "QueryCommand") return { Items: [...rows.values()].filter((r) => r.pk === i.ExpressionAttributeValues[":pk"]) };
-  if (kind === "UpdateCommand") {
-    const row = rows.get(key(i.Key)) ?? { ...i.Key };
-    const v = i.ExpressionAttributeValues ?? {};
-    if (i.UpdateExpression === "ADD n :one") { if ((row.n ?? 0) >= v[":limit"]) throw conditional(); row.n = (row.n ?? 0) + 1; }
-    else if (i.UpdateExpression === "ADD n :neg") { if (!((row.n ?? 0) > 0)) throw conditional(); row.n -= 1; }
-    else for (const [alias, field] of Object.entries<string>(i.ExpressionAttributeNames ?? {})) if (alias.startsWith("#a")) row[field] = (row[field] ?? 0) + v[`:a${alias.slice(2)}`];
-    rows.set(key(i.Key), row);
-    return { Attributes: row };
-  }
-  throw new Error(`unexpected ${kind}`);
-};
 (SecretsManagerClient.prototype as any).send = async () => ({ SecretString: JSON.stringify({ ANTHROPIC_API_KEY: "sk-ant-test" }) });
 
 // ---- fake model ----

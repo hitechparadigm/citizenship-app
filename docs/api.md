@@ -41,14 +41,14 @@ Throttling: 50 requests/s per route, burst 100. Errors: `{ "error": "message" }`
 |---|---|---|
 | GET | `/admin/stats` | Dashboard counts, coach usage |
 | POST | `/admin/publish` | Write `free.json` + `full.json` |
-| POST | `/admin/import` | Bulk import a seed bundle (overwrites by id) |
+| POST | `/admin/import` | Bulk import a seed bundle (overwrites by id). Every collection must be a list of objects with valid ids, at most 5000 items each; nothing is written if any item is invalid |
 | GET | `/admin/users`, `/admin/users/{sub}` | Users, user detail |
-| PUT | `/admin/users/{sub}/premium` | Grant / revoke Premium |
+| PUT | `/admin/users/{sub}/premium` | Grant / revoke Premium. `{premium}` must be a boolean and the user must exist (404 otherwise); `{sub}` must be a Cognito user id (400 otherwise) |
 | DELETE | `/admin/users/{sub}/devices` | Reset a user's devices (and clear the flag) |
 | GET | `/admin/purchases` | Purchase ledger |
 | GET | `/admin/flags` | Possible account sharing |
 | GET | `/admin/channels` | Per-channel signups, trials, purchases, revenue, free-code grants |
-| GET / PUT | `/admin/pricing` | Price, sale, coupons, free-tier limits, trialDays, quizCode (validated) |
+| GET / PUT | `/admin/pricing` | Price, sale, coupons, free-tier limits, trialDays, quizCode. Only known fields are stored; `currency`, dates, `maxUses` and code uniqueness are validated; `uses` in the request is ignored (counts come from `COUPONUSE`) |
 | POST | `/admin/ai/write` | AI drafting helper for banners and content |
 | GET / PUT | `/admin/officials` | Who's who |
 | GET / PUT | `/admin/c/{kind}` | List / upsert content (`questions`, `lessons`, `chapters`, `glossary`, `freetests`) |
