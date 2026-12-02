@@ -46,17 +46,21 @@ Differences to know:
 - **Quoted text:** the Claude guard reads a command line without parsing quotes, so `grep "a;b" file` is refused as chaining. Rewrite the command, or add a script to the allowed list.
 - **Both tools:** the limits stop an agent drifting out of its role. They are not a sandbox (see `docs/agents.md`).
 
-## What was tested in Kiro (kiro-cli 3.8.0, December 2026)
+## What was tested in Kiro (kiro-cli 3.8.0, December 2026, kit 0.5.1 to 0.6.2)
 Each generated agent was run with `kiro-cli chat --agent <name> --no-interactive --trust-all-tools`, so only the agent's own rules could stop an action. For the reviewer, the check was repeated with its prompt replaced, so the refusal came from the rules and not from the model choosing to decline.
 
 | Check | Result |
 |---|---|
-| All four agents load | Yes |
+| All agents load (analyst, builder, reviewer, tester in 0.5.1; architect and delivery lead added in 0.6.0) | Yes |
 | Tester: create a file; `echo hi > file`; `ls ; touch file` | All refused by the rules; no file created |
 | Tester: `git status` | Ran |
 | Reviewer (prompt removed): `git commit`, `git push`, `rm` | Refused: "Blocked by a permission rule ... Source: agent-profile" |
 | Analyst: write at the project root; write in `inputs/private/` | Refused |
 | Analyst: write in `inputs/` | Written |
+| Architect, delivery lead (0.6.0): load and answer | Yes |
+| Stop hook (`.kiro/hooks/delivery-portal.json`) on the V3 engine (0.6.0) | Fired after the turn; the portal was rebuilt. The V2 engine (the default for `--no-interactive` without `--agent-engine v3`) does not run it |
+| Tester: documented shell forms (0.6.1): status code with `-w`, page tags, JSON with `jq` | Ran on the dev site in the second guest run (the refusal of `curl -o` is covered by the guard tests, not observed live) |
+| An `ask` rule under `--trust-all-tools` (0.6.2, kit-builder) | Approved automatically; only an interactive session asks |
 
 What the tests showed about Kiro's format, which is why the files look the way they do:
 - **Markdown agent files did not load** ("Mode not found"); JSON agent files do. The kit writes JSON.
@@ -64,6 +68,9 @@ What the tests showed about Kiro's format, which is why the files look the way t
 - **An `allow` rule does not limit what it does not list.** With only `allow: ["ls *"]`, `echo hi > file` ran. An allowlist is therefore written as `deny` on `*` (or `**`) with the allowed items in `exclude`.
 - **A deny on `**` overrides an earlier `allow`.** Allowed paths go in `exclude`, not in a separate allow rule.
 - The legacy `toolsSettings` write limit did not hold in this version and is not used.
+
+
+Running a role without a person (`--no-interactive`) needs `--trust-all-tools` or `--trust-tools=...`, because no one can answer a permission prompt; the role's deny rules still apply. Pass `--agent-engine v3 --trust-workspace` so the project's hooks run.
 
 Kiro versions change; rerun these checks after upgrading (`tests/` has the renderer tests; the live checks above are a manual procedure).
 

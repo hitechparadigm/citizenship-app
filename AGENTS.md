@@ -101,5 +101,5 @@ generated-file checks for whatever changed; Kiro runs it automatically before en
 | Why things are the way they are | `docs/decisions/` |
 | Product, tech, structure context | `.kiro/steering/` |
 | A feature's requirements and design | `.kiro/specs/<feature>/` |
-| How work is tracked, verified and reported (board, testers) | `docs/delivery.md`, `.kiro/steering/delivery.md` |
+| How work is tracked, verified and reported (board, agent roles, portal) | `docs/end-to-end.md` (the whole journey), `docs/delivery.md`, `.kiro/steering/delivery.md` |
 | What's planned | `docs/roadmap.md` |

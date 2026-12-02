@@ -13,7 +13,7 @@ Open `.delivery/portal/site/index.html` in a browser. Git ignores everything und
 - **On demand**, with the commands above. The delivery lead runs `all` before every status report.
 - **In CI**, if you publish it (below).
 
-Turn the hook off with `"refresh": "off"` in `.delivery/portal.json`.
+Turn the hook off with `"refresh": "off"` in `.delivery/portal.json`. A project that does not use the portal at all can set `"portal": false` in `.delivery/config.json`; the sync then leaves the hooks out.
 
 Where the hook runs: the Kiro IDE and the Kiro CLI's V3 engine (tested in kiro-cli 3.8.0; the CLI asks you to trust the workspace first), and Claude Code when one of the kit's roles is the session or a subagent. The Kiro CLI's V2 engine and the generic route run no hooks: refresh by hand there.
 

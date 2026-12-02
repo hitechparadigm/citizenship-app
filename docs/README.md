@@ -16,6 +16,7 @@ Start with [`/AGENTS.md`](../AGENTS.md) (rules and commands), then:
 | [agents.md](agents.md) | The six roles (analyst, architect, builder, tester, reviewer, delivery lead), what each may do, how work moves between them |
 | [tools.md](tools.md) | Using the delivery setup with Kiro, Claude Code or another tool: what is rendered, what is enforced |
 | [writing-issues.md](writing-issues.md) | The standard for epics, stories, tasks and bugs: outcome titles, acceptance criteria, who verifies, Definition of Done |
+| [end-to-end.md](end-to-end.md) | How work goes from the customer's documents to production: who does each step (agent or owner), what it leaves, which gate it passes, where to see it |
 | [delivery.md](delivery.md) | How work is tracked and verified: the project board, issue rules, tester agents, status updates |
 | [portal.md](portal.md) | The delivery portal: a static site with requirements, architecture, security, operations, status and insights, rebuilt when an agent stops |
 | [status/](status/README.md) | Dated status reports (the newest is on the portal's overview) |

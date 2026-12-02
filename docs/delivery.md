@@ -2,7 +2,7 @@
 This repo uses the [agentic delivery kit](https://github.com/hitechparadigm/agentic-delivery-kit): AI agents do the work, the
 owner decides at gates, and a GitHub project board shows the state. The method is AWS's
 [AI-DLC](https://github.com/awslabs/aidlc-workflows) (Inception, Construction, Operations, with human approval gates). The kit adds
-the board, the persona testers and the hand-off rules.
+the roles, the board, the persona testers, the hand-off rules and the delivery portal. **Start with [end-to-end.md](end-to-end.md)**: how a piece of work goes from the customer's documents to production, step by step.
 
 ## Where things are
 | What | Where |
@@ -22,8 +22,8 @@ the board, the persona testers and the hand-off rules.
 
 ## Flow
 Epic (intent, links its spec) → stories (acceptance criteria) → tasks. Status: Backlog → Ready → In Progress → Testing → Done.
-The builder moves work to **Testing** after a dev deploy and comments what to check. A tester agent (or the owner) verifies on the
-dev build and closes the issue. Commits say `Refs #n`, never `Fixes #n`. Production is released only when the owner says so.
+The builder moves work to **Testing** after a dev deploy and comments what to check. The verifier named in `Verified by:` (automated
+tests, the reviewer agent, a tester agent as a persona, or the owner) checks it and closes the issue, or sends it back. Commits say `Refs #n`, never `Fixes #n`. Production is released only when the owner says so.
 
 ## Tools
 The roles, rules and skills are tool-neutral (`.delivery/core/`); `node scripts/delivery-sync.mjs --tool kiro` renders them for Kiro, and `--tool claude` for Claude Code, so the project can be worked from either. `docs/tools.md` says what each tool enforces. Edit the source, never the rendered files.
