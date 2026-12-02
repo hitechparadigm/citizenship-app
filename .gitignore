@@ -17,3 +17,4 @@ android/
 # Official guide copies (Crown copyright): fetched by content/fetch-guide.sh, never committed
 content/reference/*
 !content/reference/.gitkeep
+.claude/

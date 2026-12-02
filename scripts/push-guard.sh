@@ -10,7 +10,7 @@ marker="$(git rev-parse --git-dir)/tnp-last-push"
 window=2700 # 45 minutes: longer than a full dev run
 
 if ! aws sts get-caller-identity --profile citizenship-dev >/dev/null 2>&1; then
-  echo "push-guard: can't check dev (run: aws sso login --profile citizenship-prod). Not pushing."; exit 1
+  echo "push-guard: can't check dev (run: aws sso login --profile citizenship-dev). Not pushing."; exit 1
 fi
 status=$(sh scripts/deploy-status.sh dev 2>/dev/null | tail -1)
 if [ "$status" = IN_PROGRESS ]; then

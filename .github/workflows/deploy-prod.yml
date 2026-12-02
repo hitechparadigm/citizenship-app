@@ -1,12 +1,16 @@
-# Deploys production. Started by hand: Actions → Deploy prod → Run workflow, type "deploy".
-# Read the change set from the latest "Deploy" run first (its summary page). It deploys the current main.
+# Deploys production. Started by hand: Actions → Deploy prod → Run workflow, with the commit you reviewed and "deploy".
+# Read the change set from the Deploy run of that commit first (its summary page). The workflow deploys exactly that commit:
+# it refuses if main has moved on, or if the Deploy run (checks, dev deploy, smoke test) did not pass.
 # Only people with write access can start it, and the production environment only accepts main.
 name: Deploy prod
 on:
   workflow_dispatch:
     inputs:
+      sha:
+        description: "The commit you reviewed: its Deploy run's change set (first 7+ characters of the commit id)"
+        required: true
       confirm:
-        description: 'Type "deploy" to deploy the current main to production'
+        description: 'Type "deploy" to confirm'
         required: true
 permissions:
   contents: read
@@ -19,21 +23,46 @@ env:
   AWS_PAGER: ""
 
 jobs:
+  verify:
+    name: Check the commit
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Same commit as reviewed, and it passed the Deploy workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_SHA: ${{ inputs.sha }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          [ "$CONFIRM" = "deploy" ] || { echo "::error::Type deploy to confirm."; exit 1; }
+          [ "${#INPUT_SHA}" -ge 7 ] || { echo "::error::Give at least 7 characters of the commit id you reviewed."; exit 1; }
+          case "$GITHUB_SHA" in "$INPUT_SHA"*) ;; *) echo "::error::main is now ${GITHUB_SHA::7}, not the ${INPUT_SHA::7} you reviewed. Read the change set of the latest Deploy run and start again."; exit 1 ;; esac
+          ok=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow Deploy --commit "$GITHUB_SHA" --status success --json databaseId --jq 'length')
+          [ "$ok" -ge 1 ] || { echo "::error::No successful Deploy run for ${GITHUB_SHA::7}: its checks, dev deploy or smoke test did not pass."; exit 1; }
+          echo "Deploying ${GITHUB_SHA::7}, which passed the Deploy workflow."
+
   prod:
     name: Deploy prod
-    if: github.ref == 'refs/heads/main' && inputs.confirm == 'deploy'
+    needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment:
       name: production # accepts main only
       url: https://truenorthpass.ca
     permissions:
-      id-token: write
-      contents: write # create the release record after a successful deploy
+      id-token: write # AWS sign-in (OIDC). No repository write access in this job.
+      contents: read
+    outputs:
+      previous: ${{ steps.prev.outputs.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # full history: the summary lists commits since the previous deploy
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc # same major as the Lambda runtime (infra/lib/stack.ts)
@@ -41,9 +70,10 @@ jobs:
           cache-dependency-path: |
             infra/package-lock.json
             app/package-lock.json
-      - run: npm ci
+      # Install scripts are off: dependencies must not run code on a runner that is about to hold AWS credentials.
+      - run: npm ci --ignore-scripts
         working-directory: infra
-      - run: npm ci
+      - run: npm ci --ignore-scripts
         working-directory: app
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
@@ -52,7 +82,7 @@ jobs:
       - name: Previous version
         id: prev
         run: echo "sha=$(curl -s -m 15 https://truenorthpass.ca/version.json | sed -n 's/.*"sha":"\([0-9a-f]*\)".*/\1/p')" >> "$GITHUB_OUTPUT"
-      # A person started this run after reading the change set from the Deploy run (docs/decisions/0007).
+      # A person started this run for exactly this commit, after reading its change set (docs/decisions/0007).
       - name: Infrastructure and API
         working-directory: infra
         run: npx cdk deploy --all -c env=prod --require-approval never --outputs-file ../cdk-outputs.prod.json
@@ -66,14 +96,33 @@ jobs:
           sh scripts/smoke.sh https://truenorthpass.ca https://api.truenorthpass.ca | tee smoke.log
       - name: Deployment summary
         if: always()
-        run: |
-          node scripts/deploy-summary.mjs --env prod --previous "${{ steps.prev.outputs.sha }}" --smoke smoke.log --status "${{ job.status }}" > summary.md
-          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+        env:
+          PREVIOUS: ${{ steps.prev.outputs.sha }}
+          JOB_STATUS: ${{ job.status }}
+        run: node scripts/deploy-summary.mjs --env prod --previous "$PREVIOUS" --smoke smoke.log --status "$JOB_STATUS" >> "$GITHUB_STEP_SUMMARY"
+
+  release:
+    name: Release record
+    needs: prod
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # the only job that can write to the repository; it has no AWS access and installs nothing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
       # One release per production deploy: what went live and when, and the commit to roll back to.
-      - name: Release record
-        if: success()
+      - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ needs.prod.outputs.previous }}
         run: |
+          node scripts/deploy-summary.mjs --env prod --previous "$PREVIOUS" --status success > summary.md
+          printf '\n**Smoke test:** passed in the Deploy prod job.\n' >> summary.md
           tag="prod-$(date -u +%Y-%m-%d-%H%M)-${GITHUB_SHA::7}"
           gh release create "$tag" --target "$GITHUB_SHA" --title "Production $(date -u '+%Y-%m-%d %H:%M UTC') · ${GITHUB_SHA::7}" --notes-file summary.md --latest

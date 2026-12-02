@@ -19,12 +19,14 @@ jobs:
         project: [app, backend, infra]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc # same major as the Lambda runtime (infra/lib/stack.ts)
           cache: npm
           cache-dependency-path: ${{ matrix.project }}/package-lock.json
-      - run: npm ci
+      - run: npm ci --ignore-scripts
         working-directory: ${{ matrix.project }}
       - run: npx tsc --noEmit
         working-directory: ${{ matrix.project }}
@@ -35,12 +37,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc # same major as the Lambda runtime (infra/lib/stack.ts)
           cache: npm
           cache-dependency-path: backend/package-lock.json
-      - run: npm ci
+      - run: npm ci --ignore-scripts
         working-directory: backend
       - name: Backend (pricing, Stripe signatures)
         run: npm test
@@ -56,14 +60,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc # same major as the Lambda runtime (infra/lib/stack.ts)
       - name: Links, paths, npm scripts, index, drifting facts
         run: node scripts/check-docs.mjs
-      - name: Code changes come with doc changes (pull requests)
-        if: github.event_name == 'pull_request'
-        run: node scripts/check-docs.mjs --push "origin/${{ github.base_ref }}...HEAD"
+      - name: Code changes come with doc changes
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then range="origin/${BASE_REF}...HEAD"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then range="${BEFORE}..${SHA}"
+          else echo "no base commit to compare with"; exit 0; fi
+          node scripts/check-docs.mjs --push "$range"
 
   security:
     name: Security checks
@@ -75,6 +88,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # scan the whole history, not just this commit
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc # same major as the Lambda runtime (infra/lib/stack.ts)
@@ -96,7 +110,7 @@ jobs:
           (cd backend && npm audit --audit-level=high)
           (cd infra && npm audit --audit-level=high)
           (cd app && npm audit --omit=dev --audit-level=critical)
-      - run: npm ci
+      - run: npm ci --ignore-scripts
         working-directory: infra
       - name: AWS Solutions rules on the infrastructure (cdk-nag, dev and prod)
         working-directory: infra
@@ -113,6 +127,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc # same major as the Lambda runtime (infra/lib/stack.ts)
@@ -132,12 +148,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc # same major as the Lambda runtime (infra/lib/stack.ts)
           cache: npm
           cache-dependency-path: app/package-lock.json
-      - run: npm ci
+      - run: npm ci --ignore-scripts
         working-directory: app
       - run: npx expo export --platform web --output-dir /tmp/web
         working-directory: app
