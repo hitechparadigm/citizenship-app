@@ -51,7 +51,9 @@ footer { max-width: 1280px; margin: 0 auto; padding: 16px 20px 32px; color: var(
 .muted { color: var(--muted); }
 .missing { color: var(--amber); }
 .dead-link { color: var(--muted); text-decoration: line-through dotted; }
-.diagram-source { border-style: dashed; }
+figure.diagram, figure.diagram-source, .doc pre, .doc .table-wrap { overflow: auto; }
+figure.diagram-source { margin: 12px 0; padding: 8px 12px; border: 1px dashed var(--line); border-radius: 8px; }
+figure.diagram-source figcaption { color: var(--muted); font-size: 0.85em; }
 .crumbs { color: var(--muted); font-size: 0.9em; }
 
 .table-wrap { overflow-x: auto; margin: 8px 0 16px; }
