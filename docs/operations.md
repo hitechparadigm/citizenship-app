@@ -46,6 +46,9 @@ and that an unsigned Stripe webhook is rejected. The deploy workflows run it aut
 - `PaymentSecrets` (JSON): `STRIPE_SECRET_KEY` (restricted key for live), `STRIPE_WEBHOOK_SECRET`, `PAYPAL_CLIENT_ID`,
   `PAYPAL_SECRET`, `PAYPAL_ENV`, `REVENUECAT_WEBHOOK_AUTH`. Placeholder values hide that payment button in the app.
 - `citizenship/social` (JSON): Google and Facebook OAuth client ids/secrets (sign-in providers are only created when present).
+- Set or rotate a key without it appearing anywhere: `sh scripts/set-secret.sh ANTHROPIC_API_KEY dev` (then `prod`). It
+  asks for the value with no echo, checks the key's prefix and merges it into the secret. Never paste keys into chat,
+  commit messages or files.
 - The Lambda caches secrets for 5 minutes; after rotating a key, wait 5 minutes or redeploy.
 
 ## Email and DNS

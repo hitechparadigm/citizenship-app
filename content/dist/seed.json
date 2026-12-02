@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01T22:36:57.822Z",
+  "version": "2026-12-02T03:59:35.090Z",
   "chapters": [
     {
       "id": "rights",
@@ -2437,7 +2437,7 @@
         "en": "Citizen responsibilities include obeying the law, serving on a jury, voting, helping others, and protecting heritage and the environment.",
         "fr": "Responsabilités : respecter les lois, répondre à ses propres besoins et à ceux de sa famille, faire partie d'un jury, voter aux élections, offrir de l'aide aux membres de la communauté, protéger notre patrimoine et notre environnement."
       },
-      "freeSet": 3,
+      "freeSet": null,
       "status": "published",
       "story": {
         "en": "When called, you are legally required to serve on a jury, because the justice system depends on impartial juries of citizens. Other responsibilities include obeying the law, voting, helping others in the community and protecting our heritage and environment.",
@@ -2797,7 +2797,7 @@
         "en": "During the Great Upheaval, more than two-thirds of Acadians were deported by the British.",
         "fr": "Pendant le Grand Dérangement, plus des deux tiers des Acadiens ont été déportés de leur terre natale."
       },
-      "freeSet": 1,
+      "freeSet": null,
       "status": "published",
       "story": {
         "en": "Between 1755 and 1763, during the war between Britain and France, more than two-thirds of the Acadians were deported from their homeland. Despite this ordeal they survived and kept their identity, and Acadian culture is flourishing today.",
@@ -3157,7 +3157,7 @@
         "en": "King Charles II granted the Hudson's Bay Company exclusive trading rights over the Hudson Bay watershed in 1670.",
         "fr": "En 1670, le roi Charles II a accordé à la Compagnie de la Baie d'Hudson l'exclusivité du commerce dans le bassin de la baie d'Hudson."
       },
-      "freeSet": 2,
+      "freeSet": null,
       "status": "published",
       "story": {
         "en": "In 1670 King Charles II granted the Hudson’s Bay Company exclusive trading rights over the lands draining into Hudson Bay. For the next 100 years the Company competed with Montreal-based traders — the voyageurs and coureurs des bois who travelled by canoe.",
@@ -4367,7 +4367,7 @@
         "en": "In the territories, the Commissioner represents the federal government and plays a ceremonial role.",
         "fr": "Dans les trois territoires, le commissaire représente le gouvernement fédéral et joue un rôle cérémonial."
       },
-      "freeSet": 1,
+      "freeSet": null,
       "status": "published",
       "story": {
         "en": "The three territories — Yukon, the Northwest Territories and Nunavut — have their own elected legislatures, but their powers are delegated by Parliament. In each territory a Commissioner represents the federal government; in the provinces the Sovereign is represented by a Lieutenant Governor.",
@@ -4925,7 +4925,7 @@
         "en": "The voter information card tells you when and where to vote.",
         "fr": "La carte d'information de l'électeur indique quand et où voter."
       },
-      "freeSet": 2,
+      "freeSet": null,
       "status": "published",
       "story": {
         "en": "Elections Canada keeps the National Register of Electors, a database of citizens 18 or older who are qualified to vote. If your name is on it, you receive a voter information card telling you when and where to vote; if not, you can still register.",
@@ -5186,7 +5186,7 @@
         "en": "Small claims courts handle civil disputes involving limited sums of money.",
         "fr": "Les tribunaux des petites créances règlent les causes civiles portant sur de petites sommes d'argent."
       },
-      "freeSet": 3,
+      "freeSet": null,
       "status": "published",
       "story": {
         "en": "Small claims courts hear civil cases involving small sums of money. For legal help, people can turn to lawyers, and to legal aid services that are available free of charge or at low cost in many communities.",
@@ -5414,7 +5414,7 @@
         "en": "Governor General Lord Stanley donated the Stanley Cup in 1892.",
         "fr": "La Coupe Stanley a été donnée en 1892 par lord Stanley, gouverneur général du Canada."
       },
-      "freeSet": 1,
+      "freeSet": null,
       "status": "published",
       "story": {
         "en": "Ice hockey was developed in Canada in the 1800s and is the national winter sport. The Stanley Cup was donated by Lord Stanley, the Governor General, in 1892; years later another Governor General, Lord Grey, donated the Grey Cup for Canadian football in 1909.",
@@ -5850,7 +5850,7 @@
         "en": "The 13-km Confederation Bridge links PEI with New Brunswick.",
         "fr": "Le pont de la Confédération, long de près de 13 km, relie l'Î.-P.-É. au Nouveau-Brunswick."
       },
-      "freeSet": 2,
+      "freeSet": null,
       "status": "published",
       "story": {
         "en": "The Confederation Bridge connects Prince Edward Island to New Brunswick and is one of the longest continuous multi-span bridges in the world. PEI is the smallest province and the birthplace of Confederation.",
@@ -5888,7 +5888,7 @@
         "en": "Ontario has the largest population of any province.",
         "fr": "Avec plus de 12 millions d'habitants, l'Ontario regroupe plus du tiers des Canadiens."
       },
-      "freeSet": 3,
+      "freeSet": null,
       "status": "published",
       "story": {
         "en": "More than 12 million people live in Ontario, more than one-third of all Canadians. Toronto is Canada’s largest city and the country’s main financial centre, and Ontario’s diverse population, natural resources and strategic location contribute to a vital economy.",
@@ -12300,7 +12300,7 @@
         "en": "The U.S. buys well over three-quarters of Canada's exports.",
         "fr": "Plus des trois quarts des exportations canadiennes sont destinées aux États-Unis."
       },
-      "freeSet": 1,
+      "freeSet": null,
       "status": "published",
       "story": {
         "en": "Canada and the United States are each other’s largest trading partner — the biggest bilateral trading relationship in the world. Millions of people cross every year what is traditionally called “the world’s longest undefended border.”",
@@ -12338,7 +12338,7 @@
         "en": "Service industries include transportation, education, health care, banking, retail, tourism and government.",
         "fr": "Le secteur des services comprennent le transport, l'éducation, la santé, la construction, les banques, les communications, le commerce de détail, le tourisme et le gouvernement."
       },
-      "freeSet": 2,
+      "freeSet": null,
       "status": "published",
       "story": {
         "en": "Banking is part of the service sector, along with transportation, education, health care, retail and tourism. Manufacturing makes products such as paper, aerospace technology and automobiles, while natural resources include forestry, fishing, agriculture, mining and energy.",
@@ -15313,7 +15313,7 @@
         "en": "The discovery of oil in Alberta in 1947 began Canada’s modern energy industry.",
         "fr": "La découverte de gisements de pétrole en Alberta en 1947 a lancé l’industrie énergétique moderne du Canada."
       },
-      "freeSet": 3,
+      "freeSet": null,
       "status": "published",
       "story": {
         "en": "The discovery of oil in Alberta in 1947 began Canada’s modern energy industry. Postwar prosperity followed: in 1951, for the first time, most Canadians could afford adequate food, shelter and clothing.",
@@ -20129,8 +20129,13 @@
         "en": "There is no compulsory military service in Canada, although serving in the Canadian Forces is a noble way to contribute.",
         "fr": "Le Canada n’impose pas le service militaire obligatoire, même si servir dans les Forces canadiennes est une noble façon de contribuer."
       },
-      "freeSet": null,
-      "status": "published"
+      "freeSet": 1,
+      "status": "published",
+      "story": {
+        "en": "Service is voluntary, and the guide lists many ways to take part. You can join the regular forces, serve part-time in the navy, militia or air reserves, or work in the Coast Guard, a police force or a fire department. Young people can join the cadets to build discipline, responsibility and skills.",
+        "fr": "Le service est volontaire, et le guide présente bien des façons d’y participer. On peut faire carrière dans les forces canadiennes, servir à temps partiel dans la Réserve navale ou aérienne ou dans la Milice, ou encore faire partie de la Garde côtière, d’un service de police ou des pompiers. Les jeunes peuvent s’engager dans les Cadets pour acquérir de la discipline, le sens des responsabilités et des compétences."
+      },
+      "lesson": "rights-4"
     },
     {
       "id": "q_476127c896",
@@ -20155,8 +20160,13 @@
         "en": "The rule of law is one of Canada’s founding principles: individuals and governments are regulated by laws, not arbitrary actions.",
         "fr": "La primauté du droit est l’un des principes fondateurs du Canada : les individus et les gouvernements sont régis par des lois et non par des mesures arbitraires."
       },
-      "freeSet": null,
-      "status": "published"
+      "freeSet": 1,
+      "status": "published",
+      "story": {
+        "en": "Obeying the law is the first responsibility the guide lists for citizens, and it follows directly from the rule of law. The principle binds governments too: they must act under laws, not on arbitrary decisions. Even the Sovereign reigns in accordance with the Constitution, which the guide equates with the rule of law.",
+        "fr": "Respecter les lois est la première responsabilité que le guide énumère pour les citoyens, et elle découle directement de la primauté du droit. Ce principe lie aussi les gouvernements : ils doivent agir selon des lois, et non selon des décisions arbitraires. Même le souverain règne conformément à la Constitution, que le guide assimile à la primauté du droit."
+      },
+      "lesson": "rights-3"
     },
     {
       "id": "q_62d3012f3b",
@@ -20389,8 +20399,13 @@
         "en": "To understand what it means to be Canadian, it is important to know about our three founding peoples — Aboriginal, French and British.",
         "fr": "Pour comprendre ce que signifie être Canadien, il faut connaître nos trois peuples fondateurs : les Autochtones, les Français et les Britanniques."
       },
-      "freeSet": null,
-      "status": "published"
+      "freeSet": 2,
+      "status": "published",
+      "story": {
+        "en": "The guide introduces the three founding peoples right after describing what sets Canada apart: the oldest continuous constitutional tradition in the world, and the only constitutional monarchy in North America. It adds that our institutions are committed to Peace, Order and Good Government, a phrase from the British North America Act of 1867. Poets and songwriters have even hailed Canada as the “Great Dominion.”",
+        "fr": "Le guide présente les trois peuples fondateurs tout de suite après avoir décrit ce qui distingue le Canada : la plus ancienne tradition constitutionnelle continue du monde et la seule monarchie constitutionnelle d’Amérique du Nord. Il ajoute que nos institutions sont attachées à la paix, à l’ordre et au bon gouvernement, des valeurs énoncées dans l’Acte de l’Amérique du Nord britannique de 1867. Les poètes et les chansonniers ont même salué le Canada comme le « grand dominion »."
+      },
+      "lesson": "who-1"
     },
     {
       "id": "q_39fe8b455b",
@@ -20441,8 +20456,13 @@
         "en": "The majority of Métis live in the Prairie provinces.",
         "fr": "La majorité des Métis vivent dans les provinces des Prairies."
       },
-      "freeSet": null,
-      "status": "published"
+      "freeSet": 2,
+      "status": "published",
+      "story": {
+        "en": "The Métis are a distinct people of mixed Aboriginal and European ancestry, and the guide places most of them in the Prairie provinces. Key moments in their history happened there: after Louis Riel’s 1869 uprising at Red River, Canada created Manitoba in 1870, and a second rebellion in 1885, in present-day Saskatchewan, ended with Riel’s execution. About 30% of Aboriginal people are Métis.",
+        "fr": "Les Métis sont un peuple distinct issu de l’union d’Autochtones et d’Européens, et le guide précise que la plupart vivent dans les provinces des Prairies. C’est aussi là que se sont produits des moments clés de leur histoire : après le soulèvement mené par Louis Riel à la rivière Rouge en 1869, le Canada a créé le Manitoba en 1870, et une seconde révolte, en 1885 dans l’actuelle Saskatchewan, s’est terminée par l’exécution de Riel. Environ 30 pour 100 des peuples autochtones sont des Métis."
+      },
+      "lesson": "who-3"
     },
     {
       "id": "q_cb97c19952",
@@ -20649,8 +20669,13 @@
         "en": "The Vikings from Iceland who colonized Greenland 1,000 years ago also reached Labrador and Newfoundland, at L’Anse aux Meadows.",
         "fr": "Les Vikings d’Islande qui avaient colonisé le Groenland il y a 1 000 ans ont aussi atteint le Labrador et Terre-Neuve, à L’Anse aux Meadows."
       },
-      "freeSet": null,
-      "status": "published"
+      "freeSet": 3,
+      "status": "published",
+      "story": {
+        "en": "After colonizing Greenland, the Vikings from Iceland also reached Labrador and Newfoundland. European exploration began in earnest only in 1497, with John Cabot, the first to draw a map of Canada’s East Coast. Jacques Cartier’s three voyages for France came between 1534 and 1542.",
+        "fr": "Après avoir colonisé le Groenland, les Vikings d’Islande ont aussi atteint le Labrador et Terre-Neuve. L’exploration européenne n’a commencé véritablement qu’en 1497, avec l’expédition de Jean Cabot, le premier à dessiner une carte de la côte Est du Canada. Jacques Cartier a ensuite fait trois voyages pour la France, de 1534 à 1542."
+      },
+      "lesson": "history-1"
     },
     {
       "id": "q_c6fdfc9e32",
@@ -20675,8 +20700,13 @@
         "en": "Samuel de Champlain built a fortress at what is now Quebec City in 1608. Jacques Cartier made his voyages between 1534 and 1542.",
         "fr": "C’est Samuel de Champlain qui a construit une forteresse à l’emplacement de Québec en 1608. Jacques Cartier a fait ses voyages entre 1534 et 1542."
       },
-      "freeSet": null,
-      "status": "published"
+      "freeSet": 3,
+      "status": "published",
+      "story": {
+        "en": "Champlain’s colony depended on alliances. He allied it with the Algonquin, Montagnais and Huron, historic enemies of the Iroquois, whose confederation fought the French settlements for a century until peace in 1701. The French and Aboriginal people also worked together in the fur trade, driven by European demand for beaver pelts.",
+        "fr": "La colonie de Champlain reposait sur des alliances. Grâce à lui, les colons se sont alliés aux Algonquins, aux Montagnais et aux Hurons, ennemis historiques des Iroquois, dont la confédération a combattu les établissements français pendant un siècle, jusqu’à la paix de 1701. Les Français et les Autochtones ont aussi collaboré dans la traite des fourrures, stimulée par la forte demande pour les peaux de castor en Europe."
+      },
+      "lesson": "history-2"
     },
     {
       "id": "q_f7a9d55496",
@@ -21039,8 +21069,13 @@
         "en": "During the Cold War, Canada joined with other Western democracies to form NATO, and with the United States in NORAD.",
         "fr": "Pendant la guerre froide, le Canada s’est uni à d’autres démocraties occidentales pour former l’OTAN, et aux États-Unis pour créer le NORAD."
       },
-      "freeSet": null,
-      "status": "published"
+      "freeSet": 1,
+      "status": "published",
+      "story": {
+        "en": "Canada developed its autonomy gradually, as Australia and New Zealand did, and that let it contribute abroad. Besides NATO, it joined the United Nations and has taken part in many UN peacekeeping missions, in places such as Egypt, Cyprus and Haiti. It has also joined other international security operations, including those in the former Yugoslavia and Afghanistan.",
+        "fr": "Comme l’Australie et la Nouvelle-Zélande, le Canada est devenu progressivement plus autonome, ce qui lui a permis de contribuer à la scène internationale. En plus de l’OTAN, il s’est joint à l’ONU et a pris part à de nombreuses missions de maintien de la paix, notamment en Égypte, à Chypre et en Haïti. Il a aussi participé à d’autres opérations internationales de sécurité, dont celles en ex-Yougoslavie et en Afghanistan."
+      },
+      "lesson": "modern-2"
     },
     {
       "id": "q_5af3f460c8",
@@ -21065,8 +21100,13 @@
         "en": "The movement for Quebec sovereignty was defeated in referendums in 1980 and again in 1995.",
         "fr": "Le mouvement souverainiste a été défait lors des référendums de 1980 et de 1995."
       },
-      "freeSet": null,
-      "status": "published"
+      "freeSet": 1,
+      "status": "published",
+      "story": {
+        "en": "The 1980 referendum followed the Quiet Revolution of the 1960s, when many Quebecers sought to separate from Canada. After the sovereignty movement lost, and after much negotiation, the Constitution was amended in 1982 without Quebec’s agreement. A second referendum in 1995 defeated sovereignty again, yet the guide says Quebec’s autonomy within Canada is still a lively topic that helps shape the country.",
+        "fr": "Le référendum de 1980 est survenu après la Révolution tranquille des années 1960, période où de nombreux Québécois cherchaient à se séparer du Canada. Après la défaite du mouvement souverainiste et beaucoup de négociations, la Constitution a été modifiée en 1982 sans l’accord du Québec. Un second référendum, en 1995, a de nouveau rejeté la souveraineté, mais l’autonomie du Québec dans le Canada suscite encore des débats et contribue à façonner le pays."
+      },
+      "lesson": "modern-3"
     },
     {
       "id": "q_0cfb61d701",
@@ -21247,8 +21287,13 @@
         "en": "Canada’s Head of State is the Sovereign (the King). The Prime Minister is the Head of Government.",
         "fr": "Le chef de l’État canadien est le souverain (le roi). Le premier ministre est le chef du gouvernement."
       },
-      "freeSet": null,
-      "status": "published"
+      "freeSet": 2,
+      "status": "published",
+      "story": {
+        "en": "Canada’s Head of State is a hereditary Sovereign who reigns in accordance with the Constitution and plays a non-partisan role as the focus of citizenship and allegiance. The Prime Minister, who actually directs the governing of the country, holds a separate office. As Head of the Commonwealth, the Sovereign also links Canada to 53 other nations.",
+        "fr": "Le chef d’État du Canada est un souverain héréditaire qui règne conformément à la Constitution et joue un rôle non partisan en tant que figure centrale de la citoyenneté et de l’allégeance. Le premier ministre, qui dirige réellement le pays, occupe une fonction distincte. Comme chef du Commonwealth, le souverain lie aussi le Canada à 53 autres nations."
+      },
+      "lesson": "government-3"
     },
     {
       "id": "q_d4edf45572",
@@ -21273,8 +21318,13 @@
         "en": "Senators are appointed by the Governor General on the advice of the Prime Minister and serve until age 75.",
         "fr": "Les sénateurs sont nommés par le gouverneur général sur l’avis du premier ministre et siègent jusqu’à 75 ans."
       },
-      "freeSet": null,
-      "status": "published"
+      "freeSet": 2,
+      "status": "published",
+      "story": {
+        "en": "Unlike Members of the House of Commons, who are elected by the people, traditionally every four years, senators are not elected. In the guide’s seven steps for a bill, the Senate is step 6, after the five stages in which members debate, study and vote on it. Only once both Houses have passed the bill does it go to royal assent.",
+        "fr": "Contrairement aux députés de la Chambre des communes, élus par la population, traditionnellement tous les quatre ans, les sénateurs ne sont pas élus. Dans le processus en sept étapes que décrit le guide pour un projet de loi, le Sénat intervient à la sixième, après les cinq étapes où les députés débattent, étudient et votent. Ce n’est qu’une fois le projet de loi adopté par les deux Chambres qu’il reçoit la sanction royale."
+      },
+      "lesson": "government-4"
     },
     {
       "id": "q_412e3a5414",
@@ -21533,8 +21583,13 @@
         "en": "To vote in a federal election you must be a Canadian citizen, at least 18 years old on voting day, and on the voters’ list.",
         "fr": "Pour voter à une élection fédérale, il faut être citoyen canadien, âgé d’au moins 18 ans le jour du vote et inscrit sur la liste électorale."
       },
-      "freeSet": null,
-      "status": "published"
+      "freeSet": 3,
+      "status": "published",
+      "story": {
+        "en": "The guide calls the right to vote one of the privileges of Canadian citizenship. Federal voters’ lists come from the National Register of Electors, a permanent database of citizens 18 or older, run by Elections Canada, a neutral agency of Parliament. Citizens, the guide says, have both the right and the responsibility to take part in decisions that affect them, including by voting in federal, provincial or territorial and municipal elections.",
+        "fr": "Le guide présente le droit de vote comme l’un des privilèges de la citoyenneté canadienne. Les listes électorales fédérales sont produites à partir du Registre national des électeurs, une base de données permanente sur les citoyens de 18 ans ou plus, gérée par Élections Canada, un organisme neutre du Parlement. Selon le guide, les citoyens ont le droit et la responsabilité de participer aux décisions qui les touchent, notamment en votant aux élections fédérales, provinciales ou territoriales et municipales."
+      },
+      "lesson": "elections-1"
     },
     {
       "id": "q_f363835891",
@@ -21585,8 +21640,13 @@
         "en": "If you cannot or do not wish to vote on election day, you can vote at the advance polls or by special ballot.",
         "fr": "Si vous ne pouvez pas ou ne voulez pas voter le jour de l’élection, vous pouvez voter par anticipation ou par bulletin de vote spécial."
       },
-      "freeSet": null,
-      "status": "published"
+      "freeSet": 3,
+      "status": "published",
+      "story": {
+        "en": "The dates and places for advance polls and special ballots are printed on your voter information card, which Elections Canada mails once an election is called. If the card never arrives, you can call your local elections office to check that you are on the voters’ list. You can still be added to the list at any time, even on election day.",
+        "fr": "Les dates et les lieux du vote par anticipation et du vote par bulletin spécial sont inscrits sur votre carte d’information de l’électeur, qu’Élections Canada envoie par la poste dès qu’une élection est déclenchée. Si vous ne recevez pas la carte, vous pouvez téléphoner à votre bureau d’élection local pour vérifier que votre nom figure sur la liste électorale. Vous pouvez aussi faire ajouter votre nom à la liste en tout temps, même le jour de l’élection."
+      },
+      "lesson": "elections-2"
     },
     {
       "id": "q_1cfecbbdff",
@@ -23407,6 +23467,1020 @@
       },
       "freeSet": null,
       "status": "published"
+    },
+    {
+      "id": "q_650326a82d",
+      "chapter": "who",
+      "prompt": {
+        "en": "True or false: Most Francophones in Canada live in Ontario.",
+        "fr": "Vrai ou faux : la plupart des francophones du Canada vivent en Ontario."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "While most Francophones live in Quebec, about one million live in Ontario, New Brunswick and Manitoba.",
+        "fr": "La plupart des francophones vivent au Québec. Environ un million vivent en Ontario, au Nouveau-Brunswick et au Manitoba."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_ffb8e53fe0",
+      "chapter": "who",
+      "prompt": {
+        "en": "True or false: The Royal Proclamation of 1763, which first guaranteed Aboriginal territorial rights, was issued by Queen Victoria.",
+        "fr": "Vrai ou faux : la Proclamation royale de 1763, qui a garanti pour la première fois les droits territoriaux des Autochtones, a été émise par la reine Victoria."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The Royal Proclamation of 1763 was issued by King George III. It set the basis for negotiating treaties with the newcomers.",
+        "fr": "La Proclamation royale de 1763 est du roi George III. Elle établissait les bases de la négociation des traités avec les nouveaux arrivants."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_4d75fbbcfe",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: John Cabot claimed the “New Founde Land” for France in 1497.",
+        "fr": "Vrai ou faux : jean Cabot a revendiqué la « Nouvelle Terre » pour la France en 1497."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "John Cabot, an Italian immigrant to England, claimed the “New Founde Land” for England in 1497.",
+        "fr": "Jean Cabot, un immigrant italien en Angleterre, a revendiqué la « Nouvelle Terre » pour l’Angleterre en 1497."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_00fc9357c5",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Sir John A. Macdonald was born in Kingston, Ontario.",
+        "fr": "Vrai ou faux : Sir John A. Macdonald est né à Kingston, en Ontario."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Sir John A. Macdonald was born in Scotland in 1815 and came to Upper Canada as a child. He later worked as a lawyer in Kingston.",
+        "fr": "Sir John A. Macdonald est né en Écosse en 1815 et est arrivé dans le Haut-Canada pendant son enfance. Il a ensuite pratiqué comme avocat à Kingston."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_fe4cd69190",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The name Canada comes from an Iroquoian word, kanata, which means “river.”",
+        "fr": "Vrai ou faux : le nom Canada vient d’un mot iroquois, kanata, qui signifie « fleuve »."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Jacques Cartier heard the Iroquoian word kanata, which means “village.” The name Canada began appearing on maps by the 1550s.",
+        "fr": "Jacques Cartier a entendu le mot iroquois kanata, qui signifie « village ». Dès les années 1550, le nom Canada apparaît sur les cartes."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_198e57165b",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The Quebec Act of 1774 replaced French civil law with British civil law.",
+        "fr": "Vrai ou faux : l’Acte de Québec de 1774 a remplacé le droit civil français par le droit civil britannique."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The Quebec Act restored French civil law and kept British criminal law. It also allowed religious freedom for Catholics.",
+        "fr": "L’Acte de Québec a rétabli le droit civil français et maintenu le droit criminel britannique. Il a aussi accordé la liberté religieuse aux catholiques."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_09d0815e18",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: In 1813, American troops burned the Parliament Buildings in Halifax.",
+        "fr": "Vrai ou faux : en 1813, les troupes américaines ont incendié les édifices du Parlement à Halifax."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "In 1813 the Americans burned Government House and the Parliament Buildings in York (now Toronto).",
+        "fr": "En 1813, les Américains ont incendié la résidence du gouverneur général et les édifices du Parlement à York (aujourd’hui Toronto)."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_f912e9b2a5",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The armed rebellions of 1837–38 overthrew the government of Upper and Lower Canada.",
+        "fr": "Vrai ou faux : les rébellions armées de 1837-1838 ont renversé le gouvernement du Haut-Canada et du Bas-Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The rebels did not have enough public support. They were defeated by British troops and Canadian volunteers.",
+        "fr": "Les rebelles n’avaient pas l’appui de la population qu’il leur fallait. Ils ont été défaits par les troupes britanniques et des volontaires canadiens."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_38d7531625",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The first elected assembly in what is now Canada met in Québec City in 1758.",
+        "fr": "Vrai ou faux : la première assemblée élue de ce qui est aujourd’hui le Canada a siégé à Québec en 1758."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The first representative assembly was elected in Halifax, Nova Scotia, in 1758.",
+        "fr": "La première assemblée de représentants a été élue à Halifax, en Nouvelle-Écosse, en 1758."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e999684405",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Lord Durham recommended that Upper and Lower Canada stay separate.",
+        "fr": "Vrai ou faux : lord Durham a recommandé que le Haut-Canada et le Bas-Canada restent séparés."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Lord Durham recommended that Upper and Lower Canada be merged and given responsible government.",
+        "fr": "Lord Durham a recommandé de fusionner le Haut-Canada et le Bas-Canada et de les doter d’un gouvernement responsable."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_5fc0e11b2c",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The British North America Act of 1867 was passed by the Parliament of Canada.",
+        "fr": "Vrai ou faux : l’Acte de l’Amérique du Nord britannique de 1867 a été adopté par le Parlement du Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The British North America Act was passed by the British Parliament in 1867. The Dominion of Canada was officially born on July 1, 1867.",
+        "fr": "L’Acte de l’Amérique du Nord britannique a été adopté par le Parlement britannique en 1867. Le Dominion du Canada est officiellement créé le 1er juillet 1867."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_903a36f0ce",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Sir George-Étienne Cartier suggested the term “Dominion of Canada” in 1864.",
+        "fr": "Vrai ou faux : Sir George-Étienne Cartier a suggéré le terme « Dominion du Canada » en 1864."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Sir Leonard Tilley of New Brunswick, a Father of Confederation, suggested the term Dominion of Canada in 1864.",
+        "fr": "Sir Leonard Tilley, du Nouveau-Brunswick et l’un des Pères de la Confédération, a suggéré le terme Dominion du Canada en 1864."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_9fca85731d",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The North West Mounted Police was established by Prime Minister Sir Wilfrid Laurier.",
+        "fr": "Vrai ou faux : la Police à cheval du Nord-Ouest a été créée par le premier ministre sir Wilfrid Laurier."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Prime Minister Sir John A. Macdonald established the North West Mounted Police in 1873 to pacify the West. It later became the RCMP.",
+        "fr": "Le premier ministre sir John A. Macdonald a créé la Police à cheval du Nord-Ouest en 1873 pour pacifier l’Ouest. Elle est devenue la GRC."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_1d1b5585f5",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Quebec was the first province to give women the right to vote.",
+        "fr": "Vrai ou faux : le Québec a été la première province à accorder le droit de vote aux femmes."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Manitoba was the first, in 1916. Quebec granted women the vote in 1940.",
+        "fr": "Le Manitoba a été la première, en 1916. Le Québec a accordé le droit de vote aux femmes en 1940."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c3d854b535",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Louis Riel was elected to Parliament and took his seat in Ottawa.",
+        "fr": "Vrai ou faux : louis Riel a été élu au Parlement et a pris son siège à Ottawa."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Riel was elected to Parliament but never took his seat. He was executed for high treason after the 1885 rebellion.",
+        "fr": "Riel a été élu au Parlement, mais il n’a jamais siégé. Il a été exécuté pour haute trahison après la rébellion de 1885."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_f926b4fc26",
+      "chapter": "modern",
+      "prompt": {
+        "en": "True or false: The discovery of oil in Saskatchewan in 1947 began Canada’s modern energy industry.",
+        "fr": "Vrai ou faux : la découverte de pétrole en Saskatchewan en 1947 a lancé l’industrie énergétique moderne du Canada."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The discovery of oil in Alberta in 1947 began Canada’s modern energy industry.",
+        "fr": "La découverte de gisements de pétrole en Alberta en 1947 a lancé l’industrie énergétique moderne du Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_8360a12c16",
+      "chapter": "modern",
+      "prompt": {
+        "en": "True or false: In the Korean War, Canada took part in the UN operation defending North Korea.",
+        "fr": "Vrai ou faux : pendant la guerre de Corée, le Canada a participé à l’opération de l’ONU pour défendre la Corée du Nord."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Canada took part in the UN operation defending South Korea in the Korean War (1950–53).",
+        "fr": "Le Canada a participé à l’opération de l’ONU en vue de défendre la Corée du Sud dans la guerre de Corée (1950-1953)."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_9d941e5f22",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Royal assent for a bill is granted by the Prime Minister.",
+        "fr": "Vrai ou faux : la sanction royale d’un projet de loi est accordée par le premier ministre."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Royal assent is granted by the Governor General on behalf of the Sovereign, after the bill has passed both the House of Commons and the Senate.",
+        "fr": "La sanction royale est accordée par le gouverneur général au nom du souverain, après l’adoption du projet de loi par la Chambre des communes et le Sénat."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_9f9c89d6c1",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Defence and foreign policy are provincial responsibilities.",
+        "fr": "Vrai ou faux : la défense et la politique étrangère relèvent des provinces."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Defence and foreign policy are federal responsibilities. The provinces are responsible for areas such as education, health and highways.",
+        "fr": "La défense et la politique étrangère relèvent du gouvernement fédéral. Les provinces sont responsables de domaines comme l’éducation, la santé et les routes."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_0da106f9f0",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Each Lieutenant Governor is appointed by the premier of the province.",
+        "fr": "Vrai ou faux : chaque lieutenant-gouverneur est nommé par le premier ministre de la province."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "A Lieutenant Governor is appointed by the Governor General on the advice of the Prime Minister, normally for five years.",
+        "fr": "Le lieutenant-gouverneur est nommé par le gouverneur général sur recommandation du premier ministre du Canada, habituellement pour cinq ans."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_ae6d17d9c2",
+      "chapter": "elections",
+      "prompt": {
+        "en": "True or false: You must be at least 21 years old to vote in a federal election.",
+        "fr": "Vrai ou faux : il faut avoir au moins 21 ans pour voter à une élection fédérale."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "You must be a Canadian citizen, at least 18 years old on voting day, and on the voters’ list.",
+        "fr": "Il faut être citoyen canadien, avoir au moins 18 ans le jour du vote et figurer sur la liste électorale."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_e0adaf4448",
+      "chapter": "elections",
+      "prompt": {
+        "en": "True or false: If you do not receive a voter information card, you cannot vote.",
+        "fr": "Vrai ou faux : si vous ne recevez pas de carte d’information de l’électeur, vous ne pouvez pas voter."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "You can still be added to the voters’ list at any time, including on election day.",
+        "fr": "Vous pouvez faire ajouter votre nom à la liste électorale en tout temps, même le jour de l’élection."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_db2b5a52cf",
+      "chapter": "justice",
+      "prompt": {
+        "en": "True or false: The Federal Court of Canada is the highest court in the country.",
+        "fr": "Vrai ou faux : la Cour fédérale du Canada est le plus haut tribunal du pays."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The Supreme Court of Canada is the highest court. The Federal Court deals with matters concerning the federal government.",
+        "fr": "La Cour suprême du Canada est le plus haut tribunal. La Cour fédérale s’occupe des questions concernant le gouvernement fédéral."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_02ca8aa3ed",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: The red-white-red pattern of the Canadian flag comes from the flag of the Hudson’s Bay Company.",
+        "fr": "Vrai ou faux : le motif rouge-blanc-rouge du drapeau canadien vient du drapeau de la Compagnie de la Baie d’Hudson."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The red-white-red pattern comes from the flag of the Royal Military College in Kingston, founded in 1876.",
+        "fr": "Le motif rouge-blanc-rouge s’inspire du drapeau du Collège militaire royal de Kingston, fondé en 1876."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_efaefe67c5",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: Canada’s national motto, A mari usque ad mare, means “strong and free.”",
+        "fr": "Vrai ou faux : la devise nationale du Canada, A mari usque ad mare, signifie « fort et libre »."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "A mari usque ad mare is Latin for “from sea to sea.”",
+        "fr": "A mari usque ad mare signifie « d’un océan à l’autre » en latin."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_8956cfe4e6",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: Labour Day is celebrated on the first Monday of October.",
+        "fr": "Vrai ou faux : la fête du travail est célébrée le premier lundi d’octobre."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Labour Day is the first Monday of September. Thanksgiving is the second Monday of October.",
+        "fr": "La fête du travail a lieu le premier lundi de septembre. L’Action de grâces est le deuxième lundi d’octobre."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_25049f379e",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: The Grey Cup, the Canadian Football League championship trophy, was donated by Lord Stanley.",
+        "fr": "Vrai ou faux : la Coupe Grey, trophée du championnat de la Ligue canadienne de football, a été donnée par lord Stanley."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The Grey Cup was donated by Lord Grey, the Governor General, in 1909. Lord Stanley donated the Stanley Cup in 1892.",
+        "fr": "La Coupe Grey a été donnée par lord Grey, gouverneur général, en 1909. Lord Stanley a donné la Coupe Stanley en 1892."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_d8a92d6d21",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: The beaver appears on the ten-cent coin.",
+        "fr": "Vrai ou faux : le castor figure sur la pièce de dix cents."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The beaver appears on the five-cent coin.",
+        "fr": "Le castor figure sur la pièce de cinq cents."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_9ca5755654",
+      "chapter": "symbols",
+      "prompt": {
+        "en": "True or false: The Royal Anthem of Canada is “The Maple Leaf Forever.”",
+        "fr": "Vrai ou faux : l’hymne royal du Canada est « The Maple Leaf Forever »."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The Royal Anthem of Canada is “God Save the Queen (or King).” O Canada is the national anthem.",
+        "fr": "L’hymne royal du Canada est « Dieu protège la Reine (ou le Roi) ». Le « Ô Canada » est l’hymne national."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_549281670e",
+      "chapter": "economy",
+      "prompt": {
+        "en": "True or false: Most Canadian exports go to China.",
+        "fr": "Vrai ou faux : la plupart des exportations canadiennes sont destinées à la Chine."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Over three-quarters of Canadian exports are destined for the United States, Canada’s largest trading partner.",
+        "fr": "Plus des trois quarts des exportations canadiennes sont destinées aux États-Unis, le plus important partenaire commercial du Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_b3fbaaa0ab",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Ottawa is located on the St. Lawrence River.",
+        "fr": "Vrai ou faux : Ottawa est située sur le fleuve Saint-Laurent."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Ottawa is located on the Ottawa River. Queen Victoria chose it as the capital in 1857.",
+        "fr": "Ottawa est située sur la rivière des Outaouais. La reine Victoria l’a choisie comme capitale en 1857."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_b069a6bfbc",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Canada is the largest country on earth.",
+        "fr": "Vrai ou faux : le Canada est le plus grand pays du monde en étendue."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Canada is the second largest country on earth, with about 10 million square kilometres.",
+        "fr": "Le Canada est le deuxième pays du monde en étendue, avec près de 10 millions de kilomètres carrés."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_6c1e6749c6",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: The Confederation Bridge connects Newfoundland to mainland Canada.",
+        "fr": "Vrai ou faux : le pont de la Confédération relie Terre-Neuve à la terre ferme."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The Confederation Bridge connects Prince Edward Island to mainland Canada.",
+        "fr": "Le pont de la Confédération relie l’Île-du-Prince-Édouard à la terre ferme."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_c15eff4ac3",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Vancouver is the capital of British Columbia.",
+        "fr": "Vrai ou faux : vancouver est la capitale de la Colombie-Britannique."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Victoria is the capital of British Columbia. Vancouver has Canada’s largest and busiest port.",
+        "fr": "Victoria est la capitale de la Colombie-Britannique. Vancouver a le plus grand et le plus important port du Canada."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_49fcde7329",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Iqaluit is the capital of the Northwest Territories.",
+        "fr": "Vrai ou faux : iqaluit est la capitale des Territoires du Nord-Ouest."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Yellowknife is the capital of the Northwest Territories. Iqaluit is the capital of Nunavut.",
+        "fr": "Yellowknife est la capitale des Territoires du Nord-Ouest. Iqaluit est la capitale du Nunavut."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_540dbf16a2",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Mount Logan, the highest mountain in Canada, is in British Columbia.",
+        "fr": "Vrai ou faux : le mont Logan, la plus haute montagne du Canada, est situé en Colombie-Britannique."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Mount Logan is in the Yukon.",
+        "fr": "Le mont Logan est situé au Yukon."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_6484e732e6",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Portage and Main, the most famous street intersection in Canada, is in Calgary.",
+        "fr": "Vrai ou faux : l’angle de l’avenue Portage et de la rue Main, l’intersection la plus célèbre du Canada, se trouve à Calgary."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Portage and Main is in Winnipeg, Manitoba, in the Exchange District.",
+        "fr": "L’angle de l’avenue Portage et de la rue Main se trouve à Winnipeg, au Manitoba, dans le quartier Exchange District."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_0b1b506428",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: About one-tenth of Canadians live in Ontario.",
+        "fr": "Vrai ou faux : environ un dixième des Canadiens vivent en Ontario."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "With more than 12 million people, Ontario has more than one-third of Canadians.",
+        "fr": "Avec plus de 12 millions d’habitants, l’Ontario compte plus d’un tiers de la population canadienne."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_69a1153899",
+      "chapter": "regions",
+      "prompt": {
+        "en": "True or false: Newfoundland and Labrador is the most westerly point in North America.",
+        "fr": "Vrai ou faux : Terre-Neuve-et-Labrador est le point le plus à l’ouest de l’Amérique du Nord."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Newfoundland and Labrador is the most easterly point in North America and has its own time zone.",
+        "fr": "Terre-Neuve-et-Labrador est à l’extrême est de l’Amérique du Nord et occupe son propre fuseau horaire."
+      },
+      "freeSet": null,
+      "status": "published"
     }
   ],
   "freeTests": [
@@ -23417,26 +24491,26 @@
         "fr": "Test gratuit 1"
       },
       "questionIds": [
-        "q_343641f9aa",
+        "q_5af3f460c8",
+        "q_c761382911",
         "q_79a9f2b92a",
-        "q_0c9daa7dd8",
-        "q_6f782853a0",
-        "q_d14dbff935",
-        "q_0591471094",
         "q_7827bb5895",
         "q_58e66a641e",
+        "q_476127c896",
         "q_3b3a80cbc0",
-        "q_0f9621c46b",
-        "q_7ee943b254",
-        "q_fb78fec7ee",
-        "q_2f7f46384f",
-        "q_6b4f1dfd0b",
+        "q_6f782853a0",
         "q_8086ad30f9",
         "q_732ac5846c",
-        "q_e15b003d53",
-        "q_bdf43ce0e0",
-        "q_3ede025ff7",
-        "q_f9855f8f3c"
+        "q_343641f9aa",
+        "q_0c9daa7dd8",
+        "q_7ee943b254",
+        "q_0591471094",
+        "q_d14dbff935",
+        "q_6b4f1dfd0b",
+        "q_fb78fec7ee",
+        "q_0f9621c46b",
+        "q_0037af7da2",
+        "q_2f7f46384f"
       ]
     },
     {
@@ -23446,26 +24520,26 @@
         "fr": "Test gratuit 2"
       },
       "questionIds": [
-        "q_161ebf009e",
-        "q_249abf4e66",
-        "q_b02672d38b",
-        "q_9af74ca8a2",
-        "q_a07859472f",
-        "q_1b2ab5194f",
-        "q_85e44f3c53",
-        "q_64d9a37540",
-        "q_9cf07435c9",
-        "q_73145c18dc",
-        "q_66c1b968da",
-        "q_43db6cf54e",
-        "q_8b47d7a5be",
         "q_92b3c937b4",
+        "q_1b2ab5194f",
         "q_2f2e5be024",
+        "q_85e44f3c53",
+        "q_66c1b968da",
+        "q_64d9a37540",
+        "q_a07859472f",
+        "q_d4edf45572",
+        "q_b02672d38b",
+        "q_e082df49ab",
+        "q_161ebf009e",
         "q_87aef670da",
-        "q_376fb6597e",
-        "q_dcbb1bdc12",
-        "q_9d21fc2d14",
-        "q_c4d400323b"
+        "q_73145c18dc",
+        "q_43db6cf54e",
+        "q_dd75e912b6",
+        "q_9cf07435c9",
+        "q_c4c2022249",
+        "q_9af74ca8a2",
+        "q_249abf4e66",
+        "q_8b47d7a5be"
       ]
     },
     {
@@ -23475,26 +24549,26 @@
         "fr": "Test gratuit 3"
       },
       "questionIds": [
-        "q_e6389c1c01",
-        "q_f4941e499a",
-        "q_e215cb3b30",
-        "q_5be9ece9f2",
-        "q_3277e5bd3a",
-        "q_2ae42060ae",
-        "q_d43cd72cb2",
         "q_f97c052bae",
-        "q_1074496404",
-        "q_47941d6ffe",
+        "q_2ae42060ae",
         "q_ca8918bee0",
+        "q_e6389c1c01",
         "q_ba332e0584",
-        "q_5a99c40b1a",
+        "q_d43cd72cb2",
+        "q_47941d6ffe",
         "q_dac8b1d3a0",
         "q_82b7ff729f",
+        "q_3277e5bd3a",
+        "q_f4941e499a",
         "q_278976c4c0",
-        "q_9fd54d0bac",
-        "q_109d1cd6f7",
-        "q_0d6ae2d3ec",
-        "q_0b5fd7ec76"
+        "q_1074496404",
+        "q_c6fdfc9e32",
+        "q_38f055f652",
+        "q_e215cb3b30",
+        "q_1dd5ae8929",
+        "q_0bc7064801",
+        "q_5be9ece9f2",
+        "q_5a99c40b1a"
       ]
     }
   ],
@@ -23624,20 +24698,20 @@
     }
   },
   "counts": {
-    "questions": 660,
+    "questions": 699,
     "lessons": 64,
     "glossary": 102,
     "byChapter": {
       "rights": 37,
-      "who": 41,
-      "history": 167,
-      "modern": 40,
-      "government": 78,
-      "elections": 43,
-      "justice": 32,
-      "symbols": 84,
-      "economy": 24,
-      "regions": 114
+      "who": 43,
+      "history": 180,
+      "modern": 42,
+      "government": 81,
+      "elections": 45,
+      "justice": 33,
+      "symbols": 90,
+      "economy": 25,
+      "regions": 123
     }
   }
 }

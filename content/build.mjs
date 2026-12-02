@@ -84,25 +84,36 @@ const questions = raw.map(([chapter, prompt, opts, explanation, meta], i) => {
   };
 });
 
-// Assign the 3 free tests: walk chapters round-robin so each test covers every topic.
-const byChapter = new Map(chapters.map((c) => [c.id, questions.filter((q) => q.chapter === c.id)]));
+// Assign the 3 free tests: 16 four-option and 4 true/false questions each (2 true, 2 false), like the real test's mix of
+// formats. Each format walks the chapters round-robin so every test covers every topic.
+const FREE_TF = 4;
 const sets = [[], [], []];
-let s = 0;
-while (sets.some((x) => x.length < PER_SET)) {
-  let progressed = false;
-  for (const c of chapters) {
-    const pool = byChapter.get(c.id);
-    if (!pool.length) continue;
-    while (sets[s].length >= PER_SET) s = (s + 1) % FREE_SETS;
-    const q = pool.shift();
-    q.freeSet = s + 1;
-    sets[s].push(q.id);
-    s = (s + 1) % FREE_SETS;
-    progressed = true;
-    if (sets.every((x) => x.length >= PER_SET)) break;
+function fillSets(filter, perSet) {
+  const pools = new Map(chapters.map((c) => [c.id, questions.filter((q) => q.chapter === c.id && filter(q))]));
+  const have = [0, 0, 0];
+  let s = 0;
+  while (have.some((n) => n < perSet)) {
+    let progressed = false;
+    for (const c of chapters) {
+      const pool = pools.get(c.id);
+      if (!pool.length) continue;
+      while (have[s] >= perSet) s = (s + 1) % FREE_SETS;
+      const q = pool.shift();
+      q.freeSet = s + 1;
+      sets[s].push(q.id);
+      have[s]++;
+      s = (s + 1) % FREE_SETS;
+      progressed = true;
+      if (have.every((n) => n >= perSet)) break;
+    }
+    if (!progressed) throw new Error("Not enough questions for free sets");
   }
-  if (!progressed) throw new Error("Not enough questions for free sets");
 }
+fillSets((q) => q.type !== "tf", PER_SET - FREE_TF);
+fillSets((q) => q.type === "tf" && q.correct === 0, FREE_TF / 2);
+fillSets((q) => q.type === "tf" && q.correct === 1, FREE_TF / 2);
+// Mix the formats in each test (stable: seeded by the test number).
+sets.forEach((ids, i) => { const r = rng(1000 + i); for (let k = ids.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [ids[k], ids[j]] = [ids[j], ids[k]]; } });
 
 // Story cards (context after an answer) — validate references, then attach
 const lessonIds = new Set(lessons.map((l) => l.id));

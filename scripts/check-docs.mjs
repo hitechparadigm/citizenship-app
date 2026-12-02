@@ -75,6 +75,8 @@ for (const file of ["README.md", ".kiro/steering/product.md"]) {
   readFileSync(join(root, file), "utf8").split("\n").forEach((line, i) => {
     const m = line.match(/All (\d+)( lessons)?\b/);
     if (m && /lesson/i.test(line) && Number(m[1]) !== nLessons) problems.push(`${file}:${i + 1}: says ${m[1]} lessons, content has ${nLessons}`);
+    const q = line.match(/All (\d+)( questions)?\b/);
+    if (q && /question/i.test(line) && Number(q[1]) !== seed.questions.length) problems.push(`${file}:${i + 1}: says ${q[1]} questions, content has ${seed.questions.length}`);
   });
 }
 

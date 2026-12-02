@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01T22:36:57.822Z",
+  "version": "2026-12-02T03:59:35.090Z",
   "chapters": [
     {
       "id": "rights",
@@ -1303,44 +1303,6 @@
       "lesson": "rights-2"
     },
     {
-      "id": "q_9fd54d0bac",
-      "chapter": "rights",
-      "prompt": {
-        "en": "Which of the following is a responsibility of Canadian citizens?",
-        "fr": "Laquelle de ces responsabilités incombe aux citoyens canadiens?"
-      },
-      "options": [
-        {
-          "en": "Owning a home",
-          "fr": "Être propriétaire d'une maison"
-        },
-        {
-          "en": "Joining the military",
-          "fr": "S'enrôler dans l'armée"
-        },
-        {
-          "en": "Belonging to a political party",
-          "fr": "Être membre d'un parti politique"
-        },
-        {
-          "en": "Serving on a jury when called",
-          "fr": "Faire partie d'un jury lorsqu'on vous le demande"
-        }
-      ],
-      "correct": 3,
-      "explanation": {
-        "en": "Citizen responsibilities include obeying the law, serving on a jury, voting, helping others, and protecting heritage and the environment.",
-        "fr": "Responsabilités : respecter les lois, répondre à ses propres besoins et à ceux de sa famille, faire partie d'un jury, voter aux élections, offrir de l'aide aux membres de la communauté, protéger notre patrimoine et notre environnement."
-      },
-      "freeSet": 3,
-      "status": "published",
-      "story": {
-        "en": "When called, you are legally required to serve on a jury, because the justice system depends on impartial juries of citizens. Other responsibilities include obeying the law, voting, helping others in the community and protecting our heritage and environment.",
-        "fr": "Lorsqu’on vous le demande, la loi vous oblige à faire partie d’un jury, car le système judiciaire repose sur des jurys impartiaux formés de citoyens. Parmi les autres responsabilités : respecter les lois, voter, aider les membres de la communauté et protéger notre patrimoine et notre environnement."
-      },
-      "lesson": "rights-3"
-    },
-    {
       "id": "q_161ebf009e",
       "chapter": "who",
       "prompt": {
@@ -1531,44 +1493,6 @@
       "lesson": "who-5"
     },
     {
-      "id": "q_bdf43ce0e0",
-      "chapter": "who",
-      "prompt": {
-        "en": "What was the 'Great Upheaval'?",
-        "fr": "Qu'est-ce que le « Grand Dérangement »?"
-      },
-      "options": [
-        {
-          "en": "The Klondike Gold Rush",
-          "fr": "La ruée vers l'or du Klondike"
-        },
-        {
-          "en": "The 1837 rebellions",
-          "fr": "Les rébellions de 1837"
-        },
-        {
-          "en": "The deportation of Acadians from their homeland between 1755 and 1763",
-          "fr": "La déportation des Acadiens de leur terre natale entre 1755 et 1763"
-        },
-        {
-          "en": "The construction of the railway",
-          "fr": "La construction du chemin de fer"
-        }
-      ],
-      "correct": 2,
-      "explanation": {
-        "en": "During the Great Upheaval, more than two-thirds of Acadians were deported by the British.",
-        "fr": "Pendant le Grand Dérangement, plus des deux tiers des Acadiens ont été déportés de leur terre natale."
-      },
-      "freeSet": 1,
-      "status": "published",
-      "story": {
-        "en": "Between 1755 and 1763, during the war between Britain and France, more than two-thirds of the Acadians were deported from their homeland. Despite this ordeal they survived and kept their identity, and Acadian culture is flourishing today.",
-        "fr": "De 1755 à 1763, pendant la guerre entre la Grande-Bretagne et la France, plus des deux tiers des Acadiens ont été déportés hors de leur patrie. Malgré cette épreuve, ils ont survécu et maintenu leur identité, et la culture acadienne est aujourd’hui florissante."
-      },
-      "lesson": "who-5"
-    },
-    {
       "id": "q_e6389c1c01",
       "chapter": "history",
       "prompt": {
@@ -1755,44 +1679,6 @@
       "story": {
         "en": "In 1604 Pierre de Monts and Samuel de Champlain founded the first European settlement north of Florida, first on St. Croix Island and then at Port-Royal. Four years later Champlain built a fortress at what is now Quebec City, the beginning of New France.",
         "fr": "En 1604, Pierre de Monts et Samuel de Champlain ont fondé le premier établissement européen au nord de la Floride, d’abord à l’île Sainte-Croix, puis à Port-Royal. Quatre ans plus tard, Champlain a construit une forteresse à l’endroit où se trouve aujourd’hui la ville de Québec : c’était le début de la Nouvelle-France."
-      },
-      "lesson": "history-2"
-    },
-    {
-      "id": "q_dcbb1bdc12",
-      "chapter": "history",
-      "prompt": {
-        "en": "Which company was granted exclusive trading rights in the Hudson Bay region in 1670?",
-        "fr": "Quelle compagnie a reçu en 1670 des droits commerciaux exclusifs dans la région de la baie d'Hudson?"
-      },
-      "options": [
-        {
-          "en": "The Canadian Pacific Railway",
-          "fr": "Le Canadien Pacifique"
-        },
-        {
-          "en": "The East India Company",
-          "fr": "La Compagnie des Indes orientales"
-        },
-        {
-          "en": "The Hudson's Bay Company",
-          "fr": "La Compagnie de la Baie d'Hudson"
-        },
-        {
-          "en": "The North West Company",
-          "fr": "La Compagnie du Nord-Ouest"
-        }
-      ],
-      "correct": 2,
-      "explanation": {
-        "en": "King Charles II granted the Hudson's Bay Company exclusive trading rights over the Hudson Bay watershed in 1670.",
-        "fr": "En 1670, le roi Charles II a accordé à la Compagnie de la Baie d'Hudson l'exclusivité du commerce dans le bassin de la baie d'Hudson."
-      },
-      "freeSet": 2,
-      "status": "published",
-      "story": {
-        "en": "In 1670 King Charles II granted the Hudson’s Bay Company exclusive trading rights over the lands draining into Hudson Bay. For the next 100 years the Company competed with Montreal-based traders — the voyageurs and coureurs des bois who travelled by canoe.",
-        "fr": "En 1670, le roi Charles II a accordé à la Compagnie de la Baie d’Hudson le monopole du commerce sur le bassin de la baie d’Hudson. Pendant les 100 années suivantes, la Compagnie a rivalisé avec les commerçants de Montréal, les voyageurs et les coureurs des bois qui se déplaçaient en canot."
       },
       "lesson": "history-2"
     },
@@ -2177,44 +2063,6 @@
       "lesson": "government-3"
     },
     {
-      "id": "q_3ede025ff7",
-      "chapter": "government",
-      "prompt": {
-        "en": "Who represents the federal government in each of the three territories?",
-        "fr": "Qui représente le gouvernement fédéral dans chacun des trois territoires?"
-      },
-      "options": [
-        {
-          "en": "A Commissioner",
-          "fr": "Un commissaire"
-        },
-        {
-          "en": "A Lieutenant Governor",
-          "fr": "Un lieutenant-gouverneur"
-        },
-        {
-          "en": "A Senator",
-          "fr": "Un sénateur"
-        },
-        {
-          "en": "A Premier",
-          "fr": "Un premier ministre"
-        }
-      ],
-      "correct": 0,
-      "explanation": {
-        "en": "In the territories, the Commissioner represents the federal government and plays a ceremonial role.",
-        "fr": "Dans les trois territoires, le commissaire représente le gouvernement fédéral et joue un rôle cérémonial."
-      },
-      "freeSet": 1,
-      "status": "published",
-      "story": {
-        "en": "The three territories — Yukon, the Northwest Territories and Nunavut — have their own elected legislatures, but their powers are delegated by Parliament. In each territory a Commissioner represents the federal government; in the provinces the Sovereign is represented by a Lieutenant Governor.",
-        "fr": "Les trois territoires — le Yukon, les Territoires du Nord-Ouest et le Nunavut — ont leurs propres assemblées élues, mais leurs pouvoirs leur sont délégués par le Parlement. Dans chaque territoire, un commissaire représente le gouvernement fédéral; dans les provinces, le souverain est représenté par un lieutenant-gouverneur."
-      },
-      "lesson": "government-3"
-    },
-    {
       "id": "q_f4941e499a",
       "chapter": "elections",
       "prompt": {
@@ -2403,44 +2251,6 @@
         "fr": "Le jour du vote, vous marquez votre bulletin en privé et le pliez; l’agent du scrutin en détache le numéro avant que vous le déposiez dans l’urne. Personne — ni votre famille, ni votre employeur, ni votre syndicat — n’a le droit d’exiger que vous lui disiez pour qui vous avez voté."
       },
       "lesson": "elections-3"
-    },
-    {
-      "id": "q_9d21fc2d14",
-      "chapter": "elections",
-      "prompt": {
-        "en": "What document does Elections Canada mail to people on the voters' list?",
-        "fr": "Quel document Élections Canada envoie-t-il aux personnes inscrites sur la liste électorale?"
-      },
-      "options": [
-        {
-          "en": "A voter information card",
-          "fr": "Une carte d'information de l'électeur"
-        },
-        {
-          "en": "A citizenship certificate",
-          "fr": "Un certificat de citoyenneté"
-        },
-        {
-          "en": "A census form",
-          "fr": "Un formulaire de recensement"
-        },
-        {
-          "en": "A passport application",
-          "fr": "Une demande de passeport"
-        }
-      ],
-      "correct": 0,
-      "explanation": {
-        "en": "The voter information card tells you when and where to vote.",
-        "fr": "La carte d'information de l'électeur indique quand et où voter."
-      },
-      "freeSet": 2,
-      "status": "published",
-      "story": {
-        "en": "Elections Canada keeps the National Register of Electors, a database of citizens 18 or older who are qualified to vote. If your name is on it, you receive a voter information card telling you when and where to vote; if not, you can still register.",
-        "fr": "Élections Canada tient le Registre national des électeurs, une base de données des citoyens de 18 ans ou plus qui ont le droit de voter. Si votre nom y figure, vous recevez une carte d’information de l’électeur qui indique quand et où voter; sinon, vous pouvez quand même vous inscrire."
-      },
-      "lesson": "elections-2"
     },
     {
       "id": "q_0c9daa7dd8",
@@ -2633,44 +2443,6 @@
       "lesson": "justice-3"
     },
     {
-      "id": "q_0d6ae2d3ec",
-      "chapter": "justice",
-      "prompt": {
-        "en": "Where can people settle disputes involving small amounts of money?",
-        "fr": "Où peut-on régler des litiges portant sur de petites sommes d'argent?"
-      },
-      "options": [
-        {
-          "en": "The House of Commons",
-          "fr": "À la Chambre des communes"
-        },
-        {
-          "en": "Federal Court",
-          "fr": "À la Cour fédérale"
-        },
-        {
-          "en": "The Supreme Court of Canada",
-          "fr": "À la Cour suprême du Canada"
-        },
-        {
-          "en": "Small claims court",
-          "fr": "À la Cour des petites créances"
-        }
-      ],
-      "correct": 3,
-      "explanation": {
-        "en": "Small claims courts handle civil disputes involving limited sums of money.",
-        "fr": "Les tribunaux des petites créances règlent les causes civiles portant sur de petites sommes d'argent."
-      },
-      "freeSet": 3,
-      "status": "published",
-      "story": {
-        "en": "Small claims courts hear civil cases involving small sums of money. For legal help, people can turn to lawyers, and to legal aid services that are available free of charge or at low cost in many communities.",
-        "fr": "La cour des petites créances entend les causes civiles portant sur de petites sommes d’argent. Pour obtenir de l’aide juridique, on peut s’adresser à un avocat ou aux services d’aide juridique offerts gratuitement ou à faible coût dans bien des collectivités."
-      },
-      "lesson": "justice-2"
-    },
-    {
       "id": "q_b02672d38b",
       "chapter": "symbols",
       "prompt": {
@@ -2857,44 +2629,6 @@
       "story": {
         "en": "Lacrosse, an ancient sport first played by Aboriginal peoples, is Canada’s official summer sport. Hockey is the national winter sport, and Canadian football is another popular game, with teams competing for the Grey Cup.",
         "fr": "La crosse, un sport ancien d’abord pratiqué par les Autochtones, est le sport d’été officiel du Canada. Le hockey est le sport d’hiver national, et le football canadien est aussi populaire : les équipes y disputent la coupe Grey."
-      },
-      "lesson": "symbols-7"
-    },
-    {
-      "id": "q_f9855f8f3c",
-      "chapter": "symbols",
-      "prompt": {
-        "en": "Who donated the Stanley Cup in 1892?",
-        "fr": "Qui a donné la Coupe Stanley en 1892?"
-      },
-      "options": [
-        {
-          "en": "Queen Victoria",
-          "fr": "La reine Victoria"
-        },
-        {
-          "en": "Sir John A. Macdonald",
-          "fr": "Sir John A. Macdonald"
-        },
-        {
-          "en": "The Hudson's Bay Company",
-          "fr": "La Compagnie de la Baie d'Hudson"
-        },
-        {
-          "en": "Lord Stanley, the Governor General",
-          "fr": "Lord Stanley, le gouverneur général"
-        }
-      ],
-      "correct": 3,
-      "explanation": {
-        "en": "Governor General Lord Stanley donated the Stanley Cup in 1892.",
-        "fr": "La Coupe Stanley a été donnée en 1892 par lord Stanley, gouverneur général du Canada."
-      },
-      "freeSet": 1,
-      "status": "published",
-      "story": {
-        "en": "Ice hockey was developed in Canada in the 1800s and is the national winter sport. The Stanley Cup was donated by Lord Stanley, the Governor General, in 1892; years later another Governor General, Lord Grey, donated the Grey Cup for Canadian football in 1909.",
-        "fr": "Le hockey sur glace s’est développé au Canada au XIXe siècle et c’est le sport d’hiver national. La coupe Stanley a été offerte par lord Stanley, gouverneur général, en 1892; un autre gouverneur général, lord Grey, a offert la coupe Grey du football canadien en 1909."
       },
       "lesson": "symbols-7"
     },
@@ -3165,82 +2899,6 @@
       "lesson": "regions-3"
     },
     {
-      "id": "q_376fb6597e",
-      "chapter": "regions",
-      "prompt": {
-        "en": "Which bridge links Prince Edward Island to mainland New Brunswick?",
-        "fr": "Quel pont relie l'Île-du-Prince-Édouard au Nouveau-Brunswick continental?"
-      },
-      "options": [
-        {
-          "en": "The Confederation Bridge",
-          "fr": "Le pont de la Confédération"
-        },
-        {
-          "en": "The Lions Gate Bridge",
-          "fr": "Le pont Lions Gate"
-        },
-        {
-          "en": "The Ambassador Bridge",
-          "fr": "Le pont Ambassador"
-        },
-        {
-          "en": "The Jacques Cartier Bridge",
-          "fr": "Le pont Jacques-Cartier"
-        }
-      ],
-      "correct": 0,
-      "explanation": {
-        "en": "The 13-km Confederation Bridge links PEI with New Brunswick.",
-        "fr": "Le pont de la Confédération, long de près de 13 km, relie l'Î.-P.-É. au Nouveau-Brunswick."
-      },
-      "freeSet": 2,
-      "status": "published",
-      "story": {
-        "en": "The Confederation Bridge connects Prince Edward Island to New Brunswick and is one of the longest continuous multi-span bridges in the world. PEI is the smallest province and the birthplace of Confederation.",
-        "fr": "Le pont de la Confédération relie l’Île-du-Prince-Édouard au Nouveau-Brunswick; c’est l’un des plus longs ponts à travées multiples du monde. L’Î.-P.-É. est la plus petite province et le berceau de la Confédération."
-      },
-      "lesson": "regions-3"
-    },
-    {
-      "id": "q_0b5fd7ec76",
-      "chapter": "regions",
-      "prompt": {
-        "en": "Which province is home to more than one-third of Canadians?",
-        "fr": "Quelle province compte plus du tiers de la population canadienne?"
-      },
-      "options": [
-        {
-          "en": "Quebec",
-          "fr": "Le Québec"
-        },
-        {
-          "en": "Alberta",
-          "fr": "L'Alberta"
-        },
-        {
-          "en": "British Columbia",
-          "fr": "La Colombie-Britannique"
-        },
-        {
-          "en": "Ontario",
-          "fr": "L'Ontario"
-        }
-      ],
-      "correct": 3,
-      "explanation": {
-        "en": "Ontario has the largest population of any province.",
-        "fr": "Avec plus de 12 millions d'habitants, l'Ontario regroupe plus du tiers des Canadiens."
-      },
-      "freeSet": 3,
-      "status": "published",
-      "story": {
-        "en": "More than 12 million people live in Ontario, more than one-third of all Canadians. Toronto is Canada’s largest city and the country’s main financial centre, and Ontario’s diverse population, natural resources and strategic location contribute to a vital economy.",
-        "fr": "Plus de 12 millions de personnes vivent en Ontario, soit plus du tiers des Canadiens. Toronto est la plus grande ville du pays et son principal centre financier, et la population diversifiée, les ressources naturelles et la situation stratégique de l’Ontario contribuent à la vitalité de son économie."
-      },
-      "lesson": "regions-6"
-    },
-    {
       "id": "q_5a99c40b1a",
       "chapter": "economy",
       "prompt": {
@@ -3279,118 +2937,376 @@
       "lesson": "economy-1"
     },
     {
-      "id": "q_e15b003d53",
-      "chapter": "economy",
+      "id": "q_0037af7da2",
+      "chapter": "rights",
       "prompt": {
-        "en": "What share of Canada's exports go to the United States?",
-        "fr": "Quelle part des exportations canadiennes va aux États-Unis?"
+        "en": "True or false: Military service is compulsory for Canadian citizens.",
+        "fr": "Vrai ou faux : le service militaire est obligatoire pour les citoyens canadiens."
       },
       "options": [
         {
-          "en": "More than three-quarters",
-          "fr": "Plus des trois quarts"
+          "en": "True",
+          "fr": "Vrai"
         },
         {
-          "en": "About one-tenth",
-          "fr": "Environ un dixième"
-        },
-        {
-          "en": "About one-quarter",
-          "fr": "Environ un quart"
-        },
-        {
-          "en": "About half",
-          "fr": "Environ la moitié"
+          "en": "False",
+          "fr": "Faux"
         }
       ],
-      "correct": 0,
+      "correct": 1,
+      "type": "tf",
       "explanation": {
-        "en": "The U.S. buys well over three-quarters of Canada's exports.",
-        "fr": "Plus des trois quarts des exportations canadiennes sont destinées aux États-Unis."
+        "en": "There is no compulsory military service in Canada, although serving in the Canadian Forces is a noble way to contribute.",
+        "fr": "Le Canada n’impose pas le service militaire obligatoire, même si servir dans les Forces canadiennes est une noble façon de contribuer."
       },
       "freeSet": 1,
       "status": "published",
       "story": {
-        "en": "Canada and the United States are each other’s largest trading partner — the biggest bilateral trading relationship in the world. Millions of people cross every year what is traditionally called “the world’s longest undefended border.”",
-        "fr": "Le Canada et les États-Unis sont mutuellement leur plus important partenaire commercial, la plus importante relation commerciale bilatérale du monde. Des millions de personnes traversent chaque année ce qu’on appelle « la plus longue frontière non défendue du monde »."
+        "en": "Service is voluntary, and the guide lists many ways to take part. You can join the regular forces, serve part-time in the navy, militia or air reserves, or work in the Coast Guard, a police force or a fire department. Young people can join the cadets to build discipline, responsibility and skills.",
+        "fr": "Le service est volontaire, et le guide présente bien des façons d’y participer. On peut faire carrière dans les forces canadiennes, servir à temps partiel dans la Réserve navale ou aérienne ou dans la Milice, ou encore faire partie de la Garde côtière, d’un service de police ou des pompiers. Les jeunes peuvent s’engager dans les Cadets pour acquérir de la discipline, le sens des responsabilités et des compétences."
       },
-      "lesson": "economy-2"
+      "lesson": "rights-4"
     },
     {
-      "id": "q_c4d400323b",
-      "chapter": "economy",
+      "id": "q_476127c896",
+      "chapter": "rights",
       "prompt": {
-        "en": "Which of these is a service industry?",
-        "fr": "Laquelle de ces activités fait partie du secteur des services?"
+        "en": "True or false: In Canada, no person or group is above the law.",
+        "fr": "Vrai ou faux : au Canada, aucune personne ni aucun groupe n’est au-dessus des lois."
       },
       "options": [
         {
-          "en": "Logging",
-          "fr": "L'exploitation forestière"
+          "en": "True",
+          "fr": "Vrai"
         },
         {
-          "en": "Fishing",
-          "fr": "La pêche"
-        },
-        {
-          "en": "Banking",
-          "fr": "Les services bancaires"
-        },
-        {
-          "en": "Mining",
-          "fr": "Les mines"
+          "en": "False",
+          "fr": "Faux"
         }
       ],
-      "correct": 2,
+      "correct": 0,
+      "type": "tf",
       "explanation": {
-        "en": "Service industries include transportation, education, health care, banking, retail, tourism and government.",
-        "fr": "Le secteur des services comprennent le transport, l'éducation, la santé, la construction, les banques, les communications, le commerce de détail, le tourisme et le gouvernement."
+        "en": "The rule of law is one of Canada’s founding principles: individuals and governments are regulated by laws, not arbitrary actions.",
+        "fr": "La primauté du droit est l’un des principes fondateurs du Canada : les individus et les gouvernements sont régis par des lois et non par des mesures arbitraires."
+      },
+      "freeSet": 1,
+      "status": "published",
+      "story": {
+        "en": "Obeying the law is the first responsibility the guide lists for citizens, and it follows directly from the rule of law. The principle binds governments too: they must act under laws, not on arbitrary decisions. Even the Sovereign reigns in accordance with the Constitution, which the guide equates with the rule of law.",
+        "fr": "Respecter les lois est la première responsabilité que le guide énumère pour les citoyens, et elle découle directement de la primauté du droit. Ce principe lie aussi les gouvernements : ils doivent agir selon des lois, et non selon des décisions arbitraires. Même le souverain règne conformément à la Constitution, que le guide assimile à la primauté du droit."
+      },
+      "lesson": "rights-3"
+    },
+    {
+      "id": "q_e082df49ab",
+      "chapter": "who",
+      "prompt": {
+        "en": "True or false: Canada’s three founding peoples are Aboriginal, French and British.",
+        "fr": "Vrai ou faux : les trois peuples fondateurs du Canada sont les Autochtones, les Français et les Britanniques."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "To understand what it means to be Canadian, it is important to know about our three founding peoples — Aboriginal, French and British.",
+        "fr": "Pour comprendre ce que signifie être Canadien, il faut connaître nos trois peuples fondateurs : les Autochtones, les Français et les Britanniques."
       },
       "freeSet": 2,
       "status": "published",
       "story": {
-        "en": "Banking is part of the service sector, along with transportation, education, health care, retail and tourism. Manufacturing makes products such as paper, aerospace technology and automobiles, while natural resources include forestry, fishing, agriculture, mining and energy.",
-        "fr": "Les opérations bancaires font partie du secteur des services, avec le transport, l’éducation, la santé, le commerce de détail et le tourisme. La fabrication produit notamment du papier, de la technologie aérospatiale et des automobiles, tandis que les ressources naturelles comprennent la foresterie, la pêche, l’agriculture, les mines et l’énergie."
+        "en": "The guide introduces the three founding peoples right after describing what sets Canada apart: the oldest continuous constitutional tradition in the world, and the only constitutional monarchy in North America. It adds that our institutions are committed to Peace, Order and Good Government, a phrase from the British North America Act of 1867. Poets and songwriters have even hailed Canada as the “Great Dominion.”",
+        "fr": "Le guide présente les trois peuples fondateurs tout de suite après avoir décrit ce qui distingue le Canada : la plus ancienne tradition constitutionnelle continue du monde et la seule monarchie constitutionnelle d’Amérique du Nord. Il ajoute que nos institutions sont attachées à la paix, à l’ordre et au bon gouvernement, des valeurs énoncées dans l’Acte de l’Amérique du Nord britannique de 1867. Les poètes et les chansonniers ont même salué le Canada comme le « grand dominion »."
       },
-      "lesson": "economy-2"
+      "lesson": "who-1"
     },
     {
-      "id": "q_109d1cd6f7",
-      "chapter": "modern",
+      "id": "q_dd75e912b6",
+      "chapter": "who",
       "prompt": {
-        "en": "Which discovery in 1947 began Canada’s modern energy industry?",
-        "fr": "Quelle découverte, en 1947, a lancé l’industrie énergétique moderne du Canada?"
+        "en": "True or false: Most Métis live in the Atlantic provinces.",
+        "fr": "Vrai ou faux : la plupart des Métis vivent dans les provinces de l’Atlantique."
       },
       "options": [
         {
-          "en": "Uranium in Saskatchewan",
-          "fr": "De l’uranium en Saskatchewan"
+          "en": "True",
+          "fr": "Vrai"
         },
         {
-          "en": "Gold in the Yukon",
-          "fr": "De l’or au Yukon"
-        },
-        {
-          "en": "Oil in Alberta",
-          "fr": "Des gisements de pétrole en Alberta"
-        },
-        {
-          "en": "Natural gas in Nova Scotia",
-          "fr": "Du gaz naturel en Nouvelle-Écosse"
+          "en": "False",
+          "fr": "Faux"
         }
       ],
-      "correct": 2,
+      "correct": 1,
+      "type": "tf",
       "explanation": {
-        "en": "The discovery of oil in Alberta in 1947 began Canada’s modern energy industry.",
-        "fr": "La découverte de gisements de pétrole en Alberta en 1947 a lancé l’industrie énergétique moderne du Canada."
+        "en": "The majority of Métis live in the Prairie provinces.",
+        "fr": "La majorité des Métis vivent dans les provinces des Prairies."
+      },
+      "freeSet": 2,
+      "status": "published",
+      "story": {
+        "en": "The Métis are a distinct people of mixed Aboriginal and European ancestry, and the guide places most of them in the Prairie provinces. Key moments in their history happened there: after Louis Riel’s 1869 uprising at Red River, Canada created Manitoba in 1870, and a second rebellion in 1885, in present-day Saskatchewan, ended with Riel’s execution. About 30% of Aboriginal people are Métis.",
+        "fr": "Les Métis sont un peuple distinct issu de l’union d’Autochtones et d’Européens, et le guide précise que la plupart vivent dans les provinces des Prairies. C’est aussi là que se sont produits des moments clés de leur histoire : après le soulèvement mené par Louis Riel à la rivière Rouge en 1869, le Canada a créé le Manitoba en 1870, et une seconde révolte, en 1885 dans l’actuelle Saskatchewan, s’est terminée par l’exécution de Riel. Environ 30 pour 100 des peuples autochtones sont des Métis."
+      },
+      "lesson": "who-3"
+    },
+    {
+      "id": "q_0bc7064801",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: The Vikings reached Labrador and Newfoundland about 1,000 years ago.",
+        "fr": "Vrai ou faux : les Vikings ont atteint le Labrador et Terre-Neuve il y a environ 1 000 ans."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "The Vikings from Iceland who colonized Greenland 1,000 years ago also reached Labrador and Newfoundland, at L’Anse aux Meadows.",
+        "fr": "Les Vikings d’Islande qui avaient colonisé le Groenland il y a 1 000 ans ont aussi atteint le Labrador et Terre-Neuve, à L’Anse aux Meadows."
       },
       "freeSet": 3,
       "status": "published",
       "story": {
-        "en": "The discovery of oil in Alberta in 1947 began Canada’s modern energy industry. Postwar prosperity followed: in 1951, for the first time, most Canadians could afford adequate food, shelter and clothing.",
-        "fr": "La découverte de gisements de pétrole en Alberta en 1947 a lancé l’industrie énergétique moderne du Canada. La prospérité d’après-guerre a suivi : en 1951, pour la première fois, la plupart des Canadiens pouvaient se nourrir, se loger et se vêtir convenablement."
+        "en": "After colonizing Greenland, the Vikings from Iceland also reached Labrador and Newfoundland. European exploration began in earnest only in 1497, with John Cabot, the first to draw a map of Canada’s East Coast. Jacques Cartier’s three voyages for France came between 1534 and 1542.",
+        "fr": "Après avoir colonisé le Groenland, les Vikings d’Islande ont aussi atteint le Labrador et Terre-Neuve. L’exploration européenne n’a commencé véritablement qu’en 1497, avec l’expédition de Jean Cabot, le premier à dessiner une carte de la côte Est du Canada. Jacques Cartier a ensuite fait trois voyages pour la France, de 1534 à 1542."
       },
-      "lesson": "modern-1"
+      "lesson": "history-1"
+    },
+    {
+      "id": "q_c6fdfc9e32",
+      "chapter": "history",
+      "prompt": {
+        "en": "True or false: Jacques Cartier founded Quebec City in 1608.",
+        "fr": "Vrai ou faux : Jacques Cartier a fondé la ville de Québec en 1608."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Samuel de Champlain built a fortress at what is now Quebec City in 1608. Jacques Cartier made his voyages between 1534 and 1542.",
+        "fr": "C’est Samuel de Champlain qui a construit une forteresse à l’emplacement de Québec en 1608. Jacques Cartier a fait ses voyages entre 1534 et 1542."
+      },
+      "freeSet": 3,
+      "status": "published",
+      "story": {
+        "en": "Champlain’s colony depended on alliances. He allied it with the Algonquin, Montagnais and Huron, historic enemies of the Iroquois, whose confederation fought the French settlements for a century until peace in 1701. The French and Aboriginal people also worked together in the fur trade, driven by European demand for beaver pelts.",
+        "fr": "La colonie de Champlain reposait sur des alliances. Grâce à lui, les colons se sont alliés aux Algonquins, aux Montagnais et aux Hurons, ennemis historiques des Iroquois, dont la confédération a combattu les établissements français pendant un siècle, jusqu’à la paix de 1701. Les Français et les Autochtones ont aussi collaboré dans la traite des fourrures, stimulée par la forte demande pour les peaux de castor en Europe."
+      },
+      "lesson": "history-2"
+    },
+    {
+      "id": "q_c761382911",
+      "chapter": "modern",
+      "prompt": {
+        "en": "True or false: Canada helped found NATO, a military alliance of Western democracies.",
+        "fr": "Vrai ou faux : le Canada a aidé à fonder l’OTAN, une alliance militaire de démocraties occidentales."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "During the Cold War, Canada joined with other Western democracies to form NATO, and with the United States in NORAD.",
+        "fr": "Pendant la guerre froide, le Canada s’est uni à d’autres démocraties occidentales pour former l’OTAN, et aux États-Unis pour créer le NORAD."
+      },
+      "freeSet": 1,
+      "status": "published",
+      "story": {
+        "en": "Canada developed its autonomy gradually, as Australia and New Zealand did, and that let it contribute abroad. Besides NATO, it joined the United Nations and has taken part in many UN peacekeeping missions, in places such as Egypt, Cyprus and Haiti. It has also joined other international security operations, including those in the former Yugoslavia and Afghanistan.",
+        "fr": "Comme l’Australie et la Nouvelle-Zélande, le Canada est devenu progressivement plus autonome, ce qui lui a permis de contribuer à la scène internationale. En plus de l’OTAN, il s’est joint à l’ONU et a pris part à de nombreuses missions de maintien de la paix, notamment en Égypte, à Chypre et en Haïti. Il a aussi participé à d’autres opérations internationales de sécurité, dont celles en ex-Yougoslavie et en Afghanistan."
+      },
+      "lesson": "modern-2"
+    },
+    {
+      "id": "q_5af3f460c8",
+      "chapter": "modern",
+      "prompt": {
+        "en": "True or false: Quebec voted for sovereignty in the 1980 referendum.",
+        "fr": "Vrai ou faux : le Québec a voté pour la souveraineté lors du référendum de 1980."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "The movement for Quebec sovereignty was defeated in referendums in 1980 and again in 1995.",
+        "fr": "Le mouvement souverainiste a été défait lors des référendums de 1980 et de 1995."
+      },
+      "freeSet": 1,
+      "status": "published",
+      "story": {
+        "en": "The 1980 referendum followed the Quiet Revolution of the 1960s, when many Quebecers sought to separate from Canada. After the sovereignty movement lost, and after much negotiation, the Constitution was amended in 1982 without Quebec’s agreement. A second referendum in 1995 defeated sovereignty again, yet the guide says Quebec’s autonomy within Canada is still a lively topic that helps shape the country.",
+        "fr": "Le référendum de 1980 est survenu après la Révolution tranquille des années 1960, période où de nombreux Québécois cherchaient à se séparer du Canada. Après la défaite du mouvement souverainiste et beaucoup de négociations, la Constitution a été modifiée en 1982 sans l’accord du Québec. Un second référendum, en 1995, a de nouveau rejeté la souveraineté, mais l’autonomie du Québec dans le Canada suscite encore des débats et contribue à façonner le pays."
+      },
+      "lesson": "modern-3"
+    },
+    {
+      "id": "q_c4c2022249",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Canada’s Head of State is the Prime Minister.",
+        "fr": "Vrai ou faux : le chef de l’État canadien est le premier ministre."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "Canada’s Head of State is the Sovereign (the King). The Prime Minister is the Head of Government.",
+        "fr": "Le chef de l’État canadien est le souverain (le roi). Le premier ministre est le chef du gouvernement."
+      },
+      "freeSet": 2,
+      "status": "published",
+      "story": {
+        "en": "Canada’s Head of State is a hereditary Sovereign who reigns in accordance with the Constitution and plays a non-partisan role as the focus of citizenship and allegiance. The Prime Minister, who actually directs the governing of the country, holds a separate office. As Head of the Commonwealth, the Sovereign also links Canada to 53 other nations.",
+        "fr": "Le chef d’État du Canada est un souverain héréditaire qui règne conformément à la Constitution et joue un rôle non partisan en tant que figure centrale de la citoyenneté et de l’allégeance. Le premier ministre, qui dirige réellement le pays, occupe une fonction distincte. Comme chef du Commonwealth, le souverain lie aussi le Canada à 53 autres nations."
+      },
+      "lesson": "government-3"
+    },
+    {
+      "id": "q_d4edf45572",
+      "chapter": "government",
+      "prompt": {
+        "en": "True or false: Senators are appointed and can serve until age 75.",
+        "fr": "Vrai ou faux : les sénateurs sont nommés et peuvent siéger jusqu’à 75 ans."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "Senators are appointed by the Governor General on the advice of the Prime Minister and serve until age 75.",
+        "fr": "Les sénateurs sont nommés par le gouverneur général sur l’avis du premier ministre et siègent jusqu’à 75 ans."
+      },
+      "freeSet": 2,
+      "status": "published",
+      "story": {
+        "en": "Unlike Members of the House of Commons, who are elected by the people, traditionally every four years, senators are not elected. In the guide’s seven steps for a bill, the Senate is step 6, after the five stages in which members debate, study and vote on it. Only once both Houses have passed the bill does it go to royal assent.",
+        "fr": "Contrairement aux députés de la Chambre des communes, élus par la population, traditionnellement tous les quatre ans, les sénateurs ne sont pas élus. Dans le processus en sept étapes que décrit le guide pour un projet de loi, le Sénat intervient à la sixième, après les cinq étapes où les députés débattent, étudient et votent. Ce n’est qu’une fois le projet de loi adopté par les deux Chambres qu’il reçoit la sanction royale."
+      },
+      "lesson": "government-4"
+    },
+    {
+      "id": "q_1dd5ae8929",
+      "chapter": "elections",
+      "prompt": {
+        "en": "True or false: Permanent residents can vote in federal elections.",
+        "fr": "Vrai ou faux : les résidents permanents peuvent voter aux élections fédérales."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 1,
+      "type": "tf",
+      "explanation": {
+        "en": "To vote in a federal election you must be a Canadian citizen, at least 18 years old on voting day, and on the voters’ list.",
+        "fr": "Pour voter à une élection fédérale, il faut être citoyen canadien, âgé d’au moins 18 ans le jour du vote et inscrit sur la liste électorale."
+      },
+      "freeSet": 3,
+      "status": "published",
+      "story": {
+        "en": "The guide calls the right to vote one of the privileges of Canadian citizenship. Federal voters’ lists come from the National Register of Electors, a permanent database of citizens 18 or older, run by Elections Canada, a neutral agency of Parliament. Citizens, the guide says, have both the right and the responsibility to take part in decisions that affect them, including by voting in federal, provincial or territorial and municipal elections.",
+        "fr": "Le guide présente le droit de vote comme l’un des privilèges de la citoyenneté canadienne. Les listes électorales fédérales sont produites à partir du Registre national des électeurs, une base de données permanente sur les citoyens de 18 ans ou plus, gérée par Élections Canada, un organisme neutre du Parlement. Selon le guide, les citoyens ont le droit et la responsabilité de participer aux décisions qui les touchent, notamment en votant aux élections fédérales, provinciales ou territoriales et municipales."
+      },
+      "lesson": "elections-1"
+    },
+    {
+      "id": "q_38f055f652",
+      "chapter": "elections",
+      "prompt": {
+        "en": "True or false: If you can’t vote on election day, you can vote at an advance poll or by special ballot.",
+        "fr": "Vrai ou faux : si vous ne pouvez pas voter le jour de l’élection, vous pouvez voter par anticipation ou par bulletin de vote spécial."
+      },
+      "options": [
+        {
+          "en": "True",
+          "fr": "Vrai"
+        },
+        {
+          "en": "False",
+          "fr": "Faux"
+        }
+      ],
+      "correct": 0,
+      "type": "tf",
+      "explanation": {
+        "en": "If you cannot or do not wish to vote on election day, you can vote at the advance polls or by special ballot.",
+        "fr": "Si vous ne pouvez pas ou ne voulez pas voter le jour de l’élection, vous pouvez voter par anticipation ou par bulletin de vote spécial."
+      },
+      "freeSet": 3,
+      "status": "published",
+      "story": {
+        "en": "The dates and places for advance polls and special ballots are printed on your voter information card, which Elections Canada mails once an election is called. If the card never arrives, you can call your local elections office to check that you are on the voters’ list. You can still be added to the list at any time, even on election day.",
+        "fr": "Les dates et les lieux du vote par anticipation et du vote par bulletin spécial sont inscrits sur votre carte d’information de l’électeur, qu’Élections Canada envoie par la poste dès qu’une élection est déclenchée. Si vous ne recevez pas la carte, vous pouvez téléphoner à votre bureau d’élection local pour vérifier que votre nom figure sur la liste électorale. Vous pouvez aussi faire ajouter votre nom à la liste en tout temps, même le jour de l’élection."
+      },
+      "lesson": "elections-2"
     }
   ],
   "freeTests": [
@@ -3401,26 +3317,26 @@
         "fr": "Test gratuit 1"
       },
       "questionIds": [
-        "q_343641f9aa",
+        "q_5af3f460c8",
+        "q_c761382911",
         "q_79a9f2b92a",
-        "q_0c9daa7dd8",
-        "q_6f782853a0",
-        "q_d14dbff935",
-        "q_0591471094",
         "q_7827bb5895",
         "q_58e66a641e",
+        "q_476127c896",
         "q_3b3a80cbc0",
-        "q_0f9621c46b",
-        "q_7ee943b254",
-        "q_fb78fec7ee",
-        "q_2f7f46384f",
-        "q_6b4f1dfd0b",
+        "q_6f782853a0",
         "q_8086ad30f9",
         "q_732ac5846c",
-        "q_e15b003d53",
-        "q_bdf43ce0e0",
-        "q_3ede025ff7",
-        "q_f9855f8f3c"
+        "q_343641f9aa",
+        "q_0c9daa7dd8",
+        "q_7ee943b254",
+        "q_0591471094",
+        "q_d14dbff935",
+        "q_6b4f1dfd0b",
+        "q_fb78fec7ee",
+        "q_0f9621c46b",
+        "q_0037af7da2",
+        "q_2f7f46384f"
       ]
     },
     {
@@ -3430,26 +3346,26 @@
         "fr": "Test gratuit 2"
       },
       "questionIds": [
-        "q_161ebf009e",
-        "q_249abf4e66",
-        "q_b02672d38b",
-        "q_9af74ca8a2",
-        "q_a07859472f",
-        "q_1b2ab5194f",
-        "q_85e44f3c53",
-        "q_64d9a37540",
-        "q_9cf07435c9",
-        "q_73145c18dc",
-        "q_66c1b968da",
-        "q_43db6cf54e",
-        "q_8b47d7a5be",
         "q_92b3c937b4",
+        "q_1b2ab5194f",
         "q_2f2e5be024",
+        "q_85e44f3c53",
+        "q_66c1b968da",
+        "q_64d9a37540",
+        "q_a07859472f",
+        "q_d4edf45572",
+        "q_b02672d38b",
+        "q_e082df49ab",
+        "q_161ebf009e",
         "q_87aef670da",
-        "q_376fb6597e",
-        "q_dcbb1bdc12",
-        "q_9d21fc2d14",
-        "q_c4d400323b"
+        "q_73145c18dc",
+        "q_43db6cf54e",
+        "q_dd75e912b6",
+        "q_9cf07435c9",
+        "q_c4c2022249",
+        "q_9af74ca8a2",
+        "q_249abf4e66",
+        "q_8b47d7a5be"
       ]
     },
     {
@@ -3459,26 +3375,26 @@
         "fr": "Test gratuit 3"
       },
       "questionIds": [
-        "q_e6389c1c01",
-        "q_f4941e499a",
-        "q_e215cb3b30",
-        "q_5be9ece9f2",
-        "q_3277e5bd3a",
-        "q_2ae42060ae",
-        "q_d43cd72cb2",
         "q_f97c052bae",
-        "q_1074496404",
-        "q_47941d6ffe",
+        "q_2ae42060ae",
         "q_ca8918bee0",
+        "q_e6389c1c01",
         "q_ba332e0584",
-        "q_5a99c40b1a",
+        "q_d43cd72cb2",
+        "q_47941d6ffe",
         "q_dac8b1d3a0",
         "q_82b7ff729f",
+        "q_3277e5bd3a",
+        "q_f4941e499a",
         "q_278976c4c0",
-        "q_9fd54d0bac",
-        "q_109d1cd6f7",
-        "q_0d6ae2d3ec",
-        "q_0b5fd7ec76"
+        "q_1074496404",
+        "q_c6fdfc9e32",
+        "q_38f055f652",
+        "q_e215cb3b30",
+        "q_1dd5ae8929",
+        "q_0bc7064801",
+        "q_5be9ece9f2",
+        "q_5a99c40b1a"
       ]
     }
   ],
@@ -3608,20 +3524,20 @@
     }
   },
   "counts": {
-    "questions": 660,
+    "questions": 699,
     "lessons": 64,
     "glossary": 102,
     "byChapter": {
       "rights": 37,
-      "who": 41,
-      "history": 167,
-      "modern": 40,
-      "government": 78,
-      "elections": 43,
-      "justice": 32,
-      "symbols": 84,
-      "economy": 24,
-      "regions": 114
+      "who": 43,
+      "history": 180,
+      "modern": 42,
+      "government": 81,
+      "elections": 45,
+      "justice": 33,
+      "symbols": 90,
+      "economy": 25,
+      "regions": 123
     }
   }
 }

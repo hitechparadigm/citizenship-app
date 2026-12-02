@@ -53,6 +53,24 @@ test("the bundled free.json ships full text only for free lessons, and a bilingu
   }
 });
 
+test("every free test mixes formats like the real test: 16 four-option and 4 true/false (2 true, 2 false)", () => {
+  const byId = new Map(seed.questions.map((q) => [q.id, q]));
+  for (const t of seed.freeTests) {
+    const qs = t.questionIds.map((id) => byId.get(id));
+    assert.equal(qs.filter((q) => q.options.length === 4).length, 16, t.id);
+    const tf = qs.filter((q) => q.options.length === 2);
+    assert.equal(tf.length, 4, t.id);
+    assert.equal(tf.filter((q) => q.correct === 0).length, 2, `${t.id}: true answers`);
+    assert.ok(qs.every((q) => q.story?.en && q.story?.fr), `${t.id}: every free question has a story card`);
+  }
+});
+
+test("true/false answers are balanced: guessing True (or False) must not pay", () => {
+  const tf = seed.questions.filter((q) => q.options.length === 2);
+  const share = tf.filter((q) => q.correct === 0).length / tf.length;
+  assert.ok(share >= 0.45 && share <= 0.55, `${Math.round(share * 100)}% of true/false answers are True`);
+});
+
 test("three free tests of 20 real questions, no repeats, every one bundled in free.json", () => {
   const byId = new Set(seed.questions.map((q) => q.id));
   const bundled = new Set(free.questions.map((q) => q.id));
