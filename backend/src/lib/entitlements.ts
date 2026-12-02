@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { get, put } from "./db";
+import { del, get, put, putIfAbsent } from "./db";
 import { bump, userSrc } from "./attribution";
 
 /** Premium lasts 12 months from purchase. Buying again extends it from the current end date. */
@@ -43,9 +43,12 @@ export async function grantPremium(
   purchase?: { amount?: string; currency?: string; email?: string },
 ) {
   // Idempotent per payment: webhook retries and page refreshes must not add another 12 months.
-  const once = await get<{ expiresAt: string }>("PAYREF", `${source}#${ref}`);
-  if (once) return { expiresAt: once.expiresAt, fresh: false };
+  // The reference is claimed first with a conditional write, so two deliveries of the same payment (a webhook retry racing
+  // the browser's return) can't both grant it. If granting fails, the claim is removed so the retry can succeed.
   const now = new Date();
+  const claimed = await putIfAbsent({ pk: "PAYREF", sk: `${source}#${ref}`, sub, at: now.toISOString() });
+  if (!claimed) return { expiresAt: (await get<{ expiresAt?: string }>("PAYREF", `${source}#${ref}`))?.expiresAt ?? null, fresh: false };
+  try {
   const current = await getEntitlement(sub);
   // Paid time adds to paid time; buying during a free trial starts the 12 months now (the trial days are not added on).
   const from = current.active && !current.trial && current.expiresAt && new Date(current.expiresAt) > now ? new Date(current.expiresAt) : now;
@@ -60,15 +63,28 @@ export async function grantPremium(
   const cents = Math.round(Number(purchase?.amount ?? 0) * 100) || 0;
   await bump(src, cents > 0 ? { purchases: 1, revenueCents: cents } : { codes: 1 });
   return { expiresAt, fresh: true };
+  } catch (e) {
+    await del("PAYREF", `${source}#${ref}`);
+    throw e;
+  }
 }
 
 /** One free trial per account, and per email address (kept after an account is deleted, as a hash only). */
 const emailKey = (email: string) => createHash("sha256").update(email.trim().toLowerCase()).digest("hex");
+/** The address as the mail system sees it: "Jo.Smith+tnp@Gmail.com" and "josmith@googlemail.com" are the same inbox, so one
+ *  trial each cannot be multiplied with aliases. */
+export function canonicalEmail(email: string): string {
+  const [rawLocal, rawDomain = ""] = email.trim().toLowerCase().split("@");
+  let domain = rawDomain === "googlemail.com" ? "gmail.com" : rawDomain;
+  let local = rawLocal.split("+")[0];
+  if (domain === "gmail.com") local = local.replace(/\./g, "");
+  return `${local}@${domain}`;
+}
 
 export async function trialUsed(sub: string, email?: string): Promise<boolean> {
   if (await get(`USER#${sub}`, "TRIAL")) return true;
   if (await get(`USER#${sub}`, "ENT#premium")) return true; // has had Premium (paid, code or trial) before
-  return !!email && !!(await get("TRIALEMAIL", emailKey(email)));
+  return !!email && (!!(await get("TRIALEMAIL", emailKey(email))) || !!(await get("TRIALEMAIL", emailKey(canonicalEmail(email)))));
 }
 
 export async function startTrial(sub: string, days: number, email?: string) {
@@ -78,7 +94,10 @@ export async function startTrial(sub: string, days: number, email?: string) {
   const src = await userSrc(sub);
   await put({ pk: `USER#${sub}`, sk: "ENT#premium", active: true, source: "trial", ref: `trial-${at}`, grantedAt: at, expiresAt });
   await put({ pk: `USER#${sub}`, sk: "TRIAL", at, expiresAt, days });
-  if (email) await put({ pk: "TRIALEMAIL", sk: emailKey(email), at });
+  if (email) {
+    await put({ pk: "TRIALEMAIL", sk: emailKey(email), at });
+    await put({ pk: "TRIALEMAIL", sk: emailKey(canonicalEmail(email)), at });
+  }
   await put({ pk: "TRIALS", sk: `${at}#${sub}`, sub, at, expiresAt, days, src });
   await bump(src, { trials: 1 });
   return { expiresAt };

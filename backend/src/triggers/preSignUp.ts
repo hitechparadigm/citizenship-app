@@ -7,15 +7,14 @@ import {
 } from "@aws-sdk/client-cognito-identity-provider";
 import { randomBytes } from "node:crypto";
 import type { PreSignUpTriggerEvent } from "aws-lambda";
+import { decideLink } from "../lib/linking";
 
 const cognito = new CognitoIdentityProviderClient({});
 
 export async function handler(event: PreSignUpTriggerEvent) {
   if (event.triggerSource !== "PreSignUp_ExternalProvider") return event;
   const email = String(event.request.userAttributes.email ?? "").trim().toLowerCase();
-  // Google says whether the address is verified; Facebook only shares confirmed addresses.
-  const verified = event.request.userAttributes.email_verified !== "false";
-  if (!email || !verified) return event; // no usable email: keep it as a separate account
+  if (!email) return event; // no usable email: keep it as a separate account
 
   const i = event.userName.indexOf("_");
   const provider = event.userName.slice(0, i);          // "Google" / "Facebook" (as configured)
@@ -23,7 +22,9 @@ export async function handler(event: PreSignUpTriggerEvent) {
   const pool = event.userPoolId;
 
   const found = await cognito.send(new ListUsersCommand({ UserPoolId: pool, Filter: `email = "${email.replace(/"/g, "")}"`, Limit: 10 }));
-  let target = found.Users?.find((u) => u.UserStatus !== "EXTERNAL_PROVIDER")?.Username;
+  const decision = decideLink(event.request.userAttributes.email_verified, found.Users ?? []);
+  if (decision.action === "separate") { console.log(JSON.stringify({ linked: false, reason: decision.reason })); return event; }
+  let target = decision.action === "link" ? decision.target : undefined;
   if (!target) {
     const r = await cognito.send(new AdminCreateUserCommand({
       UserPoolId: pool, Username: email, MessageAction: "SUPPRESS",

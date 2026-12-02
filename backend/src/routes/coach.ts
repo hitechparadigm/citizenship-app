@@ -97,7 +97,9 @@ export async function ask(ev: Event) {
   if (a.left <= 0) return json(429, { error: "limit", ...a });
 
   const ids = [...new Set([questionId, ...(Array.isArray(questionIds) ? questionIds : [])].filter((x): x is string => typeof x === "string"))].slice(0, MAX_REVIEW);
-  const qs = (await Promise.all(ids.map((id) => get<any>("Q", id)))).filter(Boolean);
+  // Only published questions, and only the free-test ones unless the account is Premium: the correct answers and explanations
+  // of the rest are Premium content (and drafts are not public at all).
+  const qs = (await Promise.all(ids.map((id) => get<any>("Q", id)))).filter((q) => q && q.status === "published" && (a.premium || q.freeSet));
   const reviewing = qs.map((q, n) => [
     qs.length > 1 ? `Practice question ${n + 1}:` : "The learner is reviewing this practice question:",
     `Question: ${pick(q.prompt, lang)}`,

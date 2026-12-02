@@ -58,7 +58,9 @@ export const handler = async (ev: Event): Promise<Result> => {
       const match = path.match(re);
       if (!match) continue;
       if (adminOnly) requireAdmin(ev);
-      return await fn(ev, ...match.slice(1).map(decodeURIComponent));
+      let params: string[];
+      try { params = match.slice(1).map(decodeURIComponent); } catch { throw new HttpError(400, "Bad request"); }
+      return await fn(ev, ...params);
     }
     return json(404, { error: "Not found" });
   } catch (e: any) {

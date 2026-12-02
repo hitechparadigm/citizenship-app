@@ -38,7 +38,9 @@ async function flag(sub: string, ev: Event | null, reason: string) {
 export async function checkDevice(ev: Event, sub: string): Promise<{ ok: boolean; doc: Doc; current: string | null }> {
   const dev = deviceOf(ev);
   const doc = await load(sub);
-  if (!dev) return { ok: true, doc, current: null }; // old clients / server calls: not counted
+  // No device id (a script or a modified client, not our app, which always sends one): Premium isn't honoured, so the
+  // 3-device limit can't be skipped by leaving the header out.
+  if (!dev) return { ok: false, doc, current: null };
   const now = new Date().toISOString();
   const found = doc.list.find((x) => x.id === dev.id);
   if (found) {
@@ -62,7 +64,7 @@ export async function premiumHere(ev: Event, sub: string) {
   if (!ent.active) return { premium: false, entitled: false, expiresAt: ent.expiresAt, trial: ent.trial, deviceLimit: false, devices: [] as (Device & { current: boolean })[] };
   const d = await checkDevice(ev, sub);
   return {
-    premium: d.ok, entitled: true, expiresAt: ent.expiresAt, trial: ent.trial, deviceLimit: !d.ok,
+    premium: d.ok, entitled: true, expiresAt: ent.expiresAt, trial: ent.trial, deviceLimit: !d.ok && !!deviceOf(ev),
     devices: d.doc.list.map((x) => ({ ...x, current: x.id === d.current })),
   };
 }

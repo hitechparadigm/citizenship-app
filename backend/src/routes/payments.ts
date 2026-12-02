@@ -4,9 +4,11 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { blocksPurchase, grantPremium, revokePremium } from "../lib/entitlements";
 import { coachAvailable } from "../lib/llm";
 import { computeOffer, getPricing, recordCouponUse } from "../lib/pricing";
-import { get, put } from "../lib/db";
+import { expiresIn, get, put } from "../lib/db";
+import { assertActive } from "../lib/account";
 import { Event, HttpError, body, claims, json, rawBody, userId } from "../lib/http";
 import { secrets } from "../lib/secrets";
+import { acceptRevenueCatEvent, acceptStripeEvent, paypalEnvMatches, stripeKeyMatchesEnv } from "../lib/environment";
 
 const APP_URL = process.env.APP_URL!;           // e.g. https://app.example.com
 const PRODUCT = { en: "True North Pass — Premium (12 months)", fr: "True North Pass — Premium (12 mois)" };
@@ -22,22 +24,26 @@ export const real = (v?: string) => !!v && !/replace|xxx|change/i.test(v);
 async function payMethods() {
   try {
     const s = await secrets();
-    return { card: real(s.STRIPE_SECRET_KEY) && /^(sk|rk)_(test|live)_/.test(s.STRIPE_SECRET_KEY!) && real(s.STRIPE_WEBHOOK_SECRET),
-             paypal: real(s.PAYPAL_CLIENT_ID) && real(s.PAYPAL_SECRET) };
+    // Card payments only with a key of the right kind for this environment: live in prod, test in dev. A test key in prod
+    // must never offer a checkout that grants real Premium.
+    return { card: real(s.STRIPE_SECRET_KEY) && stripeKeyMatchesEnv(s.STRIPE_SECRET_KEY) && real(s.STRIPE_WEBHOOK_SECRET),
+             paypal: real(s.PAYPAL_CLIENT_ID) && real(s.PAYPAL_SECRET) && paypalEnvMatches(s.PAYPAL_ENV) };
   } catch { return { card: false, paypal: false }; }
 }
 
 /** 100%-off codes: grant immediately without a payment page. */
 async function grantIfFree(sub: string, offer: ReturnType<typeof computeOffer>, email?: string) {
   if (offer.price > 0) return null;
-  await grantPremium(sub, "admin", `code-${offer.code}-${Date.now()}`, { amount: "0.00", currency: offer.currency, email });
-  await recordCouponUse(offer.code);
+  // One redemption per account and code: the reference is fixed, so repeating the request grants nothing more.
+  const g = await grantPremium(sub, "admin", `code-${offer.code}-${sub}`, { amount: "0.00", currency: offer.currency, email });
+  if (g.fresh) await recordCouponUse(offer.code);
   return json(200, { granted: true });
 }
 
 // ───────────────────────── Stripe ─────────────────────────
 export async function stripeCheckout(ev: Event) {
   const sub = userId(ev);
+  await assertActive(sub);
   if (await blocksPurchase(sub)) throw new HttpError(409, "Already premium");
   const { lang, code } = body<{ lang?: string; code?: string }>(ev);
   const offer = computeOffer(await getPricing(), code);
@@ -66,7 +72,7 @@ export async function stripeCheckout(ev: Event) {
     body: form,
   });
   const data: any = await r.json();
-  if (!r.ok) throw new HttpError(502, data?.error?.message ?? "Stripe error");
+  if (!r.ok) { console.error("stripe checkout failed", r.status, data?.error?.type, data?.error?.code); throw new HttpError(502, "Payment error"); } // details stay in the log, not in the response
   return json(200, { url: data.url });
 }
 
@@ -89,6 +95,8 @@ export async function stripeWebhook(ev: Event) {
   const sig = ev.headers["stripe-signature"] ?? "";
   if (!verifyStripeSignature(payload, sig, s.STRIPE_WEBHOOK_SECRET)) throw new HttpError(400, "Bad signature");
   const event = JSON.parse(payload);
+  // Prod accepts live-mode events only (and dev test-mode only): a payment with a test card can never grant Premium in prod.
+  if (!acceptStripeEvent(event)) return json(200, { received: true, ignored: "wrong mode for this environment" });
   const obj = event.data?.object ?? {};
   if (event.type === "checkout.session.completed" && obj.payment_status === "paid") {
     const sub = obj.client_reference_id || obj.metadata?.sub;
@@ -108,6 +116,8 @@ export async function stripeWebhook(ev: Event) {
 // ───────────────────────── PayPal ─────────────────────────
 async function paypal() {
   const s = await secrets();
+  // Live credentials only in prod, sandbox only elsewhere: a sandbox "payment" must never grant real Premium.
+  if (!real(s.PAYPAL_CLIENT_ID) || !real(s.PAYPAL_SECRET) || !paypalEnvMatches(s.PAYPAL_ENV)) throw new HttpError(503, "PayPal is not available");
   const base = s.PAYPAL_ENV === "live" ? "https://api-m.paypal.com" : "https://api-m.sandbox.paypal.com";
   const r = await fetch(`${base}/v1/oauth2/token`, {
     method: "POST",
@@ -124,6 +134,7 @@ async function paypal() {
 
 export async function paypalCreate(ev: Event) {
   const sub = userId(ev);
+  await assertActive(sub);
   if (await blocksPurchase(sub)) throw new HttpError(409, "Already premium");
   const { lang, code } = body<{ lang?: string; code?: string }>(ev);
   const offer = computeOffer(await getPricing(), code);
@@ -144,10 +155,10 @@ export async function paypalCreate(ev: Event) {
     }),
   });
   const order: any = await r.json();
-  if (!r.ok) throw new HttpError(502, order?.message ?? "PayPal error");
+  if (!r.ok) { console.error("paypal order failed", r.status, order?.name); throw new HttpError(502, "PayPal error"); }
   const approve = order.links?.find((l: any) => l.rel === "payer-action" || l.rel === "approve")?.href;
   // Remember what this order must be paid for (checked at capture), expires with the order.
-  await put({ pk: "PPORDER", sk: order.id, sub, amount, currency: offer.currency, code: offer.code, createdAt: new Date().toISOString() });
+  await put({ pk: "PPORDER", sk: order.id, sub, amount, currency: offer.currency, code: offer.code, createdAt: new Date().toISOString(), ttl: expiresIn(3 * 86_400) });
   return json(200, { id: order.id, url: approve });
 }
 
@@ -155,6 +166,9 @@ export async function paypalCapture(ev: Event) {
   const sub = userId(ev);
   const { orderId } = body<{ orderId: string }>(ev);
   if (!orderId || !/^[A-Z0-9]+$/.test(orderId)) throw new HttpError(400, "orderId required");
+  // Whose order is it? Check before asking PayPal to capture anything.
+  const expected = await get<{ sub: string; amount: string; currency: string; code?: string }>("PPORDER", orderId);
+  if (!expected || expected.sub !== sub) throw new HttpError(402, "Payment not completed");
   const { base, headers } = await paypal();
   const r = await fetch(`${base}/v2/checkout/orders/${orderId}/capture`, { method: "POST", headers });
   const data: any = await r.json();
@@ -162,8 +176,7 @@ export async function paypalCapture(ev: Event) {
   const order: any = r.ok ? data : await (await fetch(`${base}/v2/checkout/orders/${orderId}`, { headers })).json();
   const unit = order.purchase_units?.[0];
   const capture = unit?.payments?.captures?.[0];
-  const expected = await get<{ sub: string; amount: string; currency: string; code?: string }>("PPORDER", orderId);
-  const okAmount = !!expected && capture?.amount?.value === expected.amount && capture?.amount?.currency_code === expected.currency;
+  const okAmount = capture?.status === "COMPLETED" && capture?.amount?.value === expected.amount && capture?.amount?.currency_code === expected.currency;
   if (order.status !== "COMPLETED" || unit?.custom_id !== sub || expected?.sub !== sub || !okAmount) throw new HttpError(402, "Payment not completed");
   const g = await grantPremium(sub, "paypal", capture.id, { amount: expected.amount, currency: expected.currency, email: order.payer?.email_address });
   if (g.fresh) await recordCouponUse(expected.code); // a page refresh re-captures the same payment: counted once
@@ -178,6 +191,7 @@ export async function revenuecatWebhook(ev: Event) {
   const want = s.REVENUECAT_WEBHOOK_AUTH ?? "", got = ev.headers.authorization ?? "";
   if (!real(want) || want.length < 24 || got.length !== want.length || !timingSafeEqual(Buffer.from(got), Buffer.from(want))) throw new HttpError(401, "Unauthorized");
   const { event } = body<any>(ev);
+  if (!acceptRevenueCatEvent(event ?? {})) return json(200, { ignored: "sandbox purchase" }); // test purchases never grant Premium in prod
   const sub: string | undefined = event?.app_user_id;
   if (!sub || sub.startsWith("$RCAnonymousID")) return json(200, { ignored: true });
   const source = event.store === "PLAY_STORE" ? "google" : "apple";

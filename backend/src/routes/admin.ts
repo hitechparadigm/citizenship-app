@@ -10,7 +10,7 @@ const KINDS: Record<string, string> = {
 };
 
 function kindPk(kind: string) {
-  const pk = KINDS[kind];
+  const pk = Object.hasOwn(KINDS, kind) ? KINDS[kind] : undefined;
   if (!pk) throw new HttpError(404, "Unknown collection");
   return pk;
 }

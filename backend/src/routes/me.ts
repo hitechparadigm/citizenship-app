@@ -1,15 +1,17 @@
 import { CognitoIdentityProviderClient, AdminDeleteUserCommand } from "@aws-sdk/client-cognito-identity-provider";
-import { get, put, deletePartition, del } from "../lib/db";
+import { get, put, deletePartition, del, putSpaced } from "../lib/db";
+import { assertActive, markDeleted } from "../lib/account";
 import { premiumHere, removeDevice } from "../lib/devices";
 import { bump, cleanSrc } from "../lib/attribution";
 import { startTrial, trialUsed } from "../lib/entitlements";
 import { getPricing } from "../lib/pricing";
-import { Event, HttpError, body, claims, json, userId } from "../lib/http";
+import { Event, HttpError, body, claims, json, userId, verifiedEmail } from "../lib/http";
 
 const cognito = new CognitoIdentityProviderClient({});
 
 export async function getMe(ev: Event) {
   const sub = userId(ev);
+  await assertActive(sub);
   const c = claims(ev)!;
   const profile = await get(`USER#${sub}`, "PROFILE");
   if (!profile) {
@@ -26,14 +28,19 @@ export async function getMe(ev: Event) {
     sub, email: c.email, admin: String(c["cognito:groups"] ?? "").replace(/[\[\]]/g, "").split(/[\s,]+/).includes("admin"),
     premium: p.premium, entitled: p.entitled, premiumUntil: p.expiresAt, trial: p.trial && p.entitled, deviceLimit: p.deviceLimit, devices: p.devices,
     // Offer the free trial only to accounts that have never had Premium or a trial.
-    trialDays: trialDays > 0 && !(await trialUsed(sub, c.email as string | undefined)) ? trialDays : 0,
+    trialDays: trialDays > 0 && (await trialAvailable(ev, sub)) ? trialDays : 0,
   });
 }
 
 /** Starts the free Premium trial (once per account and email). */
+/** A trial is offered only to a verified email address that has not had one (see verifiedEmail in lib/http.ts). */
+async function trialAvailable(ev: Event, sub: string) {
+  try { return !(await trialUsed(sub, verifiedEmail(ev))); } catch { return false; }
+}
 export async function postTrial(ev: Event) {
   const sub = userId(ev);
-  const email = claims(ev)?.email as string | undefined;
+  await assertActive(sub);
+  const email = verifiedEmail(ev); // 403 unless an ID token with a verified email: one trial per inbox can't be dodged with an unverified address
   const days = (await getPricing()).trialDays ?? 0;
   if (days <= 0) throw new HttpError(404, "No trial available");
   if (await trialUsed(sub, email)) throw new HttpError(409, "Trial already used");
@@ -60,9 +67,11 @@ export async function putProgress(ev: Event) {
   const sub = userId(ev);
   if (!(await premiumHere(ev, sub)).premium) throw new HttpError(402, "Premium required");
   const data = body(ev);
-  const size = JSON.stringify(data).length;
-  if (size > 300_000) throw new HttpError(413, "Progress too large");
-  await put({ pk: `USER#${sub}`, sk: "PROGRESS", data, updatedAt: new Date().toISOString() });
+  // A fully studied profile is about 180 KB; DynamoDB items stop at 400 KB. Bytes, not characters.
+  if (Buffer.byteLength(JSON.stringify(data)) > 250_000) throw new HttpError(413, "Progress too large");
+  // At most one save a second per account: the app sends the whole profile each time, so a skipped save is covered by the next.
+  const saved = await putSpaced({ pk: `USER#${sub}`, sk: "PROGRESS", data, updatedAt: new Date().toISOString() }, 1000);
+  if (!saved) return json(429, { error: "Saving too fast; it will sync on the next change" });
   return json(200, { ok: true });
 }
 
@@ -70,6 +79,7 @@ export async function putProgress(ev: Event) {
 export async function deleteMe(ev: Event) {
   const sub = userId(ev);
   const username = String(claims(ev)?.username ?? claims(ev)?.["cognito:username"] ?? sub);
+  await markDeleted(sub); // first: from now on the old token can no longer recreate the profile
   await deletePartition(`USER#${sub}`);
   await del("USERS", sub);
   await del("FLAGS", sub);

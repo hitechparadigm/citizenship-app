@@ -21,7 +21,19 @@ export function rawBody(ev: Event): string {
 export function body<T = any>(ev: Event): T {
   const raw = rawBody(ev);
   if (!raw) return {} as T;
-  try { return JSON.parse(raw) as T; } catch { throw new HttpError(400, "Invalid JSON"); }
+  let parsed: unknown;
+  try { parsed = JSON.parse(raw); } catch { throw new HttpError(400, "Invalid JSON"); }
+  // Every endpoint reads fields from the body: `null`, a number or an array would crash it (a 500 and a false alarm).
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) throw new HttpError(400, "Expected a JSON object");
+  return parsed as T;
+}
+/** The signed-in user must have a verified email from an ID token (an access token has no email; an unverified address
+ *  could be anyone's). Used wherever the email decides something, such as the one-per-person free trial. */
+export function verifiedEmail(ev: Event): string {
+  const c = claims(ev);
+  const verified = c?.email_verified === true || String(c?.email_verified) === "true";
+  if (c?.token_use !== "id" || !c?.email || !verified) throw new HttpError(403, "Verify your email address to continue");
+  return String(c.email);
 }
 
 /** Claims from the Cognito JWT authorizer (undefined on public routes). */
