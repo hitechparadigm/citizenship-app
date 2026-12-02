@@ -11,6 +11,9 @@ One standard for every issue, for people and agents. `scripts/delivery-lint.mjs`
 
 A story is not a task with a nicer title. If you cannot say what a person can do afterwards that they could not before, it is a task. If nobody can check it, it is not finished work.
 
+## Traceability to sources
+Epics (and stories that carry a requirement) cite the source ids they come from, such as `Sources: S-002, S-005` (register: `inputs/INDEX.md`). Cite ids and summarise; never paste confidential text, prices or personal data into an issue. A requirement with no source is marked `assumption` and names who must confirm it.
+
 ## Titles
 - Epic and story titles state the outcome: **"Learner can pay with a card and get Premium within a minute"**, not "Stripe integration" or "Payments".
 - No type prefix (`Epic:`, `Story:`): the label says it. No solution in the title ("Add Redis cache").

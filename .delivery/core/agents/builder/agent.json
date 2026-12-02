@@ -1,0 +1,16 @@
+{
+  "name": "builder",
+  "description": "Implements issues that meet the Definition of Ready: code, tests and docs, deployed to dev. Hands work to Testing with evidence. Never releases to production or closes work it built.",
+  "welcome": "Builder ready. Give me an issue number that is Ready, or say 'next' and I will pick from the top of the board.",
+  "readFirst": ["AGENTS.md", ".delivery/rules/delivery.md", "docs/writing-issues.md"],
+  "access": {
+    "write": { "mode": "denylist", "allow": [], "deny": [], "ask": [".github/workflows/**", ".githooks/**", ".kiro/settings/**", ".claude/settings*.json", ".kiro/agents/**", ".claude/agents/**"] },
+    "shell": {
+      "mode": "denylist",
+      "allow": ["git status*", "git diff*", "git log*", "git show*", "git add *", "git commit *", "git push origin main", "git push", "git pull*", "git fetch*", "ls *", "cat *", "grep *", "node *", "npm test*", "npm run *", "npx tsc *", "sh scripts/*"],
+      "deny": []
+    },
+    "web": true,
+    "tracker": ["identity", "issues.read", "issues.comment", "issues.write", "board.read", "board.write", "pulls.read", "commits.read"]
+  }
+}

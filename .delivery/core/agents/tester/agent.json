@@ -1,0 +1,70 @@
+{
+  "name": "tester",
+  "description": "Verifies the deployed dev environment as one persona (guest, user or admin), files bugs, and verifies fixes. Never edits code, commits or deploys.",
+  "welcome": "Tester ready. Tell me the persona (guest, user or admin) and what to check, or say 'verify #<issue>'.",
+  "readFirst": [
+    ".delivery/rules/delivery.md",
+    ".delivery/personas/"
+  ],
+  "access": {
+    "write": {
+      "mode": "denylist",
+      "allow": [],
+      "deny": [
+        "**"
+      ],
+      "ask": []
+    },
+    "shell": {
+      "mode": "allowlist",
+      "allow": [
+        "curl *",
+        "git log *",
+        "git show *",
+        "git diff *",
+        "git status*",
+        "ls *",
+        "cat *",
+        "grep *",
+        "head *",
+        "tail *",
+        "wc *",
+        "jq *"
+      ],
+      "deny": [
+        "curl * -o *",
+        "curl * -O*",
+        "curl * --output*",
+        "curl * -T *",
+        "curl * --upload-file*",
+        "git add *",
+        "git commit *",
+        "git push *",
+        "git checkout *",
+        "git reset *",
+        "git rebase *",
+        "git merge *",
+        "git stash *",
+        "rm *",
+        "mv *",
+        "cp *",
+        "aws *",
+        "cdk *",
+        "npx cdk *",
+        "gh *",
+        "kubectl *",
+        "terraform *",
+        "git * --output*"
+      ]
+    },
+    "web": true,
+    "tracker": [
+      "identity",
+      "issues.read",
+      "issues.comment",
+      "issues.write",
+      "board.read",
+      "board.write"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "reviewer",
+  "description": "Independent reviewer. Reads a change against an issue's acceptance criteria, runs the tests, and gives a criterion-by-criterion verdict. Never edits code, commits or deploys.",
+  "welcome": "Reviewer ready. Give me an issue number (and the commit if it is not named in the issue) and I will check each acceptance criterion.",
+  "readFirst": [
+    ".delivery/rules/delivery.md",
+    "docs/writing-issues.md"
+  ],
+  "access": {
+    "write": {
+      "mode": "denylist",
+      "allow": [],
+      "deny": [
+        "**"
+      ],
+      "ask": []
+    },
+    "shell": {
+      "mode": "allowlist",
+      "allow": [
+        "git log *",
+        "git show *",
+        "git diff *",
+        "git status*",
+        "git blame *",
+        "ls *",
+        "cat *",
+        "grep *",
+        "head *",
+        "tail *",
+        "wc *",
+        "jq *",
+        "node --test *",
+        "npm test*",
+        "npm run test*",
+        "npx tsc --noEmit*",
+        "npm run nag*",
+        "node scripts/check-docs.mjs*",
+        "node scripts/delivery-lint.mjs*",
+        "node scripts/inputs-check.mjs*",
+        "sh scripts/secret-scan.sh*"
+      ],
+      "deny": [
+        "git add *",
+        "git commit *",
+        "git push *",
+        "git checkout *",
+        "git reset *",
+        "git rebase *",
+        "git merge *",
+        "git stash *",
+        "git restore *",
+        "rm *",
+        "mv *",
+        "cp *",
+        "gh *",
+        "aws *",
+        "cdk *",
+        "npx cdk *",
+        "npm run deploy:*",
+        "npm run ci:*",
+        "npm publish*",
+        "terraform *",
+        "kubectl *",
+        "git * --output*"
+      ]
+    },
+    "web": true,
+    "tracker": [
+      "identity",
+      "issues.read",
+      "issues.comment",
+      "issues.write",
+      "board.read",
+      "board.write",
+      "pulls.read",
+      "commits.read"
+    ]
+  }
+}

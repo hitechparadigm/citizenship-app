@@ -49,7 +49,13 @@ body:
       value: "Verified by: \nHow: \n"
     validations: { required: true }
   - type: input
+    id: sources
+    attributes:
+      label: Sources
+      description: "Ids from inputs/INDEX.md that this epic comes from. Cite ids, do not paste confidential text."
+      placeholder: "S-001, S-004"
+  - type: input
     id: spec
     attributes:
       label: Spec
-      placeholder: ".kiro/specs/<name>/"
+      placeholder: "specs/<name>/ (the specsDir in .delivery/config.json)"

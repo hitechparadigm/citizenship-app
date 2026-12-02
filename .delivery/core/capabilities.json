@@ -1,0 +1,16 @@
+{
+  "_comment": "Maps the abstract tracker capabilities used in agent policies to the tool names of the connected tracker. Only GitHub (the GitHub MCP server) is mapped. To use another tracker, add a block here and set tracker.provider in .delivery/config.json.",
+  "github": {
+    "mcpServer": "github",
+    "capabilities": {
+      "identity": ["get_me"],
+      "issues.read": ["issue_read", "list_issues", "search_issues"],
+      "issues.comment": ["add_issue_comment"],
+      "issues.write": ["issue_write", "sub_issue_write", "label_write"],
+      "board.read": ["projects_get", "projects_list"],
+      "board.write": ["projects_write"],
+      "pulls.read": ["pull_request_read", "list_pull_requests", "search_pull_requests"],
+      "commits.read": ["get_commit", "list_commits"]
+    }
+  }
+}

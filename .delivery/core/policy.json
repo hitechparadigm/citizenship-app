@@ -1,0 +1,17 @@
+{
+  "_comment": "Applies to every agent in every tool. Patterns use * as a wildcard. A pattern in neverRun blocks a command wherever it appears in a shell line (including after ;, && or inside bash -c). Edit this for your project.",
+  "neverRun": [
+    "git push --force*",
+    "git push -f*",
+    "git push * --force*",
+    "git push * -f *",
+    "git reset --hard*",
+    "git clean -fd*",
+    "sudo *",
+    "rm -rf *",
+    "*--no-verify*",
+    "npm run deploy:prod*",
+    "npm run ci:prod*",
+    "gh workflow run *Deploy prod*"
+  ]
+}

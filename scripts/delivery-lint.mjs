@@ -3,8 +3,10 @@
 //   node scripts/delivery-lint.mjs [--repo owner/repo] [--all] [--only 12,13] [--json] [--strict]
 // Errors fail the run (exit 1). Warnings are advice. --strict makes warnings fail too. Closed issues are skipped unless --all.
 import { execFileSync } from "node:child_process";
-import { pathToFileURL } from "node:url";
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
+const isMain = (() => { try { return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })();
 const TYPES = ["type:epic", "type:story", "type:task", "bug"];
 const VERIFIERS = ["automated", "tester-agent", "reviewer-agent", "owner"];
 const SECTIONS = {
@@ -110,4 +112,4 @@ function main() {
   }
   process.exit(nErr || (strict && nWarn) ? 1 : 0);
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
+if (isMain) main();

@@ -8,10 +8,11 @@ the board, the persona testers and the hand-off rules.
 | What | Where |
 |---|---|
 | The board | [True North Pass: Delivery](https://github.com/users/hitechparadigm/projects/4) (project number 4 in `.delivery/config.json`) |
-| Rules the builder follows | `.kiro/steering/delivery.md` |
-| Tester agent and its limits | `.kiro/agents/tester.md` |
+| Rules every role follows | `.delivery/rules/delivery.md` (rendered from `.delivery/core/`; Kiro loads `.kiro/steering/delivery.md`) |
+| Roles and their limits (analyst, builder, tester, reviewer) | `.delivery/core/agents/` (the source), `.kiro/agents/` (rendered for Kiro); see `docs/agents.md` and `docs/tools.md` |
 | Personas and test accounts (variable names only) | `.delivery/personas/` |
-| Reusable workflows | `.kiro/skills/` (`write-story`, `file-bug`, `verify-fix`, `status-update`) |
+| Reusable procedures | `.delivery/core/skills/` (`intake`, `write-story`, `file-bug`, `verify-fix`, `status-update`), rendered into `.kiro/skills/` |
+| Source documents (SOW, notes, transcripts) and their register | `inputs/`, `node scripts/inputs-check.mjs` |
 | How to write epics, stories, tasks and bugs (and the checks) | `docs/writing-issues.md`, `node scripts/delivery-lint.mjs` |
 | Issue and PR templates | `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md` |
 | Specs (requirements, design, tasks) | `.kiro/specs/` |
@@ -21,6 +22,9 @@ the board, the persona testers and the hand-off rules.
 Epic (intent, links its spec) → stories (acceptance criteria) → tasks. Status: Backlog → Ready → In Progress → Testing → Done.
 The builder moves work to **Testing** after a dev deploy and comments what to check. A tester agent (or the owner) verifies on the
 dev build and closes the issue. Commits say `Refs #n`, never `Fixes #n`. Production is released only when the owner says so.
+
+## Tools
+The roles, rules and skills are tool-neutral (`.delivery/core/`); `node scripts/delivery-sync.mjs --tool kiro` renders them for Kiro, and `--tool claude` for Claude Code, so the project can be worked from either. `docs/tools.md` says what each tool enforces. Edit the source, never the rendered files.
 
 ## Sign-off
 An epic, story, task or bug is signed off by whoever can validate it, named in its `Verified by:` line: automated tests in CI, a tester agent on the dev build, or a
