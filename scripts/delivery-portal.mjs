@@ -43,7 +43,7 @@ export const DEFAULT_CONFIG = {
     { id: "architecture", title: "Architecture", phase: "Inception", audience: ["internal", "client"], docs: ["docs/architecture.md", "docs/data-model.md", "docs/api.md"], adrDir: "docs/decisions" },
     { id: "security", title: "Security", phase: "Construction", audience: ["internal"], docs: ["docs/security.md", "docs/threat-model.md"] },
     { id: "operations", title: "Operations", phase: "Operation", audience: ["internal"], docs: ["docs/operations.md", "docs/runbook.md", "docs/ci-cd.md", "docs/environments.md"] },
-    { id: "ways-of-working", title: "Ways of working", audience: ["internal", "client"], docs: ["docs/delivery.md", "docs/writing-issues.md", "docs/agents.md"] },
+    { id: "ways-of-working", title: "Ways of working", audience: ["internal", "client"], docs: ["docs/end-to-end.md", "docs/delivery.md", "docs/writing-issues.md", "docs/agents.md"] },
   ],
 };
 
@@ -368,6 +368,7 @@ ${body}
 <div class="tiles">${tile(stats.totals.open, "open items")}${tile(stats.totals.closed, "done")}${tile(stats.openByPriority.P0, "open P0")}${tile(stats.totals.openBugs, "open bugs")}${tile(stats.queue.needsVerification, "awaiting verification")}${tile(stats.ownerItems.length, "waiting on the owner")}${tile(stats.dorCompliance === null ? "n/a" : `${Math.round(stats.dorCompliance * 100)}%`, "meet the writing standard")}${tile(stats.deploys.failureRate === null ? "n/a" : `${Math.round((1 - stats.deploys.failureRate) * 100)}%`, "deploys succeeded (8 weeks)")}</div>
 <h2 id="lifecycle">Lifecycle</h2>
 ${lifecycle.summaryHtml}
+${docPages.has("docs/end-to-end.md") ? `<p>How work goes from the source documents to production, and who decides at each gate: <a href="${docPages.get("docs/end-to-end.md").page}">end-to-end delivery</a>.</p>` : ""}
 <h2 id="epics">Epics</h2>
 ${epicRows.length ? `<div class="table-wrap"><table><thead><tr><th>Epic</th><th>Outcome</th><th>Progress</th><th>Waiting on owner</th></tr></thead><tbody>${epicRows.map(({ e, kids, done, owner }) => `<tr><td><a href="issue-${e.number}.html">#${e.number}</a> ${esc(e.title)}</td><td>${esc(firstSentence(findSection(sectionsOf(e.body), "Outcome")))}</td><td>${progressBar(done, kids.length)} ${done}/${kids.length}</td><td>${owner || ""}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">No epics yet.</p>`}
 ${audience === "internal" ? `<h2 id="owner">Waiting on the owner</h2>${stats.ownerItems.length ? `<div class="table-wrap"><table><thead><tr><th>#</th><th>Title</th><th>Why</th><th>Age</th></tr></thead><tbody>${stats.ownerItems.slice(0, 15).map((o) => `<tr><td><a href="${esc(issueHref(o.number) ?? "#")}">#${o.number}</a></td><td>${esc(o.title)}</td><td>${o.labels.filter((l) => ["owner-action", "verify:owner", "needs-decision"].includes(l)).map((l) => badge(l)).join(" ")}</td><td>${fmt(o.ageDays, " d", 0)}</td></tr>`).join("")}</tbody></table></div>${stats.ownerItems.length > 15 ? `<p class="muted">And ${stats.ownerItems.length - 15} more on Status and insights.</p>` : ""}` : `<p class="muted">Nothing.</p>`}` : ""}
