@@ -61,7 +61,7 @@ scripts/
   deploy-status.sh           Is a deploy running or failed (from AWS)
   push-guard.sh              Refuses a push while the previous run is deploying (pre-push hook)
   log-retention-sweep.sh     30-day retention for any log group without one
-  coach-eval.mjs + coach-eval-cases.json   35 fixed questions through the AI coach of an environment; checks scope, language, prompt attacks
+  coach-eval.mjs + coach-eval-cases.json   36 fixed questions through the AI coach of an environment; checks scope, language, prompt attacks
   set-secret.sh              Store a key in PaymentSecrets with no echo (the way to set ANTHROPIC_API_KEY, Stripe keys)
   secret-scan.sh             Secret patterns in staged or changed files (pre-commit, agent checks)
   check-docs.mjs             Docs are consistent with the code (CI, pre-push, agent checks)

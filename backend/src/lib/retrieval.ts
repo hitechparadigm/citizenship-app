@@ -12,6 +12,7 @@ const STOP = new Set(("the a an of and or to in on for by is are was were be bee
   "canada canadian canadians canadien canadiens canadienne " +
   // words of study chat itself, which say nothing about the topic
   "explain explained explaining answer answers wrong correct incorrect right mistake mistakes question questions tell help please understand mean means meaning " +
+  "matter matters important importance significant significance special famous known happen happened " +
   "expliquer explique expliquez reponse reponses erreur erreurs faux mauvaise bonne question questions dites aide aidez comprendre signifie pourquoi").split(" "));
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ");
 const stem = (w: string) => (w.length > 4 ? w.replace(/(ations?|ements?|ing|ed|es|s|ly|x)$/, "") : w);

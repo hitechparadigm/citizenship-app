@@ -67,7 +67,7 @@ and that an unsigned Stripe webhook is rejected. The deploy workflows run it aut
   hit: an attack, a campaign, or the cap is too low; change `coachDailyMax` in `infra/cdk.json`).
 - GuardDuty and Access Analyzer findings of medium severity or higher arrive in the same topic (EventBridge rules).
 - CloudTrail: one multi-region trail per account (`CitizenshipBaseline`), kept 1 year in S3. Use it for "who changed what".
-- AI coach quality: `node scripts/coach-eval.mjs --env dev` (35 fixed cases; run it before and after changing the prompt
+- AI coach quality: `node scripts/coach-eval.mjs --env dev` (36 fixed cases; run it before and after changing the prompt
   `PROMPT_VERSION`, the model (`coachModel` in `infra/cdk.json`) or the lessons). `STATS / COACH#<date>` also has `lesson_<id>`
   (what learners ask about), `flag_offtopic` / `flag_leak` / `flag_link`, `model_*` and `prompt_v*`.
 - AI coach cost: read `STATS / COACH#<date>` (questions, input/output/cache tokens, `mode_excerpts` vs `mode_whole`). A

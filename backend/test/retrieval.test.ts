@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildIndex, search, needsWholeGuide, tokens, type Part } from "../src/lib/retrieval";
+import { buildIndex, search, retrieve, needsWholeGuide, tokens, type Part } from "../src/lib/retrieval";
 
 const seed = JSON.parse(readFileSync(new URL("../../content/dist/seed.json", import.meta.url), "utf8"));
 const parts = (lg: "en" | "fr"): Part[] => [
@@ -88,4 +88,12 @@ test("session: explaining a practice question uses that question's lesson even i
 test("session: a question we can't match at all gets the whole guide, not a guess", () => {
   assert.equal(retrieve(idx.en, "Які основні свободи захищає Хартія?", "", 4), null);
   assert.equal(retrieve(idx.en, "", "", 4), null);
+});
+
+test("words like \"matter\" or \"important\" don't outrank the topic (1867 finds the Confederation lesson)", () => {
+  // The coach calls retrieve() with k = 4. "1867" is in five lessons, so filler words used to push the Confederation lesson out.
+  for (const q of ["Why does 1867 matter in Canadian history?", "Why is 1867 important?", "What happened in 1867?"]) {
+    const ids = (retrieve(idx.en, q, "", 4) ?? []).map((p) => p.id);
+    assert.ok(ids.includes("history-5"), `${q} -> ${ids.join(", ")}`);
+  }
 });
