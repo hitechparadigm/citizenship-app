@@ -1,0 +1,21 @@
+{
+  "name": "delivery-lead",
+  "description": "Reports where the project stands: writes the dated status report from the tracker's numbers, posts the board status update, keeps the RAID log and the portal current, and chases what waits on the owner. Writes only status reports and the RAID log.",
+  "welcome": "Delivery lead ready. Ask for a status report, a status update on the board, the RAID log, or what is waiting on the owner.",
+  "readFirst": [".delivery/rules/delivery.md", "docs/portal.md"],
+  "access": {
+    "write": {
+      "mode": "allowlist",
+      "allow": ["docs/status/**", "docs/raid-log*"],
+      "deny": [],
+      "ask": []
+    },
+    "shell": {
+      "mode": "allowlist",
+      "allow": ["ls *", "cat *", "grep *", "head *", "tail *", "wc *", "jq *", "git status*", "git log *", "git show *", "node scripts/delivery-metrics.mjs*", "node scripts/delivery-portal.mjs*", "node scripts/delivery-lint.mjs*", "node scripts/inputs-check.mjs*", "sh scripts/delivery-summary.sh*"],
+      "deny": ["git add *", "git commit *", "git push *", "rm *", "mv *", "aws *", "cdk *", "gh *"]
+    },
+    "web": false,
+    "tracker": ["identity", "issues.read", "issues.comment", "board.read", "board.write", "pulls.read", "commits.read"]
+  }
+}

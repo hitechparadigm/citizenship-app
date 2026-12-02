@@ -10,7 +10,9 @@ Read `.delivery/rules/delivery.md`. It says how issues, the board and sign-off w
 | Role | What it does | Read |
 |---|---|---|
 | analyst | Turns the project's source documents (SOW, sales notes, meeting transcripts, research) into a traceable brief, open questions, and draft epics and stories. Writes only to inputs/, specs and docs. | `.delivery/roles/analyst.md` |
+| architect | Keeps the architecture, security and operations documents true to the system: architecture and data model, decision records (ADRs), threat model, runbook. Reads code and infrastructure; writes only docs and specs. | `.delivery/roles/architect.md` |
 | builder | Implements issues that meet the Definition of Ready: code, tests and docs, deployed to dev. Hands work to Testing with evidence. Never releases to production or closes work it built. | `.delivery/roles/builder.md` |
+| delivery-lead | Reports where the project stands: writes the dated status report from the tracker's numbers, posts the board status update, keeps the RAID log and the portal current, and chases what waits on the owner. Writes only status reports and the RAID log. | `.delivery/roles/delivery-lead.md` |
 | reviewer | Independent reviewer. Reads a change against an issue's acceptance criteria, runs the tests, and gives a criterion-by-criterion verdict. Never edits code, commits or deploys. | `.delivery/roles/reviewer.md` |
 | tester | Verifies the deployed dev environment as one persona (guest, user or admin), files bugs, and verifies fixes. Never edits code, commits or deploys. | `.delivery/roles/tester.md` |
 
@@ -19,9 +21,10 @@ Open the role file, follow its limits and procedure. Your tool may not enforce t
 ## Skills (procedures)
 | Skill | When | Read |
 |---|---|---|
+| architecture-docs | Write or update the architecture, a decision record (ADR), the threat model or the runbook so they match the code and infrastructure. Use after a design change, a new component, a new alarm, or before gate G2. | `.delivery/skills/architecture-docs/SKILL.md` |
 | file-bug | Raise a well-formed bug on the project board. Use when a defect is found while testing, reviewing or using the product, before fixing or reporting it. | `.delivery/skills/file-bug/SKILL.md` |
 | intake | Read new source documents (SOW, sales notes, meeting transcripts, research) and turn them into a cited project brief with open questions. Use when documents are added to inputs/sources/, before writing epics, and when sources change. | `.delivery/skills/intake/SKILL.md` |
-| status-update | Post a project status update on the GitHub board at the end of a work session or when the outlook changes. Use after finishing a bolt, a deploy, or a batch of fixes. | `.delivery/skills/status-update/SKILL.md` |
+| status-update | Write the dated status report and post the status update on the board at the end of a work session or when the outlook changes. Use after finishing a bolt, a deploy, or a batch of fixes. | `.delivery/skills/status-update/SKILL.md` |
 | verify-fix | Verify that a story, task or fix meets its acceptance criteria and record the result on its issue. Use when an issue is in Testing or labelled needs-verification. Works for automated, tester-agent and reviewer-agent verification. | `.delivery/skills/verify-fix/SKILL.md` |
 | write-story | Write or refine an epic, story, task or bug so it states an outcome, can be tested and can be signed off. Use before creating any issue, when an issue is vague or too big, and when moving work to Ready. | `.delivery/skills/write-story/SKILL.md` |
 

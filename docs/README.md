@@ -13,10 +13,12 @@ Start with [`/AGENTS.md`](../AGENTS.md) (rules and commands), then:
 | [security.md](security.md) | Public privacy claims → what makes them true; security controls; automated security checks |
 | [decisions/](decisions/README.md) | Architecture decision records (ADRs) |
 | [launch-checklist.md](launch-checklist.md) | What only the owner can do before and after the first production release |
-| [agents.md](agents.md) | The four roles (analyst, builder, tester, reviewer), what each may do, how work moves between them |
+| [agents.md](agents.md) | The six roles (analyst, architect, builder, tester, reviewer, delivery lead), what each may do, how work moves between them |
 | [tools.md](tools.md) | Using the delivery setup with Kiro, Claude Code or another tool: what is rendered, what is enforced |
 | [writing-issues.md](writing-issues.md) | The standard for epics, stories, tasks and bugs: outcome titles, acceptance criteria, who verifies, Definition of Done |
 | [delivery.md](delivery.md) | How work is tracked and verified: the project board, issue rules, tester agents, status updates |
+| [portal.md](portal.md) | The delivery portal: a static site with requirements, architecture, security, operations, status and insights, rebuilt when an agent stops |
+| [status/](status/README.md) | Dated status reports (the newest is on the portal's overview) |
 | [roadmap.md](roadmap.md) | Launch checklist, next and later |
 
 Kiro specs (requirements in EARS notation, design, tasks) for each shipped feature are in [`/.kiro/specs/`](../.kiro/specs/);

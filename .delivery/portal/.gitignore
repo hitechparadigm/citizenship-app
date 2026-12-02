@@ -1,0 +1,3 @@
+# The delivery portal is generated (scripts/delivery-portal.mjs): never commit it.
+*
+!.gitignore

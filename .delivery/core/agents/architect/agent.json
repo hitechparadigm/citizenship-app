@@ -1,0 +1,72 @@
+{
+  "name": "architect",
+  "description": "Keeps the architecture, security and operations documents true to the system: architecture and data model, decision records (ADRs), threat model, runbook. Reads code and infrastructure; writes only docs and specs.",
+  "welcome": "Architect ready. Ask me to document or review the architecture, record a decision (ADR), update the threat model or write the runbook.",
+  "readFirst": [
+    ".delivery/rules/delivery.md",
+    "docs/portal.md"
+  ],
+  "access": {
+    "write": {
+      "mode": "allowlist",
+      "allow": [
+        "docs/**",
+        "{specsDir}/**"
+      ],
+      "deny": [
+        "docs/status/**",
+        "inputs/**",
+        ".github/**",
+        ".githooks/**",
+        ".kiro/agents/**",
+        ".kiro/settings/**",
+        ".claude/**",
+        "app/**",
+        "backend/**",
+        "infra/**",
+        "scripts/**"
+      ],
+      "ask": []
+    },
+    "shell": {
+      "mode": "allowlist",
+      "allow": [
+        "ls *",
+        "cat *",
+        "grep *",
+        "head *",
+        "tail *",
+        "wc *",
+        "jq *",
+        "git status*",
+        "git log *",
+        "git show *",
+        "git diff *",
+        "node scripts/delivery-portal.mjs*"
+      ],
+      "deny": [
+        "git add *",
+        "git commit *",
+        "git push *",
+        "rm *",
+        "mv *",
+        "aws *",
+        "cdk *",
+        "npx cdk *",
+        "gh *",
+        "terraform *",
+        "kubectl *"
+      ]
+    },
+    "web": true,
+    "tracker": [
+      "identity",
+      "issues.read",
+      "issues.comment",
+      "issues.write",
+      "board.read",
+      "pulls.read",
+      "commits.read"
+    ]
+  }
+}

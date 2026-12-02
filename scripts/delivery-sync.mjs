@@ -4,8 +4,8 @@
 // Source of truth: .delivery/core/{agents,rules,skills,policy.json,capabilities.json} and .delivery/config.json.
 // Outputs:
 //   always   .delivery/rules/delivery.md (the rules, published), .delivery/AGENTS.delivery.md, .delivery/roles/, .delivery/skills/
-//   kiro     .kiro/agents/*.json, .kiro/steering/delivery.md, .kiro/skills/
-//   claude   .claude/agents/ (with a guard hook that enforces shell and file limits), .claude/skills/, CLAUDE.md, .claude/settings.json and .mcp.json (only if absent)
+//   kiro     .kiro/agents/*.json, .kiro/steering/delivery.md, .kiro/skills/, .kiro/hooks/delivery-portal.json (refreshes the portal when an agent stops)
+//   claude   .claude/agents/ (with a guard hook that enforces shell and file limits, and a Stop hook that refreshes the portal), .claude/skills/, CLAUDE.md, .claude/settings.json and .mcp.json (only if absent)
 // A generated file carries a marker and is overwritten on the next run. A file without the marker is never overwritten: the new version is
 // written beside it as <file>.kit-new for you to merge. Exit 1 when there is something to merge.
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync, realpathSync } from "node:fs";
@@ -60,6 +60,8 @@ function withMarker(text) {
 const yamlStr = (s) => JSON.stringify(s);
 const readFirstList = (core, agent) => (agent.readFirst ?? []).filter((p) => existsSync(join(core.root, p)) || p.startsWith(".delivery/rules"));
 const rulesPath = ".delivery/rules/delivery.md";
+// Refreshes the delivery portal when an agent finishes a turn. Reads the tracker at most every 30 minutes; prints nothing (see the script).
+export const PORTAL_REFRESH = "node scripts/delivery-portal.mjs all --max-age 30m --hook";
 
 function accessSummary(core, a) {
   const w = a.access.write, sh = a.access.shell;
@@ -102,6 +104,8 @@ function renderKiro(core) {
     };
     out.push({ path: `.kiro/agents/${a.name}.json`, text: JSON.stringify(agent, null, 2) + "\n", marker: true });
   }
+  // A standalone hook file, read by the Kiro IDE and CLI V3 for every session and subagent. "description" carries the marker.
+  out.push({ path: ".kiro/hooks/delivery-portal.json", marker: true, text: JSON.stringify({ version: "v1", hooks: ["Stop", "SubagentStop"].map((trigger) => ({ name: `Refresh the delivery portal (${trigger})`, description: `${MARKER} Turn off with "refresh": "off" in .delivery/portal.json.`, trigger, action: { type: "command", command: PORTAL_REFRESH }, timeout: 120 })) }, null, 2) + "\n" });
   out.push({ path: ".kiro/steering/delivery.md", text: `---\ninclusion: always\n---\n${mdMarker}\n\n${core.rules}\n`, marker: true });
   for (const s of core.skills) out.push({ path: `.kiro/skills/${s.rel}`, text: s.rel.endsWith("SKILL.md") ? withMarker(s.text) : s.text, marker: s.rel.endsWith("SKILL.md") });
   return out;
@@ -115,7 +119,10 @@ function renderClaude(core) {
     const writeTools = noWrite(w) ? [] : ["Edit", "Write"];
     const tools = ["Read", "Grep", "Glob", ...writeTools, ...(sh ? ["Bash"] : []), ...(a.access.web ? ["WebFetch", "WebSearch"] : []), ...trackerTools(core, a).map((t) => `mcp__${core.provider.mcpServer}__${t}`)];
     const matchers = [...(sh ? ["Bash"] : []), ...(writeTools.length ? ["Edit|Write"] : [])];
-    const hooks = matchers.length ? ["hooks:", "  PreToolUse:", ...matchers.flatMap((m) => [`    - matcher: ${yamlStr(m)}`, "      hooks:", "        - type: command", `          command: '${guard(a.name)}'`, "          onFailure: block"])] : [];
+    const preToolUse = matchers.length ? ["  PreToolUse:", ...matchers.flatMap((m) => [`    - matcher: ${yamlStr(m)}`, "      hooks:", "        - type: command", `          command: '${guard(a.name)}'`, "          onFailure: block"])] : [];
+    // Stop in an agent's front matter runs when that agent finishes (as a subagent, Claude runs it as SubagentStop).
+    const stop = ["  Stop:", "    - hooks:", "        - type: command", `          command: 'cd "\${CLAUDE_PROJECT_DIR}" && ${PORTAL_REFRESH}'`, "          timeout: 120"];
+    const hooks = ["hooks:", ...preToolUse, ...stop];
     const head = ["---", `name: ${a.name}`, `description: ${yamlStr(a.description)}`, `tools: ${tools.join(", ")}`, ...hooks, "---"].join("\n");
     const first = readFirstList(core, a);
     const body = [first.length ? `Before you start, read: ${first.map((p) => `\`${p}\``).join(", ")}.` : "", "Procedures you can follow are in `.claude/skills/<name>/SKILL.md`: read the one whose description fits the task.", "", a.prompt].filter((x, i) => x !== "" || i === 2).join("\n");
