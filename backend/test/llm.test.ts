@@ -26,3 +26,10 @@ test("only the block marked cache is cached", () => {
   assert.deepEqual(body.system[0], { type: "text", text: "rules", cache_control: { type: "ephemeral" } });
   assert.equal("cache_control" in body.system[1], false);
 });
+test("Haiku gets thinking switched off (it used the whole output budget on reasoning and returned no text)", () => {
+  assert.deepEqual((body as any).thinking, { type: "disabled" });
+});
+test("other models don't get a thinking setting they might reject", () => {
+  const other = anthropicBody("claude-sonnet-5-5", { system: [{ text: "rules" }], messages: [{ role: "user", text: "Hi" }], maxTokens: 450 });
+  assert.equal("thinking" in other, false);
+});

@@ -34,6 +34,11 @@ export function anthropicBody(model: string, opts: { system: ChatBlock[]; messag
   return {
     model,
     max_tokens: opts.maxTokens,
+    // Haiku 5.5 thinks by default, and thinking tokens count against max_tokens: with a 450-token budget it sometimes
+    // used all of it on reasoning and returned no text (stop_reason max_tokens). Looking up and explaining the guide needs none.
+    // Only for models known to accept it: other models reject "disabled" (400) or use another value, and a rejected
+    // parameter fails every question. Add a model here after trying it with scripts/coach-eval.mjs.
+    ...(/^claude-haiku-5/.test(model) ? { thinking: { type: "disabled" as const } } : {}),
     system: opts.system.map((b) => ({ type: "text", text: b.text, ...(b.cache ? { cache_control: { type: "ephemeral" } } : {}) })),
     messages: opts.messages.map((m) => ({ role: m.role, content: m.text })),
   };
