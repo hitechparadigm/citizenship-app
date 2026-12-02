@@ -394,7 +394,8 @@ export class CitizenshipStack extends cdk.Stack {
     stage.defaultRouteSettings = { throttlingRateLimit: 50, throttlingBurstLimit: 100 };
     // The AI coach costs money per request, so it gets its own, much lower limit for the whole product (a flood from many
     // accounts is stopped here, before Lambda or the model run). 5 requests a second is far above real use.
-    stage.routeSettings = { "POST /coach": { throttlingRateLimit: 5, throttlingBurstLimit: 10 } };
+    // routeSettings is a free-form map that CDK passes through unchanged, so the keys must be CloudFormation's PascalCase.
+    stage.routeSettings = { "POST /coach": { ThrottlingRateLimit: 5, ThrottlingBurstLimit: 10 } };
     // Access log: one line per request, without IP address, user agent, tokens or bodies (privacy policy: no tracking).
     const accessLogs = new logs.LogGroup(this, "ApiAccessLogs", { retention: logs.RetentionDays.ONE_MONTH, removalPolicy: cdk.RemovalPolicy.DESTROY });
     stage.accessLogSettings = {
