@@ -1,0 +1,43 @@
+name: Bug
+description: Something does not work as the requirements say
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: persona
+    attributes:
+      label: Persona
+      options: ["guest", "user", "admin"]
+    validations: { required: true }
+  - type: input
+    id: build
+    attributes:
+      label: Build (commit from the version endpoint)
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered and exact. Never include credentials.
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: Cite the requirement or acceptance criterion if there is one.
+    validations: { required: true }
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Status codes, response excerpts, screenshot. No tokens, cookies or personal data.
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria (what "fixed" means)
+      value: "- [ ] "
+    validations: { required: true }

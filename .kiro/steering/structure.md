@@ -61,6 +61,7 @@ scripts/
   deploy-status.sh           Is a deploy running or failed (from AWS)
   push-guard.sh              Refuses a push while the previous run is deploying (pre-push hook)
   log-retention-sweep.sh     30-day retention for any log group without one
+  delivery-summary.sh        Counts for a project status update (closed, open bugs, needs verification, owner actions)
   coach-eval.mjs + coach-eval-cases.json   36 fixed questions through the AI coach of an environment; checks scope, language, prompt attacks
   set-secret.sh              Store a key in PaymentSecrets with no echo (the way to set ANTHROPIC_API_KEY, Stripe keys)
   secret-scan.sh             Secret patterns in staged or changed files (pre-commit, agent checks)
@@ -68,6 +69,8 @@ scripts/
   agent-checks.sh            Everything above that applies to the current changes (Kiro Stop hook)
 .github/workflows/           ci.yml (checks), deploy.yml (dev), deploy-prod.yml (manual)
 .githooks/                   pre-commit (secret scan), pre-push (tests, docs, push guard)
+.delivery/                   Delivery config (dev URLs, project number) and tester personas (docs/delivery.md)
+.kiro/agents/, .kiro/skills/ Tester agent with enforced limits; skills file-bug, verify-fix, status-update
 docs/                        Architecture, data model, API, operations, security, ADRs, roadmap
 ```
 

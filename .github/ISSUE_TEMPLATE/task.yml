@@ -1,0 +1,26 @@
+name: Task
+description: An engineering or owner step under a story
+labels: ["type:task"]
+body:
+  - type: input
+    id: parent
+    attributes:
+      label: Parent story or epic
+      placeholder: "#n"
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+    validations: { required: true }
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: "- [ ] "
+    validations: { required: true }
+  - type: checkboxes
+    id: owner
+    attributes:
+      label: Needs the owner
+      options:
+        - label: Only the owner can do this (account, payment, legal, credentials). Add the owner-action label.

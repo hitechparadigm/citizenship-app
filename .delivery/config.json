@@ -1,0 +1,14 @@
+{
+  "project": "True North Pass",
+  "owner": "hitechparadigm",
+  "repo": "hitechparadigm/citizenship-app",
+  "projectNumber": 4,
+  "dev": {
+    "web": "https://dev.truenorthpass.ca",
+    "api": "https://api.dev.truenorthpass.ca",
+    "admin": "https://admin.dev.truenorthpass.ca",
+    "versionEndpoint": "https://dev.truenorthpass.ca/version.json"
+  },
+  "personas": ["guest", "user", "admin"],
+  "notes": "Project number is the number in the project's URL (https://github.com/users/hitechparadigm/projects/4). Production URLs are deliberately absent: testers never touch production. The AI coach on dev stops at 500 questions a day for the whole environment (shared with everyone), so keep coach checks small."
+}

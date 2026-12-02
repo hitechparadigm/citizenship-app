@@ -10,6 +10,10 @@ any item below.
 - [ ] End-to-end test with a new account: quiz → offer → sign-up → trial → purchase; check Admin → Channels.
 
 ## Next
+- [ ] **Agentic delivery:** run the guest tester agent against dev and let it file bugs (`docs/delivery.md`); create user and admin test accounts on dev
+  (the owner decides whether an agent may hold the admin TOTP secret).
+- [ ] **Trial AWS's AI-DLC workflow engine** (`awslabs/aidlc-workflows`, Kiro harness) on a branch with one real unit, issue #10, and keep its
+  audit trail for the showcase. It adds about 30 files and changes Kiro's project CLI settings (it makes its own agent the default), so trial it before merging.
 - [x] **AI coach:** Anthropic API behind the same route (lib/llm.ts), whole guide sent with prompt caching, answers in the
   learner's language, "Explain my mistakes" after a test. Owner step: `sh scripts/set-secret.sh ANTHROPIC_API_KEY prod`.
 - [ ] **Test day and oath guide:** what to bring, what happens, the oath text — bilingual, from official IRCC pages.
