@@ -94,8 +94,10 @@ GitHub branch protection and required reviewers need a paid plan, so `Deploy pro
 **Known follow-ups:** Stripe dispute and PayPal refund webhooks, a device-limit race on parallel sign-ins. A paid discount code can be used
 by as many customers as have a checkout open at once beyond `maxUses` (a free code cannot).
 
-**Accepted for now:** 5 high npm findings in the app, all in Expo SDK 54 tooling or `expo-router`'s URL parsing
-(denial of service on the client); fixed by the Expo SDK upgrade on the roadmap. Each accepted cdk-nag rule has its
+**Accepted for now:** 6 high npm findings in the app (`npm audit`, 2026-12-02), all in Expo SDK 54 build tooling
+(`tar`, `postcss`, `image-size`) or `expo-router`'s URL parsing (`query-string`, `decode-uri-component`: denial of service
+on the client). None of the tooling ships in the web build. GitHub's Dependabot counts each advisory separately and
+shows more alerts for the same packages. The fixes need a major version, which comes with the Expo SDK upgrade (#65). Each accepted cdk-nag rule has its
 reason in `infra/lib/nag.ts`.
 
 **Owner actions (management account):** enable IAM centralized root access so member accounts have no root login;
