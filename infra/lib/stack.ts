@@ -24,6 +24,7 @@ import * as eventTargets from "aws-cdk-lib/aws-events-targets";
 import * as cwActions from "aws-cdk-lib/aws-cloudwatch-actions";
 import * as sns from "aws-cdk-lib/aws-sns";
 import * as subs from "aws-cdk-lib/aws-sns-subscriptions";
+import * as kms from "aws-cdk-lib/aws-kms";
 import type { EnvConfig } from "./config";
 
 export interface CitizenshipStackProps extends cdk.StackProps {
@@ -451,7 +452,19 @@ export class CitizenshipStack extends cdk.Stack {
     }
 
     // ── Alarms: email when the API or sign-up breaks (confirm the SNS email once after the first deploy) ──
-    const alerts = new sns.Topic(this, "Alerts", { displayName: `True North Pass ${props.envName} alerts`, enforceSSL: true });
+    // Encrypted at rest with its own key. The AWS-managed SNS key cannot be used here: its policy does not let CloudWatch alarms or
+    // EventBridge publish, so alerts would stop with no error. CloudWatch is granted here, from this account only; the EventBridge
+    // targets below add their own grant for events.amazonaws.com (CDK's SnsTopic target does that when the topic has a key).
+    const alertsKey = new kms.Key(this, "AlertsKey", {
+      description: `Encrypts the True North Pass ${props.envName} alerts topic`, enableKeyRotation: true,
+      removalPolicy: props.envName === "prod" ? cdk.RemovalPolicy.RETAIN : cdk.RemovalPolicy.DESTROY,
+    });
+    alertsKey.addToResourcePolicy(new iam.PolicyStatement({
+      sid: "CloudWatchAlarmsPublish", principals: [new iam.ServicePrincipal("cloudwatch.amazonaws.com")],
+      actions: ["kms:Decrypt", "kms:GenerateDataKey*"], resources: ["*"],
+      conditions: { StringEquals: { "aws:SourceAccount": this.account } },
+    }));
+    const alerts = new sns.Topic(this, "Alerts", { displayName: `True North Pass ${props.envName} alerts`, enforceSSL: true, masterKey: alertsKey });
     alerts.addSubscription(new subs.EmailSubscription(cfg.alertEmail));
     const alarm = (id: string, metric: cloudwatch.IMetric, threshold: number, what: string) => {
       const a = new cloudwatch.Alarm(this, id, {

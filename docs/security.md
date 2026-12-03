@@ -53,7 +53,7 @@ CloudFront caches public static files at edge locations worldwide; it does not s
   `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, CSP `frame-ancestors 'none'; object-src 'none'; base-uri 'self'`.
   CORS allows only our origins (plus localhost for development).
 - **Secrets:** Secrets Manager only; never in the repo, logs or chat. `.env` files are git-ignored.
-- **Data protection:** S3 buckets block public access and enforce SSL; DynamoDB point-in-time recovery; deletion
+- **Data protection:** the `Alerts` SNS topic is encrypted at rest with its own KMS key (rotation on; CloudWatch alarms from this account and EventBridge may encrypt with it, `infra/lib/stack.ts`); S3 buckets block public access and enforce SSL; DynamoDB point-in-time recovery; deletion
   protection on the prod table and user pools; every log group expires after 30 days. The API access log records route,
   status and timing only (no IP, user agent, token or body).
 - **Deletion:** `DELETE /me` removes the user partition, admin index entries and the Cognito user, and writes a
