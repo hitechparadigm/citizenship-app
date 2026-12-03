@@ -94,11 +94,24 @@ GitHub branch protection and required reviewers need a paid plan, so `Deploy pro
 **Known follow-ups:** Stripe dispute and PayPal refund webhooks, a device-limit race on parallel sign-ins. A paid discount code can be used
 by as many customers as have a checkout open at once beyond `maxUses` (a free code cannot).
 
-**Accepted for now:** 6 high npm findings in the app (`npm audit`, 2026-12-02), all in Expo SDK 54 build tooling
-(`tar`, `postcss`, `image-size`) or `expo-router`'s URL parsing (`query-string`, `decode-uri-component`: denial of service
-on the client). None of the tooling ships in the web build. GitHub's Dependabot counts each advisory separately and
-shows more alerts for the same packages. The fixes need a major version, which comes with the Expo SDK upgrade (#65). Each accepted cdk-nag rule has its
-reason in `infra/lib/nag.ts`.
+**Dependabot alerts triage (issue #46, 2026-12-03):** GitHub lists 31 open alerts on `main`: 30 in `app/package-lock.json`,
+1 in `infra/package-lock.json`, none in `backend`. Each npm package below is a transitive dependency of Expo SDK 54
+(`expo`, `expo-router`, `@expo/cli`, `@expo/metro-config`, `metro`). Nothing here is reachable from the Lambda or the
+deployed web build: the app's `npm audit` gate stays at critical (`ci.yml`) and reports none. The fixes need a major
+version of the package, which Expo SDK 54 pins, so they ship with the SDK upgrade (#65) and Dependabot's `app` ignore
+rule for `expo*`, `react*` and `@expo/*` stays. Re-check the table when #65 lands.
+
+| Alerts | Package (installed, fixed in) | Class | Reason | Status |
+|---|---|---|---|---|
+| 13 to 21, 23 to 30, 32, 33 (19) | `tar` 7.5.24 (8.0.2) via `@expo/cli` | Development tooling | Reads archives while `expo` prebuilds and installs templates on a developer machine. The app never extracts tar files at run time. | Accepted until #65 (major) |
+| 1 to 4 (4) | `postcss` 8.4.49 (8.5.23) via `@expo/metro-config` | Development tooling | Needs attacker-controlled CSS with a `sourceMappingURL` comment. Metro processes only our own CSS at build time. | Accepted until #65 (pinned) |
+| 6, 7 (2) | `image-size` 1.2.1 (2.0.3) via `metro` | Development tooling | Metro reads image sizes from our own assets in the repository during bundling. | Accepted until #65 (major) |
+| 5, 8 (2) | `decode-uri-component` 0.2.2 (0.5.1) via `expo-router` → `query-string` | Reachable in client code, low impact | Denial of service on a malformed percent-encoded URL: the tab that opened it slows down. No data access and no server effect. | Accepted until #65 (major) |
+| 9, 11 (2) | `minimatch` 9.0.9 (11.0.8) via `@expo/cli` | Development tooling | Glob matching of our own file patterns at build time. | Accepted until #65 (major) |
+| 10 (1) | `glob` 13.0.7 (14.0.6) via `@expo/config` | Development tooling | The `ignore` option is set by Expo's own code, not by user input. | Accepted until #65 (major) |
+| 31 (1) | `esbuild` 0.24.2 (0.28.2), `infra` | Development tooling | The development server is never started: CDK uses esbuild only to bundle the Lambda. | Fixed: `infra/package.json` now `^0.28.2` |
+
+Each accepted cdk-nag rule has its reason in `infra/lib/nag.ts`.
 
 **Owner actions (management account):** enable IAM centralized root access so member accounts have no root login;
 an organization CloudTrail trail to S3; Security Hub when the budget allows; rotate third-party keys by hand in each
