@@ -466,6 +466,13 @@ export class CitizenshipStack extends cdk.Stack {
     }));
     const alerts = new sns.Topic(this, "Alerts", { displayName: `True North Pass ${props.envName} alerts`, enforceSSL: true, masterKey: alertsKey });
     alerts.addSubscription(new subs.EmailSubscription(cfg.alertEmail));
+    // The EventBridge targets below give the topic an access policy, which replaces SNS's default one; without this statement
+    // CloudWatch alarms can no longer publish (dev alarms failed silently from 2026-12-01 until this fix, citizenship-app #68).
+    alerts.addToResourcePolicy(new iam.PolicyStatement({
+      sid: "CloudWatchAlarmsPublish", principals: [new iam.ServicePrincipal("cloudwatch.amazonaws.com")],
+      actions: ["sns:Publish"], resources: [alerts.topicArn],
+      conditions: { ArnLike: { "aws:SourceArn": `arn:${cdk.Aws.PARTITION}:cloudwatch:${this.region}:${this.account}:alarm:*` } },
+    }));
     const alarm = (id: string, metric: cloudwatch.IMetric, threshold: number, what: string) => {
       const a = new cloudwatch.Alarm(this, id, {
         alarmName: `tnp-${props.envName}-${id}`, alarmDescription: what, metric, threshold, evaluationPeriods: 1,

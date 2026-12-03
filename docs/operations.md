@@ -61,7 +61,7 @@ and that an unsigned Stripe webhook is rejected. The deploy workflows run it aut
 
 - Logs: CloudWatch log groups `ApiLogs`, `ApiAccessLogs` (one line per request, no IP or body) and `PreSignUpLogs`, all
   1-month retention. Coach model errors are logged as `anthropic <status>` or `bedrock`.
-- Alarms (SNS topic `Alerts` → the environment's `alertEmail`; confirm the subscription email once per environment):
+- Alarms (SNS topic `Alerts` → the environment's `alertEmail`; confirm the subscription email once per environment). Check that alarms really reach the topic after any change to it (the topic is KMS-encrypted and has its own access policy, and a missing grant fails silently): `aws cloudwatch set-alarm-state --alarm-name tnp-<env>-ApiThrottles --state-value ALARM --state-reason test`, then `aws cloudwatch describe-alarm-history --alarm-name tnp-<env>-ApiThrottles --history-item-type Action --max-items 1` must say "Successfully executed action". It sends one alarm and one OK email.):
   `ApiServerErrors` (5+ 5xx in 5 min), `ApiFunctionErrors` (3+ crashes/timeouts in 5 min), `ApiThrottles`,
   `SignUpErrors`, `ApiLogVolume` and `AccessLogVolume` (100 MB/day), and `CoachCapReached` (the global daily coach cap was
   hit: an attack, a campaign, or the cap is too low; change `coachDailyMax` in `infra/cdk.json`).
