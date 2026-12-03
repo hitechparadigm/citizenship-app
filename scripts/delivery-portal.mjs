@@ -535,19 +535,31 @@ ${aidlcRecords.length ? `<h2 id="aidlc">AI-DLC workflow records</h2>${aidlcRecor
 }
 
 // =============================================================== optional diagram rendering with mermaid-cli (mmdc)
-export function mmdcDiagram() {
+// A browser for mermaid-cli: its own download if it has one, else an installed Chrome, Edge or Chromium.
+const BROWSERS = ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"];
+/** True when an SVG could run code: script elements, event-handler attributes, javascript: URLs or embedded HTML. */
+export const unsafeSvg = (svg) => /<script|<foreignObject[^>]*>[\s\S]*?<(iframe|object|embed)|\son[a-z]+\s*=|javascript:/i.test(svg);
+/** Renders Mermaid with mermaid-cli when it is installed; null otherwise. `cacheDir` keeps rendered SVGs by content hash, so a rebuild
+ *  (every agent stop) only renders diagrams that changed. */
+export function mmdcDiagram({ cacheDir = null } = {}) {
   const probe = spawnSync("mmdc", ["--version"], { encoding: "utf8" });
   if (probe.status !== 0) return null;
+  const env = { ...process.env };
+  if (!env.PUPPETEER_EXECUTABLE_PATH) { const b = BROWSERS.find((p) => existsSync(p)); if (b) env.PUPPETEER_EXECUTABLE_PATH = b; }
   return (src) => {
-    const dir = mkdtempSync(join(tmpdir(), "portal-mmd-"));
     const hash = createHash("sha256").update(src).digest("hex").slice(0, 16);
+    const done = (svg) => ({ html: `<img src="assets/diagrams/${hash}.svg" alt="Diagram">`, files: [{ path: `assets/diagrams/${hash}.svg`, content: svg }] });
+    const cached = cacheDir && existsSync(join(cacheDir, `${hash}.svg`)) ? read(join(cacheDir, `${hash}.svg`)) : null;
+    if (cached && !unsafeSvg(cached)) return done(cached);
+    const dir = mkdtempSync(join(tmpdir(), "portal-mmd-"));
     writeFileSync(join(dir, "in.mmd"), src);
-    const r = spawnSync("mmdc", ["-i", join(dir, "in.mmd"), "-o", join(dir, "out.svg"), "-b", "transparent", "-q"], { encoding: "utf8", timeout: 60_000 });
-    if (r.status !== 0 || !existsSync(join(dir, "out.svg"))) return null;
-    const svg = read(join(dir, "out.svg"));
+    const r = spawnSync("mmdc", ["-i", join(dir, "in.mmd"), "-o", join(dir, "out.svg"), "-b", "transparent", "-q"], { encoding: "utf8", timeout: 60_000, env });
+    const svg = r.status === 0 && existsSync(join(dir, "out.svg")) ? read(join(dir, "out.svg")) : null;
     rmSync(dir, { recursive: true, force: true });
-    if (/<script|on\w+\s*=|javascript:/i.test(svg)) return null;
-    return { html: `<img src="assets/diagrams/${hash}.svg" alt="Diagram">`, files: [{ path: `assets/diagrams/${hash}.svg`, content: svg }] };
+    if (!svg) return null;
+    if (unsafeSvg(svg)) return null;
+    if (cacheDir) { try { mkdirSync(cacheDir, { recursive: true }); writeFileSync(join(cacheDir, `${hash}.svg`), svg); } catch { /* the cache is optional */ } }
+    return done(svg);
   };
 }
 
@@ -590,7 +602,7 @@ export function main(argv = process.argv.slice(2)) {
     }
     const audience = opt("--audience", "internal");
     const out = opt("--out", join(root, ".delivery", "portal", audience === "client" ? "site-client" : "site"));
-    const diagram = config.diagrams === "off" ? null : mmdcDiagram();
+    const diagram = config.diagrams === "off" ? null : mmdcDiagram({ cacheDir: join(root, ".delivery", "portal", "diagram-cache") });
     const { files, warnings, pages } = buildPortal({ root, config, snapshot, audience, diagram });
     writeSite(out, files);
     for (const w of warnings) if (!quiet) console.log(`note: ${w}`);

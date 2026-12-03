@@ -60,7 +60,7 @@ The portal looks for these documents by default (change the list in `.delivery/p
   ]
 }
 ```
-`sections` replaces the default list entirely. `deployWorkflow` is the GitHub Actions workflow whose runs count as deploys. `diagrams: "auto"` renders Mermaid blocks to SVG when the Mermaid CLI (`mmdc`) is installed and shows the source otherwise; `"off"` always shows the source.
+`sections` replaces the default list entirely. `deployWorkflow` is the GitHub Actions workflow whose runs count as deploys. `diagrams: "auto"` renders Mermaid blocks to SVG when the Mermaid CLI (`mmdc`) is installed and shows the source otherwise; `"off"` always shows the source. To draw them, install it once without its own browser: `PUPPETEER_SKIP_DOWNLOAD=1 npm install -g @mermaid-js/mermaid-cli`. The portal then uses an installed Chrome, Edge or Chromium (or `PUPPETEER_EXECUTABLE_PATH`). Rendered diagrams are cached by content in `.delivery/portal/diagram-cache/`: the first build takes a few seconds per diagram, and later builds render only the diagrams that changed. An SVG that contains a script, an event-handler attribute or a `javascript:` link is never used.
 
 ## What it reads, and what it never does
 - **Reads:** files under the paths above, `git log`, and through `gh` (GraphQL) the repository's issues with labels, parents and board status, the deploy workflow's runs and the releases. Board status needs a token with `read:project`; without it, status is derived from state and labels and the page says so.

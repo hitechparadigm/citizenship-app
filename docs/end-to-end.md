@@ -3,17 +3,23 @@ How a piece of work travels from the customer's documents to production in this 
 
 ```mermaid
 flowchart LR
-  S[Source documents] -->|analyst| B[Brief and open questions]
-  B -->|owner answers| R[Epics and stories]
-  R -->|G1 owner| D[Architecture, ADRs, threat model]
-  D -->|architect, G2 owner| P[Stories Ready]
-  P -->|G3 owner| C[Build: builder]
-  C -->|dev deploy| T[Testing]
-  T -->|G4 reviewer, G5 verifier| V{Verified?}
+  subgraph Ideation
+    S[Source documents] -->|analyst| B[Brief and open questions]
+  end
+  subgraph Inception
+    R[Epics and stories] -->|architect| D[Architecture, ADRs, threat model]
+  end
+  subgraph Construction
+    C[Build: builder] -->|dev deploy| T[Testing] -->|G4 reviewer, G5 verifier| V{Verified?}
+  end
+  subgraph Operation
+    Done[Done] -->|G6 owner only| Prod[Production]
+  end
+  B -->|G1 owner| R
+  D -->|G2 and G3 owner| C
   V -->|no| C
-  V -->|yes| Done[Done]
-  Done -->|G6 owner only| Prod[Production]
-  Prod -->|tester, metrics, incidents| R
+  V -->|yes| Done
+  Prod -.->|tester, metrics, incidents| R
 ```
 
 ## Who is who
