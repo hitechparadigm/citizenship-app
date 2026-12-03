@@ -159,3 +159,21 @@ jobs:
         working-directory: app
       - run: npx expo export --platform web --output-dir /tmp/web
         working-directory: app
+  site-check:
+    name: Website in a browser (layout, share tags, third-party requests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc # same major as the Lambda runtime (infra/lib/stack.ts)
+      # Chrome comes preinstalled on ubuntu-latest. The script serves the built site from this machine and loads every page.
+      - name: Build the site, then check every page at 390, 768, 1280 and 1920 px
+        run: |
+          node landing/build.mjs https://truenorthpass.ca https://api.truenorthpass.ca
+          node scripts/site-check.mjs
+      - name: The check fails on a deliberate break (external script, sideways scroll, bad share tags)
+        run: node --test scripts/test/site-check.test.mjs

@@ -45,6 +45,7 @@ cd app && npx tsc --noEmit
 cd backend && npx tsc --noEmit && npm test
 cd infra && npx tsc --noEmit && npm run nag   # cdk-nag AWS Solutions rules
 node --test content/test/*.test.mjs
+node scripts/site-check.mjs                    # built website in headless Chrome: layout, share tags, no third-party hosts (after landing/build.mjs)
 node scripts/check-docs.mjs                    # docs match the code
 
 # Deploy: push to main → GitHub Actions deploys dev; prod when a person runs Actions → Deploy prod (docs/ci-cd.md).

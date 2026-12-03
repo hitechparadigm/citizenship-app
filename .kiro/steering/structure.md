@@ -67,6 +67,7 @@ scripts/
   coach-eval.mjs + coach-eval-cases.json   36 fixed questions through the AI coach of an environment; checks scope, language, prompt attacks
   set-secret.sh              Store a key in PaymentSecrets with no echo (the way to set ANTHROPIC_API_KEY, Stripe keys)
   secret-scan.sh             Secret patterns in staged or changed files (pre-commit, agent checks)
+  site-check.mjs             Built website in headless Chrome: no sideways scroll, share tags, no third-party hosts (CI job site-check; test in scripts/test/)
   check-docs.mjs             Docs are consistent with the code (CI, pre-push, agent checks)
   agent-checks.sh            Everything above that applies to the current changes (Kiro Stop hook)
 .github/workflows/           ci.yml (checks), deploy.yml (dev), deploy-prod.yml (manual)

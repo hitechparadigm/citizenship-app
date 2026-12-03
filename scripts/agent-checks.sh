@@ -30,6 +30,12 @@ if has '^landing/.*\.mjs' && ! has '^app/public/landing/'; then
   problems="$problems
 - landing/*.mjs changed but app/public/landing did not: run node landing/build.mjs https://truenorthpass.ca https://api.truenorthpass.ca"
 fi
+# The website must still pass the browser check (needs Chrome/Edge; skipped quietly when none is installed).
+if has '^(landing/|app/public/landing/|scripts/site-check)'; then node scripts/site-check.mjs >"$log" 2>&1; rc=$?
+  [ "$rc" -eq 1 ] && problems="$problems
+- website browser check failed (node scripts/site-check.mjs):
+$(grep -E '^(FAIL|- )' "$log" | head -10)"
+fi
 # AGENTS.md rule 2: bilingual. A change to one language's lessons needs the other.
 if has '^content/source/lessons\.mjs' && ! has '^content/source/fr/'; then
   problems="$problems

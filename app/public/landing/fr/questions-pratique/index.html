@@ -95,6 +95,7 @@ header .btn{white-space:nowrap}
 /* hero */
 /* the page opens on a northern night: the Canada outline in faint white, a maple glow and a trace of aurora */
 body{position:relative;overflow-x:hidden;background:radial-gradient(900px 520px at 88% 0,rgba(232,80,106,.20),transparent 62%) no-repeat,radial-gradient(760px 460px at 4% 160px,rgba(63,193,165,.11),transparent 60%) no-repeat,linear-gradient(180deg,#0D1C35 0,var(--night) 960px) no-repeat,var(--night)}
+.topclip{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .topmap{position:absolute;right:max(-4%,calc(50% - 560px - 160px));top:60px;width:min(940px,78vw);height:auto;fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.15);stroke-width:1.2;stroke-linejoin:round;pointer-events:none;z-index:0}
 header,main,footer,.sale{position:relative;z-index:1}
 .hero{padding:40px 0 96px}
@@ -232,6 +233,7 @@ footer p{margin:0;max-width:52em}
 footer nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
 
 @media (max-width:900px){
+  header .wrap{flex-wrap:wrap;row-gap:8px}header nav{flex-wrap:wrap;justify-content:flex-end;min-width:0}
   .hero{padding:20px 0 64px}
   .hero .wrap,.test,.home,.faqgrid{grid-template-columns:1fr;gap:40px}
   .faqgrid{gap:8px}.faqgrid h2{position:static}

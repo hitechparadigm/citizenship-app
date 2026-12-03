@@ -2,7 +2,7 @@
 
 | Workflow | When | What |
 |---|---|---|
-| `.github/workflows/ci.yml` | Pull requests, pushes to other branches | Type checks (app, backend, infra), unit tests (backend, content), docs check, security (gitleaks, npm audit, cdk-nag), generated files up to date, web build. No AWS access |
+| `.github/workflows/ci.yml` | Pull requests, pushes to other branches | Type checks (app, backend, infra), unit tests (backend, content), docs check, security (gitleaks, npm audit, cdk-nag), generated files up to date, web build, website browser check. No AWS access |
 | `.github/workflows/deploy.yml` | Push to `main`, or run by hand | All of `ci.yml` → **dev** deploy → log retention sweep → publish repo content to dev → smoke test → **prod change set** |
 | `.github/workflows/deploy-prod.yml` | Run by hand only (commit id + `deploy`) | `verify` (the commit is the head of `main` and its Deploy run passed) → `prod` (deploy, log retention sweep, smoke test; no repository write access) → `release` (GitHub Release; the only job with `contents: write`) |
 
@@ -20,6 +20,14 @@ last pushed commit isn't live on dev yet (each deploy publishes `/version.json` 
 per clone: `git config core.hooksPath .githooks`. Local `npm run deploy:*` / `ci:*` refuse to start while that
 environment is mid-deploy.
 
+**Website browser check** (`ci.yml` job `site-check`, limit 5 minutes, about 1 minute in practice). `scripts/site-check.mjs` serves the
+built site (`app/public`) on 127.0.0.1 and opens every page under `landing/` (English and French) in headless Chrome. It fails when a page
+scrolls sideways at 390, 768, 1280 or 1920 px, when a page requests a host other than `truenorthpass.ca` or a payment provider
+(Stripe, PayPal; all other requests are blocked), or when a share page (`passed/`, `fr/reussi/`, `how-canadian/`, `fr/quiz-canadien/`)
+lacks `og:title`, `og:description` or a JPEG `og:image` under 300 KB. `scripts/test/site-check.test.mjs` breaks a tiny site on purpose
+(an external script, a wide element, bad share tags) and expects the check to fail; the CI job runs it too. Locally:
+`node landing/build.mjs https://truenorthpass.ca https://api.truenorthpass.ca && node scripts/site-check.mjs` (needs Chrome or Edge;
+set `CHROME_PATH` if it is elsewhere). It only reads local files. `scripts/browser-check.mjs` is the separate harness for guest journeys on dev.
 `sh scripts/deploy-status.sh dev|prod` shows whether a deploy is running or failed, from AWS (no GitHub access needed).
 
 Git hooks (`.githooks/`): **pre-commit** runs `scripts/secret-scan.sh --staged`; **pre-push** to `main` runs the unit
