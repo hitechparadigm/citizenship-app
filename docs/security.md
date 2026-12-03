@@ -88,6 +88,15 @@ Pipeline hardening: workflows run `npm ci --ignore-scripts`, checkout with `pers
 only the `release` job of `Deploy prod` write access. Dependabot (`.github/dependabot.yml`) opens update PRs for npm
 and Actions after a cooldown (7 days, 14 for major versions) so brand-new releases are not proposed at once; security
 updates ignore the cooldown. GitHub vulnerability alerts are on.
+**Accepted infrastructure scanner findings** (checkov on the synthesized templates; decided 2026-12-03 by the builder session the owner delegated to, citizenship-app #70; the security reviewer checks future scans against this list):
+- `CKV_AWS_117` Lambda outside a VPC: there are no private resources to reach; DynamoDB and S3 are called through IAM-authorised AWS endpoints. A VPC would add NAT cost and cold-start time for no protection.
+- `CKV_AWS_116` no dead-letter queue: every function is invoked synchronously (API Gateway, the Cognito trigger, CloudFormation custom resources); a DLQ only catches asynchronous invocations.
+- `CKV_AWS_158` log groups without a customer-managed key: CloudWatch Logs encrypts at rest by default, and the logs hold no personal data by design (see Data protection).
+- `CKV_AWS_149` `PaymentSecrets` on the AWS-managed key: Secrets Manager encrypts it; only the API function's role can read it. A customer key would matter for cross-account use, which there is none of. Revisit if a second account or service needs the secret.
+- `CKV_AWS_173` Lambda environment variables on the default key: they hold no secrets (those are in Secrets Manager).
+- `CKV_AWS_21` Web and Admin buckets unversioned: their files are rebuilt from git on every deploy. The content bucket is versioned.
+- `CKV_AWS_95` (API access logging) is a false positive: `accessLogSettings` is set on the stage.
+
 **Accepted risks (reviewed):** no WAF yet (roadmap); no Bedrock Guardrails (the prompt, the server-side reply checks and
 the eval set cover scope); CSP does not restrict scripts because the pages use inline scripts; tokens are stored in
 `AsyncStorage`/`localStorage` rather than `expo-secure-store`; Lambda concurrency is 10 per account until AWS raises it;
