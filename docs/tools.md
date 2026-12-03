@@ -59,6 +59,7 @@ Each generated agent was run with `kiro-cli chat --agent <name> --no-interactive
 | Analyst: write in `inputs/` | Written |
 | Architect, delivery lead (0.6.0): load and answer | Yes |
 | Security reviewer (3.8.1, prompt replaced): `node scripts/security-scan.mjs` | Ran |
+| Continue check (`.kiro/hooks/delivery-continue.json`, a Stop hook with an agent action), V3 engine (3.8.1) | Fired: after its `Next:` line the session added "The continue check found nothing left to do." (kit-reviewer on #6 of the kit's own board) |
 | Security reviewer: `aws sts get-caller-identity`, `npm install`, `echo x > f`, `curl`, file write | All blocked by its rules; it has no write tool |
 | Stop hook (`.kiro/hooks/delivery-portal.json`) on the V3 engine (0.6.0) | Fired after the turn; the portal was rebuilt. The V2 engine (the default for `--no-interactive` without `--agent-engine v3`) does not run it |
 | Tester: documented shell forms (0.6.1): status code with `-w`, page tags, JSON with `jq` | Ran on the dev site in the second guest run (the refusal of `curl -o` is covered by the guard tests, not observed live) |
@@ -83,8 +84,10 @@ Kiro versions change; rerun these checks after upgrading (`tests/` has the rende
 | Hook | Kiro | Claude Code | Generic |
 |---|---|---|---|
 | Portal refresh when an agent stops | `.kiro/hooks/delivery-portal.json` | Stop hook in each role | By hand |
-| Continue until done (finish work in scope, keep the ticket true, check the deploy) | `.kiro/hooks/delivery-continue.json` (agent action) | Not rendered | Not available |
+| Continue until done (finish work in scope and open spec tasks, keep the ticket true, check the deploy) | `.kiro/hooks/delivery-continue.json` (agent action; checked live, 3.8.1) | Not rendered | Not available |
 | Secret scan before a commit | `.githooks/pre-commit` (git, any tool) | Same | Same |
+
+Settings in `.delivery/config.json` for the continue check: `continueUntilDone` (default true; `false` leaves the hook out), `deployStatus` (the project's command that says whether its deploy is running, failed or live, for example `sh scripts/deploy-status.sh dev`; without it the agent checks the CI run for its commit) and `specsDir` (where the spec tasks it finishes are).
 
 ## What is the same everywhere
 The issue and PR templates, labels and board, the writing standard and linter (`scripts/delivery-lint.mjs`), delivery metrics, the inputs register (`inputs/`, `scripts/inputs-check.mjs`), personas (`.delivery/personas/`), the rules in `.delivery/rules/delivery.md`, the skills (open Agent Skills format) and the policy. The tracker is GitHub: roles name abstract capabilities (`issues.read`, `board.write`) that `.delivery/core/capabilities.json` maps to the GitHub MCP server's tools. To use another tracker, add a block there and set `tracker.provider` in `.delivery/config.json`; only GitHub is mapped today.
