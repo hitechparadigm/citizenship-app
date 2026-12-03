@@ -1,6 +1,6 @@
 # Written by the delivery kit installer: the SHA-256 of each kit file as installed. Commit this file; do not edit it.
 # kit 0.6.6
-50be772abb2b26ac54968fcc13988a9c2bc46f29bb19c0a95e007cb784a1e67a  .delivery/config.json
+cdd5ad121b2603f58ea2bbec041f7937bec7e0c6e293380ff4a472d9c24f2f17  .delivery/config.json
 645e66d87f97f6dd95d8dd6c901c211f2fd4878ec6282ac02f14fe5dc34a11e6  .delivery/core/agents/analyst/agent.json
 e617fbe2e01c5e82b502a40be416cf54fe4930b8f953b7200c35312b9ea19e40  .delivery/core/agents/analyst/prompt.md
 a8f70e93670333df0f0b40c87e940784eaa0bc26a745d03eadf3fb5da442ef2e  .delivery/core/agents/architect/agent.json
@@ -40,7 +40,7 @@ a1ab4bde2169eed11b5bd14e18a8fadc3a57073f72e69db3cb5b262d57ccea55  .github/ISSUE_
 e061044e5ac8f0a3858c941c93c7d85e075e3e706d7dbf80aa9f38a3a7fce6a9  docs/_templates/adr.md
 b729e408f5e95d7c00adccae1bb1acd15fc0b4204ff54cb2129ef6df499a6519  docs/_templates/architecture.md
 cf3a79a8c7468c44001a03077b55976633f467dc5c284d72866d5e9c712208b6  docs/_templates/delivery-portal.workflow.yml
-3be2c4b0ebbdf77d1aea30f0851cb0f40dfd192a7c5ce6d0b0cc84fdc31a63a0  docs/_templates/delivery-run.workflow.yml
+f9808e644675ed970f0a59a6b7a49cbf95fd852235dc08a40ae49b588ca47ae4  docs/_templates/delivery-run.workflow.yml
 aeb4a688943131b575b810d2f78fee63ab007c929891ccaa25042fd88e795df7  docs/_templates/raid-log.md
 9344bb666ee22721632e3e4520045b5c84696704b649c8ef3582833efa1efe90  docs/_templates/runbook.md
 b2b61d2db5f397a4bb03dff263d6f55f2bcd43fd959a8050630ffab9e7420b76  docs/_templates/status-report.md
@@ -53,7 +53,7 @@ c3c20949ecdb56602b10d8d33bf55bc6cbec00989be0818e55a19d090e3da517  docs/end-to-en
 5846e34e108a66e3fb5a4e40a0b5f9e85ae5d53f7eeaea8738c1118fbbe916ff  docs/runner.md
 4d44ed40a62ea7b031c1ca5a8cde1e4ce455ead00caa6400299223b5aa1d2c8c  docs/status/README.md
 254f87c216bf1b486e5adc3f51d1e56bb7a06730aca54362ec0ff51cbe769c32  docs/team.md
-84746c9068b280029bb4b08a2aa9a5b334bac59993b609e587f1dbb0255c6370  docs/tools.md
+64e5bf75cd13e87158b5b2e777365505ac794f1f2c19c8b9feeb282c542c2115  docs/tools.md
 b4d6b33a4b3d57271afa107802450d9e16a26f93409a55ad809a8d43a741ea5d  docs/writing-issues.md
 7b561f66cbaf86bc9e34976747db31e6e7ada310f9d1a8e35a2fae0e0352e571  inputs/INDEX.md
 f57d7efcc1ccc301a3a3bd7627a98dfbe6cc045a4592482b3ab1426e714aaec2  inputs/README.md

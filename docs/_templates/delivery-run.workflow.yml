@@ -36,7 +36,10 @@ jobs:
           GH_TOKEN: ${{ secrets.AGENT_TOKEN }}
           GITHUB_PAT: ${{ secrets.AGENT_TOKEN }}
           KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
-        run: node scripts/delivery-run.mjs --max "${{ inputs.max || '3' }}"
+          MAX_ITEMS: ${{ inputs.max }} # passed as data, never expanded into the script (template injection)
+        run: |
+          case "${MAX_ITEMS:-3}" in ''|*[!0-9]*) echo "max must be a number"; exit 2 ;; esac
+          node scripts/delivery-run.mjs --max "${MAX_ITEMS:-3}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
