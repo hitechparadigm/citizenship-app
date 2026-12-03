@@ -86,7 +86,8 @@ Enable the git hooks once per clone: `git config core.hooksPath .githooks`. Neve
 Run the infrastructure rules locally: `cd infra && npm run nag`.
 Pipeline hardening: workflows run `npm ci --ignore-scripts`, checkout with `persist-credentials: false`, and give
 only the `release` job of `Deploy prod` write access. Dependabot (`.github/dependabot.yml`) opens update PRs for npm
-and Actions, and GitHub vulnerability alerts are on.
+and Actions after a cooldown (7 days, 14 for major versions) so brand-new releases are not proposed at once; security
+updates ignore the cooldown. GitHub vulnerability alerts are on.
 **Accepted risks (reviewed):** no WAF yet (roadmap); no Bedrock Guardrails (the prompt, the server-side reply checks and
 the eval set cover scope); CSP does not restrict scripts because the pages use inline scripts; tokens are stored in
 `AsyncStorage`/`localStorage` rather than `expo-secure-store`; Lambda concurrency is 10 per account until AWS raises it;
