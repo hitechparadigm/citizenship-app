@@ -11,6 +11,7 @@ Start with [`/AGENTS.md`](../AGENTS.md) (rules and commands), then:
 | [environments.md](environments.md) | Dev and prod accounts, domains, safety rails, setting up an environment |
 | [ci-cd.md](ci-cd.md) | GitHub Actions workflows, OIDC roles, push guard, how to release to prod |
 | [security.md](security.md) | Public privacy claims → what makes them true; security controls; automated security checks |
+| [threat-model.md](threat-model.md) | Assets, trust boundaries, STRIDE threats with their controls, accepted risks |
 | [decisions/](decisions/README.md) | Architecture decision records (ADRs) |
 | [launch-checklist.md](launch-checklist.md) | What only the owner can do before and after the first production release |
 | [agents.md](agents.md) | The seven roles (analyst, architect, builder, tester, reviewer, security reviewer, delivery lead), what each may do, how work moves between them |
