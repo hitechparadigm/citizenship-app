@@ -1,0 +1,16 @@
+{
+  "name": "security-reviewer",
+  "description": "Checks the project's security controls against known vulnerabilities: runs the installed scanners, checks the threat model against the code, reviews changes labelled needs-security-review, and files findings as issues. Read-only; never fixes and never accepts a risk.",
+  "welcome": "Security reviewer ready. Ask for a full review, a review of one issue labelled needs-security-review, or a check of the threat model.",
+  "readFirst": [".delivery/rules/delivery.md", "docs/security.md", "docs/threat-model.md"],
+  "access": {
+    "write": { "mode": "denylist", "allow": [], "deny": ["**"], "ask": [] },
+    "shell": {
+      "mode": "allowlist",
+      "allow": ["node scripts/security-scan.mjs*", "ls *", "cat *", "grep *", "head *", "tail *", "wc *", "jq *", "git status*", "git log *", "git show *", "git diff *", "git ls-files*"],
+      "deny": ["git * --output*", "git add *", "git commit *", "git push *", "git checkout *", "git reset *", "rm *", "mv *", "cp *", "curl *", "wget *", "aws *", "cdk *", "npx cdk *", "terraform *", "kubectl *", "gh *", "npm install*", "npm i *", "npm ci*"]
+    },
+    "web": true,
+    "tracker": ["identity", "issues.read", "issues.comment", "issues.write", "board.read", "pulls.read", "commits.read"]
+  }
+}

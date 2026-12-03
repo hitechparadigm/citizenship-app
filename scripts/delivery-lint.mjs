@@ -43,6 +43,8 @@ export function lintIssue(issue, { includeClosed = false } = {}) {
   const type = labels.includes("type:epic") ? "epic" : labels.includes("type:story") ? "story" : labels.includes("type:task") ? "task" : labels.includes("bug") ? "bug" : null;
   if (!type) { err(`no type label (one of ${TYPES.join(", ")})`); return out; }
 
+  const agentLabels = labels.filter((l) => l.startsWith("agent:"));
+  if (agentLabels.length > 1) warn(`${agentLabels.join(" and ")}: an item has one holder at a time; keep the label of the role whose turn it is (who verifies is the Verified by: line)`);
   if (/^\s*(epic|story|task|bug)\s*[:\-]/i.test(title)) err("title has a type prefix (the label says the type)");
   if (title.length > 100) err("title is longer than 100 characters");
   if ((type === "story" || type === "epic") && TASK_VERBS.test(title)) warn(`${type} title starts with a task verb; state the outcome ("Learner can ...")`);

@@ -7,7 +7,7 @@ Run `node scripts/delivery-metrics.mjs --weeks 3` and `node scripts/delivery-por
 1. **Status report** (skill `status-update`): write `docs/status/<date>.md` from `docs/_templates/status-report.md`, then post the same summary on the board (`create_project_status_update`). One report per working day at most; update today's file instead of adding a second.
 2. **RAID log** docs/raid-log.md: risks, assumptions, issues and dependencies, each with an owner, a date and a link to the issue that tracks it. Close entries when their issue closes; never delete them.
 3. **Owner queue**: list what waits on the owner (`owner-action`, `verify:owner`, `needs-decision`), oldest first, and say what each needs in one line. Comment on an item that has waited more than three days.
-4. **Board hygiene**: an issue closed but not Done, Done but open, In Progress with no commit for a week, or Testing with no verifier: fix the board status, or comment and ask.
+4. **Board hygiene**: an item with two agent labels, or an agent label and a person assigned, has no clear holder: fix it from the latest `Next:` line. Also: an issue closed but not Done, Done but open, In Progress with no commit for a week, or Testing with no verifier: fix the board status, or comment and ask.
 5. **Lifecycle gates**: read `lifecycle.html` in the portal. When a gate's evidence is complete, ask the owner to decide it; you never decide a gate.
 
 ## Rules

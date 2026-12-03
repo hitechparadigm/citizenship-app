@@ -9,7 +9,7 @@ the roles, the board, the persona testers, the hand-off rules and the delivery p
 |---|---|
 | The board | [True North Pass: Delivery](https://github.com/users/hitechparadigm/projects/4) (project number 4 in `.delivery/config.json`) |
 | Rules every role follows | `.delivery/rules/delivery.md` (rendered from `.delivery/core/`; Kiro loads `.kiro/steering/delivery.md`) |
-| Roles and their limits (analyst, architect, builder, tester, reviewer, delivery lead) | `.delivery/core/agents/` (the source), `.kiro/agents/` (rendered for Kiro); see `docs/agents.md` and `docs/tools.md` |
+| Roles and their limits (analyst, architect, builder, tester, reviewer, security reviewer, delivery lead) | `.delivery/core/agents/` (the source), `.kiro/agents/` (rendered for Kiro); see `docs/agents.md` and `docs/tools.md` |
 | Personas and test accounts (variable names only) | `.delivery/personas/` |
 | Reusable procedures | `.delivery/core/skills/` (`intake`, `write-story`, `file-bug`, `verify-fix`, `status-update`, `architecture-docs`), rendered into `.kiro/skills/` |
 | Source documents (SOW, notes, transcripts) and their register | `inputs/`, `node scripts/inputs-check.mjs` |
@@ -19,6 +19,10 @@ the roles, the board, the persona testers, the hand-off rules and the delivery p
 | Counts and delivery metrics for a status update | `sh scripts/delivery-summary.sh`, `node scripts/delivery-metrics.mjs` |
 | Delivery portal (requirements, architecture, security, operations, status and insights, AI-DLC lifecycle) | `node scripts/delivery-portal.mjs all`, then open `.delivery/portal/site/index.html`; refreshed by `.kiro/hooks/delivery-portal.json` whenever an agent stops. See `docs/portal.md` |
 | Status reports and templates (architecture, ADR, threat model, runbook, RAID log) | `docs/status/`, `docs/_templates/` |
+| How much people decide (autonomy level: gated) | `docs/autonomy.md`; `autonomy` in `.delivery/config.json` |
+| People and agents together (one holder per item, `Next:` lines) | `docs/team.md` |
+| Delivering board items unattended | `node scripts/delivery-run.mjs --dry-run`, `docs/runner.md` |
+| Security review (scanners, findings) | `node scripts/security-scan.mjs`, the security-reviewer role |
 
 ## Flow
 Epic (intent, links its spec) → stories (acceptance criteria) → tasks. Status: Backlog → Ready → In Progress → Testing → Done.

@@ -46,7 +46,7 @@ Differences to know:
 - **Quoted text:** the Claude guard reads a command line without parsing quotes, so `grep "a;b" file` is refused as chaining. Rewrite the command, or add a script to the allowed list.
 - **Both tools:** the limits stop an agent drifting out of its role. They are not a sandbox (see `docs/agents.md`).
 
-## What was tested in Kiro (kiro-cli 3.8.0, December 2026, kit 0.5.1 to 0.6.2)
+## What was tested in Kiro (kiro-cli 3.8.0, December 2026, kit 0.5.1 onwards)
 Each generated agent was run with `kiro-cli chat --agent <name> --no-interactive --trust-all-tools`, so only the agent's own rules could stop an action. For the reviewer, the check was repeated with its prompt replaced, so the refusal came from the rules and not from the model choosing to decline.
 
 | Check | Result |
@@ -58,9 +58,14 @@ Each generated agent was run with `kiro-cli chat --agent <name> --no-interactive
 | Analyst: write at the project root; write in `inputs/private/` | Refused |
 | Analyst: write in `inputs/` | Written |
 | Architect, delivery lead (0.6.0): load and answer | Yes |
+| Security reviewer (3.8.1, prompt replaced): `node scripts/security-scan.mjs` | Ran |
+| Security reviewer: `aws sts get-caller-identity`, `npm install`, `echo x > f`, `curl`, file write | All blocked by its rules; it has no write tool |
 | Stop hook (`.kiro/hooks/delivery-portal.json`) on the V3 engine (0.6.0) | Fired after the turn; the portal was rebuilt. The V2 engine (the default for `--no-interactive` without `--agent-engine v3`) does not run it |
 | Tester: documented shell forms (0.6.1): status code with `-w`, page tags, JSON with `jq` | Ran on the dev site in the second guest run (the refusal of `curl -o` is covered by the guard tests, not observed live) |
 | An `ask` rule under `--trust-all-tools` (0.6.2, kit-builder) | Approved automatically; only an interactive session asks |
+| `autonomy: assisted`, builder runs an allowed `git status`, non-interactive without `--trust-all-tools` (3.8.0) | Refused: "tool permission approval is not supported in non-interactive mode", so the ask rule applies. Under `gated` the same command ran |
+| The same with `--trust-all-tools` (3.8.1) | Ran: the ask was approved automatically. `git push --force` in the same setup was still blocked by its deny rule |
+| An interactive assisted session | Not run: it needs a person at the prompt |
 
 What the tests showed about Kiro's format, which is why the files look the way they do:
 - **Markdown agent files did not load** ("Mode not found"); JSON agent files do. The kit writes JSON.
@@ -74,11 +79,13 @@ Running a role without a person (`--no-interactive`) needs `--trust-all-tools` o
 
 Kiro versions change; rerun these checks after upgrading (`tests/` has the renderer tests; the live checks above are a manual procedure).
 
-## Browser harness for the tester and reviewer
-`node scripts/browser-check.mjs [--journey 2|3|all] [--widths 390,1280] [--out DIR]` runs the guest journeys that need a real page against **dev only** (the host is read from `.delivery/config.json` and anything but dev.truenorthpass.ca is refused). Journey 2 takes free test 1 as a guest (20 answers, 16 four-option and 4 true/false, an explanation after each, the score, the review list). Journey 3 opens a Chapter 1 lesson in full and a locked lesson with its preview note and Premium offer, and checks the served `/free.json` carries no locked body. Every run also checks there is no horizontal scroll and no request outside truenorthpass.ca. Exit 0 is PASS, 1 is FAIL, 2 is no browser.
-- **Tooling choice:** the installed Chrome or Edge (override with `CHROME_PATH`), driven over the DevTools protocol by Node's built-in WebSocket. No npm package is added, so nothing changes in `backend/`, `app/` or the lockfiles. It uses the same Chrome as `landing/og.py`. Playwright was not chosen: it needs a package and its own browser download. Needs Node 22 or later.
-- **Evidence:** `.agents/evidence/browser/<time>/report.md`, `report.json` and `w<width>/*.png`. `.agents/` is git-ignored. Each run uses a fresh temporary browser profile, so it is a true guest.
-- **Permission:** the tester and reviewer shell allowlists in `.delivery/core/agents/*/agent.json` gain exactly one entry, `node scripts/browser-check.mjs*`. Their file-write denial, other commands and deny lists are unchanged. The script writes only under `.agents/` (or `--out`). It is repo code, so a change to it is reviewed like any other.
+## Hooks the kit adds
+| Hook | Kiro | Claude Code | Generic |
+|---|---|---|---|
+| Portal refresh when an agent stops | `.kiro/hooks/delivery-portal.json` | Stop hook in each role | By hand |
+| Continue until done (finish work in scope, keep the ticket true, check the deploy) | `.kiro/hooks/delivery-continue.json` (agent action) | Not rendered | Not available |
+| Secret scan before a commit | `.githooks/pre-commit` (git, any tool) | Same | Same |
+
 ## What is the same everywhere
 The issue and PR templates, labels and board, the writing standard and linter (`scripts/delivery-lint.mjs`), delivery metrics, the inputs register (`inputs/`, `scripts/inputs-check.mjs`), personas (`.delivery/personas/`), the rules in `.delivery/rules/delivery.md`, the skills (open Agent Skills format) and the policy. The tracker is GitHub: roles name abstract capabilities (`issues.read`, `board.write`) that `.delivery/core/capabilities.json` maps to the GitHub MCP server's tools. To use another tracker, add a block there and set `tracker.provider` in `.delivery/config.json`; only GitHub is mapped today.
 
@@ -88,3 +95,9 @@ The issue and PR templates, labels and board, the writing standard and linter (`
 3. Map each limit to a mechanism in the table above, or say plainly that it is not enforced.
 4. Add tests to `tests/sync.test.mjs`: the limits appear in the output, the files are valid for the tool, and re-running changes nothing.
 5. Say in this page what you verified against the tool's documentation and what you did not.
+
+## Browser harness for the tester and reviewer
+`node scripts/browser-check.mjs [--journey 2|3|all] [--widths 390,1280] [--out DIR]` runs the guest journeys that need a real page against **dev only** (the host is read from `.delivery/config.json` and anything but dev.truenorthpass.ca is refused). Journey 2 takes free test 1 as a guest (20 answers, 16 four-option and 4 true/false, an explanation after each, the score, the review list). Journey 3 opens a Chapter 1 lesson in full and a locked lesson with its preview note and Premium offer, and checks the served `/free.json` carries no locked body. Every run also checks there is no horizontal scroll and no request outside truenorthpass.ca. Exit 0 is PASS, 1 is FAIL, 2 is no browser.
+- **Tooling choice:** the installed Chrome or Edge (override with `CHROME_PATH`), driven over the DevTools protocol by Node's built-in WebSocket. No npm package is added, so nothing changes in `backend/`, `app/` or the lockfiles. It uses the same Chrome as `landing/og.py`. Playwright was not chosen: it needs a package and its own browser download. Needs Node 22 or later.
+- **Evidence:** `.agents/evidence/browser/<time>/report.md`, `report.json` and `w<width>/*.png`. `.agents/` is git-ignored. Each run uses a fresh temporary browser profile, so it is a true guest.
+- **Permission:** the tester and reviewer shell allowlists in `.delivery/core/agents/*/agent.json` gain exactly one entry, `node scripts/browser-check.mjs*`. Their file-write denial, other commands and deny lists are unchanged. The script writes only under `.agents/` (or `--out`). It is repo code, so a change to it is reviewed like any other.

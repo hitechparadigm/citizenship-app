@@ -20,6 +20,8 @@ import { renderMarkdown, escapeHtml as esc, safeUrl, slugify } from "./lib/markd
 import { computeStats, statusOf, typeOf, labelsOf, has, isEpic, isDropped, DAY, isoDay } from "./lib/stats.mjs";
 import { lintIssue } from "./delivery-lint.mjs";
 import { parseRegister } from "./inputs-check.mjs";
+import { autonomyOf } from "./lib/autonomy.mjs";
+import { decidersOf, holderOf } from "./lib/team.mjs";
 
 const isMain = (() => { try { return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })();
 const here = dirname(fileURLToPath(import.meta.url));
@@ -54,6 +56,7 @@ export function loadConfig(root) {
   cfg.repo = portal.repo ?? project.repo ?? null;
   cfg.projectNumber = portal.projectNumber ?? project.projectNumber ?? null;
   cfg.specsDir = String(project.specsDir ?? "specs").replace(/\/+$/, "");
+  cfg.project = { autonomy: project.autonomy, gates: project.gates, team: project.team, owner: project.owner, integration: project.integration };
   cfg.projectTitle = portal.projectTitle ?? project.project ?? null;
   cfg.repoUrl = cfg.repo && /^[\w.-]+\/[\w.-]+$/.test(cfg.repo) ? `https://github.com/${cfg.repo}` : null;
   return cfg;
@@ -265,6 +268,7 @@ export function buildPortal({ root, config, snapshot, audience = "internal", now
   const issues = allIssues.filter(issueAllowed);
   const byNumber = new Map(issues.map((i) => [i.number, i]));
   const children = (n) => issues.filter((i) => i.parent === n);
+  const heldBy = (n) => { const i = byNumber.get(n); if (!i) return ""; const h = holderOf(i); return h.kind === "person" ? (h.who.length ? h.who.map((x) => "@" + x).join(", ") : "a person (unassigned)") : h.kind === "agent" ? h.who : h.kind === "conflict" ? `unclear: ${h.who.join(" and ")}` : ""; };
   const meetsStandard = (i) => !lintIssue({ ...i, labels: i.labels }).some((p) => p.level === "error");
   const lintOf = (i) => lintIssue({ ...i, labels: i.labels });
 
@@ -371,7 +375,7 @@ ${lifecycle.summaryHtml}
 ${docPages.has("docs/end-to-end.md") ? `<p>How work goes from the source documents to production, and who decides at each gate: <a href="${docPages.get("docs/end-to-end.md").page}">end-to-end delivery</a>.</p>` : ""}
 <h2 id="epics">Epics</h2>
 ${epicRows.length ? `<div class="table-wrap"><table><thead><tr><th>Epic</th><th>Outcome</th><th>Progress</th><th>Waiting on owner</th></tr></thead><tbody>${epicRows.map(({ e, kids, done, owner }) => `<tr><td><a href="issue-${e.number}.html">#${e.number}</a> ${esc(e.title)}</td><td>${esc(firstSentence(findSection(sectionsOf(e.body), "Outcome")))}</td><td>${progressBar(done, kids.length)} ${done}/${kids.length}</td><td>${owner || ""}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">No epics yet.</p>`}
-${audience === "internal" ? `<h2 id="owner">Waiting on the owner</h2>${stats.ownerItems.length ? `<div class="table-wrap"><table><thead><tr><th>#</th><th>Title</th><th>Why</th><th>Age</th></tr></thead><tbody>${stats.ownerItems.slice(0, 15).map((o) => `<tr><td><a href="${esc(issueHref(o.number) ?? "#")}">#${o.number}</a></td><td>${esc(o.title)}</td><td>${o.labels.filter((l) => ["owner-action", "verify:owner", "needs-decision"].includes(l)).map((l) => badge(l)).join(" ")}</td><td>${fmt(o.ageDays, " d", 0)}</td></tr>`).join("")}</tbody></table></div>${stats.ownerItems.length > 15 ? `<p class="muted">And ${stats.ownerItems.length - 15} more on Status and insights.</p>` : ""}` : `<p class="muted">Nothing.</p>`}` : ""}
+${audience === "internal" ? `<h2 id="owner">Waiting on the owner</h2>${stats.ownerItems.length ? `<div class="table-wrap"><table><thead><tr><th>#</th><th>Title</th><th>Held by</th><th>Why</th><th>Age</th></tr></thead><tbody>${stats.ownerItems.slice(0, 15).map((o) => `<tr><td><a href="${esc(issueHref(o.number) ?? "#")}">#${o.number}</a></td><td>${esc(o.title)}</td><td>${esc(heldBy(o.number))}</td><td>${o.labels.filter((l) => ["owner-action", "verify:owner", "needs-decision"].includes(l)).map((l) => badge(l)).join(" ")}</td><td>${fmt(o.ageDays, " d", 0)}</td></tr>`).join("")}</tbody></table></div>${stats.ownerItems.length > 15 ? `<p class="muted">And ${stats.ownerItems.length - 15} more on Status and insights.</p>` : ""}` : `<p class="muted">Nothing.</p>`}` : ""}
 ${statusReports.length ? `<h2 id="latest">Latest status report</h2><p><a href="status-reports.html">${esc(basename(statusReports[0], ".md"))}</a>: ${esc(firstSentence(read(join(root, statusReports[0])).replace(/<!--[\s\S]*?-->/g, "").replace(/^#.*$/m, "")))}</p>` : ""}
 `);
 
@@ -406,7 +410,7 @@ ${barChart({ label: "Bugs opened and closed per week", groups: weeklyGroups, key
 ${barChart({ label: "Deploys per week, succeeded and failed", groups: deployGroups, keys: [{ key: "ok", name: "Succeeded", cls: "closed" }, { key: "failed", name: "Failed", cls: "failed" }] })}
 <p class="muted">From the <code>${esc(config.deployWorkflow)}</code> workflow's runs over 8 weeks. Lead time needs the commit in this clone.</p>
 ${audience === "internal" ? `<h2 id="queues">Queues</h2><div class="tiles">${tile(stats.queue.builder, "for the builder")}${tile(stats.queue.tester, "for tester agents")}${tile(stats.queue.reviewer, "for the reviewer")}${tile(stats.queue.needsDecision, "need an owner decision")}${tile(stats.queue.ownerAction, "owner actions")}</div>
-<h3 id="owner-queue">Waiting on the owner</h3>${stats.ownerItems.length ? `<div class="table-wrap"><table><thead><tr><th>#</th><th>Title</th><th>Why</th><th>Age</th></tr></thead><tbody>${stats.ownerItems.map((o) => `<tr><td><a href="${esc(issueHref(o.number) ?? "#")}">#${o.number}</a></td><td>${esc(o.title)}</td><td>${o.labels.filter((l) => ["owner-action", "verify:owner", "needs-decision"].includes(l)).map((l) => badge(l)).join(" ")}</td><td>${fmt(o.ageDays, " d", 0)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Nothing.</p>`}` : ""}
+<h3 id="owner-queue">Waiting on the owner</h3>${stats.ownerItems.length ? `<div class="table-wrap"><table><thead><tr><th>#</th><th>Title</th><th>Held by</th><th>Why</th><th>Age</th></tr></thead><tbody>${stats.ownerItems.map((o) => `<tr><td><a href="${esc(issueHref(o.number) ?? "#")}">#${o.number}</a></td><td>${esc(o.title)}</td><td>${esc(heldBy(o.number))}</td><td>${o.labels.filter((l) => ["owner-action", "verify:owner", "needs-decision"].includes(l)).map((l) => badge(l)).join(" ")}</td><td>${fmt(o.ageDays, " d", 0)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Nothing.</p>`}` : ""}
 `);
 
   // ---- requirements
@@ -514,13 +518,15 @@ function lifecycleModel({ root, config, sections, specs, stats, issues, snap, ex
   const needsDecision = issues.filter((i) => i.state === "OPEN" && has(i, "needs-decision")).length;
   const epicsWithoutStories = epics.filter((e) => e.state === "OPEN" && !issues.some((i) => i.parent === e.number)).length;
   const arch = sections.find((s) => s.id === "architecture");
+  const auto = autonomyOf(config.project ?? {});
+  const who = (g) => auto.gates[g] === "owner" ? `A person: ${decidersOf(config.project ?? {}, g).map((x) => "@" + x).join(", ") || "the owner"}` : auto.gates[g] === "reviewer" ? "Reviewer agent" : "The verifier in Verified by:";
   const gates = [
-    ["G1", "Requirements", "Owner", needsDecision ? "pending" : epics.length ? "met" : "not started", `${epics.length} epics, ${stories.length} stories; ${needsDecision} item(s) waiting for an owner decision`],
-    ["G2", "Design", "Owner", arch?.present.length && adrs.length ? "met" : arch?.present.length || adrs.length ? "partial" : "not started", `${arch?.present.length ?? 0} architecture document(s), ${adrs.length} decision record(s)`],
-    ["G3", "Plan", "Owner", epics.length && !epicsWithoutStories ? "met" : epics.length ? "partial" : "not started", `${epicsWithoutStories} open epic(s) without stories`],
-    ["G4", "Change review", "Reviewer agent (owner for risky areas)", "ongoing", `${issues.filter((i) => has(i, "agent:reviewer") && i.state === "CLOSED").length} reviewed and closed, ${issues.filter((i) => has(i, "agent:reviewer") && i.state === "OPEN").length} open`],
-    ["G5", "Verification", "Named verifier", "ongoing", `${done.length} verified and done, ${stats.queue.needsVerification} awaiting verification`],
-    ["G6", "Release", "Owner only", (snap.releases ?? []).length ? "met" : "not started", (snap.releases ?? []).length ? `latest ${String(snap.releases[0].publishedAt ?? "").slice(0, 10)} (${snap.releases[0].name || snap.releases[0].tagName})` : "no release recorded"],
+    ["G1", "Requirements", who("G1"), needsDecision ? "pending" : epics.length ? "met" : "not started", `${epics.length} epics, ${stories.length} stories; ${needsDecision} item(s) waiting for an owner decision`],
+    ["G2", "Design", who("G2"), arch?.present.length && adrs.length ? "met" : arch?.present.length || adrs.length ? "partial" : "not started", `${arch?.present.length ?? 0} architecture document(s), ${adrs.length} decision record(s)`],
+    ["G3", "Plan", who("G3"), epics.length && !epicsWithoutStories ? "met" : epics.length ? "partial" : "not started", `${epicsWithoutStories} open epic(s) without stories`],
+    ["G4", "Change review", who("G4"), "ongoing", `${issues.filter((i) => has(i, "agent:reviewer") && i.state === "CLOSED").length} reviewed and closed, ${issues.filter((i) => has(i, "agent:reviewer") && i.state === "OPEN").length} open`],
+    ["G5", "Verification", who("G5"), "ongoing", `${done.length} verified and done, ${stats.queue.needsVerification} awaiting verification`],
+    ["G6", "Release", who("G6"), (snap.releases ?? []).length ? "met" : "not started", (snap.releases ?? []).length ? `latest ${String(snap.releases[0].publishedAt ?? "").slice(0, 10)} (${snap.releases[0].name || snap.releases[0].tagName})` : "no release recorded"],
   ];
   const cell = (a) => `<li class="${a.ok ? "ok" : "gap"}"><span class="mark" aria-label="${a.ok ? "present" : "missing"}">${a.ok ? "✓" : "○"}</span> ${esc(a.name.endsWith(".md") ? a.name : a.name)}${a.detail ? ` <span class="muted">${esc(a.detail)}</span>` : ""}</li>`;
   const summaryHtml = `<div class="phases">${PHASES.map((p) => { const list = phases[p]; const n = list.filter((a) => a.ok).length; return `<div class="phase"><h3>${p}</h3>${progressBar(n, list.length, `${p}: ${n} of ${list.length} artifacts present`)}<p class="muted">${n} of ${list.length} artifacts</p></div>`; }).join("")}</div>`;
@@ -529,6 +535,7 @@ function lifecycleModel({ root, config, sections, specs, stats, issues, snap, ex
 ${summaryHtml}
 ${PHASES.map((p) => `<h2 id="${p.toLowerCase()}">${p}</h2><ul class="artifacts">${phases[p].map(cell).join("")}</ul>`).join("\n")}
 <h2 id="gates">Gates</h2>
+<p>Autonomy level: <strong>${esc(auto.level)}</strong> (<code>autonomy</code> in <code>.delivery/config.json</code>). It decides who decides each gate; see <code>docs/autonomy.md</code>.</p>
 <div class="table-wrap"><table><thead><tr><th>Gate</th><th>Decision</th><th>Decided by</th><th>State</th><th>Evidence</th></tr></thead><tbody>${gates.map((g) => `<tr><td>${g[0]}</td><td>${g[1]}</td><td>${esc(g[2])}</td><td>${badge(g[3], `gate-${slugify(g[3])}`)}</td><td>${esc(g[4])}</td></tr>`).join("")}</tbody></table></div>
 ${aidlcRecords.length ? `<h2 id="aidlc">AI-DLC workflow records</h2>${aidlcRecords.map((r) => `<h3>${esc(r.intent)} <span class="muted">(${esc(r.space)})</span></h3><ul>${r.docs.map((d) => `<li><a href="${docPages.get(d).page}">${esc(d.split(`/${r.intent}/`)[1] ?? d)}</a></li>`).join("")}</ul>`).join("")}` : `<p class="muted">No AI-DLC workflow records (<code>${esc(config.aidlcDir)}/</code>) in this repository: the phases above are tracked through the kit's own artifacts.</p>`}`;
   return { summaryHtml, pageHtml };

@@ -82,12 +82,16 @@ export function decide({ projectDir, agent, toolName, toolInput }) {
   const globalFile = join(projectDir, ".delivery", "core", "policy.json");
   const never = existsSync(globalFile) ? loadJson(globalFile).neverRun ?? [] : [];
   const cfgFile = join(projectDir, ".delivery", "config.json");
-  const specsDir = (existsSync(cfgFile) ? loadJson(cfgFile).specsDir : undefined) ?? "specs";
+  const cfg = existsSync(cfgFile) ? loadJson(cfgFile) : {};
+  const specsDir = cfg.specsDir ?? "specs";
+  // assisted: what the role allows is still confirmed by a person, call by call
+  // Kept in this file (not imported from lib/autonomy.mjs) so the guard has no dependency that could fail to load.
+  const confirm = (r) => (r.decision === "allow" && cfg.autonomy === "assisted" ? { decision: "ask", reason: "assisted autonomy: a person confirms every change" } : r);
   const fill = (list) => (list ?? []).map((g) => g.replace(/\{specsDir\}/g, specsDir.replace(/\/+$/, "")));
-  if (toolName === "Bash") return decideShell(policy.access?.shell ?? { mode: "allowlist", allow: [], deny: [] }, never, toolInput?.command);
+  if (toolName === "Bash") return confirm(decideShell(policy.access?.shell ?? { mode: "allowlist", allow: [], deny: [] }, never, toolInput?.command));
   if (WRITE_TOOLS.has(toolName)) {
     const w = policy.access?.write ?? { mode: "allowlist", allow: [], deny: ["**"], ask: [] };
-    return decideWrite({ ...w, allow: fill(w.allow), deny: fill(w.deny), ask: fill(w.ask) }, projectDir, toolInput?.file_path ?? toolInput?.notebook_path);
+    return confirm(decideWrite({ ...w, allow: fill(w.allow), deny: fill(w.deny), ask: fill(w.ask) }, projectDir, toolInput?.file_path ?? toolInput?.notebook_path));
   }
   return { decision: "allow" };
 }

@@ -22,6 +22,8 @@ flowchart LR
   Prod -.->|tester, metrics, incidents| R
 ```
 
+How much people decide at each gate is one setting (`docs/autonomy.md`); how several people share the work with agents is in `docs/team.md`.
+
 ## Who is who
 | Role | One line | Can it sign off its own work? |
 |---|---|---|

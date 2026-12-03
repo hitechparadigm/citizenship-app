@@ -10,6 +10,15 @@ hand-offs between builder, testers and the owner. Details: `docs/delivery.md`.
 - Commits say `Refs #<n>`. **Never** `Fixes #n` or `Closes #n`: they close the issue on push and skip verification.
 - The repository is the source of truth. If the board and the repository disagree, fix the board.
 
+## Security review
+- An item that touches authentication, authorization, secrets, IAM or cloud permissions, payments, personal data, or the agents' own limits (`.delivery/core/`) gets `needs-security-review`. It is not Done until the security reviewer approves it, in addition to its verifier.
+- Findings from the security reviewer are bugs labelled `found-by:security-agent`; critical and high findings block a release unless the owner accepts the risk in writing (an ADR or the threat model's accepted-risks table).
+
+## Keep the ticket true
+- **When the work changes what an item promises** (a feature added or dropped, scope moved, a Done-when or acceptance criterion changed), edit the item's body in the same session: change the criteria, and add a line under Notes, `Scope change (<date>): <what and why>`. Say it in your comment too. The body is the contract the verifier checks; a comment alone is not.
+- **The board matches the work**: Status, holder and labels are updated when the work moves, not afterwards. A finished item is closed by its verifier and set to Done; its agent label is removed.
+- **Post a project status update** at the end of a working session (skill `status-update`).
+
 ## Who works on it, and who signs it off
 GitHub assignees must be real accounts, so agents are marked with labels:
 - `agent:builder`: the builder implements it. `agent:tester`: a tester agent verifies it (the `persona:*` label says which persona).

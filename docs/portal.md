@@ -74,7 +74,7 @@ The site is a folder of static files, so any static host works. Keep it private 
 - **Locally:** open the file, or `npx serve .delivery/portal/site`.
 - **GitHub Pages:** for a private repository it needs a paid plan, and a Pages site is public unless the repository is in an Enterprise Cloud organisation that limits it to members. Do not publish the internal audience to a public site.
 - **A private bucket behind sign-in** (for example S3 with CloudFront and an identity check) for the internal site.
-- **CI artifact:** build in a workflow and upload `.delivery/portal/site` as an artifact; only people with repository access can download it.
+- **CI artifact:** copy `docs/_templates/delivery-portal.workflow.yml` to `.github/workflows/`. It builds both audiences on every push to `main`, on weekday mornings and on demand, and keeps them as an artifact for 14 days; only people with repository access can download it. Add a `PORTAL_TOKEN` secret that can read the project for the board's own status values.
 
 ## Limits
 - Numbers are as good as the tracker: an item closed without moving on the board, or a commit without `Refs #n`, is counted as what the tracker says.
