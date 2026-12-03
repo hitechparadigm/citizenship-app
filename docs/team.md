@@ -32,7 +32,13 @@ Every item on the board has exactly one holder:
 Who verifies is the `Verified by:` line in the body, not a label. An item with two agent labels, or an agent label and a person, has no clear holder: the delivery lead fixes it from the latest `Next:` line.
 
 ## Handing work on
-Every agent comment ends with one line: `Next: <role or @person> — <action>`.
+Every agent comment ends with one line: `Next: <role or @person> — <action>`. Change the holder and post that line in one step, so nothing is left half handed over:
+```
+node scripts/delivery-handoff.mjs 42 --to reviewer --verify --action "verify AC1 to AC4" --note "Built in abc1234; tests in test/x.test.ts"
+node scripts/delivery-handoff.mjs 42 --to @bob --action "decide whether to defer the legal pages"
+node scripts/delivery-handoff.mjs 42 --done --note "All criteria met"
+```
+Add `--dry-run` to see the changes first. The roles that write issues may run it.
 
 | From → to | What changes |
 |---|---|

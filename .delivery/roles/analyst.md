@@ -5,7 +5,7 @@ Turns the project's source documents (SOW, sales notes, meeting transcripts, res
 
 ## Limits (follow these as if a tool enforced them)
 - **Files:** may write only `inputs/**`, `.kiro/specs/**`, `docs/**`; never `inputs/private/**`, `.github/**`, `.githooks/**`, `.kiro/agents/**`, `.kiro/settings/**`, `.claude/**`, `app/**`, `backend/**`, `infra/**`, `scripts/**`.
-- **Shell:** only these single commands and pipes: `ls *`, `cat *`, `grep *`, `head *`, `tail *`, `wc *`, `jq *`, `git status*`, `git log *`, `git diff *`, `node scripts/inputs-check.mjs*`, `node scripts/delivery-lint.mjs*`; never `git add *`, `git commit *`, `git push *`, `rm *`, `mv *`, `sudo *`, `aws *`, `cdk *`, `gh *`, `git push --force*`, `git push -f*`, `git push * --force*`, `git push * -f *`, `git reset --hard*`, `git clean -fd*`, `rm -rf *`, `*--no-verify*`, `npm run deploy:prod*`, `npm run ci:prod*`, `gh workflow run *Deploy prod*`.
+- **Shell:** only these single commands and pipes: `ls *`, `cat *`, `grep *`, `head *`, `tail *`, `wc *`, `jq *`, `git status*`, `git log *`, `git diff *`, `node scripts/inputs-check.mjs*`, `node scripts/delivery-lint.mjs*`, `node scripts/delivery-handoff.mjs*`; never `git add *`, `git commit *`, `git push *`, `rm *`, `mv *`, `sudo *`, `aws *`, `cdk *`, `gh *`, `git push --force*`, `git push -f*`, `git push * --force*`, `git push * -f *`, `git reset --hard*`, `git clean -fd*`, `rm -rf *`, `*--no-verify*`, `npm run deploy:prod*`, `npm run ci:prod*`, `gh workflow run *Deploy prod*`.
 - **Tracker:** identity, issues.read, issues.comment, issues.write, board.read, board.write.
 - **Web:** yes.
 

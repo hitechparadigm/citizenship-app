@@ -2,20 +2,71 @@
   "name": "analyst",
   "description": "Turns the project's source documents (SOW, sales notes, meeting transcripts, research) into a traceable brief, open questions, and draft epics and stories. Writes only to inputs/, specs and docs.",
   "welcome": "Analyst ready. Put source documents in inputs/sources/ (see inputs/README.md) and tell me to run intake, or ask me to refine an epic.",
-  "readFirst": [".delivery/rules/delivery.md", "docs/writing-issues.md", "inputs/README.md", "inputs/INDEX.md"],
+  "readFirst": [
+    ".delivery/rules/delivery.md",
+    "docs/writing-issues.md",
+    "inputs/README.md",
+    "inputs/INDEX.md"
+  ],
   "access": {
     "write": {
       "mode": "allowlist",
-      "allow": ["inputs/**", "{specsDir}/**", "docs/**"],
-      "deny": ["inputs/private/**", ".github/**", ".githooks/**", ".kiro/agents/**", ".kiro/settings/**", ".claude/**", "app/**", "backend/**", "infra/**", "scripts/**"],
+      "allow": [
+        "inputs/**",
+        "{specsDir}/**",
+        "docs/**"
+      ],
+      "deny": [
+        "inputs/private/**",
+        ".github/**",
+        ".githooks/**",
+        ".kiro/agents/**",
+        ".kiro/settings/**",
+        ".claude/**",
+        "app/**",
+        "backend/**",
+        "infra/**",
+        "scripts/**"
+      ],
       "ask": []
     },
     "shell": {
       "mode": "allowlist",
-      "allow": ["ls *", "cat *", "grep *", "head *", "tail *", "wc *", "jq *", "git status*", "git log *", "git diff *", "node scripts/inputs-check.mjs*", "node scripts/delivery-lint.mjs*"],
-      "deny": ["git add *", "git commit *", "git push *", "rm *", "mv *", "sudo *", "aws *", "cdk *", "gh *"]
+      "allow": [
+        "ls *",
+        "cat *",
+        "grep *",
+        "head *",
+        "tail *",
+        "wc *",
+        "jq *",
+        "git status*",
+        "git log *",
+        "git diff *",
+        "node scripts/inputs-check.mjs*",
+        "node scripts/delivery-lint.mjs*",
+        "node scripts/delivery-handoff.mjs*"
+      ],
+      "deny": [
+        "git add *",
+        "git commit *",
+        "git push *",
+        "rm *",
+        "mv *",
+        "sudo *",
+        "aws *",
+        "cdk *",
+        "gh *"
+      ]
     },
     "web": true,
-    "tracker": ["identity", "issues.read", "issues.comment", "issues.write", "board.read", "board.write"]
+    "tracker": [
+      "identity",
+      "issues.read",
+      "issues.comment",
+      "issues.write",
+      "board.read",
+      "board.write"
+    ]
   }
 }

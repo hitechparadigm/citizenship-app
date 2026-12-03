@@ -81,6 +81,15 @@ Owner steps (accounts, keys, consoles) are tasks with the `owner-action` label a
 ## Bugs
 Persona, build, exact steps, expected (cite the criterion), actual, evidence, acceptance criteria for "fixed", `Verified by`. One defect per issue. A known defect found by reading code is a bug too.
 
+## Security findings
+A bug the security reviewer files (`found-by:security-agent`) has its own shape, checked by the linter:
+```
+## Finding          what is wrong, with Severity (critical, high, medium, low) and Priority; whether it blocks the release
+## Evidence         the scanner and rule, file and line, or the code path; why no recorded decision covers it
+## Guidance broken  the AWS Well-Architected area, Agentic AI Lens practice, OWASP or CIS id
+## Suggested fix    the change, or the decision the owner could record instead
+## Verification     Verified by: automated (the scanner no longer reports it) ...  How: ...
+```
 ## Before and after
 | Weak | Strong |
 |---|---|

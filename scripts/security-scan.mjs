@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Runs the security scanners that are installed, and reports what each found and which were missing. Writes nothing in the project:
-// scanner output goes to a temporary folder (or --out DIR, which must be outside the repository or git-ignored).
+// Runs the security scanners that are installed, and reports what each found and which were missing. It writes its reports to a
+// temporary folder (or --out DIR, outside the repository): every scanner except npm audit runs from that folder and is pointed at the
+// project; npm audit runs in each package folder in read-only mode (no fix). Scanners may keep caches in your home folder.
 //
 //   node scripts/security-scan.mjs [--json] [--out DIR] [--only gitleaks,npm-audit] [--root DIR]
 //
@@ -55,13 +56,15 @@ export function parseAsh(json) {
 
 /** Runs one scanner. Returns { scanner, ran, reason?, findings }. `run(cmd, args, opts)` is spawnSync-like; tests pass a fake. */
 export function runScanner(name, { root, out, run = spawnSync, exists = have }) {
-  const sh = (cmd, args) => run(cmd, args, { cwd: root, encoding: "utf8", timeout: 15 * 60_000, maxBuffer: 256 * 1024 * 1024 });
+  // Every scanner runs from the temporary output folder and is pointed at the project, so a scanner that writes into its working
+  // directory (reports, caches) writes there, never in the project. npm audit must run in the package folder; it runs read-only.
+  const sh = (cmd, args) => run(cmd, args, { cwd: out, encoding: "utf8", timeout: 15 * 60_000, maxBuffer: 256 * 1024 * 1024 });
   const missing = (cmd) => ({ scanner: name, ran: false, reason: `${cmd} is not installed`, findings: [] });
   try {
     if (name === "gitleaks") {
       if (!exists("gitleaks")) return missing("gitleaks");
       const rep = join(out, "gitleaks.json");
-      const r = sh("gitleaks", ["git", "--no-banner", "--redact", "--report-format", "json", "--report-path", rep, "."]);
+      const r = sh("gitleaks", ["git", "--no-banner", "--redact", "--report-format", "json", "--report-path", rep, root]);
       if (r.status !== 0 && r.status !== 1) return { scanner: name, ran: false, reason: `gitleaks exited ${r.status}`, findings: [] };
       return { scanner: name, ran: true, findings: existsSync(rep) ? parseGitleaks(readFileSync(rep, "utf8")) : [] };
     }
@@ -69,17 +72,17 @@ export function runScanner(name, { root, out, run = spawnSync, exists = have }) 
       if (!exists("npm")) return missing("npm");
       const locks = findFiles(root, "package-lock.json");
       if (!locks.length) return { scanner: name, ran: false, reason: "no package-lock.json", findings: [] };
-      const findings = locks.flatMap((l) => { const dir = join(l, ".."); const r = run("npm", ["audit", "--json", "--omit=dev"], { cwd: dir, encoding: "utf8", timeout: 5 * 60_000, maxBuffer: 64 * 1024 * 1024 }); return parseNpmAudit(r.stdout || "{}", relative(root, l)); });
+      const findings = locks.flatMap((l) => { const dir = join(l, ".."); const r = run("npm", ["audit", "--json", "--omit=dev", "--no-fund", "--ignore-scripts"], { cwd: dir, encoding: "utf8", timeout: 5 * 60_000, maxBuffer: 64 * 1024 * 1024 }); return parseNpmAudit(r.stdout || "{}", relative(root, l)); });
       return { scanner: name, ran: true, findings };
     }
     if (name === "checkov") {
       if (!exists("checkov")) return missing("checkov");
-      const r = sh("checkov", ["-d", ".", "-o", "json", "--quiet", "--compact"]);
+      const r = sh("checkov", ["-d", root, "-o", "json", "--quiet", "--compact"]);
       return { scanner: name, ran: true, findings: parseCheckov(r.stdout || "[]") };
     }
     if (name === "semgrep") {
       if (!exists("semgrep")) return missing("semgrep");
-      const r = sh("semgrep", ["scan", "--config", "p/owasp-top-ten", "--json", "--quiet", "--metrics", "off"]);
+      const r = sh("semgrep", ["scan", "--config", "p/owasp-top-ten", "--json", "--quiet", "--metrics", "off", root]);
       return { scanner: name, ran: true, findings: parseSemgrep(r.stdout || "{}") };
     }
     if (name === "ash") {

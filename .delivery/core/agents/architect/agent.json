@@ -42,7 +42,8 @@
         "git log *",
         "git show *",
         "git diff *",
-        "node scripts/delivery-portal.mjs*"
+        "node scripts/delivery-portal.mjs*",
+        "node scripts/delivery-handoff.mjs*"
       ],
       "deny": [
         "git add *",

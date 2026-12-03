@@ -22,8 +22,8 @@ const labelsOf = (i) => (i.labels ?? []).map((l) => (typeof l === "string" ? l :
 /**
  * Pure: issues in, an ordered plan out. Each issue: { number, title, state, labels, assignees, comments: [{ body, author }], boardStatus,
  * createdAt }. `roles` is the list of roles the project defines. Returns { plan: [{ number, role, reason, next }], skipped: [{ number, why }] }.
- * Order: items waiting for verification, then by priority (P0 first), then oldest. A holder-less item is taken only if the board says
- * Ready, by `defaultRole`.
+ * Order: items waiting for verification, then items an agent holds, then Ready items nobody holds (by `defaultRole`); within each,
+ * P0 first, then oldest.
  */
 export function pickNext(issues, { roles, defaultRole = "builder" } = {}) {
   const plan = [], skipped = [];
@@ -44,7 +44,8 @@ export function pickNext(issues, { roles, defaultRole = "builder" } = {}) {
     if (next && next.who !== "none" && next.who !== role) { skipped.push({ number: i.number, why: `holder is ${role} but the latest Next: line names ${next.who}: fix the label` }); continue; }
     if (next && next.who === "none") { skipped.push({ number: i.number, why: "the latest Next: line says it is done; it is still open" }); continue; }
     const verifying = labels.includes("needs-verification");
-    plan.push({ number: i.number, title: i.title, role, next, reason: verifying ? "waiting for verification" : h.kind === "agent" ? `held by ${role}` : "Ready, nobody holds it", sort: [verifying ? 0 : 1, Math.min(...labels.map((l) => PRIORITY[l] ?? 3), 3), Date.parse(i.createdAt ?? 0) || 0] });
+    const tier = verifying ? 0 : h.kind === "agent" ? 1 : 2; // verification, then work an agent holds, then Ready work nobody holds
+    plan.push({ number: i.number, title: i.title, role, next, reason: verifying ? "waiting for verification" : h.kind === "agent" ? `held by ${role}` : "Ready, nobody holds it", sort: [tier, Math.min(...labels.map((l) => PRIORITY[l] ?? 3), 3), Date.parse(i.createdAt ?? 0) || 0] });
   }
   plan.sort((a, b) => a.sort[0] - b.sort[0] || a.sort[1] - b.sort[1] || a.sort[2] - b.sort[2]);
   return { plan: plan.map(({ sort, ...p }) => p), skipped };
@@ -103,7 +104,20 @@ function fetchIssues(repo, projectNumber) {
 const fetchIssue = (repo, n) => { const [owner, name] = repo.split("/"); return norm(gql(QUERY(true), { owner, name, n }).repository.issue); };
 
 // ---------------------------------------------------------------- command line
-export function main(argv = process.argv.slice(2)) {
+/** Runs the planned sessions: at most `max`, stopping after two failures in a row. `runSession(item)` returns true when it succeeded. */
+export function runPlan(plan, { max, runSession, log = console.log }) {
+  let failedInARow = 0, failed = 0, ran = 0;
+  for (const item of plan.slice(0, max)) {
+    ran++;
+    if (runSession(item)) { failedInARow = 0; continue; }
+    failed++; failedInARow++;
+    if (failedInARow >= 2) { log("delivery-run: two sessions in a row failed; stopping. Read the logs, then hand the items to a person if needed."); break; }
+  }
+  return { ran, failed };
+}
+
+const DEFAULT_DEPS = { fetchIssues, fetchIssue, spawn: spawnSync };
+export function main(argv = process.argv.slice(2), deps = DEFAULT_DEPS) {
   const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : d; };
   const root = opt("--root", process.cwd());
   const dry = argv.includes("--dry-run");
@@ -118,7 +132,7 @@ export function main(argv = process.argv.slice(2)) {
   const minutes = Number(opt("--timeout", config.runner?.timeoutMinutes ?? 30));
   const only = opt("--only", null);
   let issues;
-  try { issues = fetchIssues(config.repo, config.projectNumber); } catch (e) { console.error(`delivery-run: could not read the tracker (${String(e.message).split("\n")[0]})`); return 2; }
+  try { issues = deps.fetchIssues(config.repo, config.projectNumber); } catch (e) { console.error(`delivery-run: could not read the tracker (${String(e.message).split("\n")[0]})`); return 2; }
   if (only) issues = issues.filter((i) => String(i.number) === String(only));
   const { plan, skipped } = pickNext(issues, { roles, defaultRole: config.runner?.defaultRole ?? "builder" });
   console.log(`delivery-run: autonomy ${level}, tool ${tool}, ${plan.length} item(s) to work, up to ${max} this run`);
@@ -127,22 +141,20 @@ export function main(argv = process.argv.slice(2)) {
   if (dry || !plan.length) return 0;
   const runs = join(root, ".delivery", "runs");
   mkdirSync(runs, { recursive: true });
-  let failedInARow = 0, failed = 0;
-  for (const item of plan.slice(0, max)) {
-    const before = fetchIssue(config.repo, item.number);
+  const runSession = (item) => {
+    const before = deps.fetchIssue(config.repo, item.number);
     const [cmd, args] = sessionCommand(tool, item.role, sessionPrompt({ repo: config.repo, item }));
     const started = new Date().toISOString();
     console.log(`delivery-run: #${item.number} → ${item.role} …`);
-    const r = spawnSync(cmd, args, { cwd: root, encoding: "utf8", timeout: minutes * 60_000, maxBuffer: 64 * 1024 * 1024, env: process.env });
+    const r = deps.spawn(cmd, args, { cwd: root, encoding: "utf8", timeout: minutes * 60_000, maxBuffer: 64 * 1024 * 1024, env: process.env });
     const log = join(runs, `${started.replace(/[:.]/g, "-")}-${item.number}-${item.role}.log`);
     writeFileSync(log, `# ${started} #${item.number} ${item.role} (${tool})\n# exit ${r.status}${r.error ? ` (${r.error.message})` : ""}\n\n${r.stdout ?? ""}\n${r.stderr ?? ""}`);
-    let after = null; try { after = fetchIssue(config.repo, item.number); } catch { /* reported below */ }
+    let after = null; try { after = deps.fetchIssue(config.repo, item.number); } catch { /* reported below */ }
     const ok = r.status === 0 && sessionSucceeded(before, after);
     console.log(`delivery-run: #${item.number} ${ok ? "done" : "FAILED"}: ${ok ? latestNext(after.comments)?.action ?? "closed" : "no comment with a Next: line"} (log ${log})`);
-    if (ok) { failedInARow = 0; continue; }
-    failed++; failedInARow++;
-    if (failedInARow >= 2) { console.log("delivery-run: two sessions in a row failed; stopping. Read the logs, then hand the items to a person if needed."); break; }
-  }
+    return ok;
+  };
+  const { failed } = runPlan(plan, { max, runSession });
   return failed ? 1 : 0;
 }
 if (isMain) process.exitCode = main();

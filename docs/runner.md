@@ -9,8 +9,10 @@ node scripts/delivery-run.mjs --max 1 --only 42 --tool claude --timeout 20
 
 ## What it picks
 1. Items waiting for verification (`needs-verification`), so finished work is checked before new work starts.
-2. Then items an agent holds (one `agent:<role>` label), P0 before P1 before P2, oldest first.
+2. Then items an agent holds (one `agent:<role>` label).
 3. Then items nobody holds whose board Status is **Ready**, for the builder (`runner.defaultRole` changes it).
+
+Within each group: P0 before P1 before P2, then oldest first. A Ready P0 nobody holds therefore waits behind a P2 an agent is already working on: finish what is started first.
 
 It runs the role named by the item's label. The latest `Next:` line must agree: if it names another role, a person (`Next: @alice — …`) or `none`, the item is skipped and the reason printed.
 

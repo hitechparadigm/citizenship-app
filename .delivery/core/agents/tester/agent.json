@@ -30,6 +30,7 @@
         "tail *",
         "wc *",
         "jq *",
+        "node scripts/delivery-handoff.mjs*",
         "node scripts/browser-check.mjs*"
       ],
       "deny": [

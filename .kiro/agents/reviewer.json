@@ -107,6 +107,7 @@
           "node scripts/delivery-lint.mjs*",
           "node scripts/inputs-check.mjs*",
           "sh scripts/secret-scan.sh*",
+          "node scripts/delivery-handoff.mjs*",
           "node scripts/browser-check.mjs*"
         ],
         "effect": "deny"

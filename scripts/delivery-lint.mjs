@@ -14,6 +14,7 @@ const SECTIONS = {
   story: ["Story", "Outcome", "Acceptance criteria", "Verification", "Out of scope"],
   task: ["Purpose", "Done when", "Verification"],
   bug: ["Persona", "Build", "Steps to reproduce", "Expected", "Actual", "Acceptance criteria", "Verification"],
+  finding: ["Finding", "Evidence", "Guidance broken", "Suggested fix", "Verification"],
 };
 const VAGUE = /\b(user[- ]friendly|intuitive|properly|appropriately|works? well|fast|quickly|easily|robust|seamless|etc\.?)\b/i;
 const TASK_VERBS = /^(implement|add|create|build|write|refactor|update|fix|set up|setup|make|improve|enable|support)\b/i;
@@ -42,15 +43,19 @@ export function lintIssue(issue, { includeClosed = false } = {}) {
 
   const type = labels.includes("type:epic") ? "epic" : labels.includes("type:story") ? "story" : labels.includes("type:task") ? "task" : labels.includes("bug") ? "bug" : null;
   if (!type) { err(`no type label (one of ${TYPES.join(", ")})`); return out; }
+  // A security finding (a bug the security reviewer filed) has its own shape: what, evidence, the guidance it breaks, the fix.
+  const kind = type === "bug" && labels.includes("found-by:security-agent") ? "finding" : type;
 
   const agentLabels = labels.filter((l) => l.startsWith("agent:"));
+  const assigned = (issue.assignees ?? []).map((x) => (typeof x === "string" ? x : x.login)).filter(Boolean);
+  if (agentLabels.length && assigned.length) warn(`assigned to ${assigned.map((x) => "@" + x).join(", ")} and labelled ${agentLabels.join(", ")}: one holder at a time; a person holds it, so remove the agent label (or unassign and give it to the role)`);
   if (agentLabels.length > 1) warn(`${agentLabels.join(" and ")}: an item has one holder at a time; keep the label of the role whose turn it is (who verifies is the Verified by: line)`);
   if (/^\s*(epic|story|task|bug)\s*[:\-]/i.test(title)) err("title has a type prefix (the label says the type)");
   if (title.length > 100) err("title is longer than 100 characters");
   if ((type === "story" || type === "epic") && TASK_VERBS.test(title)) warn(`${type} title starts with a task verb; state the outcome ("Learner can ...")`);
 
   const secs = sections(issue.body);
-  for (const name of SECTIONS[type]) if (blank(find(secs, name))) err(`missing or empty section "${name}"`);
+  for (const name of SECTIONS[kind]) if (blank(find(secs, name))) err(`missing or empty section "${name}"`);
 
   if (type === "story") {
     const s = find(secs, "Story");
@@ -61,10 +66,10 @@ export function lintIssue(issue, { includeClosed = false } = {}) {
     if (m.length < 2) err("Success measures needs at least 2 checklist items");
     if (m.length > 8) err("Success measures has more than 8 items: split the epic");
   }
-  if (type === "story" || type === "bug") {
+  if (type === "story" || kind === "bug") {
     const ac = checklist(find(secs, "Acceptance criteria"));
     if (!blank(find(secs, "Acceptance criteria"))) {
-      const min = type === "bug" ? 1 : 2;
+      const min = kind === "bug" ? 1 : 2;
       if (ac.length < min) err(`Acceptance criteria needs at least ${min} checklist item${min > 1 ? "s" : ""}`);
       if (ac.length > 8) err("Acceptance criteria has at most 8 items: split the story");
       ac.forEach((line, n) => {
