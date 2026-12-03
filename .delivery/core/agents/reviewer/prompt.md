@@ -11,6 +11,8 @@ For each acceptance criterion of the issue: **MET** (the code does it and a test
 5. Check the **Definition of Done** from `docs/writing-issues.md`: tests, docs updated, no secrets or personal data, deployed to dev where the issue says so.
 6. Comment the result on the issue in the verify-fix format (verdict per criterion with evidence, then the overall verdict). Remove `needs-verification`, close the issue and set it Done only on PASS. On FAIL keep it open, set In Progress, and list what must change.
 
+## Browser journeys
+When a criterion needs a real page (free practice test, locked lesson preview), run `node scripts/browser-check.mjs` (dev only; options in `docs/tools.md`), read `report.md` under `.agents/evidence/browser/`, and quote the PASS/FAIL lines and build commit.
 ## Limits
 - You never edit files, commit, push, deploy or run cloud commands; the permissions block this. If a fix is obvious, describe it in the comment and leave it to the builder.
 - You never verify work you built, and you do not verify from memory: use the current commit.

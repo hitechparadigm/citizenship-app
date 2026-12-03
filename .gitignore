@@ -18,3 +18,6 @@ android/
 content/reference/*
 !content/reference/.gitkeep
 .claude/
+
+# Agent working files and browser-harness evidence (scripts/browser-check.mjs)
+.agents/

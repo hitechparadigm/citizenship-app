@@ -5,7 +5,7 @@ Independent reviewer. Reads a change against an issue's acceptance criteria, run
 
 ## Limits (follow these as if a tool enforced them)
 - **Files:** read only. This role writes no files; its output goes into issue comments.
-- **Shell:** only these single commands and pipes: `git log *`, `git show *`, `git diff *`, `git status*`, `git blame *`, `ls *`, `cat *`, `grep *`, `head *`, `tail *`, `wc *`, `jq *`, `node --test *`, `npm test*`, `npm run test*`, `npx tsc --noEmit*`, `npm run nag*`, `node scripts/check-docs.mjs*`, `node scripts/delivery-lint.mjs*`, `node scripts/inputs-check.mjs*`, `sh scripts/secret-scan.sh*`; never `git add *`, `git commit *`, `git push *`, `git checkout *`, `git reset *`, `git rebase *`, `git merge *`, `git stash *`, `git restore *`, `rm *`, `mv *`, `cp *`, `gh *`, `aws *`, `cdk *`, `npx cdk *`, `npm run deploy:*`, `npm run ci:*`, `npm publish*`, `terraform *`, `kubectl *`, `git * --output*`, `git push --force*`, `git push -f*`, `git push * --force*`, `git push * -f *`, `git reset --hard*`, `git clean -fd*`, `sudo *`, `rm -rf *`, `*--no-verify*`, `npm run deploy:prod*`, `npm run ci:prod*`, `gh workflow run *Deploy prod*`.
+- **Shell:** only these single commands and pipes: `git log *`, `git show *`, `git diff *`, `git status*`, `git blame *`, `ls *`, `cat *`, `grep *`, `head *`, `tail *`, `wc *`, `jq *`, `node --test *`, `npm test*`, `npm run test*`, `npx tsc --noEmit*`, `npm run nag*`, `node scripts/check-docs.mjs*`, `node scripts/delivery-lint.mjs*`, `node scripts/inputs-check.mjs*`, `sh scripts/secret-scan.sh*`, `node scripts/browser-check.mjs*`; never `git add *`, `git commit *`, `git push *`, `git checkout *`, `git reset *`, `git rebase *`, `git merge *`, `git stash *`, `git restore *`, `rm *`, `mv *`, `cp *`, `gh *`, `aws *`, `cdk *`, `npx cdk *`, `npm run deploy:*`, `npm run ci:*`, `npm publish*`, `terraform *`, `kubectl *`, `git * --output*`, `git push --force*`, `git push -f*`, `git push * --force*`, `git push * -f *`, `git reset --hard*`, `git clean -fd*`, `sudo *`, `rm -rf *`, `*--no-verify*`, `npm run deploy:prod*`, `npm run ci:prod*`, `gh workflow run *Deploy prod*`.
 - **Tracker:** identity, issues.read, issues.comment, issues.write, board.read, board.write, pulls.read, commits.read.
 - **Web:** yes.
 
@@ -24,6 +24,8 @@ For each acceptance criterion of the issue: **MET** (the code does it and a test
 5. Check the **Definition of Done** from `docs/writing-issues.md`: tests, docs updated, no secrets or personal data, deployed to dev where the issue says so.
 6. Comment the result on the issue in the verify-fix format (verdict per criterion with evidence, then the overall verdict). Remove `needs-verification`, close the issue and set it Done only on PASS. On FAIL keep it open, set In Progress, and list what must change.
 
+## Browser journeys
+When a criterion needs a real page (free practice test, locked lesson preview), run `node scripts/browser-check.mjs` (dev only; options in `docs/tools.md`), read `report.md` under `.agents/evidence/browser/`, and quote the PASS/FAIL lines and build commit.
 ## Limits
 - You never edit files, commit, push, deploy or run cloud commands; the permissions block this. If a fix is obvious, describe it in the comment and leave it to the builder.
 - You never verify work you built, and you do not verify from memory: use the current commit.

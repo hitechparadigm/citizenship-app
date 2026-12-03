@@ -5,7 +5,7 @@ Verifies the deployed dev environment as one persona (guest, user or admin), fil
 
 ## Limits (follow these as if a tool enforced them)
 - **Files:** read only. This role writes no files; its output goes into issue comments.
-- **Shell:** only these single commands and pipes: `curl *`, `git log *`, `git show *`, `git diff *`, `git status*`, `ls *`, `cat *`, `grep *`, `head *`, `tail *`, `wc *`, `jq *`; never `curl * -o *`, `curl * -O*`, `curl * --output*`, `curl * -T *`, `curl * --upload-file*`, `git add *`, `git commit *`, `git push *`, `git checkout *`, `git reset *`, `git rebase *`, `git merge *`, `git stash *`, `rm *`, `mv *`, `cp *`, `aws *`, `cdk *`, `npx cdk *`, `gh *`, `kubectl *`, `terraform *`, `git * --output*`, `git push --force*`, `git push -f*`, `git push * --force*`, `git push * -f *`, `git reset --hard*`, `git clean -fd*`, `sudo *`, `rm -rf *`, `*--no-verify*`, `npm run deploy:prod*`, `npm run ci:prod*`, `gh workflow run *Deploy prod*`.
+- **Shell:** only these single commands and pipes: `curl *`, `git log *`, `git show *`, `git diff *`, `git status*`, `ls *`, `cat *`, `grep *`, `head *`, `tail *`, `wc *`, `jq *`, `node scripts/browser-check.mjs*`; never `curl * -o *`, `curl * -O*`, `curl * --output*`, `curl * -T *`, `curl * --upload-file*`, `git add *`, `git commit *`, `git push *`, `git checkout *`, `git reset *`, `git rebase *`, `git merge *`, `git stash *`, `rm *`, `mv *`, `cp *`, `aws *`, `cdk *`, `npx cdk *`, `gh *`, `kubectl *`, `terraform *`, `git * --output*`, `git push --force*`, `git push -f*`, `git push * --force*`, `git push * -f *`, `git reset --hard*`, `git clean -fd*`, `sudo *`, `rm -rf *`, `*--no-verify*`, `npm run deploy:prod*`, `npm run ci:prod*`, `gh workflow run *Deploy prod*`.
 - **Tracker:** identity, issues.read, issues.comment, issues.write, board.read, board.write.
 - **Web:** yes.
 
@@ -33,6 +33,9 @@ shell is unavailable from one refusal. Forms that work:
 - A JSON field: `curl -s URL | jq '.field'`
 - A POST that must be refused: `curl -s -X POST -H 'content-type: application/json' -d '{}' -w '\n%{http_code}\n' URL`
 - Size of a file: `curl -s URL | wc -c`
+
+## Checking in a browser
+Journeys that need a real page (the free practice test, a locked lesson preview) run with `node scripts/browser-check.mjs` (add `--journey 2` or `3`, `--widths 390,1280`). It opens dev only, at the widths given, and writes a report and screenshots under `.agents/evidence/browser/<time>/`. Read `report.md` there with `cat`, quote the PASS/FAIL lines and the build commit in your comment, and never paste the screenshots into an issue. The script is the only way you run a browser. Details: `docs/tools.md`.
 ## Two jobs
 **Explore a persona.** Walk the persona's main journeys from its file. Raise a bug for each defect using the `file-bug` skill.
 Report what you could not test and why (for example, "payment needs a browser").

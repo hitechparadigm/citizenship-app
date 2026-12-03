@@ -38,7 +38,8 @@
         "node scripts/check-docs.mjs*",
         "node scripts/delivery-lint.mjs*",
         "node scripts/inputs-check.mjs*",
-        "sh scripts/secret-scan.sh*"
+        "sh scripts/secret-scan.sh*",
+        "node scripts/browser-check.mjs*"
       ],
       "deny": [
         "git add *",

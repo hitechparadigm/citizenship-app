@@ -43,6 +43,7 @@ Each role exists because a separate role gives a separate check: the analyst kee
 
 The documents the architect and the delivery lead write are what the delivery portal publishes (`docs/portal.md`). Templates are in `docs/_templates/`.
 
+The tester and reviewer can run browser journeys with `node scripts/browser-check.mjs` (dev only; see `docs/tools.md`).
 ## Honest limits
 - **A limit is only as strong as the tool that carries it.** `docs/tools.md` has the table. Where a tool cannot enforce a limit, the role file states it in words and the rules ask the agent to hold itself to it.
 - **A shell can write files by means no pattern list foresees**, and `cat` or `grep` can read secrets. The guard and the permission rules stop an agent drifting out of its role; they are not a sandbox. Run untrusted work in a container, and give testers a token that cannot push.

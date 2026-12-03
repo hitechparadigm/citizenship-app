@@ -29,7 +29,8 @@
         "head *",
         "tail *",
         "wc *",
-        "jq *"
+        "jq *",
+        "node scripts/browser-check.mjs*"
       ],
       "deny": [
         "curl * -o *",
