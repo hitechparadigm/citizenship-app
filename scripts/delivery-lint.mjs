@@ -66,6 +66,10 @@ export function lintIssue(issue, { includeClosed = false } = {}) {
     if (m.length < 2) err("Success measures needs at least 2 checklist items");
     if (m.length > 8) err("Success measures has more than 8 items: split the epic");
   }
+  if (kind === "finding") {
+    const f = find(secs, "Finding");
+    if (!blank(f) && !/\bseverity\s*:\s*(critical|high|medium|low|info)\b/i.test(f)) err('"Finding" must state the severity: Severity: critical, high, medium, low or info');
+  }
   if (type === "story" || kind === "bug") {
     const ac = checklist(find(secs, "Acceptance criteria"));
     if (!blank(find(secs, "Acceptance criteria"))) {
