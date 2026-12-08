@@ -211,16 +211,16 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
   return (
     <Screen footer={footer}>
       <Row style={{ justifyContent: "space-between" }}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={exit} hitSlop={12}><Text style={{ fontSize: 24, color: c.sub }}>✕</Text></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel={t("close")} onPress={exit} hitSlop={12}><Text style={{ fontSize: 24, color: c.sub }}>✕</Text></Pressable>
         <Text style={{ color: c.sub, fontWeight: "600" }}>{t("question")} {i + 1} {t("of")} {questions.length}</Text>
         {exam ? <Text style={{ color: left < 300 ? c.bad : c.sub, fontWeight: "700", fontVariant: ["tabular-nums"] }}>⏱ {mm}:{ss}</Text> : <View style={{ width: 24 }} />}
       </Row>
-      <Bar value={(i + 1) / questions.length} />
+      <Bar value={(i + 1) / questions.length} accessibilityLabel={t("testProgress")} />
       {mode === "free" && i === 0 && !revealed && <P sub style={{ fontSize: 13, textAlign: "center" }}>{t("practiceNote")}</P>}
 
       <H2 style={{ fontSize: 22, lineHeight: 30, marginTop: space(2) }}>{L(q.prompt, lang)}</H2>
 
-      <View style={{ gap: space(3) }}>
+      <View accessibilityRole="radiogroup" accessibilityLabel={t("answerOptions")} style={{ gap: space(3) }}>
         {orders[i].map((orig, k) => {
           const selected = picked === orig;
           const isRight = orig === q.correct;
@@ -229,7 +229,7 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
           if (revealed && isRight) { bg = c.goodSoft; border = c.good; fg = c.text; }
           if (revealed && selected && !isRight) { bg = c.badSoft; border = c.bad; }
           return (
-            <Pressable key={orig} accessibilityRole="radio" accessibilityState={{ selected, disabled: revealed }} onPress={() => choose(orig)}
+            <Pressable key={orig} accessibilityRole="radio" accessibilityState={{ checked: selected, disabled: revealed }} onPress={() => choose(orig)}
               style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: space(3), padding: space(4), minHeight: 60, borderRadius: radius.md, borderWidth: 2, borderColor: border, backgroundColor: bg, opacity: pressed ? 0.9 : 1 })}>
               <View style={{ width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: selected || (revealed && isRight) ? border : c.border, alignItems: "center", justifyContent: "center" }}>
                 <Text style={{ fontWeight: "800", color: revealed && isRight ? c.good : revealed && selected ? c.bad : selected ? c.brand : c.sub }}>{revealed && isRight ? "✓" : revealed && selected ? "✗" : "ABCD"[k]}</Text>

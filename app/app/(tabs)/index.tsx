@@ -29,13 +29,13 @@ function DailyCard() {
         {streak > 0 && <Badge tone="gold" text={`🔥 ${streak} ${streak === 1 ? t("streak1") : t("streak")}`} />}
       </Row>
       <P style={{ fontWeight: "700", fontSize: 17 }}>{L(q.prompt, lang)}</P>
-      <View style={{ gap: space(2) }}>
+      <View accessibilityRole="radiogroup" accessibilityLabel={t("answerOptions")} style={{ gap: space(2) }}>
         {q.options.map((o, k) => {
           const right = k === q.correct, mine = k === answer;
           const border = done && right ? c.good : done && mine ? c.bad : c.border;
           const bg = done && right ? c.goodSoft : done && mine ? c.badSoft : c.bg;
           return (
-            <Pressable key={k} disabled={done} accessibilityRole="radio" accessibilityState={{ selected: mine, disabled: done }} onPress={() => answerDaily(q.id, k)}
+            <Pressable key={k} disabled={done} accessibilityRole="radio" accessibilityState={{ checked: mine, disabled: done }} onPress={() => answerDaily(q.id, k)}
               style={({ pressed }) => ({ flexDirection: "row", gap: space(2), alignItems: "center", padding: space(3), borderRadius: radius.sm, borderWidth: 1.5, borderColor: border, backgroundColor: bg, opacity: pressed ? 0.85 : 1 })}>
               <Text style={{ fontWeight: "800", color: done && right ? c.good : done && mine ? c.bad : c.sub, width: 18 }}>{done && right ? "✓" : done && mine ? "✗" : "ABCD"[k]}</Text>
               <Text style={{ flex: 1, color: c.text, fontSize: 16 }}>{L(o, lang)}</Text>

@@ -82,10 +82,11 @@ export function Badge({ text, tone = "brand" }: { text: string; tone?: "brand" |
   return <View style={{ alignSelf: "flex-start", backgroundColor: bg, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }}><Text style={{ color: fg, fontSize: 13, fontWeight: "700" }}>{text}</Text></View>;
 }
 
-export function Bar({ value, tone }: { value: number; tone?: string }) {
+export function Bar({ value, tone, accessibilityLabel }: { value: number; tone?: string; accessibilityLabel?: string }) {
   const c = useColors();
   return (
-    <View style={{ height: 8, borderRadius: 4, backgroundColor: c.border, overflow: "hidden" }} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(value * 100) }}>
+    <View style={{ height: 8, borderRadius: 4, backgroundColor: c.border, overflow: "hidden" }} accessibilityRole="progressbar" accessibilityLabel={accessibilityLabel}
+      accessibilityValue={{ min: 0, max: 100, now: Math.round(value * 100) }}>
       <View style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%`, height: "100%", backgroundColor: tone ?? c.brand, borderRadius: 4 }} />
     </View>
   );
@@ -148,8 +149,9 @@ export function LangToggle({ onDark }: { onDark?: boolean }) {
       style={{ flexDirection: "row", borderRadius: 999, borderWidth: 1, borderColor: onDark ? "rgba(255,255,255,0.6)" : c.border, overflow: "hidden" }}>
       {languages.map((l) => {
         const on = l.code === lang;
+        // The accessible name must contain the visible text ("EN"/"FR"), so the full language name goes after it, not instead of it.
         return (
-          <Pressable key={l.code} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={l.label}
+          <Pressable key={l.code} accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={`${l.code.toUpperCase()} ${l.label}`}
             onPress={() => setSettings({ lang: l.code })}
             style={{ paddingHorizontal: 12, paddingVertical: 6, backgroundColor: on ? (onDark ? "#fff" : c.brand) : "transparent" }}>
             <Text style={{ fontWeight: "800", fontSize: 13, color: on ? (onDark ? c.brand : c.onBrand) : fg }}>{l.code.toUpperCase()}</Text>
