@@ -44,8 +44,10 @@ with no reservation and no model call.
 **Decision: plain TF‑IDF keyword scoring over the lessons, with a whole‑guide fallback, instead of embeddings or a
 vector store.** The guide is small (64 lessons, a few hundred KB of text) and changes only on publish; a vector store
 or an embeddings call would add a service, latency and cost for a corpus this size. `buildIndex` tokenizes each
-lesson's text and title (stopword- and language-aware: shared English/French/Spanish/Portuguese/Italian "chat about
-the chat" words like "explain", "mean", "pourquoi" are stripped so they don't dilute scoring), and `search` scores
+lesson's text and title (stopword-aware for English and French only: generic English and French stopwords plus
+English/French "chat about the chat" words like "explain"/"mean" and "expliquer"/"signifie" are stripped so they
+don't dilute scoring; the product's language scope for the coach is English and French, so no other language's
+stopwords are stripped here), and `search` scores
 every lesson by TF‑IDF with a title-match bonus (`2× idf`). `retrieve(idx, latest, context, k=4)`:
 - Scores the latest message. If it scores well (`!needsWholeGuide` and at least 2 known terms), takes the top `k‑1`
   hits plus one more from scoring the recent conversation/reviewed-question context (so a follow-up's missing word
@@ -166,7 +168,7 @@ runs of this harness, not a unit test.
 | Last message > 600 characters | Fatal for the request | 400, localized `tooLong` message with the limit | No |
 | Learner's own allowance exhausted | Recoverable (resets daily, or never for free — by design) | 429 with the current allowance | No |
 | Global daily cap exhausted (learner still had allowance) | Recoverable next day / after cap raised | 503, localized `busy` message; learner's reservation given back | Yes — `console.error("COACH_CAP_REACHED", day())`, the exact line the `CoachCapReached` CloudWatch alarm's metric filter matches |
-| No model provider configured | Fatal until an owner configures a key | 503 (via `coachAvailable()` → `GET /coach` reports `available:false`; `POST /coach` throws `LlmUnavailable`) | Yes, from inside `llm.ts` when a call is attempted anyway |
+| No model provider configured | Fatal until an owner configures a key | 503 (via `coachAvailable()` → `GET /coach` reports `available:false`; `POST /coach` throws `LlmUnavailable`) | No — `llm.ts`'s final `throw new LlmUnavailable("not configured")` has no log call before it, unlike the Anthropic-error and Bedrock-error branches |
 | Model HTTP error or thrown exception | Recoverable (retried by the learner) | 503, localized `unavailable` message; reservation given back | Yes — `console.error("anthropic", model, status, type, message)` or `console.error("bedrock", model, e)`; never the API key |
 | Model returns no text (checked once, retried once) | Recoverable | 502, localized `noAnswer` message; reservation given back | Yes — `console.error("anthropic empty reply", model, stop_reason, contentTypes)` |
 | Reply contains the off-topic marker / an instruction fragment | Not an error — handled as a normal, if unhelpful, answer | 200, with the reply replaced by the refusal | No (the flag is counted in stats, not logged per-request) |
