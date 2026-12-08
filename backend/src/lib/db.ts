@@ -26,6 +26,16 @@ export async function del(pk: string, sk: string) {
   await ddb.send(new DeleteCommand({ TableName: TABLE, Key: { pk, sk } }));
 }
 
+/** Deletes the item only if it is still there, and reports whether this call was the one that removed it. Lets a
+ *  cleanup that races with another copy of itself (or with the user removing the same thing twice) count the
+ *  removal — and anything that should happen once per removal, such as giving back a reserved slot — only once. */
+export async function delIfExists(pk: string, sk: string): Promise<boolean> {
+  try {
+    await ddb.send(new DeleteCommand({ TableName: TABLE, Key: { pk, sk }, ConditionExpression: "attribute_exists(pk)" }));
+    return true;
+  } catch (e: any) { if (e?.name === "ConditionalCheckFailedException") return false; throw e; }
+}
+
 /** Query every item in a partition (follows pagination). */
 export async function queryAll<T = any>(pk: string, opts: { limit?: number; desc?: boolean } = {}): Promise<T[]> {
   const out: T[] = [];

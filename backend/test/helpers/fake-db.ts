@@ -15,7 +15,11 @@ const conditionFailed = () => Object.assign(new Error("The conditional request f
     rows.set(keyOf(i.Item), { ...i.Item });
     return {};
   }
-  if (kind === "DeleteCommand") { rows.delete(keyOf(i.Key)); return {}; }
+  if (kind === "DeleteCommand") {
+    if (i.ConditionExpression === "attribute_exists(pk)" && !rows.has(keyOf(i.Key))) throw conditionFailed();
+    rows.delete(keyOf(i.Key));
+    return {};
+  }
   if (kind === "QueryCommand") {
     const pk = i.ExpressionAttributeValues[":pk"];
     const items = [...rows.values()].filter((r) => r.pk === pk).sort((a, b) => String(a.sk).localeCompare(String(b.sk)));

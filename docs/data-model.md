@@ -8,7 +8,9 @@ erDiagram
   USER ||--o| PROFILE : "USER#sub / PROFILE"
   USER ||--o| ENTITLEMENT : "USER#sub / ENT#premium"
   USER ||--o| PROGRESS : "USER#sub / PROGRESS"
-  USER ||--o| DEVICES : "USER#sub / DEVICES"
+  USER ||--o{ DEVICE : "USER#sub / DEVICE#id"
+  USER ||--o| DEVICECOUNT : "USER#sub / DEVICECOUNT"
+  USER ||--o| DEVICEMETA : "USER#sub / DEVICEMETA"
   USER ||--o| TRIAL : "USER#sub / TRIAL"
   USER ||--o{ PURCHASE : "USER#sub / PURCHASE#iso#ref"
   USER ||--o{ COACH_USAGE : "USER#sub / COACH, COACH#day"
@@ -25,7 +27,9 @@ erDiagram
 | `PROFILE` | `GET /me` (first call) | email, createdAt, src | `src` = first channel (`?src=`), set once |
 | `ENT#premium` | `grantPremium`, `startTrial`, admin | active, source (`stripe`/`paypal`/`apple`/`google`/`admin`/`trial`), ref, grantedAt, expiresAt | The only Premium switch. Paid grants extend from the current end; a purchase during a trial starts now |
 | `PROGRESS` | `PUT /me/progress` | data (whole progress doc), updatedAt | Premium only; ≤ 300 KB; last write wins |
-| `DEVICES` | `checkDevice`, `removeDevice` | list[{id, name, first, last}], added[], removals[] (timestamps, last 30 days) | Max 3 active; unused 30 days drop off |
+| `DEVICE#<device id>` | `checkDevice`, `removeDevice` | id, name, first, last | One item per device, so registering one is a single atomic conditional write (`putIfAbsent`) — no read-modify-write of a list, which used to let parallel first sign-ins exceed the limit (#28). Max 3 active; unused 30 days drop off (reclaimed lazily when a new device needs the slot) |
+| `DEVICECOUNT` | `checkDevice`, `removeDevice` | n | How many of the 3 slots are taken; claimed and released with the same atomic `reserve`/`release` the coach quota uses (`lib/db.ts`) |
+| `DEVICEMETA` | `checkDevice`, `removeDevice` | added[], removals[] (timestamps, last 30 days) | Feeds the sharing-flag heuristic only; not involved in the device limit itself |
 | `TRIAL` | `startTrial` | at, expiresAt, days | One per account |
 | `PURCHASE#<iso>#<ref>` | `grantPremium` | sub, source, ref, at, expiresAt, amount, currency, email | Per-user purchase history |
 | `COACH`, `COACH#<YYYY-MM-DD>` | coach route | n | Free total / trial and Premium daily counters; one atomic conditional write per question (`lib/quota.ts`) |
