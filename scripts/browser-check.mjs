@@ -1,8 +1,15 @@
 #!/usr/bin/env node
 // Browser harness for the guest tester: runs the browser-only journeys against DEV and saves evidence.
-//   node scripts/browser-check.mjs [--journey 2|3|all] [--widths 390,1280] [--out DIR]
+//   node scripts/browser-check.mjs [--journey 2|3|4|all] [--widths 390,1280] [--out DIR]
 // Journey 2: free practice test as a guest (answer 20 questions, read explanations, see the result).
 // Journey 3: Chapter 1 lesson is full; a lesson from another chapter shows a preview and the Premium offer.
+// Journey 4 (issue #23, AC2 and AC4): accessibility of the free-test journey.
+//   AC4 — an axe-core scan (vendored at scripts/vendor/axe-core/, see its README) of the home, test, result and
+//   review pages/states reports no "serious" or "critical" violation.
+//   AC2 — the test, result and review pages/states have no clipped text and no sideways scroll at a 640 CSS-pixel
+//   viewport, the standard stand-in for "a 1280 px window at 200% browser zoom" (zooming in halves the CSS pixels
+//   available, the same technique WCAG's Understanding 1.4.10 Reflow uses to test 400% zoom with a 320 px viewport).
+//   This runs once, regardless of --widths, since AC2 names a 1280 px window specifically.
 // Drives the installed Chrome/Edge over the DevTools protocol (no npm dependency; see docs/tools.md).
 // Dev only: the URL comes from .delivery/config.json and any other host is refused. Evidence: .agents/evidence/ (git-ignored).
 import { spawn } from "node:child_process";
@@ -17,7 +24,10 @@ const WEB = cfg.dev.web.replace(/\/$/, "");
 if (new URL(WEB).hostname !== "dev.truenorthpass.ca") throw new Error("browser-check only runs against dev.truenorthpass.ca");
 
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
-const journeys = arg("--journey", "all") === "all" ? ["2", "3"] : arg("--journey").split(",");
+const journeys = arg("--journey", "all") === "all" ? ["2", "3", "4"] : arg("--journey").split(",");
+const AXE_SRC = readFileSync(join(root, "scripts/vendor/axe-core/axe.min.js"), "utf8");
+// A 1280 px window at 200% zoom halves the usable CSS width; see the comment at the top of this file.
+const ZOOM_1280_200_WIDTH = 640;
 const widths = arg("--widths", "390,1280").split(",").map(Number);
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
 const out = arg("--out", join(root, ".agents/evidence/browser", stamp));
@@ -59,6 +69,7 @@ async function launch(width) {
   await s("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 600 });
   const page = {
     requests,
+    resize: async (w) => { await s("Emulation.setDeviceMetricsOverride", { width: w, height: w < 600 ? 844 : 900, deviceScaleFactor: 1, mobile: w < 600 }); await sleep(200); },
     goto: async (url) => { await s("Page.navigate", { url }); await sleep(1500); },
     eval: async (expr) => {
       const r = await s("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true });
@@ -144,13 +155,88 @@ async function journey3(p, w, dirW) {
   return r;
 }
 
+// AC4: inject the vendored axe-core into the current page and run it. Returns only "serious"/"critical" violations
+// (the acceptance criterion's bar), each with its rule id, impact and how many elements it hit.
+async function axeScan(p) {
+  await p.eval(AXE_SRC);
+  return p.eval(`axe.run(document, { resultTypes: ["violations"] }).then((r) =>
+    r.violations.filter((v) => v.impact === "serious" || v.impact === "critical")
+      .map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length })))`);
+}
+const violationSummary = (vs) => vs.map((v) => `${v.id} (${v.impact}, ${v.nodes} element${v.nodes === 1 ? "" : "s"}): ${v.help}`).join("; ");
+
+// AC2: at the current viewport, is any text clipped (a leaf element whose content overflows a hidden/ellipsis box),
+// and does the page scroll sideways. A heuristic, not an axe rule: axe has no "clipped text" check.
+const CLIPPED_TEXT = `(() => {
+  const bad = [];
+  for (const el of document.querySelectorAll("body *")) {
+    if (el.children.length || !(el.innerText || "").trim()) continue; // leaf nodes that actually render text
+    const cs = getComputedStyle(el);
+    const clippedX = el.scrollWidth > el.clientWidth + 2 && (cs.overflow === "hidden" || cs.overflowX === "hidden" || cs.textOverflow === "ellipsis");
+    const clippedY = el.scrollHeight > el.clientHeight + 2 && (cs.overflow === "hidden" || cs.overflowY === "hidden") && cs.display !== "inline";
+    if (clippedX || clippedY) bad.push(el.innerText.trim().slice(0, 40));
+  }
+  return bad.slice(0, 15);
+})()`;
+async function zoomCheck(p) {
+  const hScroll = !(await p.eval(noHScroll));
+  const clipped = await p.eval(CLIPPED_TEXT);
+  return { hScroll, clipped };
+}
+
+async function journey4(p, w, dirW) {
+  const r = [];
+  const ok = (name, pass, detail = "") => { r.push({ name, pass: !!pass, detail }); };
+  const axeCheck = async (name) => { const v = await axeScan(p); ok(`${name}: no serious/critical accessibility violations`, v.length === 0, violationSummary(v)); };
+  const zoomChecks = async (name) => {
+    if (w !== 1280) return; // AC2 names a 1280 px window; only run it once, not once per --widths entry
+    await p.resize(ZOOM_1280_200_WIDTH);
+    const z = await zoomCheck(p);
+    ok(`${name}: no sideways scroll at 1280px window, 200% zoom`, !z.hScroll);
+    ok(`${name}: no clipped text at 1280px window, 200% zoom`, z.clipped.length === 0, z.clipped.join(" | "));
+    await p.resize(w);
+  };
+
+  await p.goto(`${WEB}/`);
+  await p.waitFor(`document.body.innerText.length>50`, "home page content");
+  await axeCheck("home");
+  await p.shot(join(dirW, "j4-01-home.png"));
+
+  await p.goto(`${WEB}/quiz?mode=free&id=free-1`);
+  await p.waitFor(`document.querySelectorAll('[role=radio]').length>=2`, "first question options");
+  await axeCheck("test");
+  await zoomChecks("test");
+  await p.shot(join(dirW, "j4-02-test.png"));
+
+  // Answer every question (first option) to reach the result page, the same way journey2 does.
+  for (let q = 1; q <= 20; q++) {
+    await p.waitFor(`document.querySelectorAll('[role=radio]').length>=2`, `question ${q} options`);
+    await p.eval(`document.querySelectorAll('[role=radio]')[0].click()`);
+    await p.waitFor(`[...document.querySelectorAll('[role=button]')].some(b=>/^(next|finish|suivant|terminer)/i.test(b.innerText)&&b.getAttribute('aria-disabled')!=='true')`, `next/finish for question ${q}`);
+    await p.eval(`(() => { const b=[...document.querySelectorAll('[role=button]')].find(b=>/^(next|finish|suivant|terminer)/i.test(b.innerText)); b.click(); })()`);
+    await sleep(300);
+  }
+  await p.waitFor(`/\\d+\\s*\\/\\s*20/.test(${BODY})`, "result score x/20");
+  await axeCheck("result");
+  await zoomChecks("result");
+  await p.shot(join(dirW, "j4-03-result.png"));
+
+  const review = await p.eval(clickText("^\\s*[▼▲]"));
+  if (review) await sleep(500);
+  ok("review toggle found", !!review);
+  await axeCheck("review");
+  await zoomChecks("review");
+  await p.shot(join(dirW, "j4-04-review.png"));
+  return r;
+}
+
 const ver = await (await fetch(`${WEB}/version.json`)).json();
 const results = [];
 for (const w of widths) {
   const dirW = join(out, `w${w}`); mkdirSync(dirW, { recursive: true });
   for (const j of journeys) {
     const p = await launch(w); let r;
-    try { r = j === "2" ? await journey2(p, w, dirW) : await journey3(p, w, dirW); }
+    try { r = j === "2" ? await journey2(p, w, dirW) : j === "3" ? await journey3(p, w, dirW) : await journey4(p, w, dirW); }
     catch (e) { r = [{ name: "journey ran to the end", pass: false, detail: e.message }]; try { await p.shot(join(dirW, `j${j}-error.png`)); } catch {} }
     const foreign = [...new Set(p.requests.map((u) => new URL(u).hostname))].filter((h) => !/(^|\.)truenorthpass\.ca$/.test(h) && h);
     r.push({ name: "all requests go to truenorthpass.ca hosts", pass: foreign.length === 0, detail: foreign.join(", ") });
