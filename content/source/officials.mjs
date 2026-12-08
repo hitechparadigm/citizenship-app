@@ -1,10 +1,13 @@
 // "Who's who" — the office-holders Discover Canada asks you to look up ("How much do you know about your government?").
 // These change (elections, appointments), so after the first import they are edited in Admin → Who's who.
 // Sources checked 2026-12-08: gg.ca, pm.gc.ca, canadaspremiers.ca (Council of the Federation), provincial government /
-// lieutenant governor sites, party sites, commissioner.gov.nt.ca. Keep `asOf` current whenever you edit. Full
-// re-check for issue #53: every federal and provincial/territorial entry confirmed against its official source
-// (see the verification comment on #53 for each source URL and check date); only the NWT commissioner's name was
-// corrected (informal "Gerry" to the formal "Gerald" used on his official commission and in Public Accounts).
+// lieutenant governor sites, party sites, commissioner.gov.nt.ca, commissioner.gov.nu.ca. Keep `asOf` current whenever
+// you edit. Full re-check for issue #53: every federal and provincial/territorial entry confirmed against its official
+// source (see the verification comment on #53 for each source URL and check date). Two changes: the NWT commissioner's
+// name corrected (informal "Gerry" to the formal "Gerald" used on his official commission and in Public Accounts),
+// and the Nunavut commissioner shown as vacant — Eva Aariak's term ended 2026-01-14 and the office has had no
+// appointee since; Lew Phillip, Deputy Commissioner, has been acting (commissioner.gov.nu.ca lists him as "Hon. Lew
+// Phillip").
 export const officials = {
   asOf: "2026-12-08",
   federal: [
@@ -32,6 +35,6 @@ export const officials = {
     BC: { premier: "Lorne Doerkson", crown: "Wendy Lisogar-Cocchia" },
     YT: { premier: "Currie Dixon", crown: "Adeline Webber" },
     NT: { premier: "R.J. Simpson", crown: "Gerald Kisoun" },
-    NU: { premier: "John Main", crown: "Eva Aariak" },
+    NU: { premier: "John Main", crown: "Vacant (Lew Phillip, Deputy Commissioner, acting)" },
   },
 };
