@@ -35,8 +35,8 @@ export function applyNagSuppressions(app: cdk.App) {
         id: "AwsSolutions-IAM5", reason: "CDK's own lookup of the Cognito custom domain (DescribeUserPoolDomain has no resource-level permissions).", appliesTo: ["Resource::*"],
       }]);
     }
-    for (const r of ["HttpApi/GET--content--free/Resource", "HttpApi/GET--pricing/Resource", "HttpApi/POST--pay--stripe--webhook/Resource", "HttpApi/POST--pay--revenuecat--webhook/Resource"]) {
-      at(r, [{ id: "AwsSolutions-APIG4", reason: "Public by design: free content and prices are shown before sign-in; webhooks verify their own signatures (Stripe HMAC, RevenueCat shared secret)." }]);
+    for (const r of ["HttpApi/GET--content--free/Resource", "HttpApi/GET--pricing/Resource", "HttpApi/POST--pay--stripe--webhook/Resource", "HttpApi/POST--pay--paypal--webhook/Resource", "HttpApi/POST--pay--revenuecat--webhook/Resource"]) {
+      at(r, [{ id: "AwsSolutions-APIG4", reason: "Public by design: free content and prices are shown before sign-in; webhooks verify their own signatures (Stripe HMAC, PayPal verify-webhook-signature, RevenueCat shared secret)." }]);
     }
   }
 }
