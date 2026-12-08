@@ -1,0 +1,20 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "file": ".kiro/specs/ai-coach/design.md",
+      "location": "Retrieval section, first paragraph (\"buildIndex tokenizes...\")",
+      "issue": "Claims the stopword list in backend/src/lib/retrieval.ts is 'language-aware' across English/French/Spanish/Portuguese/Italian chat-words. The actual STOP set in retrieval.ts (lines 9-16) contains only English and French words and English/French chat-words (e.g. 'explain'/'mean', 'expliquer'/'signifie'); no Spanish, Portuguese or Italian word appears anywhere in retrieval.ts. Those markers exist only in language.ts's unrelated OTHER set, used for language detection, not stopwording.",
+      "consequence": "A reader of this retro-spec would believe Spanish/Portuguese/Italian chat-filler words are already stripped before TF-IDF scoring the same way English/French ones are. They are not, so those words are scored like content words, diluting retrieval for other-language questions in a way the design doc denies.",
+      "correction": "Rewrite the sentence to state the stopword list covers English and French only (list what it actually strips), and remove the Spanish/Portuguese/Italian claim or mark it as a known gap rather than shipped behaviour."
+    },
+    {
+      "file": ".kiro/specs/ai-coach/design.md",
+      "location": "Error handling table, row \"No model provider configured\", \"Logged?\" column",
+      "issue": "States the case is logged 'from inside llm.ts when a call is attempted anyway'. In backend/src/lib/llm.ts's chat(), the final branch reached when neither an Anthropic key nor BEDROCK_MODEL is configured (`throw new LlmUnavailable(\"not configured\")`) has no console.error or any other log call before it, unlike the Anthropic-error and Bedrock-error branches which do log.",
+      "consequence": "docs/operations.md's runbook and this design doc both direct an operator to search CloudWatch for a log line in this case. For the 'not configured' branch specifically no such line is ever written, so following the documentation will not find anything, even though the table says it is logged.",
+      "correction": "Change the \"Logged?\" cell to \"No\" for this row, or add a console.error call to that branch in llm.ts so the code matches the documented behaviour."
+    }
+  ],
+  "reviewDoc": "c:\\Users\\dimam\\Documents\\Projects\\citizenship-app\\.kiro\\specs\\ai-coach\\review.md"
+}
