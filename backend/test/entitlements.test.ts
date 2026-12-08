@@ -3,7 +3,7 @@
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { rows } from "./helpers/fake-db";
-import { PREMIUM_DAYS, getEntitlement, grantPremium, startTrial, trialUsed } from "../src/lib/entitlements";
+import { PREMIUM_DAYS, getEntitlement, grantPremium, revokePremiumForPayment, startTrial, trialUsed } from "../src/lib/entitlements";
 import { getPricing, savePricing } from "../src/lib/pricing";
 
 const DAY = 86_400_000;
@@ -67,6 +67,35 @@ test("a second trial for the same canonical email is refused", async () => {
   assert.equal(await trialUsed(other, "JO.SMITH@gmail.com"), true, "dots and case");
   assert.equal(await trialUsed(other, "someone.else@gmail.com"), false, "a different inbox is allowed");
   assert.equal(await trialUsed(SUB), true, "the same account cannot start a second trial");
+});
+
+test("a refund ends the exact grant it names, with the reason recorded", async () => {
+  await grantPremium(SUB, "stripe", "pi_refunded", { amount: "14.99", currency: "CAD" });
+  await revokePremiumForPayment("stripe", "pi_refunded", "stripe:refund");
+  const e = await getEntitlement(SUB);
+  assert.equal(e.active, false);
+  assert.equal(rows.get(`USER#${SUB}|ENT#premium`)?.revokeReason, "stripe:refund");
+});
+
+test("a refund for a payment that was since replaced by a trial or an admin grant changes nothing", async () => {
+  await grantPremium(SUB, "stripe", "pi_old", { amount: "14.99", currency: "CAD" });
+  await grantPremium(SUB, "admin", "code-FREE-" + SUB); // supersedes the stripe grant
+  await revokePremiumForPayment("stripe", "pi_old", "stripe:refund");
+  const e = await getEntitlement(SUB);
+  assert.equal(e.active, true, "the admin grant that replaced it is untouched");
+
+  const OTHER = "55555555-5555-4555-8555-555555555555";
+  await startTrial(OTHER, 7);
+  await revokePremiumForPayment("stripe", "pi_unrelated", "stripe:refund"); // no such payment reference exists
+  assert.equal((await getEntitlement(OTHER)).active, true, "an unrelated trial is unaffected");
+});
+
+test("the same refund delivered twice revokes once and writes nothing more the second time", async () => {
+  await grantPremium(SUB, "stripe", "pi_twice", { amount: "14.99", currency: "CAD" });
+  await revokePremiumForPayment("stripe", "pi_twice", "stripe:refund");
+  const after1 = { ...rows.get(`USER#${SUB}|ENT#premium`) };
+  await revokePremiumForPayment("stripe", "pi_twice", "stripe:refund");
+  assert.deepEqual(rows.get(`USER#${SUB}|ENT#premium`), after1, "the second delivery changes nothing");
 });
 
 test("an invalid pricing save is rejected and the stored pricing is left unchanged", async () => {

@@ -57,7 +57,7 @@ flowchart LR
   adminU -- "B1 HTTPS" --> adm
   learner & attacker -- "B1 HTTPS + JWT" --> apigw
   adminU -- "B1 HTTPS + admin JWT" --> apigw
-  stripe & rc -- "B4 signed webhook" --> apigw
+  stripe & rc & paypal -- "B4 signed webhook" --> apigw
   paypal -. "B4 capture re-checked" .-> fn
   apigw --> fn --> ddb & s3 & sm
   fn -- "B5 question text only" --> llm
@@ -101,7 +101,7 @@ Likelihood and impact: low, medium or high. Status: mitigated, open (#n) or acce
 | T-18 | B4 | Spoofing | Forged Stripe or RevenueCat webhook grants Premium | M | H | Stripe HMAC-SHA256, 5-minute tolerance, constant-time compare; placeholder secret never verifies (`backend/test/stripe-signature.test.ts`); RevenueCat shared secret of 24+ characters | mitigated |
 | T-19 | B4 | Tampering | Test-mode payment grants Premium in production | M | H | Mode gating in `backend/src/lib/environment.ts`: prod accepts only live events and keys; `ENV_NAME` set in `stack.ts` | mitigated |
 | T-20 | B4 | Tampering | PayPal capture for a different amount or order | L | H | Capture re-checked against the stored order amount and currency (`routes/payments.ts`, per `docs/api.md`) | mitigated |
-| T-21 | B4 | Repudiation | Webhook replay grants twice; a dispute is not recorded | M | M | Idempotent grants by `PAYREF` (`putIfAbsent`). Stripe dispute and PayPal refund webhooks are not handled | accepted (A-08) |
+| T-21 | B4 | Repudiation | Webhook replay grants twice; a refund or lost dispute is not recorded | M | M | Idempotent grants by `PAYREF` (`putIfAbsent`). Stripe `charge.refunded`/`charge.dispute.created` and PayPal `PAYMENT.CAPTURE.REFUNDED`/`REVERSED` end the exact entitlement the payment granted, matched by payment reference and idempotent on replay (`backend/src/lib/entitlements.ts` `revokePremiumForPayment`, issue #27) | mitigated |
 | T-22 | B4 | Information disclosure | Payment provider keys leaked from the repository or logs | L | H | Secrets Manager only; `scripts/set-secret.sh`; pre-commit `secret-scan.sh`; gitleaks over history in `ci.yml`; seeded values are placeholders | mitigated |
 | T-23 | B3 | Tampering | Concurrent requests defeat a limit (coach quota, coupon use) | M | M | Atomic conditional writes (`quota.ts`, `db.ts`); `backend/test/coach-route.test.ts` fires 50 parallel requests. A paid code can pass `maxUses` by the number of open checkouts | accepted (A-08) |
 | T-24 | B3 | Elevation of privilege | Lambda role used for more than the app needs | L | H | Role limited to the table, content bucket, one secret, `AdminDeleteUser` on the app pool and one Bedrock model (`stack.ts`); cdk-nag in CI with reasons in `infra/lib/nag.ts` | mitigated |
@@ -129,11 +129,11 @@ owner confirms them at gate G2. "Accepted by" is blank until then.
 | A-05 | Lambda concurrency is 10 per account until AWS raises it | pending owner | | when quota is raised |
 | A-06 | Device-limit race on parallel sign-ins | pending owner | | |
 | A-07 | DMARC at `p=none` | pending owner | | before bulk mail |
-| A-08 | No Stripe dispute or PayPal refund webhooks; paid code can pass `maxUses` by open checkouts | pending owner | | |
+| A-08 | A paid code can pass `maxUses` by the number of open checkouts | pending owner | | |
 | A-09 | No branch protection or required reviewers (paid plan); mitigated by the manual prod deploy | pending owner | | when the plan changes |
 | A-10 | Dependabot alerts in the Expo toolchain, per the triage table in `docs/security.md` | pending owner | | when #65 lands |
 
 ## Gaps found while writing this page
 
 - T-08: no application-level audit record of admin writes was found in the files read (`stack.ts`, `backend/src/index.ts`). A reviewer should confirm in `backend/src/routes/admin.ts` and decide whether admin changes need a record that names the admin.
-- Webhook routes `/pay/stripe/webhook` and `/pay/revenuecat/webhook` are public and share the default 50 req/s route throttle; only the signature check stops forged calls. Fine for now, but a dedicated alarm on failed signatures does not exist.
+- Webhook routes `/pay/stripe/webhook`, `/pay/paypal/webhook` and `/pay/revenuecat/webhook` are public and share the default 50 req/s route throttle; only the signature check stops forged calls. Fine for now, but a dedicated alarm on failed signatures does not exist.

@@ -26,7 +26,10 @@ CloudFront caches public static files at edge locations worldwide; it does not s
   3-device limit. Full content is only reachable via 10-minute signed URLs.
 - **Payments:** amounts computed on the server; Stripe webhooks verified (HMAC-SHA256, 5-minute tolerance, constant-time
   compare); RevenueCat shared secret (≥ 24 characters, constant-time compare); PayPal captures re-checked against the stored
-  order; idempotent grants (`PAYREF`).
+  order; idempotent grants (`PAYREF`). A Stripe `charge.refunded` (full refunds only) or `charge.dispute.created`, and a
+  PayPal capture refunded in full or reversed, end the entitlement that payment granted — matched by payment reference, so a
+  refund of an old, already-superseded payment never touches a trial, an admin grant or a later purchase
+  (`backend/src/lib/entitlements.ts` `revokePremiumForPayment`, `backend/test/payments-refunds.test.ts`).
 - **Abuse and cost limits** (the AI coach spends money on every question; all of this runs before the model is called):
 
   | Control | What it stops | Where |
@@ -101,8 +104,9 @@ updates ignore the cooldown. GitHub vulnerability alerts are on.
 the eval set cover scope); CSP does not restrict scripts because the pages use inline scripts; tokens are stored in
 `AsyncStorage`/`localStorage` rather than `expo-secure-store`; Lambda concurrency is 10 per account until AWS raises it;
 GitHub branch protection and required reviewers need a paid plan, so `Deploy prod` is started by hand.
-**Known follow-ups:** Stripe dispute and PayPal refund webhooks, a device-limit race on parallel sign-ins. A paid discount code can be used
-by as many customers as have a checkout open at once beyond `maxUses` (a free code cannot).
+**Known follow-ups:** a device-limit race on parallel sign-ins. A paid discount code can be used
+by as many customers as have a checkout open at once beyond `maxUses` (a free code cannot). (Stripe dispute and PayPal
+refund webhooks are handled as of issue #27.)
 
 **Dependabot alerts triage (issue #46, 2026-12-03):** GitHub lists 31 open alerts on `main`: 30 in `app/package-lock.json`,
 1 in `infra/package-lock.json`, none in `backend`. Each npm package below is a transitive dependency of Expo SDK 54

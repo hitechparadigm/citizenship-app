@@ -17,7 +17,8 @@ Throttling: 50 requests/s per route, burst 100. Errors: `{ "error": "message" }`
 |---|---|---|
 | GET | `/pricing` | Current offer: `currency, basePrice, price, percentOff, source, code, codeStatus, sale, description, freeStories, freeMistakes, trialDays, quizOffer, methods{card,paypal}`. `?code=X` checks a discount code. Cached 60 s unless a code is given |
 | GET | `/content/free` | Free bundle (fallback; normally served as `/free.json` from CloudFront) |
-| POST | `/pay/stripe/webhook` | Stripe events (signature verified). Grants Premium on `checkout.session.completed` + paid |
+| POST | `/pay/stripe/webhook` | Stripe events (signature verified). Grants Premium on `checkout.session.completed` + paid; ends it on `charge.refunded` (full refunds only) and `charge.dispute.created`, matched to the exact payment |
+| POST | `/pay/paypal/webhook` | PayPal refund/reversal events (signature re-checked with PayPal). Ends Premium on a capture refunded in full (`PAYMENT.CAPTURE.REFUNDED`) or reversed (`PAYMENT.CAPTURE.REVERSED`), matched to the exact capture |
 | POST | `/pay/revenuecat/webhook` | Apple/Google purchases via RevenueCat (shared secret, constant-time compare) |
 
 ## User

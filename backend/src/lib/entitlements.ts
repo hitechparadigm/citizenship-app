@@ -108,3 +108,16 @@ export async function revokePremium(sub: string, reason: string) {
   if (!e) return;
   await put({ ...e, active: false, revokedAt: new Date().toISOString(), revokeReason: reason });
 }
+
+/** Ends the entitlement that one specific payment granted — never just whatever entitlement the sub holds now. A
+ *  refund or dispute names a payment reference (Stripe's payment intent, PayPal's capture id), so a stale or
+ *  already-superseded payment (replaced since by a trial, an admin grant or a later purchase) changes nothing, and a
+ *  second delivery of the same event finds the entitlement already revoked and writes nothing more. */
+export async function revokePremiumForPayment(source: Entitlement["source"], ref: string, reason: string) {
+  const payref = await get<{ sub: string }>("PAYREF", `${source}#${ref}`);
+  if (!payref?.sub) return; // unknown payment reference
+  const e = await get<Entitlement>(`USER#${payref.sub}`, "ENT#premium");
+  if (!e || e.source !== source || e.ref !== ref) return; // a later grant replaced this one
+  if (!e.active) return; // already revoked (idempotent)
+  await put({ ...e, active: false, revokedAt: new Date().toISOString(), revokeReason: reason });
+}

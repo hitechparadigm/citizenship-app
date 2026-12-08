@@ -1,7 +1,7 @@
 // Web payments (Stripe Checkout + PayPal Orders v2) and the RevenueCat webhook for
 // Apple/Google in-app purchases. No SDKs: plain fetch keeps the Lambda tiny.
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { blocksPurchase, grantPremium, revokePremium } from "../lib/entitlements";
+import { blocksPurchase, grantPremium, revokePremium, revokePremiumForPayment } from "../lib/entitlements";
 import { coachAvailable } from "../lib/llm";
 import { computeOffer, getPricing, recordCouponUse, redeemCoupon, releaseCoupon } from "../lib/pricing";
 import { expiresIn, get, put } from "../lib/db";
@@ -112,15 +112,22 @@ export async function stripeWebhook(ev: Event) {
   const obj = event.data?.object ?? {};
   if (event.type === "checkout.session.completed" && obj.payment_status === "paid") {
     const sub = obj.client_reference_id || obj.metadata?.sub;
-    if (sub) {
-      const g = await grantPremium(sub, "stripe", obj.id, {
+    // Keyed by the PaymentIntent id, not the Checkout Session id: a refund or dispute event carries the same
+    // PaymentIntent id, so it can be matched back to the exact payment it undoes (see revokePremiumForPayment).
+    if (sub && obj.payment_intent) {
+      const g = await grantPremium(sub, "stripe", obj.payment_intent, {
         amount: (obj.amount_total / 100).toFixed(2), currency: String(obj.currency).toUpperCase(), email: obj.customer_details?.email,
       });
       if (g.fresh) await recordCouponUse(obj.metadata?.code || null);
     }
   }
-  if (event.type === "charge.refunded" && obj.refunded && obj.metadata?.sub) {
-    await revokePremium(obj.metadata.sub, "stripe:refund");
+  // obj.refunded is true only once the charge is refunded in full: a partial refund leaves Premium active (out of
+  // scope for this handler; it needs a product decision first).
+  if (event.type === "charge.refunded" && obj.refunded && obj.payment_intent) {
+    await revokePremiumForPayment("stripe", obj.payment_intent, "stripe:refund");
+  }
+  if (event.type === "charge.dispute.created" && obj.payment_intent) {
+    await revokePremiumForPayment("stripe", obj.payment_intent, "stripe:dispute");
   }
   return json(200, { received: true });
 }
@@ -193,6 +200,54 @@ export async function paypalCapture(ev: Event) {
   const g = await grantPremium(sub, "paypal", capture.id, { amount: expected.amount, currency: expected.currency, email: order.payer?.email_address });
   if (g.fresh) await recordCouponUse(expected.code); // a page refresh re-captures the same payment: counted once
   return json(200, { premium: true });
+}
+
+/** Asks PayPal to confirm the webhook delivery itself, the same "ask the provider, don't trust the payload" check as
+ *  `paypalCapture`'s amount re-check. A missing or placeholder webhook id never verifies. */
+async function verifyPaypalSignature(ev: Event, webhookId: string | undefined): Promise<boolean> {
+  if (!real(webhookId)) return false;
+  const h = ev.headers;
+  const transmission_id = h["paypal-transmission-id"], transmission_time = h["paypal-transmission-time"];
+  const cert_url = h["paypal-cert-url"], auth_algo = h["paypal-auth-algo"], transmission_sig = h["paypal-transmission-sig"];
+  if (!transmission_id || !transmission_time || !cert_url || !auth_algo || !transmission_sig) return false;
+  let webhook_event: unknown;
+  try { webhook_event = JSON.parse(rawBody(ev)); } catch { return false; }
+  const { base, headers } = await paypal();
+  const r = await fetch(`${base}/v1/notifications/verify-webhook-signature`, {
+    method: "POST", headers,
+    body: JSON.stringify({ transmission_id, transmission_time, cert_url, auth_algo, transmission_sig, webhook_id: webhookId, webhook_event }),
+  });
+  if (!r.ok) return false;
+  const data: any = await r.json();
+  return data.verification_status === "SUCCESS";
+}
+
+/** A refund webhook fires for partial refunds too; only a capture that PayPal now reports fully `REFUNDED` ends
+ *  Premium (a partial refund that leaves Premium active is out of scope and needs a product decision first). */
+async function paypalRefundedInFull(captureId: string): Promise<boolean> {
+  const { base, headers } = await paypal();
+  const r = await fetch(`${base}/v2/payments/captures/${captureId}`, { headers });
+  if (!r.ok) return false;
+  const data: any = await r.json();
+  return data.status === "REFUNDED";
+}
+
+/** Configure this webhook URL in the PayPal developer dashboard for PAYMENT.CAPTURE.REFUNDED and
+ *  PAYMENT.CAPTURE.REVERSED (lost dispute), with PAYPAL_WEBHOOK_ID set to the webhook's id. */
+export async function paypalWebhook(ev: Event) {
+  const s = await secrets();
+  if (!(await verifyPaypalSignature(ev, s.PAYPAL_WEBHOOK_ID))) throw new HttpError(400, "Bad signature");
+  const event = JSON.parse(rawBody(ev));
+  const resource = event.resource ?? {};
+  if (event.event_type === "PAYMENT.CAPTURE.REFUNDED") {
+    // The refund resource links "up" to the capture it refunded; that id is the payment reference grantPremium used.
+    const captureId = resource.links?.find((l: any) => l.rel === "up")?.href?.match(/\/captures\/([A-Za-z0-9-]+)/)?.[1];
+    if (captureId && (await paypalRefundedInFull(captureId))) await revokePremiumForPayment("paypal", captureId, "paypal:refund");
+  } else if (event.event_type === "PAYMENT.CAPTURE.REVERSED" && resource.id) {
+    // A reversal (lost dispute) is reported against the capture itself, already in full.
+    await revokePremiumForPayment("paypal", resource.id, "paypal:reversed");
+  }
+  return json(200, { received: true });
 }
 
 // ───────────────────────── RevenueCat (Apple / Google IAP) ─────────────────────────

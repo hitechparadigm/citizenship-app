@@ -27,6 +27,7 @@ const routes: [string, RegExp, Handler, boolean?][] = [
   ["POST", /^\/pay\/stripe\/webhook$/, pay.stripeWebhook],
   ["POST", /^\/pay\/paypal\/order$/, pay.paypalCreate],
   ["POST", /^\/pay\/paypal\/capture$/, pay.paypalCapture],
+  ["POST", /^\/pay\/paypal\/webhook$/, pay.paypalWebhook],
   ["POST", /^\/pay\/revenuecat\/webhook$/, pay.revenuecatWebhook],
   // admin (third element true = admin only)
   ["GET", /^\/admin\/stats$/, admin.stats, true],

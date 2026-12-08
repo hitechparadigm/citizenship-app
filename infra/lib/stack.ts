@@ -328,6 +328,7 @@ export class CitizenshipStack extends cdk.Stack {
         PAYPAL_CLIENT_ID: cdk.SecretValue.unsafePlainText("replace_me"),
         PAYPAL_SECRET: cdk.SecretValue.unsafePlainText("replace_me"),
         PAYPAL_ENV: cdk.SecretValue.unsafePlainText("sandbox"),
+        PAYPAL_WEBHOOK_ID: cdk.SecretValue.unsafePlainText("replace_me"),
         REVENUECAT_WEBHOOK_AUTH: cdk.SecretValue.unsafePlainText("replace_with_long_random_string"),
       },
     });
@@ -421,6 +422,7 @@ export class CitizenshipStack extends cdk.Stack {
       [apigw.HttpMethod.GET, "/content/free"],
       [apigw.HttpMethod.GET, "/pricing"],
       [apigw.HttpMethod.POST, "/pay/stripe/webhook"],
+      [apigw.HttpMethod.POST, "/pay/paypal/webhook"],
       [apigw.HttpMethod.POST, "/pay/revenuecat/webhook"],
     ] as const) api.addRoutes({ path: p, methods: [m], integration });
 

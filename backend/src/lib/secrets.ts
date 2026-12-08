@@ -7,6 +7,7 @@ export interface Secrets {
   PAYPAL_CLIENT_ID?: string;
   PAYPAL_SECRET?: string;
   PAYPAL_ENV?: "sandbox" | "live";
+  PAYPAL_WEBHOOK_ID?: string; // from the PayPal developer dashboard; verifies PAYMENT.CAPTURE.REFUNDED/REVERSED webhooks
   REVENUECAT_WEBHOOK_AUTH?: string;
   ANTHROPIC_API_KEY?: string; // AI coach (lib/llm.ts). Added by hand in the console; not in the CDK template.
 }
