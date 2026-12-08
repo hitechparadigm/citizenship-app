@@ -151,7 +151,7 @@ export function LangToggle({ onDark }: { onDark?: boolean }) {
         const on = l.code === lang;
         // The accessible name must contain the visible text ("EN"/"FR"), so the full language name goes after it, not instead of it.
         return (
-          <Pressable key={l.code} accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={`${l.code.toUpperCase()} ${l.label}`}
+          <Pressable key={l.code} accessibilityRole="radio" aria-checked={on} accessibilityLabel={`${l.code.toUpperCase()} ${l.label}`}
             onPress={() => setSettings({ lang: l.code })}
             style={{ paddingHorizontal: 12, paddingVertical: 6, backgroundColor: on ? (onDark ? "#fff" : c.brand) : "transparent" }}>
             <Text style={{ fontWeight: "800", fontSize: 13, color: on ? (onDark ? c.brand : c.onBrand) : fg }}>{l.code.toUpperCase()}</Text>

@@ -229,7 +229,7 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
           if (revealed && isRight) { bg = c.goodSoft; border = c.good; fg = c.text; }
           if (revealed && selected && !isRight) { bg = c.badSoft; border = c.bad; }
           return (
-            <Pressable key={orig} accessibilityRole="radio" accessibilityState={{ checked: selected, disabled: revealed }} onPress={() => choose(orig)}
+            <Pressable key={orig} accessibilityRole="radio" aria-checked={selected} aria-disabled={revealed} onPress={() => choose(orig)}
               style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: space(3), padding: space(4), minHeight: 60, borderRadius: radius.md, borderWidth: 2, borderColor: border, backgroundColor: bg, opacity: pressed ? 0.9 : 1 })}>
               <View style={{ width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: selected || (revealed && isRight) ? border : c.border, alignItems: "center", justifyContent: "center" }}>
                 <Text style={{ fontWeight: "800", color: revealed && isRight ? c.good : revealed && selected ? c.bad : selected ? c.brand : c.sub }}>{revealed && isRight ? "✓" : revealed && selected ? "✗" : "ABCD"[k]}</Text>

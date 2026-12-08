@@ -502,7 +502,7 @@ ${CSS}</style>
     <nav>
       <a class="lang qa" href="${t.qaPath}">${t.qaNav}</a>
       <a class="lang qa" href="${QUIZ[lang].path}">${lang === "fr" ? "Quiz canadien" : "Fun quiz"}</a>
-      <a class="lang" href="${otherHref}" hreflang="${t.other}" lang="${t.other}" aria-label="${t.otherName}"><span class="full">${t.otherName}</span><span class="short" aria-hidden="true">${t.other.toUpperCase()}</span></a>
+      <a class="lang" href="${otherHref}" hreflang="${t.other}" lang="${t.other}" aria-label="${t.other.toUpperCase()} ${t.otherName}"><span class="full">${t.otherName}</span><span class="short" aria-hidden="true">${t.other.toUpperCase()}</span></a>
       <a class="lang signin" href="/signin?app=1&lang=${lang}">${t.signIn}</a>
       <a class="btn small open" href="${appHref}">${t.open}</a>
     </nav>
