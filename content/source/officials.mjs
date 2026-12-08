@@ -1,9 +1,12 @@
 // "Who's who" — the office-holders Discover Canada asks you to look up ("How much do you know about your government?").
 // These change (elections, appointments), so after the first import they are edited in Admin → Who's who.
-// Sources checked 2026-11-22: gg.ca, pm.gc.ca, canadaspremiers.ca (Council of the Federation), provincial government /
-// lieutenant governor sites, party sites. Keep `asOf` current whenever you edit.
+// Sources checked 2026-12-08: gg.ca, pm.gc.ca, canadaspremiers.ca (Council of the Federation), provincial government /
+// lieutenant governor sites, party sites, commissioner.gov.nt.ca. Keep `asOf` current whenever you edit. Full
+// re-check for issue #53: every federal and provincial/territorial entry confirmed against its official source
+// (see the verification comment on #53 for each source URL and check date); only the NWT commissioner's name was
+// corrected (informal "Gerry" to the formal "Gerald" used on his official commission and in Public Accounts).
 export const officials = {
-  asOf: "2026-11-22",
+  asOf: "2026-12-08",
   federal: [
     { role: { en: "Head of State (the Sovereign)", fr: "Chef d’État (le souverain)" }, name: "King Charles III" , nameFr: "Le roi Charles III" },
     { role: { en: "Governor General", fr: "Gouverneure générale" }, name: "Louise Arbour" },
@@ -28,7 +31,7 @@ export const officials = {
     AB: { premier: "Danielle Smith", crown: "Salma Lakhani" },
     BC: { premier: "Lorne Doerkson", crown: "Wendy Lisogar-Cocchia" },
     YT: { premier: "Currie Dixon", crown: "Adeline Webber" },
-    NT: { premier: "R.J. Simpson", crown: "Gerry Kisoun" },
+    NT: { premier: "R.J. Simpson", crown: "Gerald Kisoun" },
     NU: { premier: "John Main", crown: "Eva Aariak" },
   },
 };
