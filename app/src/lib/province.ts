@@ -21,6 +21,23 @@ const DE: Record<string, string> = { NL: "de Terre-Neuve-et-Labrador", PE: "de l
 // Legislature: the National Assembly (Quebec), the House of Assembly (Newfoundland and Labrador, Nova Scotia), else the Legislative Assembly.
 const LEG = (code: string): "national" | "house" | "legislative" => (code === "QC" ? "national" : code === "NL" || code === "NS" ? "house" : "legislative");
 const LEG_NAME = { national: { en: "the National Assembly", fr: "l’Assemblée nationale" }, house: { en: "the House of Assembly", fr: "la Chambre d’assemblée" }, legislative: { en: "the Legislative Assembly", fr: "l’Assemblée législative" }, commons: { en: "the House of Commons", fr: "la Chambre des communes" } };
+// One economy or landmark fact per province, from the guide's "Canada's Regions" chapter (#20). Short noun phrases, like the
+// options of a real exam question, so they work as both the right answer and as distractors for other provinces.
+const FACT: Record<string, Localized> = {
+  NL: { en: "Off-shore oil and gas, after a long history of fisheries", fr: "Le pétrole et le gaz extracôtiers, après une longue histoire de pêches" },
+  PE: { en: "Red soil and potato farming", fr: "Le sol rouge et la culture de la pomme de terre" },
+  NS: { en: "Shipbuilding, fisheries and offshore oil and gas", fr: "La construction navale, les pêches et le pétrole extracôtier" },
+  NB: { en: "Forestry, fisheries and mining", fr: "La foresterie, les pêches et les mines" },
+  QC: { en: "Hydro-electricity and pulp and paper", fr: "L’hydroélectricité et les pâtes et papiers" },
+  ON: { en: "The Great Lakes and the Niagara region", fr: "Les Grands Lacs et la région du Niagara" },
+  MB: { en: "Portage and Main, the most famous street intersection in Canada", fr: "L’angle de l’avenue Portage et de la rue Main, l’intersection la plus célèbre du Canada" },
+  SK: { en: "The world’s richest deposits of uranium and potash", fr: "Les plus riches gisements d’uranium et de potasse au monde" },
+  AB: { en: "Oil, gas and the oil sands", fr: "Le pétrole, le gaz et les sables bitumineux" },
+  BC: { en: "Forestry products, about half of all goods made", fr: "Les produits forestiers, soit environ la moitié de sa production" },
+  YT: { en: "Mount Logan, Canada’s highest mountain", fr: "Le mont Logan, la plus haute montagne du Canada" },
+  NT: { en: "The diamond capital of North America", fr: "La capitale du diamant de l’Amérique du Nord" },
+  NU: { en: "Inuktitut, an official language, and a population about 85% Inuit", fr: "L’inuktitut, langue officielle, et une population inuite d’environ 85 pour 100" },
+};
 
 /** Small deterministic shuffle, so a question's option order is stable for its id (stats and review stay consistent). */
 function seeded(seed: string) {
@@ -57,6 +74,11 @@ export function provinceQuestions(c: Content, code: string | undefined): Questio
     { en: `Which region of Canada is ${p.name.en} part of?`, fr: `À quelle région du Canada appartient ${kindFr}?` },
     REGION_NAME[REGION[p.code]], Object.values(REGION_NAME),
     { en: `Discover Canada describes five regions; ${p.name.en} is in ${REGION_NAME[REGION[p.code]].en}.`, fr: `Découvrir le Canada décrit cinq régions; ${kindFr} fait partie ${REGION_NAME[REGION[p.code]].fr.replace(/^les /, "des ").replace(/^le /, "du ").replace(/^la /, "de la ")}.` }));
+
+  qs.push(mcq(id("fact"), "regions", p.code,
+    { en: `Which of these is true about ${p.name.en}?`, fr: `Lequel de ces faits est exact à propos ${de}?` },
+    FACT[p.code], others.map((x) => FACT[x.code]),
+    { en: `This is one of the facts Discover Canada's "Canada's Regions" chapter gives for ${p.name.en}.`, fr: `C’est un des faits donnés par le chapitre « Les régions du Canada » du guide à propos ${de}.` }));
 
   qs.push(mcq(id("head"), "government", p.code,
     { en: `Who is the head of the government of ${p.name.en}?`, fr: `Qui dirige le gouvernement ${de}?` },

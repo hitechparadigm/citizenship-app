@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-08T03:43:50.575Z",
+  "version": "2026-12-09T00:33:58.123Z",
   "chapters": [
     {
       "id": "rights",
@@ -1075,6 +1075,18 @@
       }
     },
     {
+      "id": "Alberta: economy and landmarks",
+      "tag": "regions",
+      "term": {
+        "en": "Alberta: economy and landmarks",
+        "fr": "Alberta : économie et repères"
+      },
+      "def": {
+        "en": "The largest producer of oil and gas, including the oil sands, and home to Banff, Canada’s first national park.",
+        "fr": "Le plus grand producteur de pétrole et de gaz, y compris les sables bitumineux, et le parc Banff, premier parc national du Canada."
+      }
+    },
+    {
       "id": "Anglophones and Francophones",
       "tag": "who",
       "term": {
@@ -1096,18 +1108,6 @@
       "def": {
         "en": "Elected chiefs and councillors who govern a First Nation, with responsibilities for housing, schools and other services on reserve.",
         "fr": "Chefs et conseillers élus qui gouvernent une Première Nation et sont responsables du logement, des écoles et d’autres services dans la réserve."
-      }
-    },
-    {
-      "id": "Beaver",
-      "tag": "symbols",
-      "term": {
-        "en": "Beaver",
-        "fr": "Castor"
-      },
-      "def": {
-        "en": "Adopted by the Hudson’s Bay Company centuries ago, it is an emblem of Canada.",
-        "fr": "Adopté il y a des siècles par la Compagnie de la Baie d’Hudson, il est un emblème du Canada."
       }
     }
   ],
@@ -3524,9 +3524,9 @@
     }
   },
   "counts": {
-    "questions": 699,
+    "questions": 701,
     "lessons": 64,
-    "glossary": 102,
+    "glossary": 115,
     "byChapter": {
       "rights": 37,
       "who": 43,
@@ -3537,7 +3537,7 @@
       "justice": 33,
       "symbols": 90,
       "economy": 25,
-      "regions": 123
+      "regions": 125
     }
   }
 }

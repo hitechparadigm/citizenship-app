@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-08T03:43:50.575Z",
+  "version": "2026-12-09T00:33:58.123Z",
   "chapters": [
     {
       "id": "rights",
@@ -1016,6 +1016,18 @@
       }
     },
     {
+      "id": "Alberta: economy and landmarks",
+      "tag": "regions",
+      "term": {
+        "en": "Alberta: economy and landmarks",
+        "fr": "Alberta : économie et repères"
+      },
+      "def": {
+        "en": "The largest producer of oil and gas, including the oil sands, and home to Banff, Canada’s first national park.",
+        "fr": "Le plus grand producteur de pétrole et de gaz, y compris les sables bitumineux, et le parc Banff, premier parc national du Canada."
+      }
+    },
+    {
       "id": "Anglophones and Francophones",
       "tag": "who",
       "term": {
@@ -1061,6 +1073,18 @@
       "def": {
         "en": "A proposed law. It must pass both houses of Parliament and receive Royal Assent to become law.",
         "fr": "Proposition de loi. Il doit être adopté par les deux Chambres du Parlement et recevoir la sanction royale pour devenir une loi."
+      }
+    },
+    {
+      "id": "British Columbia: economy and landmarks",
+      "tag": "regions",
+      "term": {
+        "en": "British Columbia: economy and landmarks",
+        "fr": "Colombie-Britannique : économie et repères"
+      },
+      "def": {
+        "en": "About half its goods are forestry products, and it has Canada’s most extensive park system, with about 600 provincial parks.",
+        "fr": "Environ la moitié de ses produits sont des produits forestiers, et elle possède le réseau de parcs le plus vaste du Canada, avec environ 600 parcs provinciaux."
       }
     },
     {
@@ -1604,6 +1628,18 @@
       }
     },
     {
+      "id": "Manitoba: economy and landmarks",
+      "tag": "regions",
+      "term": {
+        "en": "Manitoba: economy and landmarks",
+        "fr": "Manitoba : économie et repères"
+      },
+      "def": {
+        "en": "An economy of agriculture, mining and hydro-electric power. Winnipeg’s Exchange District has Portage and Main, the most famous street intersection in Canada.",
+        "fr": "Une économie d’agriculture, de mines et d’hydroélectricité. Le quartier de la Bourse de Winnipeg abrite l’angle de l’avenue Portage et de la rue Main, l’intersection la plus célèbre du Canada."
+      }
+    },
+    {
       "id": "Maple leaf",
       "tag": "symbols",
       "term": {
@@ -1724,6 +1760,18 @@
       }
     },
     {
+      "id": "New Brunswick: economy and landmarks",
+      "tag": "regions",
+      "term": {
+        "en": "New Brunswick: economy and landmarks",
+        "fr": "Nouveau-Brunswick : économie et repères"
+      },
+      "def": {
+        "en": "Forestry, fisheries, mining and food processing, in the Appalachian Range along the Saint John River. It is Canada’s only officially bilingual province.",
+        "fr": "La foresterie, les pêches, les mines et la transformation alimentaire, dans la chaîne des Appalaches le long du fleuve Saint-Jean. C’est la seule province officiellement bilingue du Canada."
+      }
+    },
+    {
       "id": "New France",
       "tag": "history",
       "term": {
@@ -1733,6 +1781,18 @@
       "def": {
         "en": "The French colony in North America. Samuel de Champlain founded Quebec City in 1608.",
         "fr": "Colonie française en Amérique du Nord. Samuel de Champlain a fondé la ville de Québec en 1608."
+      }
+    },
+    {
+      "id": "Newfoundland and Labrador: economy and landmarks",
+      "tag": "regions",
+      "term": {
+        "en": "Newfoundland and Labrador: economy and landmarks",
+        "fr": "Terre-Neuve-et-Labrador : économie et repères"
+      },
+      "def": {
+        "en": "The most easterly point in North America, with its own time zone. Off-shore oil and gas now supply a large part of the economy, after a long history of fisheries.",
+        "fr": "Point le plus à l’est de l’Amérique du Nord, avec son propre fuseau horaire. L’extraction de pétrole et de gaz en mer alimente aujourd’hui une grande part de l’économie, après une longue histoire de pêches."
       }
     },
     {
@@ -1757,6 +1817,42 @@
       "def": {
         "en": "Founded in 1873 to pacify the West and assist in negotiations with First Nations. It became today’s RCMP.",
         "fr": "Fondée en 1873 pour pacifier l’Ouest et faciliter les négociations avec les Premières Nations. Elle est devenue la GRC."
+      }
+    },
+    {
+      "id": "Northwest Territories: economy and landmarks",
+      "tag": "regions",
+      "term": {
+        "en": "Northwest Territories: economy and landmarks",
+        "fr": "Territoires du Nord-Ouest : économie et repères"
+      },
+      "def": {
+        "en": "Known as the diamond capital of North America, with the Mackenzie River, North America’s second-longest river system, running through it.",
+        "fr": "Connus comme la capitale du diamant de l’Amérique du Nord, traversés par le fleuve Mackenzie, le deuxième plus long système fluvial d’Amérique du Nord."
+      }
+    },
+    {
+      "id": "Nova Scotia: economy and landmarks",
+      "tag": "regions",
+      "term": {
+        "en": "Nova Scotia: economy and landmarks",
+        "fr": "Nouvelle-Écosse : économie et repères"
+      },
+      "def": {
+        "en": "Shipbuilding, fisheries and, today, offshore oil and gas exploration. Halifax, its largest east coast port, is home to Canada’s largest naval base, near the Bay of Fundy’s world-record tides.",
+        "fr": "La construction navale, les pêches et, aujourd’hui, l’exploration pétrolière et gazière extracôtière. Halifax, son plus grand port de la côte est, abrite la plus grande base navale du Canada, près des marées record de la baie de Fundy."
+      }
+    },
+    {
+      "id": "Nunavut: economy and landmarks",
+      "tag": "regions",
+      "term": {
+        "en": "Nunavut: economy and landmarks",
+        "fr": "Nunavut : économie et repères"
+      },
+      "def": {
+        "en": "About 85% Inuit, with Inuktitut as an official language and the first language in schools; its capital, Iqaluit, was formerly called Frobisher Bay.",
+        "fr": "Composé à environ 85 pour 100 d’Inuits; l’inuktitut y est une langue officielle et la première langue d’enseignement; sa capitale, Iqaluit, s’appelait autrefois Frobisher Bay."
       }
     },
     {
@@ -1805,6 +1901,18 @@
       "def": {
         "en": "The opposition party with the most seats. Opposition parties oppose or try to improve government proposals.",
         "fr": "Le parti de l’opposition qui compte le plus de sièges. Les partis de l’opposition s’opposent aux propositions du gouvernement ou cherchent à les améliorer."
+      }
+    },
+    {
+      "id": "Ontario: economy and landmarks",
+      "tag": "regions",
+      "term": {
+        "en": "Ontario: economy and landmarks",
+        "fr": "Ontario : économie et repères"
+      },
+      "def": {
+        "en": "Canada’s most populous province and main financial centre, home to the Great Lakes and the orchards and vineyards of the Niagara region.",
+        "fr": "Province la plus peuplée du Canada et principal centre financier, où se trouvent les Grands Lacs et les vergers et vignobles de la région du Niagara."
       }
     },
     {
@@ -1904,6 +2012,18 @@
       }
     },
     {
+      "id": "Prince Edward Island: economy and landmarks",
+      "tag": "regions",
+      "term": {
+        "en": "Prince Edward Island: economy and landmarks",
+        "fr": "Île-du-Prince-Édouard : économie et repères"
+      },
+      "def": {
+        "en": "Known for red soil, potato farming and the Confederation Bridge. It is the birthplace of Confederation and the setting of Anne of Green Gables.",
+        "fr": "Connue pour son sol rouge, la culture de la pomme de terre et le pont de la Confédération. C’est le berceau de la Confédération et le décor d’Anne… la maison aux pignons verts."
+      }
+    },
+    {
       "id": "Quebec Act",
       "tag": "history",
       "term": {
@@ -1913,6 +2033,18 @@
       "def": {
         "en": "The 1774 law that allowed religious freedom for Catholics, let them hold public office and restored French civil law, while keeping British criminal law.",
         "fr": "Loi de 1774 qui a accordé la liberté religieuse aux catholiques, leur a permis d’occuper des charges publiques et a rétabli le droit civil français, tout en maintenant le droit criminel britannique."
+      }
+    },
+    {
+      "id": "Quebec: economy and landmarks",
+      "tag": "regions",
+      "term": {
+        "en": "Quebec: economy and landmarks",
+        "fr": "Québec : économie et repères"
+      },
+      "def": {
+        "en": "Canada’s main producer of pulp and paper and its largest producer of hydro-electricity, with Quebecers leading in pharmaceuticals and aeronautics.",
+        "fr": "Principal producteur de pâtes et papiers du Canada et son plus grand producteur d’hydroélectricité; les Québécois sont des chefs de file en pharmaceutique et en aéronautique."
       }
     },
     {
@@ -2057,6 +2189,18 @@
       "def": {
         "en": "The vast territory of the Hudson’s Bay Company. In 1870 the Northwest Territories were formed from it and the North-Western Territory.",
         "fr": "Vaste territoire de la Compagnie de la Baie d’Hudson. En 1870, les Territoires du Nord-Ouest ont été formés à partir de cette terre et du Territoire du Nord-Ouest."
+      }
+    },
+    {
+      "id": "Saskatchewan: economy and landmarks",
+      "tag": "regions",
+      "term": {
+        "en": "Saskatchewan: economy and landmarks",
+        "fr": "Saskatchewan : économie et repères"
+      },
+      "def": {
+        "en": "The world’s richest deposits of uranium and potash, and 40% of Canada’s arable land, once called the “breadbasket of the world.”",
+        "fr": "Les plus riches gisements d’uranium et de potasse au monde, et 40 pour 100 des terres arables du Canada; on l’a déjà appelée le « grenier du monde »."
       }
     },
     {
@@ -2213,6 +2357,18 @@
       "def": {
         "en": "The right of women to vote. Manitoba led in 1916; most women gained the federal vote in 1917–18.",
         "fr": "Droit des femmes de voter. Le Manitoba a été la première province à l’accorder, en 1916; la plupart des femmes ont obtenu le droit de vote fédéral en 1917-1918."
+      }
+    },
+    {
+      "id": "Yukon: economy and landmarks",
+      "tag": "regions",
+      "term": {
+        "en": "Yukon: economy and landmarks",
+        "fr": "Yukon : économie et repères"
+      },
+      "def": {
+        "en": "The site of the Gold Rush of the 1890s, celebrated in Robert W. Service’s poetry, and home to Mount Logan, Canada’s highest mountain.",
+        "fr": "Le site de la ruée vers l’or des années 1890, célébrée dans la poésie de Robert W. Service, et le mont Logan, la plus haute montagne du Canada."
       }
     }
   ],
@@ -19414,6 +19570,72 @@
       "status": "published"
     },
     {
+      "id": "q_c83648113b",
+      "chapter": "regions",
+      "prompt": {
+        "en": "What is Nova Scotia’s economy linked to?",
+        "fr": "Quelles sont les principales activités économiques de la Nouvelle-Écosse?"
+      },
+      "options": [
+        {
+          "en": "Shipbuilding, fisheries, shipping and off-shore oil and gas",
+          "fr": "La construction navale, les pêches et le pétrole et le gaz extracôtiers"
+        },
+        {
+          "en": "Rice farming and glassmaking",
+          "fr": "La culture du riz et la verrerie"
+        },
+        {
+          "en": "Wheat farming and diamond mining",
+          "fr": "La culture du blé et l’exploitation de mines de diamants"
+        },
+        {
+          "en": "Car manufacturing and banking",
+          "fr": "La fabrication d’automobiles et la banque"
+        }
+      ],
+      "correct": 0,
+      "explanation": {
+        "en": "Nova Scotia’s identity is linked to shipbuilding, fisheries and shipping; today there is also off-shore oil and gas exploration.",
+        "fr": "L’identité de la Nouvelle-Écosse est depuis longtemps liée à la construction navale, aux pêches et à la navigation; aujourd’hui, elle comprend aussi l’exploration pétrolière et gazière extracôtière."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
+      "id": "q_31c5e57af2",
+      "chapter": "regions",
+      "prompt": {
+        "en": "Which industries are important to New Brunswick’s economy?",
+        "fr": "Quelles industries sont importantes pour l’économie du Nouveau-Brunswick?"
+      },
+      "options": [
+        {
+          "en": "Diamond mining and tourism only",
+          "fr": "Seulement l’exploitation du diamant et le tourisme"
+        },
+        {
+          "en": "Forestry, fisheries, mining and food processing",
+          "fr": "La foresterie, les pêches, les mines et la transformation alimentaire"
+        },
+        {
+          "en": "Wheat farming and oil sands",
+          "fr": "La culture du blé et les sables bitumineux"
+        },
+        {
+          "en": "Banking and aerospace",
+          "fr": "La banque et l’aérospatiale"
+        }
+      ],
+      "correct": 1,
+      "explanation": {
+        "en": "New Brunswick’s main industries are forestry, agriculture, fisheries, mining, food processing and tourism.",
+        "fr": "Les principales industries du Nouveau-Brunswick sont la foresterie, l’agriculture, les pêches, les mines, la transformation alimentaire et le tourisme."
+      },
+      "freeSet": null,
+      "status": "published"
+    },
+    {
       "id": "q_fcffd6f601",
       "chapter": "history",
       "prompt": {
@@ -24698,9 +24920,9 @@
     }
   },
   "counts": {
-    "questions": 699,
+    "questions": 701,
     "lessons": 64,
-    "glossary": 102,
+    "glossary": 115,
     "byChapter": {
       "rights": 37,
       "who": 43,
@@ -24711,7 +24933,7 @@
       "justice": 33,
       "symbols": 90,
       "economy": 25,
-      "regions": 123
+      "regions": 125
     }
   }
 }

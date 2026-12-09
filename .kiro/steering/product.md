@@ -19,7 +19,7 @@ The only official source is *Discover Canada* (IRCC). The app is independent and
 ## Free vs Premium
 | | Free (no account) | Premium (one-time, 12 months, CAD $14.99 base) |
 |---|---|---|
-| Practice tests | 3 fixed tests of 20 questions (16 four-option, 4 true/false) | All 699 questions, unlimited exam simulator |
+| Practice tests | 3 fixed tests of 20 questions (16 four-option, 4 true/false) | All 701 questions, unlimited exam simulator |
 | Lessons | Chapter 1, Rights and Responsibilities (Admin "free" flag) + a preview of every other lesson | All 64 lessons, with audio |
 | Mistakes | Retry up to `freeMistakes` (default 5) after each test | Every mistake, across all tests |
 | Progress | Not saved (best free-test scores kept on the device) | Saved and synced, readiness score, daily plan |

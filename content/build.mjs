@@ -5,7 +5,7 @@
 //   app/src/data/free.json        free bundle shipped inside the app (3 free tests + chapter list + free lessons)
 import { writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { questions as base } from "./source/questions.mjs";
 import { chapters, lessons, glossary } from "./source/lessons.mjs";
@@ -17,21 +17,21 @@ const here = dirname(fileURLToPath(import.meta.url));
 const extraDir = join(here, "source", "questions");
 let raw = [...base];
 for (const f of readdirSync(extraDir).filter((f) => f.endsWith(".mjs")).sort()) {
-  raw = raw.concat((await import(join(extraDir, f))).questions);
+  raw = raw.concat((await import(pathToFileURL(join(extraDir, f)))).questions);
 }
 // French: content/source/fr/*.mjs export `fr` = { "<English prompt>": [promptFr, [correctFr, wrongFr…] (same order as EN source), explanationFr] }
 //         and optionally `lessonsFr` = { lessonId: { title, body } }, `glossaryFr` = { "<English term>": [termFr, defFr] }
 const frDir = join(here, "source", "fr");
 const FR = {}, LESSONS_FR = {}, GLOSSARY_FR = {};
 for (const f of readdirSync(frDir).filter((f) => f.endsWith(".mjs")).sort()) {
-  const m = await import(join(frDir, f));
+  const m = await import(pathToFileURL(join(frDir, f)));
   Object.assign(FR, m.fr ?? {}); Object.assign(LESSONS_FR, m.lessonsFr ?? {}); Object.assign(GLOSSARY_FR, m.glossaryFr ?? {});
 }
 // Bilingual batches: content/source/bi/*.mjs export `items` = [{ ch, en: [prompt, [correct, …wrong], expl], fr: [same, same order] }]
 // English and French are written together from the two guides, so neither is a translation of the other.
 const biDir = join(here, "source", "bi");
 for (const f of readdirSync(biDir).filter((f) => f.endsWith(".mjs")).sort()) {
-  for (const it of (await import(join(biDir, f))).items) {
+  for (const it of (await import(pathToFileURL(join(biDir, f)))).items) {
     if (it.tf) {
       // True/false item (the real test uses these too): { ch, tf: true, en: [statement, isTrue, expl], fr: [statement, expl] }
       const [stmt, isTrue, expl] = it.en, [stmtFr, explFr] = it.fr;
@@ -138,7 +138,7 @@ const CORE_TAGS = { "Confederation": "history", "Constitutional monarchy": "gove
   "Lieutenant Governor": "government", "Commissioner": "government", "First-past-the-post": "elections", "Rule of law": "rights" };
 const glossaryDir = join(here, "source", "glossary");
 const extraTerms = [];
-for (const f of readdirSync(glossaryDir).filter((f) => f.endsWith(".mjs")).sort()) extraTerms.push(...(await import(join(glossaryDir, f))).terms);
+for (const f of readdirSync(glossaryDir).filter((f) => f.endsWith(".mjs")).sort()) extraTerms.push(...(await import(pathToFileURL(join(glossaryDir, f)))).terms);
 const extraEn = new Set(extraTerms.map((t) => t[1].toLowerCase()));
 const glossaryOut = [
   ...glossary.filter((g) => !extraEn.has(g.term.toLowerCase())).map((g) => {
