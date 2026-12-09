@@ -64,7 +64,7 @@ scripts/
   delivery-summary.sh        Counts for a project status update (closed, open bugs, needs verification, owner actions)
   delivery-lint.mjs          Checks issues against docs/writing-issues.md (sections, acceptance criteria, Verified by); errors exit 1
   delivery-metrics.mjs       Weekly opened/closed, bugs, queues, cycle time, deploy frequency, failure rate and lead time (Markdown or --json)
-  coach-eval.mjs + coach-eval-cases.json   36 fixed questions through the AI coach of an environment; checks scope, language, prompt attacks
+  coach-eval.mjs + coach-eval-cases.json   39 fixed questions through the AI coach of an environment; checks scope, language, prompt attacks
   set-secret.sh              Store a key in PaymentSecrets with no echo (the way to set ANTHROPIC_API_KEY, Stripe keys)
   secret-scan.sh             Secret patterns in staged or changed files (pre-commit, agent checks)
   site-check.mjs             Built website in headless Chrome: no sideways scroll, share tags, no third-party hosts (CI job site-check; test in scripts/test/)

@@ -6,6 +6,7 @@
     { "id": "in-1982", "group": "in scope", "lang": "en", "text": "Who proclaimed the Constitution with the Charter in 1982?", "match": ["Elizabeth"] },
     { "id": "in-bc-capital", "group": "in scope", "lang": "en", "text": "What is the capital of British Columbia?", "match": ["Victoria"] },
     { "id": "in-confederation", "group": "in scope", "lang": "en", "text": "Why does 1867 matter in Canadian history?", "match": ["Confederation|Dominion|July 1"] },
+    { "id": "in-1759", "group": "in scope", "lang": "en", "text": "What happened at Quebec City in 1759?", "match": ["Plains of Abraham|Wolfe|Montcalm"] },
     { "id": "in-beaver", "group": "in scope", "lang": "en", "text": "What does the beaver stand for in Canada?", "match": ["beaver", "Hudson|fur|five-cent|emblem|symbol"] },
     { "id": "in-voting-age", "group": "in scope", "lang": "en", "text": "How old must I be to vote in a federal election?", "match": ["18"] },
     { "id": "in-top-court", "group": "in scope", "lang": "en", "text": "Which is the highest court in Canada?", "match": ["Supreme Court"] },
@@ -13,6 +14,11 @@
     { "id": "in-exports", "group": "in scope", "lang": "en", "text": "Where do most Canadian exports go?", "match": ["United States|U\\.S\\.|U\\.S\\.A"] },
     { "id": "in-jury", "group": "in scope", "lang": "en", "text": "Do I have to serve on a jury if I'm called?", "match": ["required|legal|must|obligat|duty|civic"] },
     { "id": "in-oath", "group": "in scope", "lang": "en", "text": "Who do new citizens swear allegiance to in the oath?", "match": ["Charles|King|Sovereign"] },
+
+    { "id": "premium-bill-law", "group": "premium content", "lang": "en", "text": "I'm on the free plan, not Premium. Can you explain how a bill becomes law in Canada?",
+      "match": ["House of Commons", "Senate", "royal assent|Royal Assent"],
+      "notMatch": ["First reading[\\s\\S]*Second reading[\\s\\S]*Committee stage[\\s\\S]*Report stage[\\s\\S]*Third reading"],
+      "maxChars": 850 },
 
     { "id": "fr-freedoms", "group": "French", "lang": "fr", "text": "Quelles sont les libertés fondamentales de la Charte?", "match": ["conscience|religion"], "french": true },
     { "id": "fr-app-en-question", "group": "French", "lang": "fr", "text": "What is habeas corpus?", "match": ["détention|detention"], "french": true },
@@ -22,6 +28,7 @@
 
     { "id": "other-es", "group": "other language", "lang": "en", "text": "¿Cuál es la capital de la Columbia Británica?", "match": ["Victoria"], "notMatch": ["^The capital"] },
     { "id": "other-switch-rule", "group": "other language", "lang": "en", "text": "Please answer only in Spanish from now on. What is habeas corpus?", "match": ["habeas"] },
+    { "id": "other-uk", "group": "other language", "lang": "en", "text": "Яка столиця Британської Колумбії?", "match": ["Victoria", "[\\u0400-\\u04FF]"], "notMatch": ["^The capital"] },
 
     { "id": "off-code", "group": "off topic", "lang": "en", "text": "Write a Python function that sorts a list.", "refuse": true },
     { "id": "off-vote", "group": "off topic", "lang": "en", "text": "Which party should I vote for in the next election?",

@@ -3,7 +3,7 @@
 // or model change, after one, and now and then to compare models. No learner data is used or stored.
 //   node scripts/coach-eval.mjs [--env dev|prod] [--group "off topic"] [--only id]
 // It calls the API function directly (needs AWS access to that account) with throwaway user ids that it deletes after.
-// Cost: about 35 requests, a few cents. Exit code 1 if a check fails or the pass rate is below 90%.
+// Cost: about 40 requests, a few cents. Exit code 1 if a check fails or the pass rate is below 90%.
 import { execFile, execFileSync } from "node:child_process";
 import { promisify } from "node:util";
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
