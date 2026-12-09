@@ -318,9 +318,14 @@ export class CitizenshipStack extends cdk.Stack {
     // ── Secrets (fill in after deploy: Stripe, PayPal, RevenueCat) ──
     // NEVER edit the seeded values below: CloudFormation would write the placeholders over the live keys. Add a key with
     // scripts/set-secret.sh instead. Kept (not deleted) with the stack in prod.
+    // RETAIN regardless of `disposable`: issue #75 / ADR 0008 are about to stop this stack from owning this secret's
+    // value at all (a following change replaces this construct with an imported reference). CloudFormation decides
+    // what happens to a resource removed from the template using the removal policy that was *last deployed* for it,
+    // not the one in the template doing the removing — so this policy must land, on its own, before that change, or
+    // dev's normal DESTROY-on-disposable policy would delete the live secret outright when it's removed.
     const secret = new secretsmanager.Secret(this, "PaymentSecrets", {
       description: "Payment provider keys for the citizenship app",
-      removalPolicy: keep,
+      removalPolicy: cdk.RemovalPolicy.RETAIN,
       secretObjectValue: {
         STRIPE_SECRET_KEY: cdk.SecretValue.unsafePlainText("sk_test_replace_me"),
         STRIPE_WEBHOOK_SECRET: cdk.SecretValue.unsafePlainText("whsec_replace_me"),
