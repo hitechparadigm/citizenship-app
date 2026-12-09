@@ -95,7 +95,7 @@ updates ignore the cooldown. GitHub vulnerability alerts are on.
 - `CKV_AWS_117` Lambda outside a VPC: there are no private resources to reach; DynamoDB and S3 are called through IAM-authorised AWS endpoints. A VPC would add NAT cost and cold-start time for no protection.
 - `CKV_AWS_116` no dead-letter queue: every function is invoked synchronously (API Gateway, the Cognito trigger, CloudFormation custom resources); a DLQ only catches asynchronous invocations.
 - `CKV_AWS_158` log groups without a customer-managed key: CloudWatch Logs encrypts at rest by default, and the logs hold no personal data by design (see Data protection).
-- `CKV_AWS_149` `PaymentSecrets` on the AWS-managed key: Secrets Manager encrypts it; only the API function's role can read it. A customer key would matter for cross-account use, which there is none of. Revisit if a second account or service needs the secret.
+- `CKV_AWS_149` `PaymentSecrets` on the AWS-managed key: no longer applies since ADR 0008 — the stack imports this secret by ARN instead of creating it, so there is no `AWS::SecretsManager::Secret` resource here for checkov to scan. The secret itself (created once, out of band) is still on the AWS-managed key; a customer key would matter for cross-account use, which there is none of.
 - `CKV_AWS_173` Lambda environment variables on the default key: they hold no secrets (those are in Secrets Manager).
 - `CKV_AWS_21` Web and Admin buckets unversioned: their files are rebuilt from git on every deploy. The content bucket is versioned.
 - `CKV_AWS_95` (API access logging) is a false positive: `accessLogSettings` is set on the stage.

@@ -315,28 +315,18 @@ export class CitizenshipStack extends cdk.Stack {
       userPoolId: adminPool.userPoolId, clientId: adminClient.userPoolClientId, useCognitoProvidedValues: true,
     });
 
-    // ── Secrets (fill in after deploy: Stripe, PayPal, RevenueCat) ──
-    // NEVER edit the seeded values below: CloudFormation would write the placeholders over the live keys. Add a key with
-    // scripts/set-secret.sh instead. Kept (not deleted) with the stack in prod.
-    // RETAIN regardless of `disposable`: issue #75 / ADR 0008 are about to stop this stack from owning this secret's
-    // value at all (a following change replaces this construct with an imported reference). CloudFormation decides
-    // what happens to a resource removed from the template using the removal policy that was *last deployed* for it,
-    // not the one in the template doing the removing — so this policy must land, on its own, before that change, or
-    // dev's normal DESTROY-on-disposable policy would delete the live secret outright when it's removed.
-    const secret = new secretsmanager.Secret(this, "PaymentSecrets", {
-      description: "Payment provider keys for the citizenship app",
-      removalPolicy: cdk.RemovalPolicy.RETAIN,
-      secretObjectValue: {
-        STRIPE_SECRET_KEY: cdk.SecretValue.unsafePlainText("sk_test_replace_me"),
-        STRIPE_WEBHOOK_SECRET: cdk.SecretValue.unsafePlainText("whsec_replace_me"),
-        STRIPE_PRICE_ID: cdk.SecretValue.unsafePlainText("price_replace_me"),
-        PAYPAL_CLIENT_ID: cdk.SecretValue.unsafePlainText("replace_me"),
-        PAYPAL_SECRET: cdk.SecretValue.unsafePlainText("replace_me"),
-        PAYPAL_ENV: cdk.SecretValue.unsafePlainText("sandbox"),
-        PAYPAL_WEBHOOK_ID: cdk.SecretValue.unsafePlainText("replace_me"),
-        REVENUECAT_WEBHOOK_AUTH: cdk.SecretValue.unsafePlainText("replace_with_long_random_string"),
-      },
-    });
+    // ── Secrets (Stripe, PayPal, RevenueCat) ──
+    // Imported by ARN, not created, by this stack (ADR 0008 / issue #75): a CDK-managed secretObjectValue renders
+    // the *entire* key map as one literal SecretString on every synth, and CloudFormation creates a new secret
+    // version whenever that property's rendered value changes — so adding one key here used to regenerate every
+    // key, wiping live values set out-of-band via scripts/set-secret.sh. CloudFormation now has no SecretString
+    // property left to own for this secret, so a future key addition here can't touch its content. Add or rotate a
+    // key with scripts/set-secret.sh, never here; a brand-new environment creates the secret once, out of band,
+    // before its first deploy (docs/environments.md).
+    // fromSecretCompleteArn, not fromSecretNameV2: this secret's name ends in a hyphen + 6 characters (Secrets
+    // Manager's own random suffix pattern) — the exact case CDK's own typings warn can cause an AccessDeniedException
+    // with a partial ARN. The complete ARN is per environment (EnvConfig.paymentSecretsArn, infra/cdk.json).
+    const secret = secretsmanager.Secret.fromSecretCompleteArn(this, "PaymentSecrets", cfg.paymentSecretsArn);
 
     // ── API ────────────────────────────────────────────────
     const apiLogs = new logs.LogGroup(this, "ApiLogs", { retention: logs.RetentionDays.ONE_MONTH, removalPolicy: cdk.RemovalPolicy.DESTROY });

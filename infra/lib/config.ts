@@ -25,6 +25,13 @@ export interface EnvConfig {
   noindex?: boolean;
   googleClientId?: string;
   facebookAppId?: string;
+  /**
+   * Complete ARN (region, account and Secrets Manager's own random suffix included) of this environment's
+   * already-existing `PaymentSecrets` secret. The stack imports this secret by ARN (ADR 0008); it does not create
+   * or own its value, so a key added here is never re-seeded over a live one (issue #75). A brand-new environment
+   * creates the secret once, out of band, before its first deploy (docs/environments.md).
+   */
+  paymentSecretsArn: string;
 }
 
 export function loadEnv(node: { tryGetContext(key: string): any }): { name: string; cfg: EnvConfig } {

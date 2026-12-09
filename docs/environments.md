@@ -53,6 +53,10 @@ servers change: update `delegations.dev` and deploy prod.
 4. `npx cdk bootstrap aws://<ACCOUNT>/ca-central-1 aws://<ACCOUNT>/us-east-1 -c env=<env> -c zoneOnly=true --profile <profile>`
 5. If it uses a subdomain: `npx cdk deploy CitizenshipZone -c env=<env> -c zoneOnly=true --profile <profile>`, copy the
    `NameServers` output into `environments.prod.delegations.<sub>`, and deploy prod (review the diff).
-6. `npm run deploy:<env>`, then `node scripts/deploy-frontends.mjs --env <env>`, then `make-admin.mjs`, then import and
+6. Create the environment's `PaymentSecrets` secret once, out of band (the stack imports it by ARN, ADR 0008 —
+   it does not create one): `aws secretsmanager create-secret --name PaymentSecrets --profile <profile> --region
+   ca-central-1 --secret-string '{}'`. Copy the `ARN` from the command's output into
+   `environments.<env>.paymentSecretsArn` in `infra/cdk.json`.
+7. `npm run deploy:<env>`, then `node scripts/deploy-frontends.mjs --env <env>`, then `make-admin.mjs`, then import and
    publish content in that environment's Admin.
-7. Fill the environment's `PaymentSecrets` secret with **test** keys.
+8. Fill the secret with **test** keys, one at a time, with `scripts/set-secret.sh`.

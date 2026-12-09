@@ -22,7 +22,8 @@
             "ns-987.awsdns-59.net"
           ]
         },
-        "coachDailyMax": 3000
+        "coachDailyMax": 3000,
+        "paymentSecretsArn": "arn:aws:secretsmanager:ca-central-1:318073674129:secret:PaymentSecretsAADD0DB3-9kSDVKhhA0ca-twfjFf"
       },
       "dev": {
         "account": "188951391682",
@@ -33,7 +34,8 @@
         "bedrockModel": "ca.anthropic.claude-haiku-5-5",
         "disposable": true,
         "noindex": true,
-        "coachDailyMax": 500
+        "coachDailyMax": 500,
+        "paymentSecretsArn": "arn:aws:secretsmanager:ca-central-1:188951391682:secret:PaymentSecretsAADD0DB3-qde9vbmWc7mc-1aCY7p"
       }
     }
   }

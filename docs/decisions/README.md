@@ -9,5 +9,6 @@ Short records of decisions that shape the code. Add a new numbered file when a d
 - [0005](0005-static-website-generator.md) — A Node script generates the website
 - [0006](0006-separate-admin-pool.md) — A separate Cognito pool for admins with required TOTP
 - [0007](0007-separate-accounts-and-gated-pipeline.md) — Dev and prod accounts; GitHub Actions deploys, a person approves prod
+- [0008](0008-payment-secrets-imported-not-created.md) — `PaymentSecrets` is imported by ARN, not created, by the CDK stack
 
 Template: `# ADR NNNN: Title` → Status → Context → Decision → Consequences.

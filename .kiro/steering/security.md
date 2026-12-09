@@ -20,8 +20,8 @@ the same commit, with a reason, or don't make the change.
   RevenueCat sandbox and PayPal sandbox never in prod. Grants claim their payment reference first (`putIfAbsent`).
 - The email decides something (trial, account linking) only if it is **verified** (`verifiedEmail`, `decideLink`) and
   canonical (`canonicalEmail`). Premium needs the `x-device-id` header.
-- Never edit the seeded values of `PaymentSecrets` in `infra/lib/stack.ts` (CloudFormation would overwrite live keys with
-  placeholders). Add or rotate keys with `scripts/set-secret.sh`.
+- `PaymentSecrets` is imported by ARN, not created, by `infra/lib/stack.ts` (ADR 0008): there is no seed map there to
+  edit. Add or rotate a key with `scripts/set-secret.sh`, never by changing the CDK code.
 
 ## AI coach
 - The prompt (`backend/src/routes/coach.ts`) keeps SCOPE, SAFETY AND SECRECY and STYLE sections. A prompt change bumps
