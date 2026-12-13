@@ -94,7 +94,7 @@ Likelihood and impact: low, medium or high. Status: mitigated, open (#n) or acce
 | T-11 | B1 | Information disclosure | Logs leak emails, tokens or bodies | L | M | Access log format has no IP, user agent, token or body (`stack.ts`); 30-day retention; gitleaks and `scripts/secret-scan.sh` | mitigated |
 | T-12 | B1 | Denial of service | Request flood raises cost or exhausts Lambda | M | M | Stage throttle 50 req/s, burst 100; `POST /coach` 5 req/s, burst 10; `ApiThrottles`, `ApiServerErrors`, `AccessLogVolume` alarms; AWS Budget email (`stack.ts`). No WAF | accepted (A-01) |
 | T-13 | B1 | Denial of service | Lambda concurrency of 10 is used up by one client | M | M | Throttle limits plus `ApiThrottles` alarm. Concurrency is an account quota | accepted (A-05) |
-| T-14 | B1 | Elevation of privilege | Free account uses Premium features by sharing credentials | M | M | Premium needs `x-device-id`; 3 devices (`backend/src/lib/devices.ts`). Parallel sign-ins can pass the limit | accepted (A-06) |
+| T-14 | B1 | Elevation of privilege | Free account uses Premium features by sharing credentials | M | M | Premium needs `x-device-id`; 3 devices, enforced with an atomic per-device reservation (`backend/src/lib/devices.ts`). Parallel sign-ins can no longer pass the limit | mitigated (#28) |
 | T-15 | B1 | Elevation of privilege | Trial farmed with throwaway or alias emails | M | M | Verified, canonical email; one trial per hash in `TRIALEMAIL` (`routes/me.ts`, `lib/entitlements.ts`, `lib/http.ts`) | mitigated |
 | T-16 | B2 | Tampering | Web or admin bucket content replaced | L | H | Buckets block public access and enforce SSL; written only by the CI role and `scripts/deploy-frontends.mjs`; CloudFront reads through origin access control (`stack.ts`) | mitigated |
 | T-17 | B2 | Spoofing | DNS or certificate takeover of the domain | L | H | Route 53 zone in the prod account, ACM certificates, HSTS 2 years with `includeSubdomains` (`stack.ts` `SecurityHeaders`). DMARC is `p=none` (monitoring only), so mail spoofing of the domain is not blocked | accepted (A-07) |
@@ -127,7 +127,7 @@ owner confirms them at gate G2. "Accepted by" is blank until then.
 | A-03 | CSP does not restrict scripts because pages use inline scripts | pending owner | | when inline scripts are removed |
 | A-04 | No Bedrock Guardrails; prompt, server reply checks and eval set cover scope | pending owner | | next `PROMPT_VERSION` change |
 | A-05 | Lambda concurrency is 10 per account until AWS raises it | pending owner | | when quota is raised |
-| A-06 | Device-limit race on parallel sign-ins | pending owner | | |
+| A-06 | Device-limit race on parallel sign-ins | mitigated (#28, 2026-12-09) | | closed, superseded by an atomic reservation |
 | A-07 | DMARC at `p=none` | pending owner | | before bulk mail |
 | A-08 | A paid code can pass `maxUses` by the number of open checkouts | pending owner | | |
 | A-09 | No branch protection or required reviewers (paid plan); mitigated by the manual prod deploy | pending owner | | when the plan changes |
