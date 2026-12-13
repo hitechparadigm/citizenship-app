@@ -1,8 +1,20 @@
 // cdk-nag (AWS Solutions rules) findings we accept on purpose, each with its reason. Applied only when the checks run
 // (-c nag=true, in CI and in `npm run nag`), so the deployed templates don't change. A new finding fails CI until it is
 // fixed or added here with a reason a reviewer agrees with. See docs/security.md.
+// cdk-nag 3.x removed NagSuppressions; acknowledgments go through CDK's own Validations.of(construct).acknowledge().
 import * as cdk from "aws-cdk-lib";
-import { NagSuppressions } from "cdk-nag";
+import { IConstruct } from "constructs";
+
+// Walk the construct tree from `root` following the given slash-separated child ids (CDK's generated ids, e.g.
+// "ServiceRole", "DefaultPolicy", "Resource"), the same path NagSuppressions.addResourceSuppressionsByPath used.
+function findByPath(root: IConstruct, relativePath: string): IConstruct | undefined {
+  let current: IConstruct | undefined = root;
+  for (const segment of relativePath.split("/")) {
+    current = current?.node.tryFindChild(segment);
+    if (!current) return undefined;
+  }
+  return current;
+}
 
 const stackWide: { id: string; reason: string }[] = [
   { id: "AwsSolutions-IAM4", reason: "AWSLambdaBasicExecutionRole only lets the functions write their own CloudWatch logs; it is the AWS-recommended baseline for Lambda." },
@@ -19,16 +31,27 @@ const stackWide: { id: string; reason: string }[] = [
 
 export function applyNagSuppressions(app: cdk.App) {
   for (const stack of app.node.findAll().filter((c): c is cdk.Stack => cdk.Stack.isStack(c))) {
-    NagSuppressions.addStackSuppressions(stack, stackWide);
-    const path = (p: string) => `/${stack.stackName}/${p}`;
-    const at = (p: string, rules: { id: string; reason: string; appliesTo?: string[] }[]) => {
-      if (stack.node.tryFindChild(p.split("/")[0])) NagSuppressions.addResourceSuppressionsByPath(stack, path(p), rules, true);
+    cdk.Validations.of(stack).acknowledge(...stackWide);
+    // `appliesTo` entries become `RuleId[FindingId]` acknowledgments on the resource construct. A finding whose id
+    // isn't a fixed literal (e.g. the Bedrock foundation-model ARN, which varies by environment's configured model)
+    // can't be matched that way, so that rule is acknowledged whole on that one resource instead.
+    const at = (p: string, rules: { id: string; reason: string; appliesTo?: (string | { regex: string })[] }[]) => {
+      const target = findByPath(stack, p);
+      if (!target) return;
+      for (const r of rules) {
+        const hasUnmatchableFinding = r.appliesTo?.some((a) => typeof a !== "string");
+        if (!r.appliesTo || hasUnmatchableFinding) {
+          cdk.Validations.of(target).acknowledge({ id: r.id, reason: r.reason });
+        } else {
+          for (const finding of r.appliesTo as string[]) cdk.Validations.of(target).acknowledge({ id: `${r.id}[${finding}]`, reason: r.reason });
+        }
+      }
     };
     at("Api/ServiceRole/DefaultPolicy/Resource", [{
       id: "AwsSolutions-IAM5",
       reason: "grantReadWrite on the content bucket (CDK's S3 action groups, objects in that bucket only); Bedrock cross-region inference routes to several regions, so the configured model's foundation-model ARN needs a region wildcard.",
       appliesTo: ["Action::s3:Abort*", "Action::s3:DeleteObject*", "Action::s3:GetBucket*", "Action::s3:GetObject*", "Action::s3:List*",
-        "Resource::<ContentBucket52D4B12C.Arn>/*", { regex: "/^Resource::arn:aws:bedrock:\\*::foundation-model\\/.*$/g" } as any],
+        "Resource::<ContentBucket52D4B12C.Arn>/*", { regex: "/^Resource::arn:aws:bedrock:\\*::foundation-model\\/.*$/g" }],
     }]);
     for (const pool of ["Users/AuthCustomDomain", "AdminUsers/AdminAuthCustomDomain"]) {
       at(`${pool}/CloudFrontDomainName/CustomResourcePolicy/Resource`, [{
