@@ -31,35 +31,45 @@ const day = () => new Date().toISOString().slice(0, 10);
 // publish, so it is rebuilt at most every 5 minutes per warm Lambda. Each question gets only the lessons relevant to
 // it (about 3-5k tokens instead of the whole guide, about 30k); a question we can't match by keywords (another
 // language, or words not in the guide) gets the whole guide, so correctness never depends on retrieval.
+//
+// There are two guides per language: the full one (every live lesson), and a free one built only from lessons whose
+// `free` flag is true. A free or trial caller's material always comes from the free guide, so a Premium-only lesson's
+// body is never in the model's context for that caller in the first place — containment does not depend on the model
+// choosing to follow the prompt's style rule (issue #77).
 type Guide = { whole: string; index: Index };
 let guide: { at: number; by: Record<string, Guide> } | undefined;
 const TOP_LESSONS = 4;
-async function loadGuide(lang: string): Promise<Guide> {
+const guideKey = (lang: string, premium: boolean) => (premium ? lang : `${lang}:free`);
+async function loadGuide(lang: string, premium: boolean): Promise<Guide> {
   if (!guide || Date.now() - guide.at > 5 * 60_000) {
     const [chapters, lessons, glossary] = await Promise.all([queryAll("CHAPTER"), queryAll("LESSON"), queryAll("GLOSSARY")]);
     const order = new Map(chapters.map((c: any) => [c.id, c.order ?? 99]));
     const live = lessons.filter((l: any) => l.status !== "draft")
       .sort((a: any, b: any) => (order.get(a.chapter) ?? 99) - (order.get(b.chapter) ?? 99) || (a.order ?? 0) - (b.order ?? 0));
-    const build = (lg: string): Guide => {
+    const free = live.filter((l: any) => l.free);
+    const build = (lg: string, pool: any[]): Guide => {
       const parts: Part[] = [
-        ...live.map((l: any) => ({ id: l.id, title: pick(l.title, lg), text: `## ${pick(l.title, lg)}\n${pick(l.body, lg)}` })),
+        ...pool.map((l: any) => ({ id: l.id, title: pick(l.title, lg), text: `## ${pick(l.title, lg)}\n${pick(l.body, lg)}` })),
         ...glossary.map((g: any) => ({ id: `g:${pick(g.term, "en")}`, title: pick(g.term, lg), text: `- ${pick(g.term, lg)}: ${pick(g.def, lg)}` })),
       ];
       const lessonText = parts.filter((p) => !p.id.startsWith("g:")).map((p) => p.text);
       const gloss = parts.filter((p) => p.id.startsWith("g:")).map((p) => p.text);
       return { whole: [...lessonText, `## Glossary\n${gloss.join("\n")}`].join("\n\n"), index: buildIndex(parts) };
     };
-    guide = { at: Date.now(), by: { en: build("en"), fr: build("fr") } };
+    guide = { at: Date.now(), by: { en: build("en", live), fr: build("fr", live), "en:free": build("en", free), "fr:free": build("fr", free) } };
   }
-  return guide.by[lang] ?? guide.by.en;
+  return guide.by[guideKey(lang, premium)] ?? guide.by[guideKey("en", premium)];
 }
-/** The study material for this question: the best-matching lessons, or the whole guide when matching isn't reliable. */
-async function studyMaterial(lang: string, latest: string, context: string, lessonIds: string[]) {
-  const g = await loadGuide(lang);
+/** Test-only: forces the next loadGuide() call to rebuild from the database instead of reusing the 5-minute cache. */
+export function _resetGuideCacheForTests() { guide = undefined; }
+/** The study material for this question: the best-matching lessons, or the whole guide when matching isn't reliable.
+ *  `premium` selects which guide (full or free-lessons-only) the lessons and excerpts are drawn from. */
+async function studyMaterial(lang: string, latest: string, context: string, lessonIds: string[], premium: boolean) {
+  const g = await loadGuide(lang, premium);
   const parts = retrieve(g.index, latest, context, TOP_LESSONS);
   if (!parts) return { text: g.whole, mode: "whole" as const, lessons: [] as string[] };
   const chosen = new Map<string, Part>();
-  for (const id of lessonIds) { const p = g.index.parts.find((x) => x.id === id); if (p) chosen.set(p.id, p); } // the lesson linked to a practice question
+  for (const id of lessonIds) { const p = g.index.parts.find((x) => x.id === id); if (p) chosen.set(p.id, p); } // the lesson linked to a practice question (absent from the index when it isn't free and the caller isn't Premium)
   for (const p of parts) chosen.set(p.id, p);
   return { text: [...chosen.values()].map((p) => p.text).join("\n\n"), mode: "excerpts" as const, lessons: [...chosen.keys()].filter((id) => !id.startsWith("g:")) };
 }
@@ -118,7 +128,7 @@ export async function ask(ev: Event) {
   // "explain my mistakes" finds the lessons that teach them. Retrieval picks the lessons; see studyMaterial().
   const earlier = history.filter((h) => h.role === "user").slice(-3, -1).map((h) => h.text);
   const context = [...earlier, ...qs.map((q) => `${pick(q.prompt, lang)} ${pick(q.options?.[q.correct], lang)}`)].join("\n");
-  const material = await studyMaterial(lang, last.text, context, qs.map((q) => q.lesson).filter((x): x is string => typeof x === "string"));
+  const material = await studyMaterial(lang, last.text, context, qs.map((q) => q.lesson).filter((x): x is string => typeof x === "string"), a.premium);
   // Block 1 (cached when the same excerpts or whole guide repeat): instructions + the study material.
   const rules = `You are the study coach in True North Pass, an independent app that helps people prepare for the Canadian citizenship test. It is not affiliated with the Government of Canada.
 Language: ${replyIn === "other" ? `reply in the language the learner writes in, and still give the key terms, names and answers in ${appLangName} in parentheses, because the test itself is in English or French` : `reply in ${appLangName}, even if the learner wrote in another language`}. Use the wording of the official guide ${guideName}.
@@ -159,7 +169,9 @@ ${material.text}`;
     throw e;
   }
   if (!r.text) { await hold.release(); throw new HttpError(502, message("noAnswer", ui)); }
-  const checked = checkReply(r.text, ui);
+  // The STYLE rule's word budget depends on whether one question or several practice questions are being reviewed;
+  // checkReply() enforces it deterministically, whatever the model actually returned (issue #77).
+  const checked = checkReply(r.text, ui, qs.length > 1 ? qs.length : 1);
   const reply = checked.reply;
 
   // The question was already counted by the reservation. Statistics are best effort: a failure must not lose the answer.
