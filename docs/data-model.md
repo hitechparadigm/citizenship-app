@@ -51,6 +51,7 @@ Cognito user. Purchase ledger entries are kept 7 years (tax). The `TRIALEMAIL` h
 | `TRIALEMAIL` | `sha256(lowercased email)` | Blocks a second trial with the same email |
 | `FLAGS` | `<sub>` | Possible account sharing (≥ 8 new devices or ≥ 6 removals in 30 days) |
 | `STATS` | `src#<channel>` | Counters per channel: signups, trials, purchases, revenueCents, codes (atomic `ADD`) |
+| `ADMINLOG` | `<iso>#<uuid>` | Audit trail (#78): `by` (the admin's Cognito sub), `action` (`remove`, `setPremium`, `saveOfficials`, `importOfficials`), plus action-specific fields (`kind`/`id` for a delete, `sub`/`premium` for a grant or revoke). Written for admin writes that leave no other trace; never read by the app, never logged to CloudWatch |
 | `STATS` | `COACH#<YYYY-MM-DD>` | AI coach usage per day: questions, inputTokens, outputTokens, cacheReadTokens, cacheWriteTokens, mode_excerpts, mode_whole, lesson_<id>, flag_*, model_*, prompt_v*, reply_*, free, premium. Counters only; no question or answer text |
 | `CONFIG` | `pricing` | Base price, currency, sale, coupons[] (code, percentOff, expiresAt, maxUses, active, note), freeStories, freeMistakes, trialDays, quizCode. Written only by `savePricing`, which stores known fields and sets the key last |
 | `COUPONUSE` | `<CODE>` | `n`: how many times a code was redeemed. Changed only by atomic updates (`redeemCoupon`); a code that grants Premium without payment takes its use with a conditional write up to `maxUses`, a paid use is counted after the payment. `getPricing` merges it into each coupon's `uses` |
@@ -68,6 +69,10 @@ Cognito user. Purchase ledger entries are kept 7 years (tax). The `TRIALEMAIL` h
 
 `POST /admin/publish` writes `free.json` (free tests' questions, chapters, free lessons + previews of locked ones,
 5 glossary terms, officials, counts) and `full.json` (everything) to the content bucket.
+
+Content items and `CONFIG`/`officials` also carry `updatedBy` (the saving admin's Cognito sub, from `requireAdmin`,
+#78). `POST /admin/publish` strips it before writing `free.json`/`full.json`: it is for the admin panel only, never
+for app users.
 
 The table's TTL attribute is `ttl` (epoch seconds). Use it for any record that should disappear by itself.
 ## Conventions for new record types

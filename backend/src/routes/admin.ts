@@ -2,7 +2,14 @@ import { randomUUID } from "node:crypto";
 import { batchPut, clean, del, deletePartition, get, put, queryAll } from "../lib/db";
 import { grantPremium, revokePremium } from "../lib/entitlements";
 import { resetDevices } from "../lib/devices";
-import { Event, HttpError, body, json } from "../lib/http";
+import { Event, HttpError, body, json, requireAdmin } from "../lib/http";
+
+/** Who made a write that leaves no other trace (a delete, or an action that overwrites a single config item without
+ *  keeping history). Recorded in DynamoDB only, never in CloudWatch — see T-08 in docs/threat-model.md. */
+async function logAdmin(by: string, action: string, detail: Record<string, any> = {}) {
+  const at = new Date().toISOString();
+  await put({ pk: "ADMINLOG", sk: `${at}#${randomUUID()}`, by, action, at, ...detail });
+}
 
 // Content collections editable in the admin panel → DynamoDB partition key
 const KINDS: Record<string, string> = {
@@ -62,23 +69,29 @@ export async function list(_ev: Event, kind: string) {
 }
 
 export async function upsert(ev: Event, kind: string) {
+  const by = requireAdmin(ev);
   const pk = kindPk(kind);
   const item = plainItem(body<any>(ev));
   validate(kind, item);
   item.id = item.id === undefined || item.id === null || item.id === "" ? (kind === "questions" ? `q${Date.now().toString(36)}` : randomUUID()) : contentId(item.id);
   item.updatedAt = new Date().toISOString();
+  item.updatedBy = by;
   await put({ ...item, pk, sk: item.id });
   return json(200, item);
 }
 
-export async function remove(_ev: Event, kind: string, id: string) {
-  await del(kindPk(kind), contentId(id));
+export async function remove(ev: Event, kind: string, id: string) {
+  const by = requireAdmin(ev);
+  const cid = contentId(id);
+  await del(kindPk(kind), cid);
+  await logAdmin(by, "remove", { kind, id: cid });
   return json(200, { deleted: id });
 }
 
 /** Bulk import: { questions: [...], lessons: [...], ... } — same shape as content/dist/seed.json.
  *  ?replace=1 first deletes every item of each collection present in the file (clean re-import). */
 export async function importBundle(ev: Event) {
+  const by = requireAdmin(ev);
   const b = body<any>(ev);
   const replace = ev.queryStringParameters?.replace === "1";
   let n = 0, removed = 0;
@@ -89,7 +102,7 @@ export async function importBundle(ev: Event) {
     if (!Array.isArray(items)) throw new HttpError(400, `${key} must be a list`);
     if (items.length > MAX_ITEMS) throw new HttpError(400, `${key}: at most ${MAX_ITEMS} items per import`);
     items.forEach((it) => { plainItem(it); validate(kind, it); });
-    return { kind, pk, items: items.map((it) => ({ ...it, pk, sk: itemKey(kind, it) })) };
+    return { kind, pk, items: items.map((it) => ({ ...it, pk, sk: itemKey(kind, it), updatedBy: by })) };
   });
   if (b.officials !== undefined && (!b.officials || typeof b.officials !== "object" || Array.isArray(b.officials))) throw new HttpError(400, "officials must be an object");
   for (const { pk, items } of plan) {
@@ -98,7 +111,10 @@ export async function importBundle(ev: Event) {
     n += items.length;
   }
   // Who's who: import the seed only if there is none yet (or when replacing), so admin edits survive re-imports.
-  if (b.officials && (replace || !(await get("CONFIG", "officials")))) await put({ pk: "CONFIG", sk: "officials", ...b.officials });
+  if (b.officials && (replace || !(await get("CONFIG", "officials")))) {
+    await put({ pk: "CONFIG", sk: "officials", ...b.officials });
+    await logAdmin(by, "importOfficials", {});
+  }
   return json(200, { imported: n, removed });
 }
 
@@ -108,11 +124,13 @@ export async function getOfficials() {
   return json(200, item ? clean(item) : { asOf: null, federal: [], provinces: {} });
 }
 export async function saveOfficials(ev: Event) {
+  const by = requireAdmin(ev);
   const o = body<any>(ev);
   if (!Array.isArray(o.federal) || typeof o.provinces !== "object") throw new HttpError(400, "federal[] and provinces{} required");
   for (const f of o.federal) if (!f?.role?.en || !f?.name) throw new HttpError(400, "Each federal row needs role.en and name");
   const value = { asOf: o.asOf || new Date().toISOString().slice(0, 10), federal: o.federal, provinces: o.provinces };
   await put({ pk: "CONFIG", sk: "officials", ...value });
+  await logAdmin(by, "saveOfficials", {});
   return json(200, value);
 }
 
@@ -151,6 +169,7 @@ export async function clearDevices(_ev: Event, sub: string) {
 }
 
 export async function setPremium(ev: Event, sub: string) {
+  const by = requireAdmin(ev);
   userSub(sub);
   const { premium } = body<{ premium?: unknown }>(ev);
   // A string such as "false" is truthy: only a real boolean may grant or revoke.
@@ -159,6 +178,7 @@ export async function setPremium(ev: Event, sub: string) {
   if (!(await get("USERS", sub))) throw new HttpError(404, "No such user");
   if (premium) await grantPremium(sub, "admin", `admin-${Date.now()}`);
   else await revokePremium(sub, "admin");
+  await logAdmin(by, "setPremium", { sub, premium: !!premium });
   return json(200, { sub, premium: !!premium, ent: await get(`USER#${sub}`, "ENT#premium") });
 }
 

@@ -25,6 +25,10 @@ export async function getFull(ev: Event) {
 function freeLessons(ls: any[]) {
   return ls.map((l: any) => ({ ...l, free: !!l.free }));
 }
+/** `updatedBy` (the admin's Cognito sub, #78) is for the admin panel only — never published to app users. */
+function dropUpdatedBy<T extends Record<string, any>>({ updatedBy, ...rest }: T): T {
+  return rest as T;
+}
 /** The opening of a locked lesson (about 300 characters), shown before the Premium offer. */
 function preview(body: Record<string, string> | undefined) {
   if (!body) return undefined;
@@ -40,21 +44,22 @@ export async function publish() {
   const [chapters, lessons, questions, glossary, freeTests, officialsItem] = await Promise.all([
     queryAll("CHAPTER"), queryAll("LESSON"), queryAll("Q"), queryAll("GLOSSARY"), queryAll("FREETEST"), get<any>("CONFIG", "officials"),
   ]);
-  const officials = officialsItem ? clean(officialsItem) : undefined;
-  const pub = questions.filter((q: any) => q.status === "published").map(clean);
-  const ch = chapters.map(clean).sort((a: any, b: any) => a.order - b.order);
-  const ls = freeLessons(lessons.filter((l: any) => l.status !== "draft").map(clean).sort((a: any, b: any) => a.order - b.order));
-  const ft = freeTests.map(clean);
+  const officials = officialsItem ? dropUpdatedBy(clean(officialsItem)) : undefined;
+  const pub = questions.filter((q: any) => q.status === "published").map(clean).map(dropUpdatedBy);
+  const ch = chapters.map(clean).map(dropUpdatedBy).sort((a: any, b: any) => a.order - b.order);
+  const ls = freeLessons(lessons.filter((l: any) => l.status !== "draft").map(clean).map(dropUpdatedBy).sort((a: any, b: any) => a.order - b.order));
+  const ft = freeTests.map(clean).map(dropUpdatedBy);
+  const gl = glossary.map(clean).map(dropUpdatedBy);
   const version = new Date().toISOString();
   const freeIds = new Set(ft.flatMap((t: any) => t.questionIds));
 
   const byChapter = Object.fromEntries(ch.map((c: any) => [c.id, pub.filter((q: any) => q.chapter === c.id).length]));
   const counts = { questions: pub.length, lessons: ls.length, glossary: glossary.length, byChapter };
-  const full = { version, chapters: ch, lessons: ls, glossary: glossary.map(clean), questions: pub, freeTests: ft, officials, counts };
+  const full = { version, chapters: ch, lessons: ls, glossary: gl, questions: pub, freeTests: ft, officials, counts };
   const free = {
     version, chapters: ch,
     lessons: ls.map((l: any) => (l.free ? l : { id: l.id, chapter: l.chapter, order: l.order, title: l.title, free: false, locked: true, preview: preview(l.body) })),
-    glossary: glossary.slice(0, 5).map(clean),
+    glossary: gl.slice(0, 5),
     questions: pub.filter((q: any) => freeIds.has(q.id)),
     freeTests: ft,
     officials,

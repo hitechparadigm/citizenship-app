@@ -42,6 +42,12 @@ test("upsert: an id must be a short text without slashes or control characters",
   assert.ok(rows.has("LESSON|rights-1"));
 });
 
+test("upsert: the writing admin's sub is stored on the item, not just in logs (#78)", async () => {
+  const r = await asAdmin("PUT", "/admin/c/lessons", { title: { en: "T" }, body: { en: "B" }, chapter: "c1" });
+  assert.equal(r.status, 200);
+  assert.equal(rows.get(`LESSON|${r.body.id}`)?.updatedBy, ADMIN);
+});
+
 test("upsert: a glossary term with spaces and accents is a valid id", async () => {
   const r = await asAdmin("PUT", "/admin/c/glossary", { term: { en: "Fathers of Confederation", fr: "Pères de la Confédération" }, def: { en: "d" } });
   assert.equal(r.status, 200);
@@ -65,6 +71,15 @@ test("remove: a bad id is refused before anything is deleted", async () => {
   assert.equal(rows.has("LESSON|keep"), false);
 });
 
+test("remove: who deleted the item is recorded in an ADMINLOG row, since nothing else survives the delete (#78)", async () => {
+  rows.set("LESSON|gone", { pk: "LESSON", sk: "gone" });
+  assert.equal((await asAdmin("DELETE", "/admin/c/lessons/gone")).status, 200);
+  const log = [...rows.values()].find((r) => r.pk === "ADMINLOG" && r.action === "remove");
+  assert.equal(log?.by, ADMIN);
+  assert.equal(log?.kind, "lessons");
+  assert.equal(log?.id, "gone");
+});
+
 test("import: a collection that is not a list, an item without an id, or an absurd size is a 400, never a 500 or a row named undefined", quiet(async () => {
   assert.equal((await asAdmin("POST", "/admin/import", { lessons: { not: "a list" } })).status, 400);
   assert.equal((await asAdmin("POST", "/admin/import", { lessons: [{ title: { en: "T" }, body: { en: "B" }, chapter: "c" }] })).status, 400);
@@ -75,6 +90,12 @@ test("import: a collection that is not a list, an item without an id, or an absu
   assert.equal(ok.status, 200);
   assert.equal(ok.body.imported, 2);
 }));
+
+test("import: every imported item is stamped with the admin's sub (#78)", async () => {
+  const ok = await asAdmin("POST", "/admin/import", { chapters: [{ id: "c1", title: { en: "One" } }] });
+  assert.equal(ok.status, 200);
+  assert.equal(rows.get("CHAPTER|c1")?.updatedBy, ADMIN);
+});
 
 test("import: a refused import writes nothing, even when the bad item comes after valid ones", quiet(async () => {
   for (const body of [
@@ -121,6 +142,26 @@ test("set Premium: needs a boolean and an existing user (the string \"false\" us
   assert.equal(rows.get(`USER#${LEARNER}|ENT#premium`)?.active, true);
   assert.equal((await asAdmin("PUT", `/admin/users/${LEARNER}/premium`, { premium: false })).status, 200);
   assert.equal(rows.get(`USER#${LEARNER}|ENT#premium`)?.active, false);
+});
+
+test("set Premium: who granted or revoked it is recorded in an ADMINLOG row (#78)", async () => {
+  rows.set(`USERS|${LEARNER}`, { pk: "USERS", sk: LEARNER, email: "learner@example.com" });
+  assert.equal((await asAdmin("PUT", `/admin/users/${LEARNER}/premium`, { premium: true })).status, 200);
+  const grant = [...rows.values()].find((r) => r.pk === "ADMINLOG" && r.action === "setPremium");
+  assert.equal(grant?.by, ADMIN);
+  assert.equal(grant?.sub, LEARNER);
+  assert.equal(grant?.premium, true);
+  assert.equal((await asAdmin("PUT", `/admin/users/${LEARNER}/premium`, { premium: false })).status, 200);
+  const revoke = [...rows.values()].filter((r) => r.pk === "ADMINLOG" && r.action === "setPremium").at(-1);
+  assert.equal(revoke?.by, ADMIN);
+  assert.equal(revoke?.premium, false);
+});
+
+test("officials: who last saved Who's who is recorded in an ADMINLOG row (#78)", async () => {
+  const r = await asAdmin("PUT", "/admin/officials", { federal: [{ role: { en: "Prime Minister" }, name: "X" }], provinces: {} });
+  assert.equal(r.status, 200);
+  const log = [...rows.values()].find((r) => r.pk === "ADMINLOG" && r.action === "saveOfficials");
+  assert.equal(log?.by, ADMIN);
 });
 
 test("pricing: pk and sk in the body cannot write to another record, and unknown fields are dropped", async () => {
