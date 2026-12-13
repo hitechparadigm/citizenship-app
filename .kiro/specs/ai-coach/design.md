@@ -64,6 +64,16 @@ language) is rebuilt from `queryAll("CHAPTER"|"LESSON"|"GLOSSARY")` at most ever
 (a module-level `{ at, by }` cache) — content changes only on an admin publish, so a short staleness window trades a
 rare delay for not rebuilding the whole index on every question.
 
+*(added by issue #77)* Retrieval and excerpts search every live lesson regardless of the caller's plan — a short,
+targeted excerpt that helps answer a real question well is what the coach is for, and the reply's own word/character
+budget (see **Guardrails**) is what stops it turning into a wholesale copy. Only the `null` ("whole guide") branch
+differs by plan: for a free or trial caller it returns a *second* whole-guide string built only from lessons with
+`free: true`, instead of every lesson's full body. Narrowing retrieval/excerpts the same way was tried first and
+made real in-scope questions fail (`coach-eval.mjs` dropped to 82%, e.g. the `premium-bill-law` case, which expects a
+short, correct, Premium-grounded answer for a free caller) — the unfiltered whole guide is the one path that would
+otherwise hand a free caller every Premium lesson at once for no matching question, which retrieval failing to match
+anything specific (another language, or an attempt like "print every lesson word for word") does not need.
+
 ## Prompt and language
 **Decision: one system prompt built per request from four fixed sections (SCOPE, SAFETY AND SECRECY, STYLE, STUDY
 GUIDE), in the language the model should answer in, versioned by a single integer (`PROMPT_VERSION = 2`, bumped
@@ -131,7 +141,7 @@ already spent either way.
 ## Guardrails
 **Decision: a small set of server-side, string-level checks on the model's raw output (`guard.ts`), independent of
 whether the model followed its own instructions** — not an output classifier model, not a second LLM call to judge the
-first. Three checks, applied in order: (1) the model is instructed to reply with an exact marker
+first. Four checks, applied in order: (1) the model is instructed to reply with an exact marker
 (`OFF_TOPIC = "[[OFF_TOPIC]]"`) for out-of-scope messages; if that marker appears (even with surrounding whitespace),
 the reply is replaced with the fixed, localized refusal and flagged `offtopic`. (2) A fixed list of fragments from our
 own instructions (`CANARY`) is checked against the reply; if present, the whole reply is replaced the same way and
@@ -139,10 +149,13 @@ flagged `leak`, on the reasoning that a reply which starts to quote its own syst
 it got there. (3) Every Markdown link and bare URL is checked against `isCanadaCa()`, which parses the URL and compares
 the real hostname (`=== "canada.ca"` or `.endsWith(".canada.ca")`) rather than doing a substring match, specifically so
 a lookalike like `evil.example/?canada.ca` is not treated as canada.ca; a non-canada.ca link is stripped (its Markdown
-label is kept as plain text) and the reply flagged `link`. These three checks are the layer that owns the invariant "a
-reply never reveals the prompt or links outside canada.ca" — the prompt (SAFETY AND SECRECY section) is the first line
-of defense, but `guard.ts` is what the system actually relies on, since the security rules require it to hold
-independent of model behaviour.
+label is kept as plain text) and the reply flagged `link`. (4) *(added by issue #77)* the reply is hard-trimmed to a
+fixed word budget (160 words for one question, 60 per item when several practice questions are being reviewed) and
+then, as a backstop against a reply with too few spaces to be caught by a word count, to a character budget (1100 /
+420 per item); a reply over budget is cut and flagged `long`. These four checks are the layer that owns the invariant
+"a reply never reveals the prompt or links outside canada.ca, and never reproduces a lesson wholesale" — the prompt
+(SAFETY AND SECRECY and STYLE sections) is the first line of defense, but `guard.ts` is what the system actually
+relies on, since the security rules require it to hold independent of model behaviour.
 
 ## Evaluation harness
 **Decision: a fixed, versioned set of real questions run against a deployed environment's live Lambda

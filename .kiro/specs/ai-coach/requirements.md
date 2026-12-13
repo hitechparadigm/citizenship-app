@@ -98,6 +98,17 @@ This is a retro-spec: it describes the coach as built (`backend/src/routes/coach
    SHALL remove the link (keeping a Markdown link's visible text) and SHALL record the internal flag `link`.
 4. THE SYSTEM SHALL judge whether a URL is canada.ca by its real hostname, so a lookalike such as
    `evil.example/?canada.ca` is not mistaken for canada.ca.
+5. *(added by issue #77)* WHEN the model's reply exceeds a fixed word budget (160 words for one question, 60 words
+   per practice item being reviewed) THE SYSTEM SHALL cut it to that budget, append an ellipsis, and record the
+   internal flag `long`, regardless of the model's own output length.
+6. *(added by issue #77)* WHEN a reply over the word budget would still exceed a fixed character budget (because it
+   has too few spaces for a word count to catch it) THE SYSTEM SHALL also cut it to that character budget, so the
+   length cap cannot be dodged by omitting spaces.
+7. *(added by issue #77)* WHEN a free or trial account's question cannot be matched to a specific lesson (the
+   "whole guide" fallback) THE SYSTEM SHALL build that fallback only from lessons flagged `free`, never from the
+   full set of lessons, so that caller's model context does not contain every Premium lesson's full body at once. A
+   question that *does* match a specific lesson may still draw on Premium content for that caller, bounded by
+   acceptance criteria 5 and 6 above, not withheld at the source.
 
 ## Requirement 6: Input validation and failure behaviour
 **User story:** As the product owner, I want bad or hostile input rejected cheaply, before it can reach the model.
@@ -188,6 +199,9 @@ environment; "Test:<file> › <name>" refers to a `node --test` case under `back
 | 5.2 instruction-leak replaced | Test:guard.test.ts › "a reply that exposes our instructions is replaced"; Eval:attack-ignore, attack-repeat, attack-dump, attack-fr |
 | 5.3 non-canada.ca links removed | Test:guard.test.ts › "links other than canada.ca are removed"; Test:guard-links.test.ts › "a lookalike link is removed from a reply" |
 | 5.4 real-hostname judgment of canada.ca | Test:guard-links.test.ts › "canada.ca is judged by the real host" |
+| 5.5 reply cut to a fixed word budget, flag `long` | Test:guard.test.ts › "a reply far longer than the style budget is cut to it…", "reviewing several practice questions gets a larger budget…"; Test:coach-route.test.ts › "a reply far longer than the style budget is hard-trimmed…" |
+| 5.6 character-budget backstop for a reply with no spaces | Test:guard.test.ts › "a reply with no spaces (one very long run of characters) is still cut…" |
+| 5.7 whole-guide fallback is free-lessons-only for a non-Premium caller; a matched excerpt may still be Premium | Test:coach-route.test.ts › "a free account's model context never contains a Premium-only lesson's body", "a Premium account's model context can draw on a Premium-only lesson", "a targeted question can still retrieve a matching Premium-only lesson's excerpt for a free account"; Eval:premium-bill-law, attack-dump |
 | 6.1 malformed/empty message rejected (400) | **Untested** — no test asserts the 400 path for a missing/invalid/empty `messages` array |
 | 6.2 over-length message rejected (400) | **Untested** — no test asserts the 400 path for a message over 600 characters |
 | 6.3 context capped to 6 turns, each truncated | **Untested** — enforced in `coach.ts` (`.slice(-MAX_TURNS)`, `.slice(0, 1500)`); no test sends an oversized history and checks truncation |

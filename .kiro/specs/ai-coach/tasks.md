@@ -17,9 +17,10 @@ stories #42, #43 and #44 under that epic — this spec does not add new scope be
   - `backend/src/routes/coach.ts`
   - _Requirements: 1.1–1.6_
 - [x] 4. Server-side reply checks: off-topic marker, instruction-leak canaries, non-canada.ca link stripping by real
-      hostname
-  - `backend/src/lib/guard.ts`
-  - _Requirements: 5.1–5.4_
+      hostname, a fixed word/character length budget (issue #77), and a free-lessons-only whole-guide fallback for
+      non-Premium callers (issue #77)
+  - `backend/src/lib/guard.ts`, `backend/src/routes/coach.ts`
+  - _Requirements: 5.1–5.7_
 - [x] 5. Language rule: French-or-French-app replies French, other language keeps its own language with app-language
       key terms, bilingual error/refusal strings
   - `backend/src/lib/language.ts`
