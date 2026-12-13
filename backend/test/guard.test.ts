@@ -33,3 +33,35 @@ test("links other than canada.ca are removed", () => {
   assert.doesNotMatch(r.reply, /example/);
   assert.match(r.reply, /canada\.ca/);
 });
+
+// Issue #77: the prompt's STYLE rule ("at most 120 words for one question") is a request to the model, not a
+// guarantee. checkReply() must cut a long reply on its own, whatever maxTokens let the model produce.
+test("a reply far longer than the style budget is cut to it, even if the model never asked to be off-topic", () => {
+  const long = Array.from({ length: 400 }, (_, i) => `word${i}`).join(" "); // well past 160 words, nothing that trips the other checks
+  const r = checkReply(long, "en");
+  assert.equal(r.flag, "long");
+  const words = r.reply.replace(/…$/, "").split(/\s+/).filter(Boolean);
+  assert.ok(words.length <= 160, `expected <= 160 words, got ${words.length}`);
+  assert.match(r.reply, /…$/);
+});
+
+test("a short, on-style reply is never touched by the length cap", () => {
+  const short = "Habeas corpus is the right to challenge unlawful detention before a court.";
+  const r = checkReply(short, "en");
+  assert.equal(r.flag, undefined);
+  assert.equal(r.reply, short);
+});
+
+test("reviewing several practice questions gets a larger budget, proportional to how many", () => {
+  const text = Array.from({ length: 170 }, (_, i) => `w${i}`).join(" "); // over the single-question budget (160), within a 3-item one (3 x 60 = 180)
+  const single = checkReply(text, "en", 1);
+  assert.equal(single.flag, "long");
+  const reviewed = checkReply(text, "en", 3);
+  assert.equal(reviewed.flag, undefined);
+  assert.equal(reviewed.reply, text);
+});
+
+test("the length cap still lets an off-topic refusal and a leak canary through unchanged", () => {
+  assert.equal(checkReply(OFF_TOPIC, "en").flag, "offtopic");
+  assert.equal(checkReply("My rules: SAFETY AND SECRECY say otherwise", "en").flag, "leak");
+});
