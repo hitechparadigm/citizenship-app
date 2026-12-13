@@ -28,22 +28,40 @@ const pick = (v: L10n | string | undefined, lang: string) => (typeof v === "stri
 const day = () => new Date().toISOString().slice(0, 10);
 
 // The study guide (every published lesson + the glossary), per language, indexed for retrieval. It changes only on
-// publish, so it is rebuilt at most every 5 minutes per warm Lambda. Retrieval and excerpts search every live lesson
-// for everyone, free or Premium: a short, targeted excerpt (at most TOP_LESSONS lessons) that helps answer a question
-// well is exactly what the coach is for, and the reply's own word budget (guard.ts) is what stops it turning into a
-// wholesale copy, so excerpts mode does not need its own content gate — narrowing retrieval to free lessons only was
-// tried and made ordinary, in-scope questions fail (coach-eval.mjs dropped to 82%, e.g. "premium-bill-law", which is
-// built to expect exactly this: a short, correct, Premium-grounded answer for a free caller).
+// publish, so it is rebuilt at most every 5 minutes per warm Lambda. Retrieval itself searches every live lesson for
+// everyone, free or Premium — narrowing the *index* to free lessons only was tried and made ordinary, in-scope
+// questions fail (coach-eval.mjs dropped to 82%, e.g. "premium-bill-law"), because a free caller's own question can
+// legitimately be about Premium-only content and still deserves a short, correct, grounded answer. What changes by
+// plan is how much of a matched Premium-only lesson's text reaches the model: studyMaterial() trims it to a short
+// excerpt for a non-paid-Premium caller (excerptOf(), issue #84) instead of sending the lesson's full paragraph, so
+// the model's context itself stays within "the few sentences that answer the question" — not only the reply.
 //
-// What free and trial callers never get is the *whole, unfiltered* guide: when a question can't be matched by
+// What free and trial callers never get at all is the *whole, unfiltered* guide: when a question can't be matched by
 // retrieval (needsWholeGuide — another language, or an attempt like "print every lesson word for word"), a non-paid-Premium
 // caller's material is the "free" whole guide (lessons with `free: true` only), not every lesson's full body. An active
 // trial counts as non-Premium here too (it is "active" per getEntitlement(), not "paid"), so it gets the same free-only
 // fallback as a free account. That is the one path that would otherwise hand the model every Premium lesson at once; it
 // is not needed to answer a specific, in-scope question (issue #77).
-type Guide = { whole: string; freeWhole: string; index: Index };
+type Guide = { whole: string; freeWhole: string; index: Index; freeIds: Set<string> };
 let guide: { at: number; by: Record<string, Guide> } | undefined;
 const TOP_LESSONS = 4;
+// How much of a matched Premium-only lesson a non-paid-Premium caller's model context gets: a character budget (cut
+// at a sentence boundary where possible), not the whole paragraph — consistent with the prompt's own "give at most
+// the few sentences that answer the question" and the ~300-character locked-lesson preview the app already shows.
+const EXCERPT_CHARS = 500;
+/** Trims a part's body (after its "## Title\n" heading) to a short excerpt, cutting at a sentence end near the
+ *  budget so it reads as complete sentences rather than a mid-word stop. The heading is kept so the model still
+ *  knows which lesson the excerpt comes from. */
+function excerptOf(text: string): string {
+  const nl = text.indexOf("\n");
+  const heading = nl >= 0 ? text.slice(0, nl + 1) : "";
+  const body = (nl >= 0 ? text.slice(nl + 1) : text).trim();
+  if (body.length <= EXCERPT_CHARS) return heading + body;
+  const window = body.slice(0, EXCERPT_CHARS + 120);
+  const end = Math.max(window.lastIndexOf(". "), window.lastIndexOf(".\n"));
+  const cut = end > EXCERPT_CHARS * 0.5 ? end + 1 : EXCERPT_CHARS;
+  return `${heading}${body.slice(0, cut).trim()}…`;
+}
 async function loadGuide(lang: string): Promise<Guide> {
   if (!guide || Date.now() - guide.at > 5 * 60_000) {
     const [chapters, lessons, glossary] = await Promise.all([queryAll("CHAPTER"), queryAll("LESSON"), queryAll("GLOSSARY")]);
@@ -51,6 +69,7 @@ async function loadGuide(lang: string): Promise<Guide> {
     const live = lessons.filter((l: any) => l.status !== "draft")
       .sort((a: any, b: any) => (order.get(a.chapter) ?? 99) - (order.get(b.chapter) ?? 99) || (a.order ?? 0) - (b.order ?? 0));
     const free = live.filter((l: any) => l.free);
+    const freeIds = new Set(free.map((l: any) => l.id)); // same ids in every language; used to decide what to trim in studyMaterial()
     const partsOf = (lg: string, pool: any[]): Part[] => [
       ...pool.map((l: any) => ({ id: l.id, title: pick(l.title, lg), text: `## ${pick(l.title, lg)}\n${pick(l.body, lg)}` })),
       ...glossary.map((g: any) => ({ id: `g:${pick(g.term, "en")}`, title: pick(g.term, lg), text: `- ${pick(g.term, lg)}: ${pick(g.def, lg)}` })),
@@ -62,7 +81,7 @@ async function loadGuide(lang: string): Promise<Guide> {
     };
     const build = (lg: string): Guide => {
       const allParts = partsOf(lg, live);
-      return { whole: wholeOf(allParts), freeWhole: wholeOf(partsOf(lg, free)), index: buildIndex(allParts) };
+      return { whole: wholeOf(allParts), freeWhole: wholeOf(partsOf(lg, free)), index: buildIndex(allParts), freeIds };
     };
     guide = { at: Date.now(), by: { en: build("en"), fr: build("fr") } };
   }
@@ -74,7 +93,9 @@ export function _resetGuideCacheForTests() { guide = undefined; }
  *  caller's plan), or — only when no lesson can be matched — the whole guide, trimmed to free lessons only for a
  *  free or trial caller (AC5.7). `paidPremium` is true only for a paid/admin/code grant, never a trial — a trial
  *  account's `premiumHere()`/`getEntitlement()` result is "active", so it must not be read as "premium" here, or
- *  the one caller who needs the whole-guide fallback withheld the most (a trial, not yet paying) would get it. */
+ *  the one caller who needs the whole-guide fallback withheld the most (a trial, not yet paying) would get it.
+ *  In excerpts mode, a non-paid-Premium caller's chosen lesson parts are trimmed to a short excerpt when the lesson
+ *  isn't free (`g.freeIds`); glossary entries (`g:` ids) are always short already and are never Premium content. */
 async function studyMaterial(lang: string, latest: string, context: string, lessonIds: string[], paidPremium: boolean) {
   const g = await loadGuide(lang);
   const parts = retrieve(g.index, latest, context, TOP_LESSONS);
@@ -82,7 +103,10 @@ async function studyMaterial(lang: string, latest: string, context: string, less
   const chosen = new Map<string, Part>();
   for (const id of lessonIds) { const p = g.index.parts.find((x) => x.id === id); if (p) chosen.set(p.id, p); } // the lesson linked to a practice question
   for (const p of parts) chosen.set(p.id, p);
-  return { text: [...chosen.values()].map((p) => p.text).join("\n\n"), mode: "excerpts" as const, lessons: [...chosen.keys()].filter((id) => !id.startsWith("g:")) };
+  const text = [...chosen.values()]
+    .map((p) => (paidPremium || p.id.startsWith("g:") || g.freeIds.has(p.id) ? p.text : excerptOf(p.text)))
+    .join("\n\n");
+  return { text, mode: "excerpts" as const, lessons: [...chosen.keys()].filter((id) => !id.startsWith("g:")) };
 }
 /** GET /coach — whether the coach works, and (signed in) how many questions this user has left. */
 export async function status(ev: Event) {
