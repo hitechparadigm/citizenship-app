@@ -28,7 +28,8 @@ cdk.Tags.of(app).add("Environment", name);
 cdk.Aspects.of(app).add(new LogRetention());
 const ctx = (k: string) => app.node.tryGetContext(k);
 // AWS Solutions security rules (cdk-nag). Every finding must be fixed or suppressed with a reason (lib/nag.ts).
-if (ctx("nag")) cdk.Aspects.of(app).add(new AwsSolutionsChecks({ verbose: true }));
+// cdk-nag 3.x runs as a native CDK validation plugin (Validations.of), not an Aspect.
+if (ctx("nag")) cdk.Validations.of(app).addPlugins(new AwsSolutionsChecks(app, { verbose: true }));
 
 // A delegated subdomain (dev.truenorthpass.ca) gets its own hosted zone in its own account. It has to exist, and be
 // delegated from the parent zone, before certificates can be validated. First run: -c zoneOnly=true.
