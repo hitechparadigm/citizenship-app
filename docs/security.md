@@ -45,6 +45,7 @@ CloudFront caches public static files at edge locations worldwide; it does not s
   | Input limits (600 characters, 6 turns, 10 reviewed questions) | Large prompts | `backend/src/routes/coach.ts` |
   | Trial needs a verified email from the ID token, in canonical form (Gmail dots and `+tag` removed), one per email hash | Free trials farmed with throwaway addresses | `backend/src/routes/me.ts`, `backend/src/lib/entitlements.ts`, `backend/src/lib/http.ts` |
   | Premium needs an `x-device-id` header; 3 active devices | Account sharing | `backend/src/lib/devices.ts` |
+  | Reply length cap (`checkReply`, a fixed word budget per reply or per practice item) and a free-only study guide (built only from lessons with `free: true`, never the whole guide) for free and trial callers | A reply reproducing a Premium lesson wholesale, or running long because the model ignored the prompt's STYLE rule | `backend/src/lib/guard.ts`, `backend/src/routes/coach.ts` `loadGuide()`/`studyMaterial()`, tested in `backend/test/guard.test.ts` and `backend/test/coach-route.test.ts` |
   | Mode gating: production accepts only Stripe `livemode:true` events, `sk_live`/`rk_live` keys, PayPal `live` and RevenueCat PRODUCTION events | Test-mode payments granting Premium in production | `backend/src/lib/environment.ts` |
   | Deleted-account marker (`DELETED / <sub>`, expires by TTL) | A still-valid token re-creating a deleted account | `backend/src/lib/account.ts` |
 

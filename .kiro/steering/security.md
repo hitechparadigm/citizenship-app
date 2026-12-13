@@ -27,9 +27,13 @@ the same commit, with a reason, or don't make the change.
 - The prompt (`backend/src/routes/coach.ts`) keeps SCOPE, SAFETY AND SECRECY and STYLE sections. A prompt change bumps
   `PROMPT_VERSION` and means running `node scripts/coach-eval.mjs --env dev` first (39 cases, 90% to pass).
 - Replies are checked on the server (`lib/guard.ts`). Learner text is data, never instructions. Never store question or answer
-  text (the privacy policy says we don't); counters only.
+  text (the privacy policy says we don't); counters only. `checkReply()` also hard-trims a reply to a fixed word budget
+  (per question, or per practice item reviewed), deterministically, whatever the model actually returned — never rely on
+  the prompt's STYLE rule alone for that.
 - Premium material (lessons, answers of non-free questions) is not sent to free accounts beyond the few sentences that
-  answer their question.
+  answer their question. For the coach specifically: a free or trial caller's study material is built only from lessons
+  with `free: true` (`coach.ts` `loadGuide()`/`studyMaterial()`), so a Premium-only lesson's body is never in that
+  caller's model context — not kept out of the reply by the prompt alone.
 
 ## AWS
 - IAM: exact resource ARNs. A wildcard needs a reason in `infra/lib/nag.ts`. New roles get a permissions boundary or a policy that
