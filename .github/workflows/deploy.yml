@@ -72,7 +72,10 @@ jobs:
           sh scripts/smoke.sh https://dev.truenorthpass.ca https://api.dev.truenorthpass.ca | tee smoke.log
       - name: Deployment summary
         if: always()
-        run: node scripts/deploy-summary.mjs --env dev --previous "${{ steps.prev.outputs.sha }}" --smoke smoke.log --status "${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          PREVIOUS: ${{ steps.prev.outputs.sha }}
+          JOB_STATUS: ${{ job.status }}
+        run: node scripts/deploy-summary.mjs --env dev --previous "$PREVIOUS" --smoke smoke.log --status "$JOB_STATUS" >> "$GITHUB_STEP_SUMMARY"
 
   prod-plan:
     name: Prod change set
