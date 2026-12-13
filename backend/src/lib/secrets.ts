@@ -19,7 +19,9 @@ const sm = new SecretsManagerClient({});
 export async function secrets(): Promise<Secrets> {
   if (cache && Date.now() - cache.at < 5 * 60_000) return cache.value;
   const r = await sm.send(new GetSecretValueCommand({ SecretId: process.env.SECRET_ARN! }));
-  const value = JSON.parse(r.SecretString || "{}") as Secrets;
+  // Strip a leading UTF-8 BOM: a secret written from PowerShell (e.g. Set-Content -Encoding utf8) can carry one,
+  // and JSON.parse rejects it outright (issue #83) — every key then silently reads as missing.
+  const value = JSON.parse((r.SecretString || "{}").replace(/^\uFEFF/, "")) as Secrets;
   cache = { at: Date.now(), value };
   return value;
 }

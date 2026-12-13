@@ -50,6 +50,12 @@ and that an unsigned Stripe webhook is rejected. The deploy workflows run it aut
   asks for the value with no echo, checks the key's prefix and merges it into the secret. Never paste keys into chat,
   commit messages or files.
 - The Lambda caches secrets for 5 minutes; after rotating a key, wait 5 minutes or redeploy.
+- Write the secret with `scripts/set-secret.sh`, not a raw PowerShell `aws secretsmanager put-secret-value`: a file
+  built with `Set-Content -Encoding utf8` (or any default-UTF8 PowerShell redirect) adds a UTF-8 BOM, and a BOM in
+  front of the JSON makes `JSON.parse` throw on every read — every key then silently reads as missing, because
+  `anthropicKey()`'s catch treats any read failure as "no key" and falls back to Bedrock (issue #83: a dev secret
+  edited from PowerShell carried this BOM, logged as `SyntaxError: Unexpected token 'ï'...`). `lib/secrets.ts` now
+  strips a leading BOM defensively, and the catch in `lib/llm.ts` now logs the exception instead of swallowing it.
 
 ## Email and DNS
 

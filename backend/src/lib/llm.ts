@@ -20,7 +20,12 @@ async function anthropicKey(): Promise<string | undefined> {
   try {
     const k = (await secrets()).ANTHROPIC_API_KEY;
     return k && k.startsWith("sk-ant-") ? k : undefined;
-  } catch { return undefined; }
+  } catch (e) {
+    // Any failure reading or parsing the secret (never the value itself) falls back to Bedrock — log it, so a bad
+    // secret doesn't look identical to "no key configured" (issue #83).
+    console.error("anthropic key unavailable", e);
+    return undefined;
+  }
 }
 
 /** True when a model is configured (so the app can show the coach). */
