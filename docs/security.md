@@ -52,7 +52,10 @@ CloudFront caches public static files at edge locations worldwide; it does not s
   | Deleted-account marker (`DELETED / <sub>`, expires by TTL) | A still-valid token re-creating a deleted account | `backend/src/lib/account.ts` |
 
   The Anthropic key has its own spend limit in the Anthropic console; AWS Budgets does not cover it.
-- **Webhooks:** a missing or placeholder Stripe webhook secret never verifies (tested in `backend/test/stripe-signature.test.ts`).
+- **Webhooks:** a missing or placeholder Stripe webhook secret never verifies (tested in `backend/test/stripe-signature.test.ts`). A
+  failed signature or shared-secret check on any of the three webhooks (Stripe, PayPal, RevenueCat) logs `WEBHOOK_BAD_SIG <provider>`
+  (never the signature, payload or headers), counted by the `WebhookBadSignature` metric filter and alarm (`infra/lib/stack.ts`,
+  `backend/test/webhook-bad-sig.test.ts`, issue #79).
 - **Least privilege:** the API may invoke only the configured Bedrock model; CI roles are scoped per account and GitHub
   environment (`infra/lib/ci.ts`); accepted exceptions are justified in `infra/lib/nag.ts`.
 - **Transport and browser:** HTTPS only (HSTS 2 years, includeSubDomains), `X-Content-Type-Options: nosniff`,

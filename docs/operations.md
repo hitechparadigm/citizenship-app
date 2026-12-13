@@ -70,9 +70,14 @@ and that an unsigned Stripe webhook is rejected. The deploy workflows run it aut
   1-month retention. Coach model errors are logged as `anthropic <status>` or `bedrock`.
 - Alarms (SNS topic `Alerts` → the environment's `alertEmail`; confirm the subscription email once per environment). Check that alarms really reach the topic after any change to it (the topic is KMS-encrypted and has its own access policy, and a missing grant fails silently): `aws cloudwatch set-alarm-state --alarm-name tnp-<env>-ApiThrottles --state-value ALARM --state-reason test`, then `aws cloudwatch describe-alarm-history --alarm-name tnp-<env>-ApiThrottles --history-item-type Action --max-items 1` must say "Successfully executed action". It sends one alarm and one OK email.):
   `ApiServerErrors` (5+ 5xx in 5 min), `ApiFunctionErrors` (3+ crashes/timeouts in 5 min), `ApiThrottles`,
-  `SignUpErrors`, `ApiLogVolume` and `AccessLogVolume` (100 MB/day), and `CoachCapReached` (the global daily coach cap was
-  hit: an attack, a campaign, or the cap is too low; change `coachDailyMax` in `infra/cdk.json`).
+  `SignUpErrors`, `ApiLogVolume` and `AccessLogVolume` (100 MB/day), `CoachCapReached` (the global daily coach cap was
+  hit: an attack, a campaign, or the cap is too low; change `coachDailyMax` in `infra/cdk.json`), and
+  `WebhookBadSignature` (5+ failed signature checks across the Stripe, PayPal or RevenueCat webhooks in 5 min: check
+  `ApiLogs` for which provider; could be a forged call or a secret rotated out of sync).
 - Coach log lines to search for in `ApiLogs`: `COACH_CAP_REACHED` (the global cap refused a question; the alarm counts it), `anthropic <status>` (the model API failed), `anthropic empty reply <model> <stop_reason>` (the model returned no text; the route retries once, then returns 502 and gives the question back). Haiku's thinking is switched off in `anthropicBody` because it once used the whole output budget on reasoning (`stop_reason max_tokens`); a new `coachModel` needs a check that it accepts the request before it is used.
+- `WEBHOOK_BAD_SIG <provider>` in `ApiLogs` (`backend/src/routes/payments.ts`): a Stripe, PayPal or RevenueCat webhook
+  failed its signature or shared-secret check; the `WebhookBadSignature` alarm counts these lines. The line never
+  carries the signature, payload or headers from the request.
 - GuardDuty and Access Analyzer findings of medium severity or higher arrive in the same topic (EventBridge rules).
 - CloudTrail: one multi-region trail per account (`CitizenshipBaseline`), kept 1 year in S3. Use it for "who changed what".
 - AI coach quality: `node scripts/coach-eval.mjs --env dev` (39 fixed cases; run it before and after changing the prompt
