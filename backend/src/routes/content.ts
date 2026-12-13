@@ -4,7 +4,8 @@ import { get, queryAll, clean } from "../lib/db";
 import { premiumHere } from "../lib/devices";
 import { Event, HttpError, json, userId } from "../lib/http";
 
-const s3 = new S3Client({});
+// Exported so tests can replace `.send` the way `backend/test/helpers/fake-db.ts` does for `ddb` (backend/src/lib/db.ts).
+export const s3 = new S3Client({});
 const BUCKET = process.env.CONTENT_BUCKET!;
 
 /** Public: the free bundle (3 free tests, chapter list, free lessons). Served via CloudFront normally; this is a fallback. */

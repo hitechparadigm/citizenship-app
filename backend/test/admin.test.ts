@@ -4,6 +4,7 @@ import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { ADMIN, LEARNER, apiEvent, rows } from "./helpers/fake-db";
 import { handler } from "../src/index";
+import { s3 } from "../src/routes/content";
 
 const call = async (ev: any) => { const r: any = await handler(ev); return { status: r.statusCode as number, body: r.body ? JSON.parse(r.body) : undefined }; };
 const asAdmin = (method: string, path: string, body?: unknown, query?: Record<string, string>) => call(apiEvent({ method, path, sub: ADMIN, groups: "[admin]", body, query }));
@@ -190,6 +191,33 @@ test("pricing: values that would break checkout or pages are refused", async () 
   assert.equal((await put({ coupons: "nope" })).status, 400);
   assert.equal((await put({ description: { en: "x".repeat(5000) } })).status, 200, "long text is cut, not stored whole");
   assert.ok(String(rows.get("CONFIG|pricing")!.description.en).length <= 600);
+});
+
+test("publish: an admin's Cognito sub never reaches free.json or full.json, even though every source item carries it (#78)", async () => {
+  rows.set("CHAPTER|c1", { pk: "CHAPTER", sk: "c1", id: "c1", order: 1, title: { en: "One" }, updatedBy: ADMIN });
+  rows.set("LESSON|l1", { pk: "LESSON", sk: "l1", id: "l1", chapter: "c1", order: 1, title: { en: "T" }, body: { en: "B" }, free: true, status: "published", updatedBy: ADMIN });
+  rows.set("Q|q1", { pk: "Q", sk: "q1", id: "q1", chapter: "c1", prompt: { en: "P" }, options: [{ en: "a" }, { en: "b" }], correct: 0, status: "published", updatedBy: ADMIN });
+  rows.set("FREETEST|free-1", { pk: "FREETEST", sk: "free-1", id: "free-1", questionIds: ["q1"], updatedBy: ADMIN });
+  rows.set("GLOSSARY|term1", { pk: "GLOSSARY", sk: "term1", id: "term1", term: { en: "Term" }, def: { en: "Def" }, updatedBy: ADMIN });
+  rows.set("CONFIG|officials", { pk: "CONFIG", sk: "officials", asOf: "2024-01-01", federal: [], provinces: {}, updatedBy: ADMIN });
+
+  const published = new Map<string, string>();
+  const realSend = s3.send.bind(s3);
+  (s3 as any).send = async (cmd: any) => {
+    if (cmd.constructor.name === "PutObjectCommand") { published.set(cmd.input.Key, String(cmd.input.Body)); return {}; }
+    throw new Error(`unexpected S3 command in test: ${cmd.constructor.name}`);
+  };
+  try {
+    const r = await asAdmin("POST", "/admin/publish");
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    assert.ok(published.has("free.json"), "free.json is written");
+    assert.ok(published.has("full.json"), "full.json is written");
+    for (const [key, raw] of published) {
+      assert.equal(raw.includes("updatedBy"), false, `${key} must never contain updatedBy (an admin's Cognito sub)`);
+    }
+  } finally {
+    (s3 as any).send = realSend;
+  }
 });
 
 test("the real content bundle imports as it is (the deploy publishes it through this route)", async () => {

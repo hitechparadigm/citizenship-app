@@ -70,9 +70,10 @@ Cognito user. Purchase ledger entries are kept 7 years (tax). The `TRIALEMAIL` h
 `POST /admin/publish` writes `free.json` (free tests' questions, chapters, free lessons + previews of locked ones,
 5 glossary terms, officials, counts) and `full.json` (everything) to the content bucket.
 
-Content items and `CONFIG`/`officials` also carry `updatedBy` (the saving admin's Cognito sub, from `requireAdmin`,
-#78). `POST /admin/publish` strips it before writing `free.json`/`full.json`: it is for the admin panel only, never
-for app users.
+Content items also carry `updatedBy` (the saving admin's Cognito sub, from `requireAdmin`, #78). `CONFIG`/`officials`
+does not: `saveOfficials` and the officials branch of `importBundle` write an `ADMINLOG` row instead (same pattern as
+`remove`/`setPremium`), since they overwrite the one record and would otherwise leave no trace. `POST /admin/publish`
+strips `updatedBy` before writing `free.json`/`full.json`: it is for the admin panel only, never for app users.
 
 The table's TTL attribute is `ttl` (epoch seconds). Use it for any record that should disappear by itself.
 ## Conventions for new record types
