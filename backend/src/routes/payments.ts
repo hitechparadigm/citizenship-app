@@ -105,7 +105,10 @@ export async function stripeWebhook(ev: Event) {
   const s = await secrets();
   const payload = rawBody(ev);
   const sig = ev.headers["stripe-signature"] ?? "";
-  if (!verifyStripeSignature(payload, sig, s.STRIPE_WEBHOOK_SECRET)) throw new HttpError(400, "Bad signature");
+  if (!verifyStripeSignature(payload, sig, s.STRIPE_WEBHOOK_SECRET)) {
+    console.error("WEBHOOK_BAD_SIG", "stripe"); // the WebhookBadSignature alarm counts this line (infra/lib/stack.ts); never log the signature, payload or headers
+    throw new HttpError(400, "Bad signature");
+  }
   const event = JSON.parse(payload);
   // Prod accepts live-mode events only (and dev test-mode only): a payment with a test card can never grant Premium in prod.
   if (!acceptStripeEvent(event)) return json(200, { received: true, ignored: "wrong mode for this environment" });
@@ -236,7 +239,10 @@ async function paypalRefundedInFull(captureId: string): Promise<boolean> {
  *  PAYMENT.CAPTURE.REVERSED (lost dispute), with PAYPAL_WEBHOOK_ID set to the webhook's id. */
 export async function paypalWebhook(ev: Event) {
   const s = await secrets();
-  if (!(await verifyPaypalSignature(ev, s.PAYPAL_WEBHOOK_ID))) throw new HttpError(400, "Bad signature");
+  if (!(await verifyPaypalSignature(ev, s.PAYPAL_WEBHOOK_ID))) {
+    console.error("WEBHOOK_BAD_SIG", "paypal"); // the WebhookBadSignature alarm counts this line (infra/lib/stack.ts); never log the signature, payload or headers
+    throw new HttpError(400, "Bad signature");
+  }
   const event = JSON.parse(rawBody(ev));
   const resource = event.resource ?? {};
   if (event.event_type === "PAYMENT.CAPTURE.REFUNDED") {
@@ -256,7 +262,10 @@ export async function paypalWebhook(ev: Event) {
 export async function revenuecatWebhook(ev: Event) {
   const s = await secrets();
   const want = s.REVENUECAT_WEBHOOK_AUTH ?? "", got = ev.headers.authorization ?? "";
-  if (!real(want) || want.length < 24 || got.length !== want.length || !timingSafeEqual(Buffer.from(got), Buffer.from(want))) throw new HttpError(401, "Unauthorized");
+  if (!real(want) || want.length < 24 || got.length !== want.length || !timingSafeEqual(Buffer.from(got), Buffer.from(want))) {
+    console.error("WEBHOOK_BAD_SIG", "revenuecat"); // the WebhookBadSignature alarm counts this line (infra/lib/stack.ts); never log the signature, payload or headers
+    throw new HttpError(401, "Unauthorized");
+  }
   const { event } = body<any>(ev);
   if (!acceptRevenueCatEvent(event ?? {})) return json(200, { ignored: "sandbox purchase" }); // test purchases never grant Premium in prod
   const sub: string | undefined = event?.app_user_id;
