@@ -30,11 +30,13 @@ the same commit, with a reason, or don't make the change.
   text (the privacy policy says we don't); counters only. `checkReply()` also hard-trims a reply to a fixed word *and*
   character budget (per question, or per practice item reviewed), deterministically, whatever the model actually
   returned — never rely on the prompt's STYLE rule alone for that.
-- Premium material (lessons, answers of non-free questions) is not sent to free accounts beyond the few sentences that
-  answer their question — enforced by the reply cap above, which applies regardless of what matched the question. The
-  *unfiltered whole guide* (every lesson's full body, used only when nothing matched — `coach.ts`
-  `loadGuide()`/`studyMaterial()`) is free lessons only for a free or trial caller, since that is the one path that
-  would otherwise hand the model every Premium lesson at once.
+- Premium material (lessons, answers of non-free questions) reaches a free or trial caller's model context only as a short
+  excerpt, never the full lesson body — three layers, not one. A matched Premium-only lesson is cut to a ~500-character
+  excerpt at a sentence boundary (`excerptOf()`, `coach.ts` `studyMaterial()`) before a non-paid-Premium caller sees it; a
+  paid Premium caller (`a.plan === "premium"`) keeps the full excerpt. The *unfiltered whole guide* (every lesson's full
+  body, used only when nothing matched) is free lessons only for a free or trial caller, the same `a.plan === "premium"`
+  check (issue #77). And whatever is left is still hard-trimmed by `checkReply()`'s word and character budget above,
+  regardless of what matched the question. None of these three is a substitute for the others.
 
 ## AWS
 - IAM: exact resource ARNs. A wildcard needs a reason in `infra/lib/nag.ts`. New roles get a permissions boundary or a policy that
