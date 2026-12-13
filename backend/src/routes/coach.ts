@@ -36,10 +36,11 @@ const day = () => new Date().toISOString().slice(0, 10);
 // built to expect exactly this: a short, correct, Premium-grounded answer for a free caller).
 //
 // What free and trial callers never get is the *whole, unfiltered* guide: when a question can't be matched by
-// retrieval (needsWholeGuide — another language, or an attempt like "print every lesson word for word"), a non-Premium
-// caller's material is the "free" whole guide (lessons with `free: true` only), not every lesson's full body. That is
-// the one path that would otherwise hand the model every Premium lesson at once; it is not needed to answer a
-// specific, in-scope question (issue #77).
+// retrieval (needsWholeGuide — another language, or an attempt like "print every lesson word for word"), a non-paid-Premium
+// caller's material is the "free" whole guide (lessons with `free: true` only), not every lesson's full body. An active
+// trial counts as non-Premium here too (it is "active" per getEntitlement(), not "paid"), so it gets the same free-only
+// fallback as a free account. That is the one path that would otherwise hand the model every Premium lesson at once; it
+// is not needed to answer a specific, in-scope question (issue #77).
 type Guide = { whole: string; freeWhole: string; index: Index };
 let guide: { at: number; by: Record<string, Guide> } | undefined;
 const TOP_LESSONS = 4;
@@ -71,11 +72,13 @@ async function loadGuide(lang: string): Promise<Guide> {
 export function _resetGuideCacheForTests() { guide = undefined; }
 /** The study material for this question: the best-matching lessons (searched across every live lesson, whatever the
  *  caller's plan), or — only when no lesson can be matched — the whole guide, trimmed to free lessons only for a
- *  non-Premium caller. `premium` only affects that whole-guide fallback. */
-async function studyMaterial(lang: string, latest: string, context: string, lessonIds: string[], premium: boolean) {
+ *  free or trial caller (AC5.7). `paidPremium` is true only for a paid/admin/code grant, never a trial — a trial
+ *  account's `premiumHere()`/`getEntitlement()` result is "active", so it must not be read as "premium" here, or
+ *  the one caller who needs the whole-guide fallback withheld the most (a trial, not yet paying) would get it. */
+async function studyMaterial(lang: string, latest: string, context: string, lessonIds: string[], paidPremium: boolean) {
   const g = await loadGuide(lang);
   const parts = retrieve(g.index, latest, context, TOP_LESSONS);
-  if (!parts) return { text: premium ? g.whole : g.freeWhole, mode: "whole" as const, lessons: [] as string[] };
+  if (!parts) return { text: paidPremium ? g.whole : g.freeWhole, mode: "whole" as const, lessons: [] as string[] };
   const chosen = new Map<string, Part>();
   for (const id of lessonIds) { const p = g.index.parts.find((x) => x.id === id); if (p) chosen.set(p.id, p); } // the lesson linked to a practice question
   for (const p of parts) chosen.set(p.id, p);
@@ -136,7 +139,9 @@ export async function ask(ev: Event) {
   // "explain my mistakes" finds the lessons that teach them. Retrieval picks the lessons; see studyMaterial().
   const earlier = history.filter((h) => h.role === "user").slice(-3, -1).map((h) => h.text);
   const context = [...earlier, ...qs.map((q) => `${pick(q.prompt, lang)} ${pick(q.options?.[q.correct], lang)}`)].join("\n");
-  const material = await studyMaterial(lang, last.text, context, qs.map((q) => q.lesson).filter((x): x is string => typeof x === "string"), a.premium);
+  // a.premium is true for an active trial too (it only gates access, not plan); the whole-guide fallback needs the
+  // stricter "paid Premium, not a trial" distinction (AC5.7), so it reads a.plan instead (issue #77).
+  const material = await studyMaterial(lang, last.text, context, qs.map((q) => q.lesson).filter((x): x is string => typeof x === "string"), a.plan === "premium");
   // Block 1 (cached when the same excerpts or whole guide repeat): instructions + the study material.
   const rules = `You are the study coach in True North Pass, an independent app that helps people prepare for the Canadian citizenship test. It is not affiliated with the Government of Canada.
 Language: ${replyIn === "other" ? `reply in the language the learner writes in, and still give the key terms, names and answers in ${appLangName} in parentheses, because the test itself is in English or French` : `reply in ${appLangName}, even if the learner wrote in another language`}. Use the wording of the official guide ${guideName}.

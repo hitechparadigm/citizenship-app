@@ -138,6 +138,21 @@ test("a free account's model context never contains a Premium-only lesson's body
   assert.doesNotMatch(system, /PREMIUM_ONLY_SECRET_LESSON_BODY_MARKER/);
 });
 
+// Issue #77, AC5.7: a trial account is "active" per getEntitlement() (so premiumHere().premium is true), but it is
+// not paid Premium — the whole-guide fallback must still withhold Premium-only lesson bodies from it, the same as a
+// free account. The reviewer-agent's correctness check found this untested and unmet on the pre-fix code.
+test("a trial account's model context never contains a Premium-only lesson's body (same as free)", async () => {
+  rows.set("USER#content-trial-1|ENT#premium", { pk: "USER#content-trial-1", sk: "ENT#premium", active: true, source: "trial", expiresAt: new Date(Date.now() + 86_400_000).toISOString() });
+  rows.set("LESSON|free-1", lesson("free-1", true, "FREE_LESSON_BODY_MARKER_TEXT"));
+  rows.set("LESSON|premium-1", lesson("premium-1", false, "PREMIUM_ONLY_SECRET_LESSON_BODY_MARKER"));
+  const ev = { ...event("content-trial-1", NONSENSE), headers: { "x-device-id": "device-1" } };
+  const r: any = await ask(ev);
+  assert.equal(r.statusCode, 200);
+  const system = lastRequest.system.map((s: any) => s.text).join("\n");
+  assert.match(system, /FREE_LESSON_BODY_MARKER_TEXT/);
+  assert.doesNotMatch(system, /PREMIUM_ONLY_SECRET_LESSON_BODY_MARKER/);
+});
+
 test("a Premium account's model context can draw on a Premium-only lesson", async () => {
   rows.set("USER#content-premium-1|ENT#premium", { pk: "USER#content-premium-1", sk: "ENT#premium", active: true, source: "purchase" });
   rows.set("LESSON|free-1", lesson("free-1", true, "FREE_LESSON_BODY_MARKER_TEXT"));
