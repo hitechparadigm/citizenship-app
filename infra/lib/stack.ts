@@ -492,6 +492,12 @@ export class CitizenshipStack extends cdk.Stack {
       filterPattern: logs.FilterPattern.literal("COACH_CAP_REACHED"), metricValue: "1", defaultValue: 0 });
     alarm("CoachCapReached", new cloudwatch.Metric({ namespace: "TrueNorthPass", metricName: "CoachCapReached", period: cdk.Duration.minutes(5), statistic: cloudwatch.Stats.SUM }), 1,
       "The AI coach hit its daily question cap. Check Admin / the STATS COACH row for abuse; raise coachDailyMax in infra/cdk.json if it is real demand.");
+    // A Stripe, PayPal or RevenueCat webhook failed its signature/shared-secret check (backend logs WEBHOOK_BAD_SIG <provider>,
+    // no payload or headers): a few are normal (a rotated secret, a stale retry), a sustained rate is a forgery attempt in progress.
+    new logs.MetricFilter(this, "WebhookBadSigFilter", { logGroup: apiLogs, metricNamespace: "TrueNorthPass", metricName: "WebhookBadSignature",
+      filterPattern: logs.FilterPattern.literal("WEBHOOK_BAD_SIG"), metricValue: "1", defaultValue: 0 });
+    alarm("WebhookBadSignature", new cloudwatch.Metric({ namespace: "TrueNorthPass", metricName: "WebhookBadSignature", period: cdk.Duration.minutes(5), statistic: cloudwatch.Stats.SUM }), 5,
+      "5 or more payment webhook signature failures in 5 minutes (Stripe, PayPal or RevenueCat). Check CloudWatch Logs for which provider; could be a forged call or a rotated secret out of sync.");
     alarm("ApiLogVolume", logBytes(apiLogs), 100_000_000, "The API wrote over 100 MB of logs in a day (normal: a few MB). Check for a logging loop or abuse.");
     alarm("AccessLogVolume", logBytes(accessLogs), 100_000_000, "API access logs passed 100 MB in a day (about 400,000 requests). Check for abuse or a runaway client.");
 
