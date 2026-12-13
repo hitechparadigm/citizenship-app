@@ -4,15 +4,16 @@ import { test, beforeEach, after } from "node:test";
 import assert from "node:assert/strict";
 import { SecretsManagerClient } from "@aws-sdk/client-secrets-manager";
 import { rows } from "./helpers/fake-db";
-import { ask, status } from "../src/routes/coach";
+import { ask, status, _resetGuideCacheForTests } from "../src/routes/coach";
 
 (SecretsManagerClient.prototype as any).send = async () => ({ SecretString: JSON.stringify({ ANTHROPIC_API_KEY: "sk-ant-test" }) });
 
 // ---- fake model ----
 let modelCalls = 0;
 let model: () => Response | Promise<Response>;
+let lastRequest: any; // the body sent to the model for the most recent call, so a test can check what context it saw
 const answer = () => new Response(JSON.stringify({ content: [{ type: "text", text: "Habeas corpus protects you from unlawful detention." }], usage: { input_tokens: 10, output_tokens: 8 }, stop_reason: "end_turn" }), { status: 200 });
-globalThis.fetch = (async () => { modelCalls++; return model(); }) as typeof fetch;
+globalThis.fetch = (async (_url: any, init: any) => { modelCalls++; lastRequest = init?.body ? JSON.parse(init.body) : undefined; return model(); }) as typeof fetch;
 
 const event = (sub: string, text = "What is habeas corpus?") => ({
   requestContext: { authorizer: { jwt: { claims: { sub, token_use: "access" } } } }, headers: {},
@@ -22,7 +23,7 @@ const call = async (sub: string) => { try { const r: any = await ask(event(sub))
 const used = (sub: string) => rows.get(`USER#${sub}|COACH`)?.n ?? 0;
 
 const realError = console.error;
-beforeEach(() => { console.error = () => {}; rows.clear(); modelCalls = 0; model = answer; process.env.COACH_DAILY_MAX = "1000"; });
+beforeEach(() => { console.error = () => {}; rows.clear(); modelCalls = 0; model = answer; process.env.COACH_DAILY_MAX = "1000"; _resetGuideCacheForTests(); });
 
 test("a free account gets 3 questions in total; the 4th never reaches the model", async () => {
   const codes: number[] = [];
@@ -95,6 +96,46 @@ test("a trial account gets 10 a day, counted separately from free accounts", asy
   assert.equal(codes.filter((c) => c === 200).length, 10);
   assert.equal(codes.filter((c) => c === 429).length, 2);
   assert.equal(used("t1"), 0, "the free counter is not used by a trial account");
+});
+
+// Issue #77: the coach's length limit and its free/Premium content boundary must hold even when the model ignores
+// the prompt's STYLE rule, not only when it happens to follow it.
+const lesson = (id: string, free: boolean, body: string) => ({ pk: "LESSON", sk: id, id, chapter: "c1", order: 1, status: "published", free, title: { en: `Lesson ${id}` }, body: { en: body } });
+
+test("a reply far longer than the style budget is hard-trimmed before it reaches the learner, whatever the model returned", async () => {
+  const words = Array.from({ length: 500 }, (_, i) => `filler${i}`).join(" ");
+  model = () => new Response(JSON.stringify({ content: [{ type: "text", text: words }], usage: { input_tokens: 10, output_tokens: 400 }, stop_reason: "end_turn" }), { status: 200 });
+  const r: any = await ask(event("long-1"));
+  const b = JSON.parse(r.body);
+  const replyWords = b.reply.replace(/…$/, "").split(/\s+/).filter(Boolean);
+  assert.ok(replyWords.length <= 160, `expected <= 160 words, got ${replyWords.length}`);
+  assert.match(b.reply, /…$/);
+});
+
+// A question with no words in common with any lesson forces the "whole guide" fallback (lib/retrieval.ts
+// needsWholeGuide), so the test isn't at the mercy of keyword ranking: it directly checks which lessons' full text
+// went into the guide for this caller.
+const NONSENSE = "Zzyxquobar florptastic wibberflange splonk?";
+
+test("a free account's model context never contains a Premium-only lesson's body", async () => {
+  rows.set("LESSON|free-1", lesson("free-1", true, "FREE_LESSON_BODY_MARKER_TEXT"));
+  rows.set("LESSON|premium-1", lesson("premium-1", false, "PREMIUM_ONLY_SECRET_LESSON_BODY_MARKER"));
+  const r: any = await ask(event("content-free-1", NONSENSE));
+  assert.equal(r.statusCode, 200);
+  const system = lastRequest.system.map((s: any) => s.text).join("\n");
+  assert.match(system, /FREE_LESSON_BODY_MARKER_TEXT/);
+  assert.doesNotMatch(system, /PREMIUM_ONLY_SECRET_LESSON_BODY_MARKER/);
+});
+
+test("a Premium account's model context can draw on a Premium-only lesson", async () => {
+  rows.set("USER#content-premium-1|ENT#premium", { pk: "USER#content-premium-1", sk: "ENT#premium", active: true, source: "purchase" });
+  rows.set("LESSON|free-1", lesson("free-1", true, "FREE_LESSON_BODY_MARKER_TEXT"));
+  rows.set("LESSON|premium-1", lesson("premium-1", false, "PREMIUM_ONLY_SECRET_LESSON_BODY_MARKER"));
+  const ev = { ...event("content-premium-1", NONSENSE), headers: { "x-device-id": "device-1" } };
+  const r: any = await ask(ev);
+  assert.equal(r.statusCode, 200);
+  const system = lastRequest.system.map((s: any) => s.text).join("\n");
+  assert.match(system, /PREMIUM_ONLY_SECRET_LESSON_BODY_MARKER/);
 });
 
 after(() => { console.error = realError; });
