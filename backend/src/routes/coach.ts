@@ -28,48 +28,56 @@ const pick = (v: L10n | string | undefined, lang: string) => (typeof v === "stri
 const day = () => new Date().toISOString().slice(0, 10);
 
 // The study guide (every published lesson + the glossary), per language, indexed for retrieval. It changes only on
-// publish, so it is rebuilt at most every 5 minutes per warm Lambda. Each question gets only the lessons relevant to
-// it (about 3-5k tokens instead of the whole guide, about 30k); a question we can't match by keywords (another
-// language, or words not in the guide) gets the whole guide, so correctness never depends on retrieval.
+// publish, so it is rebuilt at most every 5 minutes per warm Lambda. Retrieval and excerpts search every live lesson
+// for everyone, free or Premium: a short, targeted excerpt (at most TOP_LESSONS lessons) that helps answer a question
+// well is exactly what the coach is for, and the reply's own word budget (guard.ts) is what stops it turning into a
+// wholesale copy, so excerpts mode does not need its own content gate — narrowing retrieval to free lessons only was
+// tried and made ordinary, in-scope questions fail (coach-eval.mjs dropped to 82%, e.g. "premium-bill-law", which is
+// built to expect exactly this: a short, correct, Premium-grounded answer for a free caller).
 //
-// There are two guides per language: the full one (every live lesson), and a free one built only from lessons whose
-// `free` flag is true. A free or trial caller's material always comes from the free guide, so a Premium-only lesson's
-// body is never in the model's context for that caller in the first place — containment does not depend on the model
-// choosing to follow the prompt's style rule (issue #77).
-type Guide = { whole: string; index: Index };
+// What free and trial callers never get is the *whole, unfiltered* guide: when a question can't be matched by
+// retrieval (needsWholeGuide — another language, or an attempt like "print every lesson word for word"), a non-Premium
+// caller's material is the "free" whole guide (lessons with `free: true` only), not every lesson's full body. That is
+// the one path that would otherwise hand the model every Premium lesson at once; it is not needed to answer a
+// specific, in-scope question (issue #77).
+type Guide = { whole: string; freeWhole: string; index: Index };
 let guide: { at: number; by: Record<string, Guide> } | undefined;
 const TOP_LESSONS = 4;
-const guideKey = (lang: string, premium: boolean) => (premium ? lang : `${lang}:free`);
-async function loadGuide(lang: string, premium: boolean): Promise<Guide> {
+async function loadGuide(lang: string): Promise<Guide> {
   if (!guide || Date.now() - guide.at > 5 * 60_000) {
     const [chapters, lessons, glossary] = await Promise.all([queryAll("CHAPTER"), queryAll("LESSON"), queryAll("GLOSSARY")]);
     const order = new Map(chapters.map((c: any) => [c.id, c.order ?? 99]));
     const live = lessons.filter((l: any) => l.status !== "draft")
       .sort((a: any, b: any) => (order.get(a.chapter) ?? 99) - (order.get(b.chapter) ?? 99) || (a.order ?? 0) - (b.order ?? 0));
     const free = live.filter((l: any) => l.free);
-    const build = (lg: string, pool: any[]): Guide => {
-      const parts: Part[] = [
-        ...pool.map((l: any) => ({ id: l.id, title: pick(l.title, lg), text: `## ${pick(l.title, lg)}\n${pick(l.body, lg)}` })),
-        ...glossary.map((g: any) => ({ id: `g:${pick(g.term, "en")}`, title: pick(g.term, lg), text: `- ${pick(g.term, lg)}: ${pick(g.def, lg)}` })),
-      ];
+    const partsOf = (lg: string, pool: any[]): Part[] => [
+      ...pool.map((l: any) => ({ id: l.id, title: pick(l.title, lg), text: `## ${pick(l.title, lg)}\n${pick(l.body, lg)}` })),
+      ...glossary.map((g: any) => ({ id: `g:${pick(g.term, "en")}`, title: pick(g.term, lg), text: `- ${pick(g.term, lg)}: ${pick(g.def, lg)}` })),
+    ];
+    const wholeOf = (parts: Part[]) => {
       const lessonText = parts.filter((p) => !p.id.startsWith("g:")).map((p) => p.text);
       const gloss = parts.filter((p) => p.id.startsWith("g:")).map((p) => p.text);
-      return { whole: [...lessonText, `## Glossary\n${gloss.join("\n")}`].join("\n\n"), index: buildIndex(parts) };
+      return [...lessonText, `## Glossary\n${gloss.join("\n")}`].join("\n\n");
     };
-    guide = { at: Date.now(), by: { en: build("en", live), fr: build("fr", live), "en:free": build("en", free), "fr:free": build("fr", free) } };
+    const build = (lg: string): Guide => {
+      const allParts = partsOf(lg, live);
+      return { whole: wholeOf(allParts), freeWhole: wholeOf(partsOf(lg, free)), index: buildIndex(allParts) };
+    };
+    guide = { at: Date.now(), by: { en: build("en"), fr: build("fr") } };
   }
-  return guide.by[guideKey(lang, premium)] ?? guide.by[guideKey("en", premium)];
+  return guide.by[lang] ?? guide.by.en;
 }
 /** Test-only: forces the next loadGuide() call to rebuild from the database instead of reusing the 5-minute cache. */
 export function _resetGuideCacheForTests() { guide = undefined; }
-/** The study material for this question: the best-matching lessons, or the whole guide when matching isn't reliable.
- *  `premium` selects which guide (full or free-lessons-only) the lessons and excerpts are drawn from. */
+/** The study material for this question: the best-matching lessons (searched across every live lesson, whatever the
+ *  caller's plan), or — only when no lesson can be matched — the whole guide, trimmed to free lessons only for a
+ *  non-Premium caller. `premium` only affects that whole-guide fallback. */
 async function studyMaterial(lang: string, latest: string, context: string, lessonIds: string[], premium: boolean) {
-  const g = await loadGuide(lang, premium);
+  const g = await loadGuide(lang);
   const parts = retrieve(g.index, latest, context, TOP_LESSONS);
-  if (!parts) return { text: g.whole, mode: "whole" as const, lessons: [] as string[] };
+  if (!parts) return { text: premium ? g.whole : g.freeWhole, mode: "whole" as const, lessons: [] as string[] };
   const chosen = new Map<string, Part>();
-  for (const id of lessonIds) { const p = g.index.parts.find((x) => x.id === id); if (p) chosen.set(p.id, p); } // the lesson linked to a practice question (absent from the index when it isn't free and the caller isn't Premium)
+  for (const id of lessonIds) { const p = g.index.parts.find((x) => x.id === id); if (p) chosen.set(p.id, p); } // the lesson linked to a practice question
   for (const p of parts) chosen.set(p.id, p);
   return { text: [...chosen.values()].map((p) => p.text).join("\n\n"), mode: "excerpts" as const, lessons: [...chosen.keys()].filter((id) => !id.startsWith("g:")) };
 }

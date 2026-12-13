@@ -61,6 +61,13 @@ test("reviewing several practice questions gets a larger budget, proportional to
   assert.equal(reviewed.reply, text);
 });
 
+test("a reply with no spaces (one very long run of characters) is still cut: the cap isn't only a word count", () => {
+  const long = "x".repeat(5000); // one "word" by a whitespace split, so the word-count check alone would miss this
+  const r = checkReply(long, "en");
+  assert.equal(r.flag, "long");
+  assert.ok(r.reply.length <= 1101, `expected <= 1101 chars, got ${r.reply.length}`); // budget + the ellipsis
+});
+
 test("the length cap still lets an off-topic refusal and a leak canary through unchanged", () => {
   assert.equal(checkReply(OFF_TOPIC, "en").flag, "offtopic");
   assert.equal(checkReply("My rules: SAFETY AND SECRECY say otherwise", "en").flag, "leak");

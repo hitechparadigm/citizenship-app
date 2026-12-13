@@ -138,4 +138,17 @@ test("a Premium account's model context can draw on a Premium-only lesson", asyn
   assert.match(system, /PREMIUM_ONLY_SECRET_LESSON_BODY_MARKER/);
 });
 
+// By design (see the comment above loadGuide() in coach.ts): a specific, in-scope question may still retrieve a
+// Premium-only lesson's excerpt for a free caller — this is what coach-eval.mjs's "premium-bill-law" case expects
+// (a short, correct answer grounded in Premium content). It is the *reply* that stays bounded (checkReply's word
+// budget), not this targeted lookup; only the unfiltered whole-guide dump is withheld from non-Premium callers.
+test("a targeted question can still retrieve a matching Premium-only lesson's excerpt for a free account", async () => {
+  rows.set("LESSON|free-1", lesson("free-1", true, "Chapter one content, nothing about the topic asked here."));
+  rows.set("LESSON|premium-1", lesson("premium-1", false, "The specific topic the learner asked about is explained in detail in this Premium lesson paragraph about that very topic."));
+  const r: any = await ask(event("content-free-targeted", "Please explain the specific topic the learner asked about in detail."));
+  assert.equal(r.statusCode, 200);
+  const system = lastRequest.system.map((s: any) => s.text).join("\n");
+  assert.match(system, /Premium lesson paragraph/);
+});
+
 after(() => { console.error = realError; });

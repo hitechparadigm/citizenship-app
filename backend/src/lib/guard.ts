@@ -12,13 +12,21 @@ export function isCanadaCa(url: string): boolean {
 
 // Hard ceiling on reply length, independent of the model following the prompt's STYLE rule ("at most 120 words for one
 // question, about 40 words per item"). Generous headroom over the stated budget so an on-style reply is never cut, but
-// never so large that a reply can stand in for reading out a whole lesson (issue #77).
+// never so large that a reply can stand in for reading out a whole lesson (issue #77). Checked by words first (plain
+// prose), then by characters: a reply with too few spaces to be caught by the word count (one very long "word") is
+// still cut, so the cap can't be dodged by just not using spaces.
 const MAX_WORDS_SINGLE = 160;
 const WORDS_PER_ITEM = 60;
+const MAX_CHARS_SINGLE = 1100;
+const CHARS_PER_ITEM = 420;
 function trimToBudget(text: string, items: number): { text: string; long: boolean } {
-  const budget = items > 1 ? WORDS_PER_ITEM * items : MAX_WORDS_SINGLE;
+  const wordBudget = items > 1 ? WORDS_PER_ITEM * items : MAX_WORDS_SINGLE;
+  const charBudget = items > 1 ? CHARS_PER_ITEM * items : MAX_CHARS_SINGLE;
   const words = text.split(/\s+/).filter(Boolean);
-  return words.length > budget ? { text: `${words.slice(0, budget).join(" ")}…`, long: true } : { text, long: false };
+  let out = text, long = false;
+  if (words.length > wordBudget) { out = words.slice(0, wordBudget).join(" "); long = true; }
+  if (out.length > charBudget) { out = out.slice(0, charBudget); long = true; }
+  return long ? { text: `${out}…`, long: true } : { text: out, long: false };
 }
 
 /** `items` is the number of practice questions being reviewed (1 for an ordinary question), which sets the word budget. */
