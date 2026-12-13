@@ -18,9 +18,17 @@ export function rawBody(ev: Event): string {
   return ev.isBase64Encoded ? Buffer.from(ev.body, "base64").toString("utf8") : ev.body;
 }
 
-export function body<T = any>(ev: Event): T {
+/** Most routes send a small JSON object (an id, a flag, a few fields); a route that legitimately needs more
+ *  (admin content import, saving a full progress profile) passes a bigger `maxBytes`. API Gateway's own ~10 MB
+ *  ceiling is infrastructure behaviour, not an app control, so every route gets one here too (security.md). */
+export const DEFAULT_MAX_BODY_BYTES = 16_384;
+
+export function body<T = any>(ev: Event, maxBytes = DEFAULT_MAX_BODY_BYTES): T {
   const raw = rawBody(ev);
   if (!raw) return {} as T;
+  // Checked on the raw bytes before JSON.parse runs, so an oversized request never reaches parsing, trimming or,
+  // on a route like /coach, the paid model call.
+  if (Buffer.byteLength(raw) > maxBytes) throw new HttpError(413, "Request body too large");
   let parsed: unknown;
   try { parsed = JSON.parse(raw); } catch { throw new HttpError(400, "Invalid JSON"); }
   // Every endpoint reads fields from the body: `null`, a number or an array would crash it (a 500 and a false alarm).

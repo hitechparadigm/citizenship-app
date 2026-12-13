@@ -43,6 +43,7 @@ CloudFront caches public static files at edge locations worldwide; it does not s
   | `CoachCapReached` alarm | Tells the owner the cap was hit | `infra/lib/stack.ts` |
   | Route throttle on `POST /coach` (5 req/s, burst 10) and 50 req/s elsewhere | Scripted floods | API Gateway stage settings |
   | Input limits (600 characters, 6 turns, 10 reviewed questions) | Large prompts | `backend/src/routes/coach.ts` |
+  | App-level body size cap in bytes, checked before `JSON.parse` (16 KB default; a route that legitimately needs more, such as admin content import or saving a progress profile, passes a bigger explicit one) | An oversized request reaching the model call or `reserve()`, relying only on API Gateway's fixed ~10 MB payload ceiling | `backend/src/lib/http.ts` `body()`, tested in `backend/test/http.test.ts` and `backend/test/coach-route.test.ts` |
   | Trial needs a verified email from the ID token, in canonical form (Gmail dots and `+tag` removed), one per email hash | Free trials farmed with throwaway addresses | `backend/src/routes/me.ts`, `backend/src/lib/entitlements.ts`, `backend/src/lib/http.ts` |
   | Premium needs an `x-device-id` header; 3 active devices | Account sharing | `backend/src/lib/devices.ts` |
   | Reply length cap (`checkReply`, a fixed word *and* character budget per reply or per practice item, so a reply with no spaces can't dodge it) | A reply reproducing a Premium lesson wholesale, or running long because the model ignored the prompt's STYLE rule | `backend/src/lib/guard.ts`, tested in `backend/test/guard.test.ts` |

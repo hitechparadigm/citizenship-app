@@ -10,6 +10,12 @@ test("a request body must be a JSON object (null, arrays and numbers are a 400, 
   assert.deepEqual(body(ev(undefined)), {});
 });
 
+test("a request body over the byte cap is rejected before JSON.parse runs, with the caller's own cap honoured", () => {
+  const big = ev({ text: "x".repeat(20_000) });
+  assert.throws(() => body(big), (e: any) => e instanceof HttpError && e.status === 413);
+  assert.deepEqual(body(big, 1_000_000), { text: "x".repeat(20_000) });
+});
+
 test("a trial needs an ID token with a verified email", () => {
   assert.equal(verifiedEmail(ev({}, { token_use: "id", email: "a@b.ca", email_verified: "true" })), "a@b.ca");
   assert.equal(verifiedEmail(ev({}, { token_use: "id", email: "a@b.ca", email_verified: true })), "a@b.ca");

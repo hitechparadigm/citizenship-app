@@ -66,8 +66,10 @@ export async function getProgress(ev: Event) {
 export async function putProgress(ev: Event) {
   const sub = userId(ev);
   if (!(await premiumHere(ev, sub)).premium) throw new HttpError(402, "Premium required");
-  const data = body(ev);
-  // A fully studied profile is about 180 KB; DynamoDB items stop at 400 KB. Bytes, not characters.
+  // A fully studied profile is about 180 KB; DynamoDB items stop at 400 KB. The default cap in body() is for
+  // ordinary small requests, so this route needs a bigger one; the 250,000-byte check below still applies on top.
+  const data = body(ev, 300_000);
+  // Bytes, not characters.
   if (Buffer.byteLength(JSON.stringify(data)) > 250_000) throw new HttpError(413, "Progress too large");
   // At most one save a second per account: the app sends the whole profile each time, so a skipped save is covered by the next.
   const saved = await putSpaced({ pk: `USER#${sub}`, sk: "PROGRESS", data, updatedAt: new Date().toISOString() }, 1000);

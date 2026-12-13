@@ -40,6 +40,17 @@ test("50 parallel requests from one free account: exactly 3 are answered and pai
   assert.equal(modelCalls, 3);
 });
 
+// Issue #80: the app's own byte-size cap (backend/src/lib/http.ts body()) must reject an oversized request before
+// JSON.parse runs, so a flood of huge bodies can't reach the model call or the atomic reserve() that spends money.
+test("an oversized /coach request is rejected with 413 before any model call or reservation", async () => {
+  const huge = "x".repeat(50_000); // far past the cap, well before MAX_INPUT would ever trim it
+  let status: number | undefined;
+  try { await ask(event("huge-1", huge)); } catch (e: any) { status = e.status; }
+  assert.equal(status, 413);
+  assert.equal(modelCalls, 0);
+  assert.equal(used("huge-1"), 0);
+});
+
 test("a model error gives the question back", async () => {
   model = () => new Response(JSON.stringify({ error: { type: "overloaded_error" } }), { status: 529 });
   assert.equal(await call("u1"), 503);

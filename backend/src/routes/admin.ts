@@ -71,7 +71,9 @@ export async function list(_ev: Event, kind: string) {
 export async function upsert(ev: Event, kind: string) {
   const by = requireAdmin(ev);
   const pk = kindPk(kind);
-  const item = plainItem(body<any>(ev));
+  // A single item can legitimately approach MAX_ITEM_BYTES (plainItem() checks that below): the default cap in
+  // body() is for ordinary small requests, so this route needs its own, bigger one.
+  const item = plainItem(body<any>(ev, MAX_ITEM_BYTES));
   validate(kind, item);
   item.id = item.id === undefined || item.id === null || item.id === "" ? (kind === "questions" ? `q${Date.now().toString(36)}` : randomUUID()) : contentId(item.id);
   item.updatedAt = new Date().toISOString();
@@ -92,7 +94,9 @@ export async function remove(ev: Event, kind: string, id: string) {
  *  ?replace=1 first deletes every item of each collection present in the file (clean re-import). */
 export async function importBundle(ev: Event) {
   const by = requireAdmin(ev);
-  const b = body<any>(ev);
+  // A bulk import is the whole guide at once (same shape as content/dist/seed.json): the only real ceiling is API
+  // Gateway's own ~10 MB payload limit, so cap just under that rather than the small default for ordinary requests.
+  const b = body<any>(ev, 9_000_000);
   const replace = ev.queryStringParameters?.replace === "1";
   let n = 0, removed = 0;
   // Check everything first: a bad item must not leave a half-imported guide (or a replaced collection) behind.
