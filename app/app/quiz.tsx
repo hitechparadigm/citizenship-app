@@ -48,6 +48,14 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
   const canOpenStory = (k: number) => stories.has(k) || storyLimit < 0 || stories.size < storyLimit;
   const openStory = (k: number) => { if (canOpenStory(k)) setStories((s) => new Set(s).add(k)); };
 
+  // Finishing a test is an in-place state change, not a page navigation, so nothing else moves focus or
+  // announces the result. Move focus to the score summary (it doubles as the aria-live region below) so a
+  // screen-reader user hears it as soon as the test ends, not only if they go looking for it.
+  const resultRef = useRef<any>(null);
+  useEffect(() => {
+    if (done && Platform.OS === "web") resultRef.current?.focus?.();
+  }, [done]);
+
   useEffect(() => {
     if (!exam || done) return;
     const h = setInterval(() => setNow(Date.now()), 1000);
@@ -118,7 +126,7 @@ function Quiz({ mode, id, chapter }: { mode: QuizMode; id?: string; chapter?: st
     const passed = questions.length === TEST.questions ? score >= TEST.passMark : pct >= 75;
     return (
       <Screen>
-        <View style={{ alignItems: "center", gap: space(3), paddingTop: space(4) }}>
+        <View ref={resultRef} tabIndex={-1} accessibilityLiveRegion="polite" style={{ alignItems: "center", gap: space(3), paddingTop: space(4) }}>
           <Ring pct={pct} size={140} label={`${score}/${questions.length}`} />
           <H1 style={{ textAlign: "center" }}>{passed ? `🎉 ${t("passed")}` : t("failed")}</H1>
           <P sub style={{ textAlign: "center" }}>{t("needed")}</P>
