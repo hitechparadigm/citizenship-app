@@ -18,15 +18,15 @@
     "nag": "cdk synth -c env=prod -c nag=true --profile citizenship-prod -q --output /tmp/cdk-nag-prod && cdk synth -c env=dev -c nag=true --profile citizenship-dev -q --output /tmp/cdk-nag-dev"
   },
   "dependencies": {
-    "aws-cdk-lib": "^2.170.0",
+    "aws-cdk-lib": "^2.279.0",
     "constructs": "^10.4.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "aws-cdk": "^2.170.0",
+    "@types/node": "^26.6.12",
+    "aws-cdk": "^2.1151.0",
     "cdk-nag": "^3.1.0",
     "esbuild": "^0.28.2",
-    "tsx": "^4.19.0",
-    "typescript": "^7.0.2"
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }
