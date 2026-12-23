@@ -48,7 +48,7 @@ jobs:
         working-directory: infra
       - run: npm ci --ignore-scripts
         working-directory: app
-      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: arn:aws:iam::${{ env.DEV_ACCOUNT }}:role/citizenship-github-deploy
           aws-region: ${{ env.AWS_REGION }}
@@ -97,7 +97,7 @@ jobs:
           cache-dependency-path: infra/package-lock.json
       - run: npm ci --ignore-scripts
         working-directory: infra
-      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: arn:aws:iam::${{ env.PROD_ACCOUNT }}:role/citizenship-github-plan
           aws-region: ${{ env.AWS_REGION }}
