@@ -14,7 +14,11 @@
         "usesNonExemptEncryption": false
       },
       "infoPlist": {
-        "CFBundleAllowMixedLocalizations": true
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleLocalizations": [
+          "en",
+          "fr"
+        ]
       }
     },
     "android": {
@@ -76,6 +80,13 @@
     ],
     "experiments": {
       "typedRoutes": false
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "bcb39c3f-167c-4e97-913f-202ab049140d"
+      }
+    },
+    "owner": "hitechparadigm"
   }
 }
