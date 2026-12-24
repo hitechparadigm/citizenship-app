@@ -18,9 +18,9 @@ Run `git status` and `git log` before you start, tick items when they are commit
 - [x] iOS Simulator build (no Apple credentials): `ios-simulator` profile, build
       `180e84a5-6bb3-49b9-a13b-6f31999d83ed`, finished 2026-12-24:
       https://expo.dev/accounts/hitechparadigm/projects/citizenship-test-prep/builds/180e84a5-6bb3-49b9-a13b-6f31999d83ed
-- [x] Preview APK for install/testing (`eas build -p android --profile preview`), build
-      `d73560f0-1bcd-4a7e-a0f2-b543ef54ded6`, finished 2026-12-24:
-      https://expo.dev/accounts/hitechparadigm/projects/citizenship-test-prep/builds/d73560f0-1bcd-4a7e-a0f2-b543ef54ded6
+- [x] Preview APK for install/testing (`eas build -p android --profile preview`, dev API/auth/content), build
+      `bc67ccab-5c55-44ef-96b4-71e2dde2e590`, finished 2026-12-24:
+      https://expo.dev/accounts/hitechparadigm/projects/citizenship-test-prep/builds/bc67ccab-5c55-44ef-96b4-71e2dde2e590
 
 ## To do
 
