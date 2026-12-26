@@ -22,13 +22,14 @@ export const LEGAL = {
 };
 
 function docs(lang) {
-  const op = cfg.operator, mail = cfg.contactEmail, days = cfg.refundDays ?? 14;
+  // The templates add a period after the operator name; keep "Inc." from becoming "Inc.."
+  const op = cfg.operator.replace(/\.\s*$/, ""), mail = cfg.contactEmail, days = cfg.refundDays ?? 14;
   const prov = (PROV[cfg.province] ?? [cfg.province, cfg.province])[lang === "fr" ? 1 : 0];
   const m = `<a href="mailto:${mail}">${mail}</a>`;
   const L = LEGAL[lang];
   if (lang === "en") return {
     privacy: ["Privacy policy", [
-      ["Who we are", [`True North Pass (the website, the web app and the mobile apps) is operated by ${op}. Questions about your personal information: ${m}. ${op} is the person responsible for the protection of personal information.`]],
+      ["Who we are", [`True North Pass (the website, the web app and the mobile apps) is operated by ${op}. Questions about your personal information: ${m}. ${op}. is the person responsible for the protection of personal information.`]],
       ["What we collect", [
         "<b>Your account.</b> Your email address. If you sign in with Google or Facebook, we receive your name and email from them, never your password.",
         "<b>Your studying.</b> Your answers, scores, progress, settings, test date and province. This is kept on your device. If you have Premium, it is also saved to our servers so it syncs between your devices.",
@@ -55,7 +56,7 @@ function docs(lang) {
       ["Changes", ["We will post any change on this page with a new date. If a change is significant, we will tell you in the app or by email before it applies."]],
     ]],
     terms: ["Terms of use", [
-      ["Agreement", [`By using True North Pass you agree to these terms. The service is operated by ${op} (“we”). Contact: ${m}.`]],
+      ["Agreement", [`By using True North Pass you agree to these terms. The service is operated by ${op}. (“we”). Contact: ${m}.`]],
       ["An independent study tool", ["We are not affiliated with or endorsed by the Government of Canada or Immigration, Refugees and Citizenship Canada (IRCC). Our study notes and questions are our own work, based on the official guide Discover Canada. We cannot guarantee that you will pass the test. For official information, see canada.ca."]],
       ["Your account", ["Give a valid email address and keep your sign-in secure. An account is for one person."]],
       ["Free and Premium", [
@@ -84,7 +85,7 @@ function docs(lang) {
   };
   return {
     privacy: ["Politique de confidentialité", [
-      ["Qui nous sommes", [`True North Pass (le site Web, l’application Web et les applications mobiles) est exploité par ${op}. Pour toute question sur vos renseignements personnels : ${m}. ${op} est la personne responsable de la protection des renseignements personnels.`]],
+      ["Qui nous sommes", [`True North Pass (le site Web, l’application Web et les applications mobiles) est exploité par ${op}. Pour toute question sur vos renseignements personnels : ${m}. ${op}. est la personne responsable de la protection des renseignements personnels.`]],
       ["Ce que nous recueillons", [
         "<b>Votre compte.</b> Votre adresse courriel. Si vous vous connectez avec Google ou Facebook, nous recevons votre nom et votre courriel, jamais votre mot de passe.",
         "<b>Vos études.</b> Vos réponses, résultats, progrès, réglages, date d’examen et province. Ces données restent sur votre appareil. Si vous avez Premium, elles sont aussi enregistrées sur nos serveurs pour se synchroniser entre vos appareils.",
@@ -111,7 +112,7 @@ function docs(lang) {
       ["Modifications", ["Toute modification sera publiée sur cette page avec une nouvelle date. Si elle est importante, nous vous en informerons dans l’application ou par courriel avant son entrée en vigueur."]],
     ]],
     terms: ["Conditions d’utilisation", [
-      ["Acceptation", [`En utilisant True North Pass, vous acceptez ces conditions. Le service est exploité par ${op} (« nous »). Contact : ${m}.`]],
+      ["Acceptation", [`En utilisant True North Pass, vous acceptez ces conditions. Le service est exploité par ${op}. (« nous »). Contact : ${m}.`]],
       ["Un outil d’étude indépendant", ["Nous ne sommes ni affiliés ni approuvés par le gouvernement du Canada ou Immigration, Réfugiés et Citoyenneté Canada (IRCC). Nos notes d’étude et nos questions sont des œuvres originales fondées sur le guide officiel Découvrir le Canada. Nous ne pouvons pas garantir votre réussite à l’examen. Pour l’information officielle, consultez canada.ca."]],
       ["Votre compte", ["Fournissez une adresse courriel valide et protégez votre connexion. Un compte est destiné à une seule personne."]],
       ["Gratuit et Premium", [
