@@ -8,6 +8,7 @@
 //   AC2  a page requests a host that is not ours (truenorthpass.ca) or a payment provider (Stripe, PayPal). Such requests are blocked;
 //   AC3  a result share page (passed/, fr/reussi/, how-canadian/, fr/quiz-canadien/ result pages) lacks og:title, og:description,
 //        or an og:image that is a JPEG under 300 KB;
+//   AC4  once the legal pages are built, any public page omits the privacy, terms or data-deletion link in its language;
 //   and when a page loads an external script, which AC2 catches (proven by scripts/test/site-check.test.mjs).
 // Only local files are tested; it never touches dev or production. Exit 0 = pass, 1 = failed checks, 2 = no browser.
 import { spawn } from "node:child_process";
@@ -116,6 +117,17 @@ function shareProblems(urlPath) {
 const started = Date.now();
 const failures = [];
 const fail = (where, what) => failures.push(`${where}: ${what}`);
+// AC4: when the legal pages are built, every page links to all three in its own language.
+const legalReady = existsSync(join(ROOT, "landing/privacy/index.html"));
+if (legalReady) {
+  const links = { en: ["/privacy/", "/terms/", "/data-deletion/"], fr: ["/fr/confidentialite/", "/fr/conditions/", "/fr/suppression-des-donnees/"] };
+  for (const urlPath of pages) {
+    const html = readFileSync(join(ROOT, urlPath), "utf8");
+    for (const p of links[urlPath.startsWith("/landing/fr/") ? "fr" : "en"]) {
+      if (!html.includes(`href="${p}"`)) fail(urlPath, `missing legal link ${p}`);
+    }
+  }
+}
 const b = await launch();
 try {
   for (const urlPath of pages) if (SHARE_PAGE.test(urlPath)) for (const p of shareProblems(urlPath)) fail(urlPath, p);

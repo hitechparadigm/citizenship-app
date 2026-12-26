@@ -24,8 +24,10 @@ environment is mid-deploy.
 built site (`app/public`) on 127.0.0.1 and opens every page under `landing/` (English and French) in headless Chrome. It fails when a page
 scrolls sideways at 390, 768, 1280 or 1920 px, when a page requests a host other than `truenorthpass.ca` or a payment provider
 (Stripe, PayPal; all other requests are blocked), or when a share page (`passed/`, `fr/reussi/`, `how-canadian/`, `fr/quiz-canadien/`)
-lacks `og:title`, `og:description` or a JPEG `og:image` under 300 KB. `scripts/test/site-check.test.mjs` breaks a tiny site on purpose
-(an external script, a wide element, bad share tags) and expects the check to fail; the CI job runs it too. Locally:
+lacks `og:title`, `og:description` or a JPEG `og:image` under 300 KB. Once `landing/legal.config.json` is filled in and the
+legal pages are built, every public page must link to the privacy, terms and data-deletion pages in its own language.
+`scripts/test/site-check.test.mjs` breaks a tiny site on purpose (an external script, a wide element, bad share tags,
+a missing legal link) and expects the check to fail; the CI job runs it too. Locally:
 `node landing/build.mjs https://truenorthpass.ca https://api.truenorthpass.ca && node scripts/site-check.mjs` (needs Chrome or Edge;
 set `CHROME_PATH` if it is elsewhere). It only reads local files. `scripts/browser-check.mjs` is the separate harness for guest journeys on dev.
 `sh scripts/deploy-status.sh dev|prod` shows whether a deploy is running or failed, from AWS (no GitHub access needed).

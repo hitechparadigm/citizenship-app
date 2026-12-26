@@ -21,6 +21,9 @@ export const LEGAL = {
   fr: { privacy: "/fr/confidentialite/", terms: "/fr/conditions/", deletion: "/fr/suppression-des-donnees/", privacyNav: "Confidentialité", termsNav: "Conditions", deletionNav: "Supprimer vos données", updated: "Dernière mise à jour" },
 };
 
+/** Footer links to all three legal pages, in the page's language. Empty until legal.config.json is filled in. */
+export const legalLinks = (lang) => !legalReady ? "" : `<a href="${LEGAL[lang].privacy}">${LEGAL[lang].privacyNav}</a><a href="${LEGAL[lang].terms}">${LEGAL[lang].termsNav}</a><a href="${LEGAL[lang].deletion}">${LEGAL[lang].deletionNav}</a>`;
+
 function docs(lang) {
   // The templates add a period after the operator name; keep "Inc." from becoming "Inc.."
   const op = cfg.operator.replace(/\.\s*$/, ""), mail = cfg.contactEmail, days = cfg.refundDays ?? 14;

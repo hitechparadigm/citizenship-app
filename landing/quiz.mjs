@@ -3,6 +3,7 @@
 // Open Graph tags carry that score's share image, so a shared result previews nicely on Facebook.
 import fun from "../content/source/fun.mjs";
 import { readFileSync } from "node:fs";
+import { legalLinks } from "./legal.mjs";
 const BRAND = JSON.parse(readFileSync(new URL("../app/src/brand.json", import.meta.url), "utf8")).brand;
 
 // Canada outline for the result card (Lambert conformal conic, as in og-quiz.py).
@@ -284,7 +285,7 @@ ${score == null ? "" : '<meta name="robots" content="noindex,follow">'}
   </section>
 </div></div></main>
 <footer><div class="wrap"><p>© ${new Date().getFullYear()} ${t.brand}. ${t.foot}</p>
-  <nav><a href="${t.path}">${t.home}</a><a href="${t.qaPath}">${t.qaNav}</a><a href="${GUIDE[lang]}" rel="noopener">${t.guide}</a></nav></div></footer>
+  <nav><a href="${t.path}">${t.home}</a><a href="${t.qaPath}">${t.qaNav}</a>${legalLinks(lang)}<a href="${GUIDE[lang]}" rel="noopener">${t.guide}</a></nav></div></footer>
 <script>
 (function(){
   var D=${JSON.stringify(data(lang))}, T=${JSON.stringify(T)}, SHARE=${JSON.stringify(Object.fromEntries(Array.from({ length: 11 }, (_, n) => [n, q.shareText(n, tierFor(lang, n)[1])])))};

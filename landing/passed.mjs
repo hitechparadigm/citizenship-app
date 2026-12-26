@@ -2,6 +2,7 @@
 // Each has its own preview image (og-pass-<lang>-<n>.png, made by og-quiz.py). Only the score is shared.
 import { readFileSync } from "node:fs";
 import { QUIZ } from "./quiz.mjs";
+import { legalLinks } from "./legal.mjs";
 const BRAND = JSON.parse(readFileSync(new URL("../app/src/brand.json", import.meta.url), "utf8")).brand;
 
 export const PASSED = {
@@ -72,6 +73,8 @@ export function passedPages({ S, CSS, esc, leaf, appUrl }) {
   <a class="btn" href="/?app=1&amp;lang=${lang}">${esc(P.cta)}</a>
   <p class="more"><a href="${QUIZ[lang].path}">${esc(P.quiz)}</a></p>
 </div></div></main>
+<footer><div class="wrap"><p>© ${new Date().getFullYear()} ${t.brand}. ${t.foot}</p>
+  <nav><a href="${t.path}">${t.home}</a><a href="${QUIZ[lang].path}">${QUIZ[lang].nav}</a>${legalLinks(lang)}</nav></div></footer>
 </body>
 </html>
 `]);

@@ -56,3 +56,23 @@ test("AC3: a share page without og:title, og:description or a small JPEG og:imag
   assert.match(run(site({ img: Buffer.from("\x89PNG not a jpeg") })).out, /not a JPEG/);
   assert.match(run(site({ img: Buffer.concat([JPEG, Buffer.alloc(300 * 1024)]) })).out, /limit 300 KB/);
 });
+
+const legalLinks = '<a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/data-deletion/">Delete</a>';
+function legalSite(breakShare = false) {
+  const root = site({ homeBody: legalLinks });
+  const share = `<!doctype html><html><head>${Object.entries(og()).map(([k, v]) => `<meta property="og:${k}" content="${v}">`).join("")}</head><body>${breakShare ? legalLinks.replace('href="/data-deletion/"', 'href="/"') : legalLinks}</body></html>`;
+  writeFileSync(join(root, "landing/passed/15/index.html"), share);
+  for (const p of ["privacy", "terms", "data-deletion"]) {
+    mkdirSync(join(root, "landing", p), { recursive: true });
+    writeFileSync(join(root, "landing", p, "index.html"), `<!doctype html><html><body>${legalLinks}</body></html>`);
+  }
+  return root;
+}
+test("AC2: once legal pages exist, every public page links to all three", { skip }, () => {
+  assert.equal(run(legalSite()).code, 0);
+});
+test("AC2: a public page missing a legal link fails", { skip }, () => {
+  const r = run(legalSite(true));
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /missing legal link \/data-deletion\//);
+});

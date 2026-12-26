@@ -12,7 +12,7 @@ const writeFileSync = (f, data) => writeRaw(f, typeof data === "string" && f.end
 import { QUIZ, quizPages, MAP, PROJECT } from "./quiz.mjs";
 const MTL = PROJECT(-73.5673, 45.5017); // Montreal, where the data is stored (AWS ca-central-1)
 export const BRAND = JSON.parse(readFileSync(new URL("../app/src/brand.json", import.meta.url), "utf8")).brand;
-import { LEGAL, legalPages, legalReady } from "./legal.mjs";
+import { LEGAL, legalLinks, legalPages, legalReady } from "./legal.mjs";
 import { passedPages } from "./passed.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -619,7 +619,7 @@ ${CSS}</style>
 <footer>
   <div class="wrap">
     <p><span class="made">${leaf}${esc(t.made)}</span> · © ${new Date().getFullYear()} ${t.brand}. ${t.foot}</p>
-    <nav><a href="${t.qaPath}">${t.qaNav}</a><a href="${QUIZ[lang].path}">${QUIZ[lang].nav}</a>${legalReady ? `<a href="${LEGAL[lang].privacy}">${LEGAL[lang].privacyNav}</a><a href="${LEGAL[lang].terms}">${LEGAL[lang].termsNav}</a>` : ""}<a href="${otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a><a href="${GUIDE[lang]}" rel="noopener">${t.guide}</a></nav>
+    <nav><a href="${t.qaPath}">${t.qaNav}</a><a href="${QUIZ[lang].path}">${QUIZ[lang].nav}</a>${legalLinks(lang)}<a href="${otherHref}" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a><a href="${GUIDE[lang]}" rel="noopener">${t.guide}</a></nav>
   </div>
 </footer>
 
@@ -742,7 +742,7 @@ function qaPage(lang) {
   <div class="qa-more"><p>${esc(t.qaMore)}</p><a class="btn" href="${appHref}">${t.cta}</a></div>
 </div></main>
 <footer><div class="wrap"><p>© ${new Date().getFullYear()} ${t.brand}. ${t.foot}</p>
-  <nav><a href="${t.path}">${t.home}</a><a href="${QUIZ[lang].path}">${QUIZ[lang].nav}</a>${legalReady ? `<a href="${LEGAL[lang].privacy}">${LEGAL[lang].privacyNav}</a><a href="${LEGAL[lang].terms}">${LEGAL[lang].termsNav}</a>` : ""}<a href="${GUIDE[lang]}" rel="noopener">${t.guide}</a></nav></div></footer>
+  <nav><a href="${t.path}">${t.home}</a><a href="${QUIZ[lang].path}">${QUIZ[lang].nav}</a>${legalLinks(lang)}<a href="${GUIDE[lang]}" rel="noopener">${t.guide}</a></nav></div></footer>
 </body>
 </html>
 `;
